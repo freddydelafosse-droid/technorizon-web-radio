@@ -80,3 +80,4 @@
 ### 2026-12-04 — Kit d’essai Android 0.1.1
 - **Objectif :** fournir une seule installation pour la recette commune, avec l’onglet Programmes. Cette version remplace le kit d’essai 0.1.0 ; aucun déploiement.
 - **Réalisé :** versionName 0.1.1, versionCode 2. Compilation et transfert chiffré temporaires limités à la branche Android ; l’APK en clair est destiné à la remise privée.
+- **Vérifié :** [validation GitHub 0.1.1 réussie](https://github.com/freddydelafosse-droid/technorizon-web-radio/actions/runs/47321294255) : construction, lint, tests des programmes et signature. Vérification du package, de la version, de la présence de l’écran Programmes et de la grille dans l’APK. Le ZIP privé 0.1.1 est prêt pour les essais sur Android 8 ou plus ; retrait du certificat et de l’étape de transfert temporaire.
