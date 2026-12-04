@@ -68,3 +68,10 @@
 - **Testé :** [validation GitHub réussie](https://github.com/freddydelafosse-droid/technorizon-web-radio/actions/runs/47318620482) à la révision `0d1c64a` : assemblage debug, lint et signature Android. L’APK récupéré a été revérifié (signature v2) et placé dans un ZIP contenant le guide et sa somme SHA-256.
 - **Production :** branche Android uniquement. Aucun APK en clair sur GitHub, aucun déploiement Google Play. Retrait de l’étape de transfert chiffré et de son certificat temporaire après récupération ; la validation standard reste active.
 - **Reste à valider sur téléphone :** continuité après verrouillage, Pause/Lecture depuis l’écran verrouillé, reprise réseau, styles mémorisés et navigation dans les rubriques.
+
+### 2026-12-04 — Onglet Programmes Android
+- **Réalisé :** onglets **Direct** et **Programmes**. La grille affiche sept dates glissantes, les créneaux habituels en heure de Paris et le direct 24 h/24. Pas de nouveau réseau ni de modification d’AzuraCast. La grille est embarquée dans `android/app/src/main/assets/programmes.txt` et doit être mise à jour si les créneaux annoncés changent.
+- **Sources :** échanges validés sur Back In Time, le Club, Anthologie, Furax et Back In Time Mix. Le 4 décembre, le [programme public AzuraCast](https://radio.technorizon.fr/api/station/technorizon/schedule) montrait Back In Time 2020’s, Club, Anthologie et Furax sur sa fenêtre disponible, avec des départs techniques deux minutes avant les heures annoncées. L’app retient les heures annoncées, pas l’heure technique.
+- **À confirmer :** pas de date effective vérifiée pour Mixx DJ’s, ni pour le lancement de Funky Sunday ; ils ne sont pas annoncés dans cette grille. Horizon Normandie 100.9 est distinct de la programmation de la webradio.
+- **Recette :** tests de la semaine glissante, de la fin à minuit, du changement d’heure et du rejet des chevauchements. Sur téléphone, vérifier également que passer du Direct aux Programmes ne coupe pas la lecture.
+- **Production :** branche Android uniquement ; aucun changement du site, de l’antenne ou de Google Play.

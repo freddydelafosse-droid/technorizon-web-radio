@@ -32,4 +32,12 @@
     <string name="back">Back</string>
     <string name="external_blocked">This address isn’t available inside the app.</string>
     <string name="page_error">This page couldn’t load. Check your connection and try again.</string>
+    <string name="tab_live">Live</string>
+    <string name="tab_programmes">Schedule</string>
+    <string name="programmes_window">Next 7 days · Paris time</string>
+    <string name="programmes_today">Today · %1$s</string>
+    <string name="programmes_no_slot">No show announced.</string>
+    <string name="programmes_notice">The radio continues around the clock. Show times may change.</string>
+    <string name="programmes_unavailable">The schedule is temporarily unavailable.</string>
+    <string name="programmes_range" translatable="false">%1$s – %2$s</string>
 </resources>

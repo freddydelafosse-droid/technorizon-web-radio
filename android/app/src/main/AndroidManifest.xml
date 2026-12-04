@@ -8,6 +8,7 @@
     <application android:allowBackup="false" android:label="@string/app_name"
         android:icon="@drawable/ic_station" android:theme="@style/RadioTheme"
         android:usesCleartextTraffic="false">
+        <activity android:name=".ProgrammesActivity" android:exported="false" />
         <activity android:name=".SectionActivity" android:exported="false" />
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>

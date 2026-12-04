@@ -32,4 +32,11 @@
     <string name="back">Atrás</string>
     <string name="external_blocked">Esta dirección no está disponible en la aplicación.</string>
     <string name="page_error">No se pudo cargar la página. Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="tab_live">En directo</string>
+    <string name="tab_programmes">Programación</string>
+    <string name="programmes_window">Próximos 7 días · Hora de París</string>
+    <string name="programmes_today">Hoy · %1$s</string>
+    <string name="programmes_no_slot">No hay ningún programa anunciado.</string>
+    <string name="programmes_notice">La radio sigue emitiendo las 24 horas. Los horarios pueden cambiar.</string>
+    <string name="programmes_unavailable">La programación no está disponible temporalmente.</string>
 </resources>

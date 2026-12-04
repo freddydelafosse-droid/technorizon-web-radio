@@ -32,4 +32,11 @@
     <string name="back">Voltar</string>
     <string name="external_blocked">Este endereço não está disponível na aplicação.</string>
     <string name="page_error">Não foi possível carregar a página. Verifica a ligação e tenta novamente.</string>
+    <string name="tab_live">Em direto</string>
+    <string name="tab_programmes">Programação</string>
+    <string name="programmes_window">Próximos 7 dias · Hora de Paris</string>
+    <string name="programmes_today">Hoje · %1$s</string>
+    <string name="programmes_no_slot">Nenhum programa anunciado.</string>
+    <string name="programmes_notice">A rádio emite 24 horas por dia. Os horários podem mudar.</string>
+    <string name="programmes_unavailable">A programação está temporariamente indisponível.</string>
 </resources>

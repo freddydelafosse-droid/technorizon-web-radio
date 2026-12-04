@@ -1,0 +1,11 @@
+# Jour ISO | Début heure de Paris | Fin heure de Paris | Émission
+MONDAY|18:00|20:00|Back In Time 80’s
+TUESDAY|18:00|20:00|Back In Time 90’s
+WEDNESDAY|18:00|20:00|Back In Time 2000’s
+THURSDAY|18:00|20:00|Back In Time 2010’s
+THURSDAY|20:00|00:00|Technorizon Club
+FRIDAY|18:00|20:00|Back In Time 2020’s
+FRIDAY|20:00|00:00|Technorizon Club
+SATURDAY|14:00|17:00|Technorizon Anthologie
+SATURDAY|20:00|00:00|Technorizon Furax
+SUNDAY|17:00|20:00|Back In Time Mix

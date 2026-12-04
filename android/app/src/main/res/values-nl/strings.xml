@@ -32,4 +32,11 @@
     <string name="back">Terug</string>
     <string name="external_blocked">Dit adres is niet beschikbaar in de app.</string>
     <string name="page_error">De pagina kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="tab_live">Live</string>
+    <string name="tab_programmes">Programma</string>
+    <string name="programmes_window">Komende 7 dagen · Parijse tijd</string>
+    <string name="programmes_today">Vandaag · %1$s</string>
+    <string name="programmes_no_slot">Geen uitzending aangekondigd.</string>
+    <string name="programmes_notice">De radio gaat dag en nacht door. Uitzendtijden kunnen wijzigen.</string>
+    <string name="programmes_unavailable">Het programma is tijdelijk niet beschikbaar.</string>
 </resources>

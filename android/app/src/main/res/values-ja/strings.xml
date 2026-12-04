@@ -32,4 +32,11 @@
     <string name="back">戻る</string>
     <string name="external_blocked">このアドレスはアプリ内で開けません。</string>
     <string name="page_error">ページを読み込めませんでした。接続を確認して再試行してください。</string>
+    <string name="tab_live">ライブ</string>
+    <string name="tab_programmes">番組表</string>
+    <string name="programmes_window">今後7日間 · パリ時間</string>
+    <string name="programmes_today">今日 · %1$s</string>
+    <string name="programmes_no_slot">告知された番組はありません。</string>
+    <string name="programmes_notice">ラジオは24時間放送です。番組時間は変更される場合があります。</string>
+    <string name="programmes_unavailable">番組表は一時的にご利用いただけません。</string>
 </resources>

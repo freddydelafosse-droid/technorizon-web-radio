@@ -50,9 +50,12 @@ public final class MainActivity extends Activity {
         Ui.applyInsets(body, 19, 12, 24);
         root.addView(body, new ScrollView.LayoutParams(-1, -2));
 
+        Ui.add(body, Ui.primaryTabs(this, false, () ->
+                startActivity(new Intent(this, ProgrammesActivity.class))), 0);
+
         TextView brand = Ui.text(this, getString(R.string.app_name).toUpperCase(java.util.Locale.ROOT), 29, Ui.WHITE, true);
         brand.setLetterSpacing(.035f);
-        Ui.add(body, brand, 0);
+        Ui.add(body, brand, 14);
         Ui.add(body, Ui.text(this, getString(R.string.slogan), 15, Ui.SOFT, false), 0);
         TextView badge = Ui.text(this, getString(R.string.live_badge), 12, Ui.CYAN, true);
         badge.setLetterSpacing(.12f);

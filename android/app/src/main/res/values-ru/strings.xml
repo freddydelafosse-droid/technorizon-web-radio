@@ -32,4 +32,11 @@
     <string name="back">Назад</string>
     <string name="external_blocked">Этот адрес недоступен в приложении.</string>
     <string name="page_error">Не удалось загрузить страницу. Проверьте подключение и повторите попытку.</string>
+    <string name="tab_live">Эфир</string>
+    <string name="tab_programmes">Программа</string>
+    <string name="programmes_window">Следующие 7 дней · Время Парижа</string>
+    <string name="programmes_today">Сегодня · %1$s</string>
+    <string name="programmes_no_slot">Передачи не анонсированы.</string>
+    <string name="programmes_notice">Радио вещает круглосуточно. Время передач может измениться.</string>
+    <string name="programmes_unavailable">Программа временно недоступна.</string>
 </resources>

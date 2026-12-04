@@ -32,4 +32,11 @@
     <string name="back">Wstecz</string>
     <string name="external_blocked">Ten adres jest niedostępny w aplikacji.</string>
     <string name="page_error">Nie można wczytać strony. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="tab_live">Na żywo</string>
+    <string name="tab_programmes">Ramówka</string>
+    <string name="programmes_window">Następne 7 dni · Czas paryski</string>
+    <string name="programmes_today">Dzisiaj · %1$s</string>
+    <string name="programmes_no_slot">Nie zapowiedziano audycji.</string>
+    <string name="programmes_notice">Radio nadaje całą dobę. Godziny audycji mogą ulec zmianie.</string>
+    <string name="programmes_unavailable">Ramówka jest tymczasowo niedostępna.</string>
 </resources>

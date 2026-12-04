@@ -88,5 +88,22 @@ final class Ui {
         root.requestApplyInsets();
     }
 
+    static LinearLayout primaryTabs(Context c, boolean showProgrammes, Runnable openOther) {
+        LinearLayout row = new LinearLayout(c);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        int[] labels = {R.string.tab_live, R.string.tab_programmes};
+        for (int i = 0; i < labels.length; i++) {
+            boolean active = (i == 1) == showProgrammes;
+            Button b = button(c, labels[i], false);
+            b.setSelected(active);
+            if (active) decorate(b, 0xff1d3448, CYAN, CYAN);
+            else b.setOnClickListener(v -> openOther.run());
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
+            if (i == 1) lp.setMarginStart(dp(c, 7));
+            row.addView(b, lp);
+        }
+        return row;
+    }
+
     private Ui() {}
 }
