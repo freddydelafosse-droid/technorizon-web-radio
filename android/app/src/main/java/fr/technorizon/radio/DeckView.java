@@ -1,8 +1,13 @@
 package fr.technorizon.radio;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.LinearGradient;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+import android.os.SystemClock;
 import android.graphics.Typeface;
 import android.graphics.RectF;
 import android.view.View;
@@ -12,6 +17,10 @@ final class DeckView extends View {
     private final RectF rect = new RectF();
     private int skin;
     private boolean playing;
+    private static final Shader CASE = new LinearGradient(0, 0, 360, 180,
+            new int[] {0xff1d2b40, 0xff0a1221, 0xff211529}, new float[] {0f, .52f, 1f}, Shader.TileMode.CLAMP);
+    private static final Shader HALO = new RadialGradient(326, 132, 170,
+            new int[] {0x31ff45bb, 0x1042dff7, 0x0042dff7}, new float[] {0, .48f, 1}, Shader.TileMode.CLAMP);
 
     DeckView(Context c) {
         super(c);
@@ -45,7 +54,15 @@ final class DeckView extends View {
         int accent = skin == 1 ? Ui.GOLD : skin == 2 ? Ui.PINK : Ui.CYAN;
         round(c, 0, 0, 360, 180, 22, 0xff10192a);
         round(c, 1, 1, 359, 179, 22, 0xff162236);
-        round(c, 2, 2, 358, 178, 21, 0xff0d1626);
+        rect.set(2, 2, 358, 178);
+        p.setShader(CASE); c.drawRoundRect(rect, 21, 21, p);
+        p.setShader(HALO); c.drawRoundRect(rect, 21, 21, p);
+        p.setShader(null);
+        for (int x = 13; x <= 347; x += 334) {
+            fill(0xff4b5c72); c.drawCircle(x, 12, 1.5f, p); c.drawCircle(x, 168, 1.5f, p);
+        }
+        boolean animate = playing && isShown() && hasWindowFocus() && ValueAnimator.areAnimatorsEnabled();
+        double time = animate ? SystemClock.uptimeMillis() / 190.0 : 0;
         if (skin == 1) {
             round(c, 40, 37, 320, 143, 13, 0xff38323a);
             round(c, 49, 45, 311, 102, 9, 0xff483a36);
@@ -71,16 +88,23 @@ final class DeckView extends View {
             round(c, 54, 113, 198, 124, 4, 0xff0e1520);
             round(c, 56, 115, playing ? 174 : 64, 122, 3, accent);
         } else {
-            label(c,"TECHNORIZON", 30,46,16,Ui.WHITE);
-            label(c,"WEB RADIO  /  LIVE SIGNAL", 30,68,10,Ui.SOFT);
-            for(int i=0;i<32;i++) {
-                float height = 7 + (float)(Math.abs(Math.sin(i * 0.79) * Math.cos(i * 0.19)) * 55);
-                float mid=113, x=31+i*9.2f;
-                round(c,x,mid-height/2,x+4,mid+height/2,2,i<22?accent:Ui.PINK);
+            label(c,"TECHNORIZON", 25,46,20,Ui.WHITE);
+            label(c,"24/7  •  STEREO", 27,65,10,Ui.SOFT);
+            round(c, 24, 81, 336, 145, 12, 0xff080e1a);
+            for (int y = 96; y <= 130; y += 17) {
+                round(c, 32, y, 328, y+1, 1, 0xff19273c);
             }
+            for (int i=0;i<40;i++) {
+                float height = 5 + (float)(Math.abs(Math.sin(i * .49 + time)
+                        * Math.cos(i * .12 - time * .38)) * 47);
+                float mid=113, x=34+i*7.42f;
+                round(c,x,mid-height/2,x+3.1f,mid+height/2,1.55f,i<27?accent:Ui.PINK);
+            }
+            label(c,"TECHNO   /   EURODANCE   /   HOUSE", 25,160,9,Ui.SOFT);
         }
         fill(playing ? 0xff83ffc4 : 0xff607389);
         c.drawCircle(332,27,4,p);
         c.restore();
+        if (animate && skin == 0) postInvalidateDelayed(55);
     }
 }

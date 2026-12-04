@@ -55,3 +55,9 @@
 ### 2026-12-04 — Installation du SDK en validation GitHub
 - **Incident :** la première exécution GitHub s’est arrêtée avant compilation : le runner ne fournissait pas la commande `sdkmanager`.
 - **Correction :** le workflow installe les outils Google à partir d’une archive dont la somme SHA-256 est vérifiée, puis les composants SDK nécessaires. Le déclenchement reste limité à la branche Android ; aucune étape de déploiement.
+
+### 2026-12-04 — Compatibilité Android 8 et APK d’essai
+- **Test :** le deuxième contrôle a installé le SDK et assemblé l’APK. Le lint a signalé un attribut de navigation introduit après Android 8.0.
+- **Correction :** suppression de cet attribut redondant pour conserver Android 8.0 comme minimum ; aucune règle lint désactivée.
+- **Livraison :** préparation d’un transfert chiffré temporaire, sans distribuer d’APK en clair sur GitHub ni publier sur Google Play.
+- **Finition visuelle :** boîtier sombre avec reflets cyan/magenta, façade Original façon hi-fi et animation décorative de signal seulement en lecture, arrêtée hors écran et respectant les préférences d’animation Android.
