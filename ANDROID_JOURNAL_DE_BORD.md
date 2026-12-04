@@ -75,3 +75,4 @@
 - **À confirmer :** pas de date effective vérifiée pour Mixx DJ’s, ni pour le lancement de Funky Sunday ; ils ne sont pas annoncés dans cette grille. Horizon Normandie 100.9 est distinct de la programmation de la webradio.
 - **Recette :** tests de la semaine glissante, de la fin à minuit, du changement d’heure et du rejet des chevauchements. Sur téléphone, vérifier également que passer du Direct aux Programmes ne coupe pas la lecture.
 - **Production :** branche Android uniquement ; aucun changement du site, de l’antenne ou de Google Play.
+- **Vérifié :** les quatre tests du moteur de programme passent. [Validation Android GitHub réussie](https://github.com/freddydelafosse-droid/technorizon-web-radio/actions/runs/47320685284) : compilation debug, lint, tests unitaires et signature. L’aperçu est envoyé ; la navigation pendant l’écoute reste à essayer sur téléphone.
