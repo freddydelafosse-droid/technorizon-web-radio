@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">Technorizon.fr</string>
+    <string name="slogan">Música sin fronteras</string>
+    <string name="live_badge">RADIO EN DIRECTO · 24 H</string>
+    <string name="live_title">Technorizon en directo</string>
+    <string name="genres">Techno · Eurodance · House</string>
+    <string name="play">Escuchar en directo</string>
+    <string name="pause">Pausar la radio</string>
+    <string name="cancel_play">Cancelar reproducción</string>
+    <string name="retry">Reintentar</string>
+    <string name="connecting">Conectando al reproductor…</string>
+    <string name="buffering">Conectando a la emisión…</string>
+    <string name="playing">Estás escuchando en directo.</string>
+    <string name="ready">Pulsa para escuchar en directo.</string>
+    <string name="paused">Reproducción pausada.</string>
+    <string name="unavailable">La emisión no está disponible. Reinténtalo.</string>
+    <string name="player_error">No se pudo abrir el reproductor. Reinténtalo.</string>
+    <string name="skin_label">Estilo del reproductor</string>
+    <string name="skin_original">Original</string>
+    <string name="skin_cassette">Casete</string>
+    <string name="skin_vinyl">Vinilo</string>
+    <string name="skin_hifi">Hi-fi</string>
+    <string name="sections">Explora Technorizon</string>
+    <string name="sections_note">Explora las secciones sin iniciar la radio.</string>
+    <string name="news">Noticias</string>
+    <string name="weather">Tiempo</string>
+    <string name="horoscope">Technoroscope</string>
+    <string name="sports">Deportes</string>
+    <string name="games">Game Zone</string>
+    <string name="dedications">Dedicatorias</string>
+    <string name="contact">Contacto</string>
+    <string name="back">Atrás</string>
+    <string name="external_blocked">Esta dirección no está disponible en la aplicación.</string>
+    <string name="page_error">No se pudo cargar la página. Comprueba tu conexión e inténtalo de nuevo.</string>
+</resources>

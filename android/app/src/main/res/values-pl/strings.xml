@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">Technorizon.fr</string>
+    <string name="slogan">Muzyka bez granic</string>
+    <string name="live_badge">RADIO NA ŻYWO · 24/7</string>
+    <string name="live_title">Technorizon na żywo</string>
+    <string name="genres">Techno · Eurodance · House</string>
+    <string name="play">Słuchaj na żywo</string>
+    <string name="pause">Wstrzymaj radio</string>
+    <string name="cancel_play">Anuluj odtwarzanie</string>
+    <string name="retry">Spróbuj ponownie</string>
+    <string name="connecting">Łączenie z odtwarzaczem…</string>
+    <string name="buffering">Łączenie z transmisją…</string>
+    <string name="playing">Słuchasz na żywo.</string>
+    <string name="ready">Dotknij, aby słuchać na żywo.</string>
+    <string name="paused">Odtwarzanie wstrzymane.</string>
+    <string name="unavailable">Transmisja jest niedostępna. Spróbuj ponownie.</string>
+    <string name="player_error">Nie można otworzyć odtwarzacza. Spróbuj ponownie.</string>
+    <string name="skin_label">Styl odtwarzacza</string>
+    <string name="skin_original">Original</string>
+    <string name="skin_cassette">Kaseta</string>
+    <string name="skin_vinyl">Winyl</string>
+    <string name="skin_hifi">Hi-fi</string>
+    <string name="sections">Odkryj Technorizon</string>
+    <string name="sections_note">Przeglądaj sekcje bez włączania radia.</string>
+    <string name="news">Wiadomości</string>
+    <string name="weather">Pogoda</string>
+    <string name="horoscope">Technoroscope</string>
+    <string name="sports">Sport</string>
+    <string name="games">Game Zone</string>
+    <string name="dedications">Dedykacje</string>
+    <string name="contact">Kontakt</string>
+    <string name="back">Wstecz</string>
+    <string name="external_blocked">Ten adres jest niedostępny w aplikacji.</string>
+    <string name="page_error">Nie można wczytać strony. Sprawdź połączenie i spróbuj ponownie.</string>
+</resources>

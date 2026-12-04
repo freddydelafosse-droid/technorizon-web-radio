@@ -42,3 +42,12 @@
 - **Orientation :** engagement positif et volontaire, sans lecture automatique ni notifications envahissantes.
 - **Pistes à étudier (non validées individuellement) :** découverte musicale et historique d'écoute, favoris, alertes d'émissions choisies, animations de skins, interactions Jaya, défis Game Zone et personnalisation.
 - **Statut :** orientation validée ; fonctionnalités spécifiques à arbitrer ultérieurement. Aucune modification de production.
+
+### 2026-12-04 — Version interne Android 0.1.0
+- **Objectif :** passer du cahier des charges à une application Android testable, sans toucher à la diffusion ni à la branche de production.
+- **Constat :** la branche `android-app-planning` contenait le journal, mais aucun projet Gradle Android. Le direct public est bien servi en HTTPS et répond en MP3, stéréo, 44,1 kHz.
+- **Réalisé :** projet dans `android/`, lecteur natif Media3, aucune lecture automatique, commandes média Android, quatre styles de lecteur mémorisés, interface en dix langues et sept rubriques Technorizon intégrées. Les rubriques utilisent les pages existantes ; elles ne sont pas encore des écrans natifs. Ajout du wrapper Gradle et d’une compilation de contrôle limitée à la branche Android, sans étape de publication.
+- **Tests de cette étape :** MP3 reçu et décodé sur deux secondes ; les sept URL publiques répondent en HTTP 200 ; fichiers de ressources vérifiés. Compilation Android et contrôle lint à confirmer séparément ; l’écran verrouillé, les interruptions réseau et les commandes média restent à vérifier sur appareil.
+- **Production :** aucun changement du site, d’AzuraCast ou de Jaya ; aucun frais, aucune mise en ligne Google Play.
+- **Retour arrière :** annuler ce commit sur la branche Android uniquement. Aucune opération sur `main` n’est nécessaire.
+- **Suite :** valider la compilation, fournir l’APK de test, puis faire ensemble la recette décrite dans `android/README.md`.

@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">Technorizon.fr</string>
+    <string name="slogan">Music without borders</string>
+    <string name="live_badge">LIVE RADIO · 24/7</string>
+    <string name="live_title">Technorizon live</string>
+    <string name="genres">Techno · Eurodance · House</string>
+    <string name="play">Play live radio</string>
+    <string name="pause">Pause radio</string>
+    <string name="cancel_play">Cancel playback</string>
+    <string name="retry">Try again</string>
+    <string name="connecting">Connecting to the player…</string>
+    <string name="buffering">Connecting to the live stream…</string>
+    <string name="playing">You’re listening live.</string>
+    <string name="ready">Tap play to tune in.</string>
+    <string name="paused">Playback paused.</string>
+    <string name="unavailable">The stream is unavailable. Try again.</string>
+    <string name="player_error">Couldn’t open the player. Try again.</string>
+    <string name="skin_label">Player style</string>
+    <string name="skin_original">Original</string>
+    <string name="skin_cassette">Cassette</string>
+    <string name="skin_vinyl">Vinyl</string>
+    <string name="skin_hifi">Hi-fi</string>
+    <string name="sections">Explore Technorizon</string>
+    <string name="sections_note">Explore the station without starting the radio.</string>
+    <string name="news">News</string>
+    <string name="weather">Weather</string>
+    <string name="horoscope">Technoroscope</string>
+    <string name="sports">Sports</string>
+    <string name="games">Game Zone</string>
+    <string name="dedications">Dedications</string>
+    <string name="contact">Contact</string>
+    <string name="back">Back</string>
+    <string name="external_blocked">This address isn’t available inside the app.</string>
+    <string name="page_error">This page couldn’t load. Check your connection and try again.</string>
+</resources>

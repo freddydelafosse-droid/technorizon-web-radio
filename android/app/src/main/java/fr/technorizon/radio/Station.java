@@ -1,0 +1,52 @@
+package fr.technorizon.radio;
+
+import android.net.Uri;
+import androidx.media3.common.MediaItem;
+import androidx.media3.common.MediaMetadata;
+import androidx.media3.common.MimeTypes;
+
+final class Station {
+    static final String SITE = "https://www.technorizon.fr/";
+    static final String STREAM = "https://radio.technorizon.fr/listen/technorizon/radio.mp3";
+
+    enum Section {
+        NEWS("infos.html", R.string.news), WEATHER("meteo.html", R.string.weather),
+        HOROSCOPE("technoroscope.html", R.string.horoscope), SPORTS("sports.html", R.string.sports),
+        GAMES("jeux.html", R.string.games), DEDICATIONS("dedicaces.html", R.string.dedications),
+        CONTACT("contact.html", R.string.contact);
+
+        final String path;
+        final int label;
+        Section(String path, int label) { this.path = path; this.label = label; }
+        static Section fromName(String name) {
+            for (Section section : values()) if (section.name().equals(name)) return section;
+            return null;
+        }
+    }
+
+    static boolean isStationPage(Uri uri) {
+        String host = uri.getHost();
+        if (!"https".equalsIgnoreCase(uri.getScheme()) || uri.getUserInfo() != null
+                || (uri.getPort() != -1 && uri.getPort() != 443)
+                || (!"technorizon.fr".equalsIgnoreCase(host) && !"www.technorizon.fr".equalsIgnoreCase(host))) {
+            return false;
+        }
+        String exactPath = uri.getEncodedPath();
+        for (Section section : Section.values()) {
+            if (("/" + section.path).equals(exactPath)) return true;
+        }
+        return "/jeux-musicaux.html".equals(exactPath) || "/techno-arcade.html".equals(exactPath);
+    }
+
+    static MediaItem liveItem(String labels) {
+        return new MediaItem.Builder().setMediaId("technorizon-live")
+                .setUri(STREAM).setMimeType(MimeTypes.AUDIO_MPEG)
+                .setMediaMetadata(new MediaMetadata.Builder()
+                        .setTitle("Technorizon.fr").setArtist(labels)
+                        .setArtworkUri(Uri.parse(SITE + "Logo-Officiel-Technorizon.jpg"))
+                        .setIsPlayable(true).setIsBrowsable(false).build())
+                .build();
+    }
+
+    private Station() {}
+}

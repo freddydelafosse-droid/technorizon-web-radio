@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">Technorizon.fr</string>
+    <string name="slogan">音楽に国境はない</string>
+    <string name="live_badge">24時間ライブ放送</string>
+    <string name="live_title">Technorizon ライブ</string>
+    <string name="genres">Techno · Eurodance · House</string>
+    <string name="play">ライブを聴く</string>
+    <string name="pause">ラジオを一時停止</string>
+    <string name="cancel_play">再生をキャンセル</string>
+    <string name="retry">再試行</string>
+    <string name="connecting">プレーヤーに接続中…</string>
+    <string name="buffering">ライブ配信に接続中…</string>
+    <string name="playing">ライブ放送を再生中です。</string>
+    <string name="ready">タップしてライブを聴く。</string>
+    <string name="paused">再生を一時停止しました。</string>
+    <string name="unavailable">ライブ配信に接続できません。再試行してください。</string>
+    <string name="player_error">プレーヤーを開けませんでした。再試行してください。</string>
+    <string name="skin_label">プレーヤーのスタイル</string>
+    <string name="skin_original">Original</string>
+    <string name="skin_cassette">カセット</string>
+    <string name="skin_vinyl">レコード</string>
+    <string name="skin_hifi">Hi-fi</string>
+    <string name="sections">Technorizon を探す</string>
+    <string name="sections_note">ラジオを再生せずに各コーナーを見ることができます。</string>
+    <string name="news">ニュース</string>
+    <string name="weather">天気</string>
+    <string name="horoscope">Technoroscope</string>
+    <string name="sports">スポーツ</string>
+    <string name="games">Game Zone</string>
+    <string name="dedications">メッセージ</string>
+    <string name="contact">お問い合わせ</string>
+    <string name="back">戻る</string>
+    <string name="external_blocked">このアドレスはアプリ内で開けません。</string>
+    <string name="page_error">ページを読み込めませんでした。接続を確認して再試行してください。</string>
+</resources>

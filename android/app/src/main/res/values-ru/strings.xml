@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">Technorizon.fr</string>
+    <string name="slogan">Музыка без границ</string>
+    <string name="live_badge">ПРЯМОЙ ЭФИР · 24/7</string>
+    <string name="live_title">Technorizon в прямом эфире</string>
+    <string name="genres">Techno · Eurodance · House</string>
+    <string name="play">Слушать прямой эфир</string>
+    <string name="pause">Поставить радио на паузу</string>
+    <string name="cancel_play">Отменить воспроизведение</string>
+    <string name="retry">Повторить попытку</string>
+    <string name="connecting">Подключение к плееру…</string>
+    <string name="buffering">Подключение к прямому эфиру…</string>
+    <string name="playing">Вы слушаете прямой эфир.</string>
+    <string name="ready">Нажмите, чтобы слушать прямой эфир.</string>
+    <string name="paused">Воспроизведение приостановлено.</string>
+    <string name="unavailable">Прямой эфир недоступен. Повторите попытку.</string>
+    <string name="player_error">Не удалось открыть плеер. Повторите попытку.</string>
+    <string name="skin_label">Стиль плеера</string>
+    <string name="skin_original">Original</string>
+    <string name="skin_cassette">Кассета</string>
+    <string name="skin_vinyl">Винил</string>
+    <string name="skin_hifi">Hi-fi</string>
+    <string name="sections">Откройте Technorizon</string>
+    <string name="sections_note">Просматривайте разделы, не включая радио.</string>
+    <string name="news">Новости</string>
+    <string name="weather">Погода</string>
+    <string name="horoscope">Technoroscope</string>
+    <string name="sports">Спорт</string>
+    <string name="games">Game Zone</string>
+    <string name="dedications">Приветы в эфир</string>
+    <string name="contact">Контакты</string>
+    <string name="back">Назад</string>
+    <string name="external_blocked">Этот адрес недоступен в приложении.</string>
+    <string name="page_error">Не удалось загрузить страницу. Проверьте подключение и повторите попытку.</string>
+</resources>

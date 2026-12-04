@@ -1,0 +1,35 @@
+<resources>
+    <string name="slogan">La musique sans frontières</string>
+    <string name="live_badge">RADIO EN DIRECT · 24 H/24</string>
+    <string name="live_title">Technorizon en direct</string>
+    <string name="play">Écouter le direct</string>
+    <string name="pause">Mettre la radio en pause</string>
+    <string name="cancel_play">Annuler la lecture</string>
+    <string name="retry">Réessayer</string>
+    <string name="connecting">Connexion au lecteur…</string>
+    <string name="buffering">Connexion au direct…</string>
+    <string name="playing">Tu écoutes le direct.</string>
+    <string name="ready">Appuie pour écouter le direct.</string>
+    <string name="paused">Écoute en pause.</string>
+    <string name="unavailable">Le direct est indisponible. Réessaie.</string>
+    <string name="player_error">Le lecteur ne s’ouvre pas. Réessaie.</string>
+    <string name="skin_label">Style du lecteur</string>
+    <string name="skin_vinyl">Vinyle</string>
+    <string name="sections">Explorer Technorizon</string>
+    <string name="sections_note">Découvre les rubriques sans lancer la radio.</string>
+    <string name="news">Infos</string>
+    <string name="weather">Météo</string>
+    <string name="sports">Sports</string>
+    <string name="dedications">Dédicaces</string>
+    <string name="back">Retour</string>
+    <string name="external_blocked">Cette adresse n’est pas accessible dans l’appli.</string>
+    <string name="page_error">Impossible de charger cette page. Vérifie ta connexion et réessaie.</string>
+    <string name="app_name">Technorizon.fr</string>
+    <string name="genres">Techno · Eurodance · House</string>
+    <string name="skin_original">Original</string>
+    <string name="skin_cassette">Cassette</string>
+    <string name="skin_hifi">Hi-fi</string>
+    <string name="horoscope">Technoroscope</string>
+    <string name="games">Game Zone</string>
+    <string name="contact">Contact</string>
+</resources>
