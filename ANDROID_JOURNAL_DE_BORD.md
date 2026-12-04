@@ -51,3 +51,7 @@
 - **Production :** aucun changement du site, d’AzuraCast ou de Jaya ; aucun frais, aucune mise en ligne Google Play.
 - **Retour arrière :** annuler ce commit sur la branche Android uniquement. Aucune opération sur `main` n’est nécessaire.
 - **Suite :** valider la compilation, fournir l’APK de test, puis faire ensemble la recette décrite dans `android/README.md`.
+
+### 2026-12-04 — Installation du SDK en validation GitHub
+- **Incident :** la première exécution GitHub s’est arrêtée avant compilation : le runner ne fournissait pas la commande `sdkmanager`.
+- **Correction :** le workflow installe les outils Google à partir d’une archive dont la somme SHA-256 est vérifiée, puis les composants SDK nécessaires. Le déclenchement reste limité à la branche Android ; aucune étape de déploiement.
