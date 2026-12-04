@@ -1,5 +1,6 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
+const path = require('node:path');
 const signs = [['belier','♈'],['taureau','♉'],['gemeaux','♊'],['cancer','♋'],['lion','♌'],['vierge','♍'],['balance','♎'],['scorpion','♏'],['sagittaire','♐'],['capricorne','♑'],['verseau','♒'],['poissons','♓']];
 (async () => {
  const browser=await chromium.launch({headless:true});
@@ -19,6 +20,7 @@ const signs = [['belier','♈'],['taureau','♉'],['gemeaux','♊'],['cancer','�
   const iso=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
   const label=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now).toUpperCase();
   const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const jaya = 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, '..', 'Jaya-officielle.jpg')).toString('base64');
   const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
    *{box-sizing:border-box}body{margin:0;background:#020817;color:white;font-family:Arial,sans-serif}
    .poster{width:1250px;height:1650px;padding:35px 30px;background:radial-gradient(ellipse at 80% 5%,#741258 0%,transparent 35%),radial-gradient(ellipse at 15% 70%,#053e7d 0%,transparent 48%),#020817;overflow:hidden}
@@ -32,8 +34,8 @@ const signs = [['belier','♈'],['taureau','♉'],['gemeaux','♊'],['cancer','�
    .name{color:#10edff;font-weight:900;font-size:27px}.cell:nth-child(2n) .name{color:#ff64d4}
    .symbol{font-size:35px;vertical-align:middle;color:#fff;margin-right:8px}
    .text{font-size:17px;line-height:1.35;margin-top:11px;overflow-wrap:break-word}
-   footer{text-align:center;margin-top:23px;font-size:23px;font-weight:bold;color:#e4faff}footer b{color:#00eaff}
-   </style></head><body><div class="poster"><img class="jaya" src="https://raw.githubusercontent.com/freddydelafosse-droid/technorizon-web-radio/main/JayaV2.jpg"><div class="brand">TECHN<span>O</span>RIZON.FR</div><div class="slogan">LA MUSIQUE SANS FRONTIÈRES</div><h1>TECHNOROSCOPE</h1><div class="sub">VOTRE HOROSCOPE DU JOUR</div><div class="date">${esc(label)}</div><div class="grid">${rows.map(r=>`<div class="cell"><div class="name"><span class="symbol">${r.symbol}</span>${esc(r.name.toUpperCase())}</div><div class="text">${esc(r.text)}</div></div>`).join('')}</div><footer>VOTRE HOROSCOPE COMPLET SUR <b>TECHNORIZON.FR</b></footer></div></body></html>`;
+   footer{text-align:center;margin-top:23px;font-size:40px;font-weight:900;color:#e4faff;-webkit-text-stroke:.45px}footer b{font-weight:inherit;color:#00eaff}
+   </style></head><body><div class="poster"><img class="jaya" src="${jaya}"><div class="brand">TECHN<span>O</span>RIZON.FR</div><div class="slogan">LA MUSIQUE SANS FRONTIÈRES</div><h1>TECHNOROSCOPE</h1><div class="sub">VOTRE HOROSCOPE DU JOUR</div><div class="date">${esc(label)}</div><div class="grid">${rows.map(r=>`<div class="cell"><div class="name"><span class="symbol">${r.symbol}</span>${esc(r.name.toUpperCase())}</div><div class="text">${esc(r.text)}</div></div>`).join('')}</div><footer>VOTRE HOROSCOPE COMPLET SUR <b>TECHNORIZON.FR</b></footer></div></body></html>`;
   const preview=await context.newPage();await preview.setContent(html);
   await preview.locator('.jaya').evaluate(img=>img.decode());
   const overflowing=await preview.locator('.cell').evaluateAll(els=>els.some(e=>e.scrollHeight>e.clientHeight+2));
