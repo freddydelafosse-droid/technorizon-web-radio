@@ -63,3 +63,8 @@
 - **Finition visuelle :** boîtier sombre avec reflets cyan/magenta, façade Original façon hi-fi et animation décorative de signal seulement en lecture, arrêtée hors écran et respectant les préférences d’animation Android.
 - **Contrôle Media3 :** l’analyse a également demandé l’opt-in explicite pour l’écran qui se connecte au service audio Media3. Ajout de l’annotation à cet écran ; aucun contrôle lint désactivé.
 - **Infrastructure :** après correction Media3, Maven Central a renvoyé HTTP 429 au runner avant la compilation. La validation GitHub utilise son miroir Maven Central hébergé par Google, avec mise en cache des dépendances. Les builds ordinaires gardent Maven Central.
+
+### 2026-12-04 — APK 0.1.0 construit et vérifié
+- **Testé :** [validation GitHub réussie](https://github.com/freddydelafosse-droid/technorizon-web-radio/actions/runs/47318620482) à la révision `0d1c64a` : assemblage debug, lint et signature Android. L’APK récupéré a été revérifié (signature v2) et placé dans un ZIP contenant le guide et sa somme SHA-256.
+- **Production :** branche Android uniquement. Aucun APK en clair sur GitHub, aucun déploiement Google Play. Retrait de l’étape de transfert chiffré et de son certificat temporaire après récupération ; la validation standard reste active.
+- **Reste à valider sur téléphone :** continuité après verrouillage, Pause/Lecture depuis l’écran verrouillé, reprise réseau, styles mémorisés et navigation dans les rubriques.
