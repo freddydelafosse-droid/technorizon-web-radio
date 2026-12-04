@@ -2,7 +2,7 @@
 
 Première version interne native, gratuite pour l’auditeur. Ce projet Android est indépendant du site. Il lit le flux public de Technorizon en HTTPS et ne modifie aucun réglage d’AzuraCast, du site ou de Jaya.
 
-## Version d’essai 0.1.0
+## Version d’essai 0.1.1
 
 - Accueil natif : lancement du direct uniquement sur demande, pause, reprise et indication de connexion/erreur.
 - [Media3](https://developer.android.com/media/media3/session/background-playback) sépare le lecteur de l’écran pour fournir les commandes Android et poursuivre l’écoute en arrière-plan.

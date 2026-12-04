@@ -76,3 +76,7 @@
 - **Recette :** tests de la semaine glissante, de la fin à minuit, du changement d’heure et du rejet des chevauchements. Sur téléphone, vérifier également que passer du Direct aux Programmes ne coupe pas la lecture.
 - **Production :** branche Android uniquement ; aucun changement du site, de l’antenne ou de Google Play.
 - **Vérifié :** les quatre tests du moteur de programme passent. [Validation Android GitHub réussie](https://github.com/freddydelafosse-droid/technorizon-web-radio/actions/runs/47320685284) : compilation debug, lint, tests unitaires et signature. L’aperçu est envoyé ; la navigation pendant l’écoute reste à essayer sur téléphone.
+
+### 2026-12-04 — Kit d’essai Android 0.1.1
+- **Objectif :** fournir une seule installation pour la recette commune, avec l’onglet Programmes. Cette version remplace le kit d’essai 0.1.0 ; aucun déploiement.
+- **Réalisé :** versionName 0.1.1, versionCode 2. Compilation et transfert chiffré temporaires limités à la branche Android ; l’APK en clair est destiné à la remise privée.
