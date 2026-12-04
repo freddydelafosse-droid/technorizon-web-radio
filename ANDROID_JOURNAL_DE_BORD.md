@@ -61,3 +61,4 @@
 - **Correction :** suppression de cet attribut redondant pour conserver Android 8.0 comme minimum ; aucune règle lint désactivée.
 - **Livraison :** préparation d’un transfert chiffré temporaire, sans distribuer d’APK en clair sur GitHub ni publier sur Google Play.
 - **Finition visuelle :** boîtier sombre avec reflets cyan/magenta, façade Original façon hi-fi et animation décorative de signal seulement en lecture, arrêtée hors écran et respectant les préférences d’animation Android.
+- **Contrôle Media3 :** l’analyse a également demandé l’opt-in explicite pour l’écran qui se connecte au service audio Media3. Ajout de l’annotation à cet écran ; aucun contrôle lint désactivé.

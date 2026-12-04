@@ -12,11 +12,13 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.media3.common.Player;
+import androidx.media3.common.util.UnstableApi;
 import androidx.media3.session.MediaController;
 import androidx.media3.session.SessionToken;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.util.concurrent.ExecutionException;
 
+@UnstableApi
 public final class MainActivity extends Activity {
     private static final String SKIN = "player_skin_v1";
     private static final int[] SKIN_LABELS = {
