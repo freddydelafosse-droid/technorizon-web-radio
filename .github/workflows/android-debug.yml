@@ -11,6 +11,8 @@ jobs:
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 18
+    env:
+      TECHNORIZON_CI_MAVEN_MIRROR: "true"
     defaults:
       run:
         working-directory: android
@@ -20,6 +22,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
+          cache-dependency-path: |
+            android/**/*.gradle
+            android/gradle/wrapper/gradle-wrapper.properties
       - name: Install Android platform and build tools
         shell: bash
         run: |

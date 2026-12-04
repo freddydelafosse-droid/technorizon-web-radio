@@ -62,3 +62,4 @@
 - **Livraison :** préparation d’un transfert chiffré temporaire, sans distribuer d’APK en clair sur GitHub ni publier sur Google Play.
 - **Finition visuelle :** boîtier sombre avec reflets cyan/magenta, façade Original façon hi-fi et animation décorative de signal seulement en lecture, arrêtée hors écran et respectant les préférences d’animation Android.
 - **Contrôle Media3 :** l’analyse a également demandé l’opt-in explicite pour l’écran qui se connecte au service audio Media3. Ajout de l’annotation à cet écran ; aucun contrôle lint désactivé.
+- **Infrastructure :** après correction Media3, Maven Central a renvoyé HTTP 429 au runner avant la compilation. La validation GitHub utilise son miroir Maven Central hébergé par Google, avec mise en cache des dépendances. Les builds ordinaires gardent Maven Central.

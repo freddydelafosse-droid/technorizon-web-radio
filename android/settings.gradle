@@ -7,7 +7,7 @@ pluginManagement {
                 includeGroup('com.google.testing.platform')
             }
         }
-        mavenCentral()
+        if (System.getenv('TECHNORIZON_CI_MAVEN_MIRROR') == 'true') { maven { url = uri('https://maven-central.storage-download.googleapis.com/maven2/') } } else { mavenCentral() }
     }
 }
 dependencyResolutionManagement {
@@ -20,7 +20,7 @@ dependencyResolutionManagement {
                 includeGroup('com.google.testing.platform')
             }
         }
-        mavenCentral()
+        if (System.getenv('TECHNORIZON_CI_MAVEN_MIRROR') == 'true') { maven { url = uri('https://maven-central.storage-download.googleapis.com/maven2/') } } else { mavenCentral() }
     }
 }
 rootProject.name = 'TechnorizonAndroid'
