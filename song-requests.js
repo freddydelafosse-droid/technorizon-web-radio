@@ -1,7 +1,7 @@
 (()=>{"use strict";
-const anchor=document.querySelector(".v2-dedicaces-row");if(!anchor)return;
+const anchor=document.querySelector(".v2-player.tz-skin-host")||document.querySelector(".v2-player")||document.querySelector(".v2-dedicaces-row");if(!anchor)return;
 const base="https://radio.technorizon.fr/api/station/technorizon";
-const trigger=document.createElement("button");trigger.type="button";trigger.className="v2-dedicaces-tab";trigger.textContent="♫ Demander un titre";trigger.style.cursor="pointer";anchor.append(trigger);
+const trigger=document.createElement("button");trigger.type="button";trigger.className="v2-dedicaces-tab";trigger.textContent="♫ Demander un titre";trigger.style.cssText="display:block;margin:14px auto 0;padding:12px 22px;border:1px solid #00cce8;border-radius:28px;background:#10243b;color:white;cursor:pointer;font-weight:600";anchor.after(trigger);
 const dialog=document.createElement("dialog");dialog.setAttribute("aria-label","Demander un titre");dialog.style.cssText="width:min(640px,92vw);max-height:85vh;overflow:auto;background:#081525;color:#edfaff;border:1px solid #00cce8;border-radius:16px;padding:20px;box-shadow:0 12px 60px #000";
 dialog.innerHTML='<form method="dialog" style="text-align:right"><button aria-label="Fermer">✕</button></form><h2 style="color:#67e8f9">Votre titre préféré sur votre radio !</h2><p>Choisissez un titre. Sa diffusion dépend de la programmation et des délais de la radio.</p><label for="tz-request-search">Artiste ou titre</label><input id="tz-request-search" type="search" style="display:block;width:100%;padding:12px;margin:8px 0;background:#14253a;color:white;border:1px solid #64748b;border-radius:8px" placeholder="Rechercher…"><p role="status" id="tz-request-status"></p><div id="tz-request-list"></div><button type="button" id="tz-request-more" hidden>Afficher plus</button>';
 document.body.append(dialog);
