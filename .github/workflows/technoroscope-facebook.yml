@@ -51,3 +51,4 @@ jobs:
           git commit -m "Update Technoroscope Facebook poster"
           git pull --rebase origin main
           git push origin HEAD:main
+# External recovery trigger: 2026-12-06
