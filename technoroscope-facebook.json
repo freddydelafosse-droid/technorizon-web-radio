@@ -1,77 +1,77 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "rows": [
     {
       "key": "belier",
       "symbol": "♈",
       "name": "Bélier",
-      "text": "Votre énergie est en mode BPM élevé. Profitez de cet élan pour avancer sur ce qui vous tient vraiment à cœur. Une énergie constructive accompagne vos décisions. La constance donnera aujourd’hui de meilleurs résultats. Laissez la journée vous surprendre agréablement."
+      "text": "Un souvenir agréable vous donnera peut-être envie de renouer avec quelqu’un. Donnez-vous la liberté de revoir votre programme sans culpabiliser. Un geste concret vaut parfois mieux qu’un long discours."
     },
     {
       "key": "taureau",
       "symbol": "♉",
       "name": "Taureau",
-      "text": "Gardez votre tempo. Inutile d’accélérer aujourd’hui : les meilleures choses arrivent au bon rythme. Les influences du moment invitent à avancer avec confiance. Le bon tempo sera plus utile que la précipitation. Faites confiance à votre première impression."
+      "text": "Les échanges sincères auront davantage de valeur que les apparences. Une pause musicale pourrait vous aider à retrouver votre élan. Terminez la journée sur une note qui vous ressemble."
     },
     {
       "key": "gemeaux",
       "symbol": "♊",
       "name": "Gémeaux",
-      "text": "Une rencontre ou un message pourrait changer la tonalité de votre journée. Restez attentif aux signaux. Une dynamique nouvelle se met doucement en place. Votre intuition repérera ce que les autres ne voient pas. Gardez une marge pour l’imprévu."
+      "text": "Votre entourage pourrait apprécier une attention toute simple. Accueillez les différences sans chercher à avoir le dernier mot. La journée mérite d’être vécue sans précipitation."
     },
     {
       "key": "cancer",
       "symbol": "♋",
       "name": "Cancer",
-      "text": "Écoutez votre intuition : aujourd’hui, elle semble parfaitement calée sur la bonne fréquence. Le rythme du jour favorise une évolution positive. Une occasion inattendue mérite votre attention. Avancez sans chercher à tout maîtriser."
+      "text": "Vous pourriez trouver un nouvel équilibre entre obligations et envies. Un peu de souplesse dans votre organisation vous laissera respirer. Gardez une place pour les petits plaisirs imprévus."
     },
     {
       "key": "lion",
       "symbol": "♌",
       "name": "Lion",
-      "text": "Les projecteurs sont sur vous. Assumez votre énergie et faites entendre votre différence. Une énergie constructive accompagne vos décisions. Une information reçue au bon moment fera la différence. Avancez sans chercher à tout maîtriser."
+      "text": "Une activité inhabituelle pourrait vous sortir de la routine. Laissez mûrir vos idées avant de les partager. L’essentiel sera de rester en accord avec vos envies."
     },
     {
       "key": "vierge",
       "symbol": "♍",
       "name": "Vierge",
-      "text": "Quelques réglages suffiront à remettre votre journée dans le tempo. Ne cherchez pas à tout contrôler. Les influences du moment invitent à avancer avec confiance. Une petite initiative peut produire un bel effet. Choisissez la simplicité et restez à l’écoute."
+      "text": "La journée se prête aux projets que vous avez laissés en suspens. Accordez une vraie place aux personnes qui vous font du bien. Un peu d’humour allégera les moments sérieux."
     },
     {
       "key": "balance",
       "symbol": "♎",
       "name": "Balance",
-      "text": "Cherchez l’harmonie sans oublier votre propre mélodie. Un compromis pourrait débloquer une situation. Une dynamique nouvelle se met doucement en place. Une décision ancienne pourrait enfin porter ses fruits. Préservez votre énergie pour ce qui compte vraiment."
+      "text": "Une rencontre pourrait réveiller votre curiosité pour un univers différent. Gardez quelques minutes pour une activité qui vous fait sourire. Le bon accord se trouve parfois loin des habitudes."
     },
     {
       "key": "scorpion",
       "symbol": "♏",
       "name": "Scorpion",
-      "text": "L’intensité monte aujourd’hui. Utilisez cette énergie pour avancer sans pousser le volume trop loin. Le rythme du jour favorise une évolution positive. Un échange apportera un éclairage utile. Accueillez les signes sans forcer les événements."
+      "text": "Votre sens de l’observation sera précieux dans une discussion délicate. Misez sur la qualité de vos échanges plutôt que sur leur quantité. Ce soir, appréciez le chemin parcouru, même s’il reste discret."
     },
     {
       "key": "sagittaire",
       "symbol": "♐",
       "name": "Sagittaire",
-      "text": "Besoin d’air et de nouveauté ? Changez de route, de playlist ou simplement de perspective. Une énergie constructive accompagne vos décisions. Un détail discret pourrait prendre toute son importance. Exprimez clairement ce que vous souhaitez."
+      "text": "Un changement de programme vous invite à explorer une piste inattendue. Faites le tri entre ce qui vous appartient et les attentes des autres. Faites de votre disponibilité une force, pas une obligation."
     },
     {
       "key": "capricorne",
       "symbol": "♑",
       "name": "Capricorne",
-      "text": "Votre constance commence à payer. Continuez d’avancer piste après piste : le résultat se rapproche. Les influences du moment invitent à avancer avec confiance. Un changement de perspective ouvrira une possibilité. Exprimez clairement ce que vous souhaitez."
+      "text": "Les petites victoires compteront davantage que les grandes promesses. Évitez de remplir chaque silence : il a aussi sa place dans la mélodie. Vous n’avez rien à prouver pour profiter de cette journée."
     },
     {
       "key": "verseau",
       "symbol": "♒",
       "name": "Verseau",
-      "text": "Une idée originale pourrait faire toute la différence. Aujourd’hui, osez sortir du format. Une dynamique nouvelle se met doucement en place. Le bon tempo sera plus utile que la précipitation. Prenez le temps d’observer avant d’agir."
+      "text": "Une décision longtemps repoussée gagnerait à être examinée sous un autre angle. Osez poser une question plutôt que de multiplier les suppositions. Votre meilleure note sera celle que vous choisirez vous-même."
     },
     {
       "key": "poissons",
       "symbol": "♓",
       "name": "Poissons",
-      "text": "Laissez parler votre sensibilité. Certaines émotions méritent simplement d’être écoutées. Le rythme du jour favorise une évolution positive. Votre intuition repérera ce que les autres ne voient pas. Restez fidèle à votre rythme naturel."
+      "text": "Une conversation spontanée pourrait éclaircir une situation qui vous préoccupait. Une promenade ou un changement de décor pourrait vous inspirer. Les bons moments ne demandent pas toujours de préparation."
     }
   ]
 }
