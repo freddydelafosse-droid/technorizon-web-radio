@@ -875,10 +875,10 @@ async function handler(req,res){
    else if(h===9&&m===0){action="flash-replay";period="07";} // 09:00
    else if(h===11&&m===0) action="weather-now";           // 11:00
    else if(h===12&&m===30){action="flash-replay";period="11";} // 12:30
-   else if(h===13&&m===30) action="weather-now";          // 13:30
-   else if(h===15&&m===30){action="flash-replay";period="13";} // 15:30
-   else if(h===17&&m===30) action="weather-now";          // 17:30
-   else if(h===18&&m===30){action="flash-replay";period="17";} // 18:30
+   else if(dow<=5&&h===13&&m===30) action="weather-now";          // 13:30
+   else if(dow<=5&&h===15&&m===30){action="flash-replay";period="13";} // 15:30
+   else if(dow<=5&&h===17&&m===30) action="weather-now";          // 17:30
+   else if(dow<=5&&h===18&&m===30){action="flash-replay";period="17";} // 18:30
 
    // A single protected catch-up attempt five minutes after each official
    // editorial slot. The execution API checks persistent slot memory, AzuraCast
@@ -891,10 +891,10 @@ async function handler(req,res){
     else if(h===9&&m===5){action="flash-replay";period="07";}
     else if(h===11&&m===5) action="weather-now";
     else if(h===12&&m===35){action="flash-replay";period="11";}
-    else if(h===13&&m===35) action="weather-now";
-    else if(h===15&&m===35){action="flash-replay";period="13";}
-    else if(h===17&&m===35) action="weather-now";
-    else if(h===18&&m===35){action="flash-replay";period="17";}
+    else if(dow<=5&&h===13&&m===35) action="weather-now";
+    else if(dow<=5&&h===15&&m===35){action="flash-replay";period="13";}
+    else if(dow<=5&&h===17&&m===35) action="weather-now";
+    else if(dow<=5&&h===18&&m===35){action="flash-replay";period="17";}
    }
 
    // One autonomous intervention per hour, at :40 Europe/Paris.
@@ -1028,6 +1028,8 @@ async function handler(req,res){
   if(!authorized)return res.status(401).json({ok:false,error:"Unauthorized"});
   const action=String(req.body?.action||"");
   const minute=parisClock();
+  const weekendFlash=["Sat","Sun"].includes(new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Paris",weekday:"short"}).format(new Date()));
+  if(weekendFlash&&minute>=13*60&&["flash-replay","flash-emergency","news-now","weather-now"].includes(action))return skip(res,"weekend-afternoon-flash-disabled",{minute});
   if(["horoscope-generate","horoscope-replay","flash-replay","news-now","weather-now"].includes(action)
     && !editorialSlot(action,String(req.body?.period||""),minute)
     && req.headers["x-jaya-manual-override"]!==secret){
