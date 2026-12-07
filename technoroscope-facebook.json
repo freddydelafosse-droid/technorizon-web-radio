@@ -1,77 +1,77 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "rows": [
     {
       "key": "belier",
       "symbol": "♈",
       "name": "Bélier",
-      "text": "Un souvenir agréable vous donnera peut-être envie de renouer avec quelqu’un. Donnez-vous la liberté de revoir votre programme sans culpabiliser. Un geste concret vaut parfois mieux qu’un long discours."
+      "text": "La spontanéité pourrait transformer un moment ordinaire en belle surprise. Accordez une vraie place aux personnes qui vous font du bien. Laissez la curiosité guider votre prochain pas."
     },
     {
       "key": "taureau",
       "symbol": "♉",
       "name": "Taureau",
-      "text": "Les échanges sincères auront davantage de valeur que les apparences. Une pause musicale pourrait vous aider à retrouver votre élan. Terminez la journée sur une note qui vous ressemble."
+      "text": "Votre imagination pourrait vous souffler une solution toute simple. Gardez quelques minutes pour une activité qui vous fait sourire. Un geste concret vaut parfois mieux qu’un long discours."
     },
     {
       "key": "gemeaux",
       "symbol": "♊",
       "name": "Gémeaux",
-      "text": "Votre entourage pourrait apprécier une attention toute simple. Accueillez les différences sans chercher à avoir le dernier mot. La journée mérite d’être vécue sans précipitation."
+      "text": "Un moment de solitude vous aidera à retrouver votre propre tempo. Misez sur la qualité de vos échanges plutôt que sur leur quantité. Terminez la journée sur une note qui vous ressemble."
     },
     {
       "key": "cancer",
       "symbol": "♋",
       "name": "Cancer",
-      "text": "Vous pourriez trouver un nouvel équilibre entre obligations et envies. Un peu de souplesse dans votre organisation vous laissera respirer. Gardez une place pour les petits plaisirs imprévus."
+      "text": "Un souvenir agréable vous donnera peut-être envie de renouer avec quelqu’un. Faites le tri entre ce qui vous appartient et les attentes des autres. La journée mérite d’être vécue sans précipitation."
     },
     {
       "key": "lion",
       "symbol": "♌",
       "name": "Lion",
-      "text": "Une activité inhabituelle pourrait vous sortir de la routine. Laissez mûrir vos idées avant de les partager. L’essentiel sera de rester en accord avec vos envies."
+      "text": "Les échanges sincères auront davantage de valeur que les apparences. Évitez de remplir chaque silence : il a aussi sa place dans la mélodie. Gardez une place pour les petits plaisirs imprévus."
     },
     {
       "key": "vierge",
       "symbol": "♍",
       "name": "Vierge",
-      "text": "La journée se prête aux projets que vous avez laissés en suspens. Accordez une vraie place aux personnes qui vous font du bien. Un peu d’humour allégera les moments sérieux."
+      "text": "Votre entourage pourrait apprécier une attention toute simple. Osez poser une question plutôt que de multiplier les suppositions. L’essentiel sera de rester en accord avec vos envies."
     },
     {
       "key": "balance",
       "symbol": "♎",
       "name": "Balance",
-      "text": "Une rencontre pourrait réveiller votre curiosité pour un univers différent. Gardez quelques minutes pour une activité qui vous fait sourire. Le bon accord se trouve parfois loin des habitudes."
+      "text": "Vous pourriez trouver un nouvel équilibre entre obligations et envies. Une promenade ou un changement de décor pourrait vous inspirer. Un peu d’humour allégera les moments sérieux."
     },
     {
       "key": "scorpion",
       "symbol": "♏",
       "name": "Scorpion",
-      "text": "Votre sens de l’observation sera précieux dans une discussion délicate. Misez sur la qualité de vos échanges plutôt que sur leur quantité. Ce soir, appréciez le chemin parcouru, même s’il reste discret."
+      "text": "Une activité inhabituelle pourrait vous sortir de la routine. Ne confondez pas une hésitation passagère avec un manque de possibilités. Le bon accord se trouve parfois loin des habitudes."
     },
     {
       "key": "sagittaire",
       "symbol": "♐",
       "name": "Sagittaire",
-      "text": "Un changement de programme vous invite à explorer une piste inattendue. Faites le tri entre ce qui vous appartient et les attentes des autres. Faites de votre disponibilité une force, pas une obligation."
+      "text": "La journée se prête aux projets que vous avez laissés en suspens. Choisissez une priorité réaliste et avancez sans vous comparer. Ce soir, appréciez le chemin parcouru, même s’il reste discret."
     },
     {
       "key": "capricorne",
       "symbol": "♑",
       "name": "Capricorne",
-      "text": "Les petites victoires compteront davantage que les grandes promesses. Évitez de remplir chaque silence : il a aussi sa place dans la mélodie. Vous n’avez rien à prouver pour profiter de cette journée."
+      "text": "Une rencontre pourrait réveiller votre curiosité pour un univers différent. Prenez le temps de terminer une chose avant de lancer la suivante. Faites de votre disponibilité une force, pas une obligation."
     },
     {
       "key": "verseau",
       "symbol": "♒",
       "name": "Verseau",
-      "text": "Une décision longtemps repoussée gagnerait à être examinée sous un autre angle. Osez poser une question plutôt que de multiplier les suppositions. Votre meilleure note sera celle que vous choisirez vous-même."
+      "text": "Votre sens de l’observation sera précieux dans une discussion délicate. Privilégiez un échange en tête-à-tête plutôt qu’une longue explication. Vous n’avez rien à prouver pour profiter de cette journée."
     },
     {
       "key": "poissons",
       "symbol": "♓",
       "name": "Poissons",
-      "text": "Une conversation spontanée pourrait éclaircir une situation qui vous préoccupait. Une promenade ou un changement de décor pourrait vous inspirer. Les bons moments ne demandent pas toujours de préparation."
+      "text": "Un changement de programme vous invite à explorer une piste inattendue. Donnez-vous la liberté de revoir votre programme sans culpabiliser. Votre meilleure note sera celle que vous choisirez vous-même."
     }
   ]
 }
