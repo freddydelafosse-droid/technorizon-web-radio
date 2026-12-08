@@ -524,66 +524,21 @@ async function newsBulletin(){
  return out;
 }
 
-// Secours editorial local, sans requete IA supplementaire : une seule edition quotidienne.
-function horoscopeFallback(signs,themes,day){
- const openings=["Aujourd'hui, un petit pas peut changer l'ambiance","Ce vendredi, prenez le temps de remarquer les bonnes occasions","Aujourd'hui, avancez à votre rythme","Ce matin, gardez l'esprit ouvert"];
- const suggestions=[
-  "une conversation sincère pourrait vous faire du bien",
-  "une initiative simple peut débloquer votre journée",
-  "un peu d'ordre rendra vos projets plus légers",
-  "laissez une place à une idée originale",
-  "accordez-vous une vraie pause entre deux activités",
-  "un échange amical peut éclaircir une question",
-  "reprenez tranquillement un projet qui vous plaît",
-  "la patience vous aidera à faire le bon choix",
-  "une découverte inattendue pourrait vous inspirer",
-  "cherchez un équilibre entre vos envies et vos obligations",
-  "accueillez les surprises avec souplesse",
-  "réservez-vous un moment pour ce qui vous fait sourire"
- ];
- const rotation=Array.from(day).reduce((a,c)=>a+c.charCodeAt(0),0)%4;
- return "Bonjour, c'est Jaya avec votre Technoroscope sur Technorizon. "+signs.map((sign,i)=>sign+" : "+(i%3===0?openings[(rotation+i)%openings.length]+", ":"")+suggestions[(i+rotation)%suggestions.length]+".").join(" ")+" Retrouvez le Technoroscope chaque matin à sept heures quinze et huit heures quinze sur Technorizon, et votre horoscope complet sur Technorizon.fr.";
-}
-
+// Source unique : prévisions françaises du site, sans réécriture IA.
 async function horoscopeBulletin(){
- const frenchReview=await frenchAntennaInstructions("accord adjectif impératif futur conditionnel");
- const key=process.env.OPENAI_API_KEY;if(!key)throw new Error("Horoscope AI configuration missing");
- const signs=["Bélier","Taureau","Gémeaux","Cancer","Lion","Vierge","Balance","Scorpion","Sagittaire","Capricorne","Verseau","Poissons"];
- const recent=await recentEditorial("horoscope");
  const dayKey=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
- const themeSets=[
-  ["relations","initiative","organisation","créativité","repos","communication","projet","patience","découverte","équilibre","imprévu","plaisir"],
-  ["confiance","maison","curiosité","écoute","ambition","détail","décision","intuition","mouvement","priorité","rencontre","inspiration"],
-  ["nouveauté","coopération","choix","rythme","audace","souplesse","harmonie","recul","élan","méthode","originalité","sensibilité"],
-  ["motivation","dialogue","concentration","entourage","expression","simplification","compromis","transformation","exploration","constance","liberté","rêverie"],
-  ["spontanéité","stabilité","échange","cocon","rayonnement","efficacité","sociabilité","discernement","optimisme","construction","surprise","douceur"],
-  ["action","confort","idée","protection","leadership","rangement","diplomatie","profondeur","aventure","responsabilité","innovation","imagination"],
-  ["élan","fidélité","apprentissage","émotion","générosité","précision","partage","instinct","horizon","persévérance","indépendance","création"]
- ];
- const dayIndex=Math.floor(Date.now()/86400000)%themeSets.length;
- const todayThemes=themeSets[dayIndex];
- const instructions=frenchReview+"\n"+"Tu es Jaya, animatrice de Technorizon. Écris le Technoroscope du matin en français oral naturel, chaleureux, souriant et complice. Fais OBLIGATOIREMENT les 12 signes dans l'ordre fourni, avec UNE phrase courte par signe. Ne t'arrête jamais avant Poissons. Aujourd'hui chaque signe a un angle éditorial distinct imposé : "+signs.map((x,i)=>x+"="+todayThemes[i]).join(", ")+". Construis réellement chaque phrase autour de cet angle, sans reprendre le même conseil, la même situation, la même image ou la même conclusion que dans les anciens horoscopes fournis. Varie aussi la syntaxe : évite que les 12 phrases aient la même construction. Les thèmes amour, relations, travail, projets, forme légère, créativité, organisation et loisirs peuvent alterner, mais jamais de diagnostic ni de conseil médical, juridique ou financier. Ne présente jamais l'astrologie comme une certitude ou un fait scientifique. Évite les prédictions graves ou anxiogènes. Vise environ 1 min 30 à l'oral. Commence par une accroche très courte annonçant le Technoroscope, différente des précédentes. Termine OBLIGATOIREMENT par : Retrouvez le Technoroscope chaque matin à sept heures quinze et huit heures quinze sur Technorizon, et votre horoscope complet sur Technorizon.fr. Cette clôture doit rester vraie lors des deux diffusions du même bulletin : ne dis jamais \"prochain horoscope à 08h15\". Même personnalité que Jaya à l'antenne : naturelle, élégante, légèrement malicieuse. Pas d'emoji, pas de guillemets, pas de didascalie.";
- for(let attempt=1;attempt<=2;attempt++){
-  const r=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({
-   model:"gpt-5-mini",
-   instructions,
-   input:"Date éditoriale : "+dayKey+". Signes à traiter aujourd'hui : "+signs.join(", ")+". Le texte doit contenir les 12 signes, de Bélier à Poissons, puis l'annonce finale. Compare chaque signe aux 14 éditions précédentes et produis un contenu nettement différent, pas une simple reformulation. Archives à ne pas recycler : "+JSON.stringify(recent),
-   max_output_tokens:3000
-  })});
-  if(!r.ok){
-   let detail={};try{const body=await r.json();detail={type:body?.error?.type||null,code:body?.error?.code||null,message:String(body?.error?.message||"").slice(0,180)}}catch{}
-   const retryAfter=r.headers.get("retry-after");
-   console.error("JAYA_HOROSCOPE_AI_REJECTED",{status:r.status,...detail,retryAfter});
-   if(r.status===429||r.status>=500)return horoscopeFallback(signs,todayThemes,dayKey);
-   throw new Error("Horoscope AI "+r.status);
-  }
-  const j=await r.json(),out=(j.output||[]).flatMap(x=>x.content||[]).filter(x=>x.type==="output_text").map(x=>x.text).join(" ").trim();
-  const normalized=(out||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-  const complete=!!out&&signs.every(sign=>normalized.includes(sign.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()))&&(normalized.includes("sept heures quinze")||normalized.includes("7h15"))&&(normalized.includes("huit heures quinze")||normalized.includes("8h15"))&&normalized.includes("technorizon.fr")&&!normalized.includes("prochain horoscope a 08h15");
-  if(complete)return out;
-  console.error("HOROSCOPE_INCOMPLETE","attempt",attempt,"length",out?.length||0);
- }
- throw new Error("Incomplete horoscope after retry");
+ const day=Math.floor(Date.parse(dayKey+"T00:00:00Z")/86400000);
+ const response=await fetch("https://www.technorizon.fr/technoroscope-i18n.js",{cache:"no-store",signal:AbortSignal.timeout(10000)});
+ if(!response.ok)throw new Error("Technoroscope source HTTP "+response.status);
+ const source=await response.text();
+ const match=source.match(/const frenchDailySummary\s*=\s*(\[\[.*?\]\]);/s);
+ if(!match||!source.includes("day*[1,3,5][i]+sign*[5,7,11][i]+i*3"))throw new Error("Technoroscope source format changed");
+ const pools=JSON.parse(match[1]);
+ if(pools.length!==3||pools.some(p=>!Array.isArray(p)||!p.length||p.some(t=>typeof t!=="string"||!t.trim())))throw new Error("Invalid Technoroscope source");
+ const signs=["Bélier","Taureau","Gémeaux","Cancer","Lion","Vierge","Balance","Scorpion","Sagittaire","Capricorne","Verseau","Poissons"];
+ const rows=signs.map((sign,i)=>sign+" : "+pools.map((p,j)=>p[((day*[1,3,5][j]+i*[5,7,11][j]+j*3)%p.length+p.length)%p.length]).join(" "));
+ const intros=["Bonjour, c'est Jaya, voici votre Technoroscope sur Technorizon.","Un petit détour par les étoiles avec Jaya, voici votre Technoroscope.","Place à votre Technoroscope, avec Jaya sur Technorizon."];
+ return intros[day%intros.length]+" "+rows.join(" ")+" Retrouvez le Technoroscope chaque matin à sept heures quinze et huit heures quinze sur Technorizon, et votre horoscope complet sur Technorizon.fr.";
 }
 
 function normBrain(v){return cleanMeta(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
