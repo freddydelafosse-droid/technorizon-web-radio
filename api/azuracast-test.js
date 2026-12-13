@@ -1032,8 +1032,15 @@ async function handler(req,res){
    const bounds=replayBounds[period];
    // Verrou persistant : deux déclencheurs de secours peuvent se chevaucher alors
    // qu'AzuraCast a déjà préchargé et masqué le premier élément de /queue.
-   if(await editorialSlotRecorded("flash_replay",replaySlot))return already(res,"flash-already-queued");
    if(await alreadyBroadcast(base,key,"jaya-flash-"+day+"-"+period,...bounds))return already(res,"flash-already-broadcast");
+   if(await editorialSlotRecorded("flash_replay",replaySlot)){
+    const pending=await az(base,key,"/queue");
+    if(!pending.ok)throw new Error("Replay queue check failed: "+pending.status);
+    const needle=path.toLowerCase(), filename=needle.split("/").pop(), title=filename.replace(/\.[^.]+$/,"");
+    if(queueRows(await pending.json()).some(x=>{const raw=JSON.stringify(x).toLowerCase();return raw.includes(needle)||raw.includes(filename)||raw.includes(title)}))return already(res,"flash-already-queued",{file:path});
+    console.warn("JAYA_FLASH_REPLAY_ACCEPTED_UNCONFIRMED",path);
+    return res.status(200).json({ok:true,state:"ACCEPTED_UNCONFIRMED",action:"skip",reason:"replay-accepted-awaiting-history",queued:false,queue_verified:false,file:path});
+   }
    // Ne jamais empiler une rediffusion si le premier passage du meme fichier
    // n'est pas encore confirme dans l'historique. Une insertion AzuraCast peut
    // disparaitre de la file visible avant de passer reellement a l'antenne.
@@ -1053,7 +1060,7 @@ async function handler(req,res){
    // Le PUT /files/batch est l'accusé de réception AzuraCast. /queue est seulement
    // une vue transitoire : AutoDJ peut précharger le média et le retirer immédiatement.
    // Le verrou persistant est écrit dès l'acceptation pour empêcher tout doublon.
-   const q=await queueVerified(base,key,path,false);
+   const q=await queueVerified(base,key,path,true);
    if(!q.ok)return res.status(502).json({ok:false,error:"Flash replay queue rejected",stage:"queue",file:path,queue_verified:false,reason:q.reason||null});
    await persistJayaMemory("Flash replay queued","flash_replay",replaySlot);
    console.log("JAYA_FLASH_REPLAY_QUEUED",path,"index",q.index);
