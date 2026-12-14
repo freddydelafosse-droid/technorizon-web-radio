@@ -1391,7 +1391,26 @@ async function handler(req,res){
    console.error("JAYA_INVALID_MP3_BLOCKED",{bytes:audio.byteLength,head:Array.from(head)});
    return res.status(502).json({ok:false,error:"Invalid MP3 blocked",stage:"tts-validation",bytes:audio.byteLength});
   }
-  const form=new FormData();form.append("file",new Blob([audio],{type:"audio/mpeg"}),file);
+  let uploadAudio=audio;
+  if(isEditorial){
+   let workDir;
+   try{
+    const fs=require("node:fs/promises"), os=require("node:os"), pathLib=require("node:path");
+    const {execFile}=require("node:child_process"), {promisify}=require("node:util");
+    const ffmpeg=require("ffmpeg-static");
+    workDir=await fs.mkdtemp(pathLib.join(os.tmpdir(),"jaya-flash-"));
+    const voicePath=pathLib.join(workDir,"voice.mp3"), outputPath=pathLib.join(workDir,"flash.mp3");
+    await fs.writeFile(voicePath,Buffer.from(audio));
+    const linerPath=pathLib.join(process.cwd(),"assets","Liner-infos-météo.mp3");
+    await promisify(execFile)(ffmpeg,["-nostdin","-hide_banner","-loglevel","error","-y","-i",linerPath,"-i",voicePath,"-filter_complex","[0:a]aresample=44100,aformat=channel_layouts=stereo[a];[1:a]aresample=44100,aformat=channel_layouts=stereo[b];[a][b]concat=n=2:v=0:a=1[out]","-map","[out]","-c:a","libmp3lame","-b:a","128k",outputPath],{timeout:20000,maxBuffer:1048576});
+    const merged=await fs.readFile(outputPath);
+    if(merged.length<4096)throw new Error("Invalid merged audio");
+    uploadAudio=merged;
+    console.log("JAYA_FLASH_LINER_INCLUDED",{file,bytes:merged.length});
+   }catch(e){console.error("JAYA_FLASH_LINER_FALLBACK",{file,error:String(e?.message||e).slice(0,500)});}
+   finally{if(workDir)await require("node:fs/promises").rm(workDir,{recursive:true,force:true}).catch(()=>{});}
+  }
+  const form=new FormData();form.append("file",new Blob([uploadAudio],{type:"audio/mpeg"}),file);
   const uploadDir=isEditorial?"Jaya/Meteo":"Jaya/Auto";
   const up=await az(base,key,"/files/upload?currentDirectory="+encodeURIComponent(uploadDir),{method:"POST",body:form});
   const upRaw=await up.text();let upData=null;try{upData=JSON.parse(upRaw)}catch{}
