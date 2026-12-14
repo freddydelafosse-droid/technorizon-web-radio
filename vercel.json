@@ -79,5 +79,10 @@
       "source": "/sports",
       "destination": "/sports.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/azuracast-test.js": {
+      "includeFiles": "{assets/Liner-infos-météo.mp3,node_modules/ffmpeg-static/ffmpeg}"
+    }
+  }
 }
