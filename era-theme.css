@@ -293,3 +293,38 @@ html[data-tz-theme="vinyl"][data-tz-page="listen"] body {background:radial-gradi
 html[data-tz-theme="vinyl"][data-tz-page="listen"] h1 {background-image:none!important;color:#f1d89b!important;}
 html[data-tz-theme="vinyl"][data-tz-surface="interior"] :is(a,button,select,input,textarea):focus-visible {outline:2px solid #e9c984!important;outline-offset:3px;}
 @media(max-width:760px){html[data-tz-theme="vinyl"] .v2-nav a {padding:0!important;}}
+
+/* Bose Black Edition. Keep the Premium layout but eliminate bright colors and blue panel fills. */
+html[data-tz-theme="bose"][data-tz-surface="interior"] body {background-color:#020203!important;color:#e7e7e9!important;}
+html[data-tz-theme="bose"][data-tz-surface="interior"] :is(.v2-background,.bg,.games-bg) {filter:grayscale(.96) brightness(.38)!important;}
+html[data-tz-theme="bose"][data-tz-surface="interior"] .shade {background:linear-gradient(180deg,#0008,#000c)!important;}
+html[data-tz-theme="bose"][data-tz-surface="interior"] :is(.panel,.detail-panel,.box,.page:has(>.page-top),.page:has(>.top):not(:has(>.panel)),.games-hero,.player-card,.ranking-card) {
+  background:linear-gradient(155deg,#151516,#080809 42%,#040405 95%)!important;border-color:#b5b5b544!important;box-shadow:0 20px 48px #000a,inset 0 1px #ffffff08!important;
+}
+html[data-tz-theme="bose"][data-tz-surface="interior"] :is(.news-item,.now,.day,.astro-card,.match,.table-wrap,.feature,.zone,.game-panel,.mode-card,.full-ranking,.online-ranking,.games-shell .glass,.games .card) {
+  background:linear-gradient(150deg,#141415,#09090a)!important;border-color:#b3b3b32d!important;box-shadow:inset 0 1px #ffffff06,0 6px 16px #0005!important;
+}
+html[data-tz-theme="bose"][data-tz-surface="interior"] :is(.back,.detail-back,.games-home,.news-readmore,.news-arrow,.dayname,.location,.result-date,.tagline,.tag,.field label,.standings th,.eyebrow,.hero small) {color:#d0d0d3!important;}
+html[data-tz-theme="bose"][data-tz-surface="interior"] :is(.news-badge,.tags span,.secondary-badge) {color:#d9d9db!important;border-color:#b3b3b344!important;background-color:#ffffff05!important;}
+html[data-tz-theme="bose"][data-tz-surface="interior"] .news-item::before {background:#afafb2!important;box-shadow:none!important;}
+html[data-tz-theme="bose"][data-tz-surface="interior"] .news-item:nth-child(even)::before {background:#818185!important;}
+html[data-tz-theme="bose"][data-tz-surface="interior"] :is(.tz-title-line,.line),html[data-tz-theme="bose"][data-tz-surface="interior"] .detail-title::after,html[data-tz-theme="bose"][data-tz-surface="interior"] .title-wrap::after {
+  background:linear-gradient(90deg,transparent,#9fa0a3,#dedfe0,#8c8d90,transparent)!important;box-shadow:none!important;
+}
+html[data-tz-theme="bose"][data-tz-surface="interior"] :is(.lang-select,.lang,.game-language,select,input:not([type="checkbox"]):not([type="radio"]),textarea) {background-color:#111112!important;color:#e7e7e9!important;border-color:#99999b60!important;}
+html[data-tz-theme="bose"][data-tz-surface="interior"] :is(.signs button,.pill,.game-tab,.decade-btn,.full-ranking-tab) {background:#111112!important;color:#dddde0!important;border-color:#99999a40!important;}
+html[data-tz-theme="bose"][data-tz-surface="interior"] :is(.signs button.active,.signs button:hover,.pill.active,.game-tab.active,.decade-btn.active,.full-ranking-tab.active) {background:#29292a!important;color:#f0f0f1!important;border-color:#d1d1d4!important;}
+html[data-tz-theme="bose"][data-tz-surface="interior"] .hero h1 {color:#eeeeef!important;}
+html[data-tz-theme="bose"][data-tz-surface="interior"] .top a {color:#d0d0d3!important;}
+html[data-tz-theme="bose"][data-tz-surface="interior"] body:has(.zones)::before {filter:grayscale(1) brightness(.4)!important;}
+html[data-tz-theme="bose"][data-tz-surface="interior"] body:has(.zones)::after {background:none!important;}
+html[data-tz-theme="bose"][data-tz-page="listen"] body {background:radial-gradient(ellipse at 50% 5%,#181819,transparent 55%),#020203!important;}
+html[data-tz-theme="bose"] :is(#tz-spa-infos,#tz-spa-weather) {background:#030304!important;color:#ebebed!important;}
+html[data-tz-theme="bose"] :is(.tz-spa-bg,.tz-weather-bg) {filter:grayscale(1) brightness(.36)!important;}
+html[data-tz-theme="bose"] :is(.tz-spa-panel,.tz-weather-panel) {background:linear-gradient(155deg,#151516,#080809 42%,#040405 95%)!important;border-color:#b5b5b544!important;box-shadow:0 20px 48px #000a!important;}
+html[data-tz-theme="bose"] :is(.tz-spa-news,.tz-weather-now,.tz-weather-day) {background:linear-gradient(150deg,#141415,#09090a)!important;border-color:#b3b3b32d!important;color:#e7e7e9!important;}
+html[data-tz-theme="bose"] :is(.tz-spa-back,.tz-weather-back,.tz-spa-meta,.tz-spa-meta span,.tz-spa-readmore,.tz-weather-location,.tz-weather-day b) {color:#d0d0d3!important;}
+html[data-tz-theme="bose"] .tz-weather-title + div,html[data-tz-theme="bose"] .tz-spa-title::after {background:linear-gradient(90deg,transparent,#9fa0a3,#dedfe0,#8c8d90,transparent)!important;box-shadow:none!important;}
+html[data-tz-theme="bose"] .tz-spa-news::before {background:#afafb2!important;box-shadow:none!important;}
+html[data-tz-theme="bose"] .tz-spa-news:nth-child(even)::before {background:#818185!important;}
+html[data-tz-theme="bose"] :is(.tz-spa-lang,.tz-weather-lang,.tz-weather-search input) {background-color:#111112!important;border-color:#99999a60!important;color:#e7e7e9!important;}
