@@ -1,0 +1,32 @@
+/* Isolated home-page carousel. No player or existing layout styles are altered. */
+.tz-promo-banner{width:min(900px,100%);margin:0 auto 26px;color:#f5fbff;border:1px solid rgba(0,234,255,.32);border-radius:16px;overflow:hidden;background:#081222;box-shadow:0 12px 30px #0005;font-family:inherit}
+.tz-promo-stage{position:relative;overflow:hidden;aspect-ratio:3/1;background:#080e1a}
+.tz-promo-frame{position:absolute;inset:0;display:block;color:#fff;text-decoration:none;overflow:hidden;animation:tz-promo-fade .4s ease both}
+.tz-promo-frame:focus-visible{outline:3px solid #00eaff;outline-offset:-4px;z-index:2}
+.tz-promo-frame img{display:block;width:100%;height:100%;object-fit:contain}
+.tz-promo-frame.is-program{display:grid;grid-template-columns:58% 42%;background:linear-gradient(120deg,#0b1020,#15102e 72%,#29112b)}
+.tz-promo-art{height:100%;min-width:0;min-height:0;background:#080e19}
+.tz-promo-art img{object-fit:contain}
+.tz-promo-frame.is-portrait .tz-promo-art{background:radial-gradient(ellipse,#61411d,#0b0c12 73%)}
+.tz-promo-copy{align-self:center;min-width:0;padding:10px clamp(10px,2.4vw,27px);text-align:left}
+.tz-promo-copy strong{display:block;font-size:clamp(17px,3.8vw,37px);line-height:1.04;font-weight:850;letter-spacing:-.025em;text-wrap:balance;color:#fff;text-shadow:0 2px 10px #000}
+.tz-promo-copy small{display:block;margin-top:8px;font-size:clamp(11px,1.8vw,17px);font-weight:700;line-height:1.2;color:#8cecff}
+.tz-promo-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 8px 3px 13px;background:#0a1324;min-height:44px}
+.tz-promo-label{font-size:clamp(11px,1.9vw,13px);line-height:1.25;color:#e3effd;font-weight:650;min-width:0;overflow-wrap:anywhere}
+.tz-promo-controls{display:flex;align-items:center;gap:3px;flex-shrink:0}
+.tz-promo-controls[hidden]{display:none}
+.tz-promo-controls button{appearance:none;display:grid;place-items:center;min-width:35px;height:35px;border:1px solid #294459;border-radius:8px;background:#101f33;color:#d9f9ff;font:700 17px/1 system-ui,sans-serif;cursor:pointer}
+.tz-promo-controls button:hover{border-color:#00eaff;background:#173248}
+.tz-promo-controls button:focus-visible{outline:2px solid #00eaff;outline-offset:2px}
+.tz-promo-controls .tz-promo-toggle{font-size:14px}
+@keyframes tz-promo-fade{from{opacity:0}to{opacity:1}}
+@media(max-width:600px){
+ .tz-promo-banner{margin-bottom:20px;border-radius:12px}
+ .tz-promo-copy{padding:5px 7px}
+ .tz-promo-frame.is-program{grid-template-columns:55% 45%}
+ .tz-promo-copy strong{font-size:clamp(14px,4.4vw,23px)}
+ .tz-promo-copy small{margin-top:5px;font-size:clamp(10px,2.9vw,14px)}
+ .tz-promo-toolbar{padding-left:9px}
+ .tz-promo-controls button{min-width:36px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){.tz-promo-frame{animation:none}}
