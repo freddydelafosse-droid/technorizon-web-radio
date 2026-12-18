@@ -958,8 +958,14 @@ html[data-tz-theme="bose"] .tz-bose{max-width:740px;filter:drop-shadow(0 15px 20
 
 /* User-supplied wordmark: only the BOSE lettering from the reference image. */
 .tz-bose-brandplate .tz-bose-logo-crop{display:block;position:relative;width:101px;height:15px;overflow:hidden;padding:0;opacity:1;mix-blend-mode:multiply}
-.tz-bose-logo-crop img{position:absolute!important;width:124px!important;height:124px!important;max-width:none!important;left:-12px;top:-44px;display:block;filter:grayscale(1) contrast(5) invert(1);pointer-events:none}
+.tz-bose-logo-crop img{position:absolute!important;width:124px!important;height:124px!important;max-width:none!important;left:-12px;top:-44px;display:block;filter:grayscale(1) contrast(5);pointer-events:none}
 @media(max-width:600px){.tz-bose-brandplate .tz-bose-logo-crop{width:90px;height:13px}.tz-bose-logo-crop img{width:111px!important;height:111px!important;left:-11px;top:-40px}}
+
+/* Seamless black logo plaque: black background and softly silver lettering. */
+.tz-bose-display::after{background:linear-gradient(180deg,#0b0c0d,#050506);border-top:1px solid #252729;box-shadow:none}
+.tz-bose-brandplate{background:#050506;color:#dedfe0;text-shadow:none}
+.tz-bose-brandplate .tz-bose-logo-crop{mix-blend-mode:screen}
+.tz-bose-logo-crop img{mix-blend-mode:screen;opacity:.88}
 </style>
 <script id="tz-bose-controls">
 (()=> {
