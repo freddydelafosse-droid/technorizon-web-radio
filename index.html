@@ -386,4 +386,123 @@ html[data-tz-theme="cassette90"] body #tz-spa-infos .tz-spa-meta span:last-child
 .tz-skin-host[data-skin="cassette90"] .tz-tape>*:not(.tz-original-reels){display:none!important}
 </style>
 <script id="tz-original-reels-playback-sync">(function(){const start=()=>{const a=document.getElementById('v2-audio');if(!a)return;const sync=()=>document.documentElement.classList.toggle('tz-cassette-spinning',!a.paused&&!a.ended);['play','playing','pause','ended','emptied','error'].forEach(n=>a.addEventListener(n,sync));sync()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()})();</script>
-<script src="song-requests.js?v=6" defer></script><script id="tz-christmas-season-2026">(()=>{const h=document.getElementById('tz-christmas-hat-2026');if(!h)return;const start=Date.parse('2026-12-01T00:00:00+01:00'),end=Date.parse('2026-12-31T00:00:00+01:00');let timer;function sync(){clearTimeout(timer);const now=Date.now();h.style.display=now>=start&&now<end?'block':'none';h.closest('.v2-brand').style.paddingTop=now>=start&&now<end?'12px':'';if(now<end)timer=setTimeout(sync,Math.min(2147483647,(now<start?start:end)-now));}sync();window.addEventListener('pageshow',sync);document.addEventListener('visibilitychange',sync);})();</script></body></html>
+<script src="song-requests.js?v=6" defer></script><script id="tz-christmas-season-2026">(()=>{const h=document.getElementById('tz-christmas-hat-2026');if(!h)return;const start=Date.parse('2026-12-01T00:00:00+01:00'),end=Date.parse('2026-12-31T00:00:00+01:00');let timer;function sync(){clearTimeout(timer);const now=Date.now();h.style.display=now>=start&&now<end?'block':'none';h.closest('.v2-brand').style.paddingTop=now>=start&&now<end?'12px':'';if(now<end)timer=setTimeout(sync,Math.min(2147483647,(now<start?start:end)-now));}sync();window.addEventListener('pageshow',sync);document.addEventListener('visibilitychange',sync);})();</script>
+<style id="tz-premium-preview">
+
+/* Preview Premium — classic skin only. Existing artwork, controls and responsive layout retained. */
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-background::after {
+  background: linear-gradient(180deg,rgba(0,0,3,.43),rgba(2,4,10,.12) 29%,rgba(1,3,8,.50) 63%,rgba(1,2,6,.94)) !important;
+}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-topbar {
+  background: linear-gradient(180deg,#14171e,#080a10) !important;
+  border-bottom-color: #424953 !important;
+  box-shadow: 0 6px 24px #0005,inset 0 1px #ffffff0b;
+}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-topbar-inner { color: #e0e5ed; }
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-nav a { color:#e4e9f1; }
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-nav a:hover { color:#85e7f4; }
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-top-social {
+  background:linear-gradient(155deg,#232a33,#0a0c13) !important;
+  border-color:#586572 !important;
+  box-shadow:inset 0 1px #ffffff20,0 3px 8px #0007 !important;
+  text-shadow:none !important;
+}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-top-social:hover { border-color:#7fe9f5!important;box-shadow:0 0 12px #00eaff30!important; }
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-nav .v2-games-highlight {
+  border:1px solid #5796a7!important;
+  background:linear-gradient(120deg,#102b36,#1d162c)!important;
+  box-shadow:inset 0 1px #ffffff16,0 3px 10px #0005!important;
+}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-nav .v2-games-highlight::before { border-color:transparent!important; }
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-nav .v2-games-highlight::after { height:1px!important;box-shadow:none!important;bottom:0!important; }
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-brand-logo {filter:drop-shadow(0 3px 12px #0009)!important;}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-brand-techno,
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-brand-fr {
+  color:#e5e9ef!important;
+  background:linear-gradient(180deg,#fff 8%,#cbd2db 42%,#8994a3 52%,#edf4fb 76%,#adb8c7 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:none!important;
+}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-brand-rizon {
+  background:linear-gradient(180deg,#dbfbff 5%,#55cfe9 44%,#16798f 52%,#9eeafb 85%,#3cb4d3)!important;
+  filter:drop-shadow(0 1px 5px #00ccff38)!important;
+}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-brand-o {
+  box-shadow:0 0 3px 1px #f2ffff,0 0 13px 3px #30d9ff70,0 0 25px 6px #1373e635!important;
+}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-slogan { color:#e1e7ef!important; text-shadow:0 2px 6px #0009!important; }
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-main .v2-glass,
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .seo-summary {
+  background:linear-gradient(150deg,rgba(20,25,34,.91),rgba(6,9,15,.94) 56%,rgba(12,12,22,.94))!important;
+  border:1px solid rgba(164,189,208,.26)!important;
+  border-radius:18px!important;
+  box-shadow:inset 0 1px 0 #ffffff16,0 14px 34px #0006!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-main .v2-player {
+  background:linear-gradient(145deg,#161c27ef,#090d15f2 54%,#151223ef) padding-box,linear-gradient(125deg,#a5b8c5a6,#425563 30%,#57d6ea99 55%,#41404f 76%,#e49ac66e) border-box!important;
+  border:1px solid transparent!important;
+  box-shadow:inset 0 1px #ffffff22,0 18px 48px #0008,0 0 26px #10c5e70b!important;
+}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-now-label {color:#8ce5ef!important;letter-spacing:2px!important;}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-track {color:#f7f9fc!important;text-shadow:none!important;letter-spacing:.01em;}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-artist {color:#b6c4d2!important;}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-play-button {
+  background:radial-gradient(circle at 35% 20%,#344b58,#101a27 60%,#142030) padding-box,linear-gradient(145deg,#e1faff,#56cfe2 39%,#625b75 72%,#ee92c8) border-box!important;
+  border:2px solid transparent!important;
+  box-shadow:inset 0 1px #ffffff28,0 6px 18px #0007,0 0 15px #00eaff24!important;
+}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-play-button:hover {box-shadow:inset 0 1px #ffffff28,0 6px 18px #0007,0 0 22px #00eaff48!important;}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .tz-skin-choice {
+  border-radius:7px!important;border-color:#48525e!important;
+  background:linear-gradient(180deg,#252b35,#11151d)!important;color:#c1cbd7!important;
+  box-shadow:inset 0 1px #ffffff10!important;
+}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .tz-skin-choice.is-active {color:#e4fcff!important;border-color:#6ecbd8!important;box-shadow:inset 0 1px #ffffff18!important;}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-main .v2-card h2 {color:#edf4fa!important;text-shadow:none!important;letter-spacing:.08em;}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-card-icon {
+  color:#91e2ef!important;
+  border-color:#738b9a80!important;
+  background:linear-gradient(145deg,#283442,#101723)!important;
+  box-shadow:inset 0 1px #ffffff1a,0 4px 12px #0005!important;
+}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-live-main {color:#f0f4f9!important;}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-live-sub {color:#b0becd!important;}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-more {color:#83dce9!important;}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-technoroscope-link,
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-platform-badge {
+  background:linear-gradient(180deg,#202a34,#0c131d)!important;
+  border-color:#6f84935c!important;
+  box-shadow:inset 0 1px #ffffff10!important;
+  color:#e5edf6!important;
+}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-dedicaces,
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-dedicaces-tab {
+  background:linear-gradient(180deg,#181f29,#0a0f17)!important;
+  border-color:#667a8b60!important;
+}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .tz-song-request-trigger:not(:disabled) {
+  background:linear-gradient(120deg,#103340,#191d35 62%,#332037) padding-box,linear-gradient(120deg,#72dce9,#66768e,#d98bc3) border-box!important;
+  border:1px solid transparent!important;
+  box-shadow:inset 0 1px #ffffff20,0 5px 16px #0006!important;
+}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .seo-summary h1,
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .seo-summary h2 {color:#f2f5fa!important;text-shadow:none!important;}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .seo-summary p {color:#c1cbd7!important;line-height:1.6;}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-footer {color:#b8c3d0!important;}
+:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-page :is(a,button,select,input):focus-visible {
+  outline:2px solid #91e2ef!important;outline-offset:3px;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  :is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-main .v2-card-link {transition:border-color .18s ease,box-shadow .18s ease;}
+  :is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-main .v2-card-link:hover {border-color:#71c5d48c!important;box-shadow:inset 0 1px #ffffff16,0 14px 34px #0006,0 0 20px #00eaff12!important;}
+}
+@media(max-width:760px) {
+  :is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-main .v2-glass,
+  :is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .seo-summary {border-radius:15px!important;}
+  :is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-nav .v2-games-highlight {padding:0!important;}
+  :is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-main .v2-player {box-shadow:inset 0 1px #ffffff22,0 12px 30px #0008!important;}
+}
+</style>
+</body></html>
