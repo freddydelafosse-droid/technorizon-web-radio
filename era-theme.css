@@ -71,3 +71,127 @@ html[data-tz-theme="cassette90"] #tz-spa-infos :is(.tz-spa-back,.tz-spa-lang){
   background:linear-gradient(#303234,#111314)!important;
   color:#ece9df!important
 }
+
+
+/* Premium interior palette. Only active in the Premium skin; MP3 and retro themes remain untouched. */
+html[data-tz-theme="premium"][data-tz-surface="interior"] {
+  color-scheme:dark;
+  --tz-p-ink:#f1f3f6;--tz-p-muted:#b8c2ce;--tz-p-accent:#a3d8df;--tz-p-border:#a5b3c047;
+}
+html[data-tz-theme="premium"][data-tz-surface="interior"] body {
+  background-color:#080a0e!important;color:#e4e9ef!important;
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif!important;
+  -webkit-font-smoothing:antialiased;
+}
+html[data-tz-theme="premium"][data-tz-surface="interior"] :is(.v2-background,.bg,.games-bg) {filter:saturate(.64) brightness(.70)!important;}
+html[data-tz-theme="premium"][data-tz-surface="interior"] .shade {
+  background:linear-gradient(180deg,#01030755,#010307aa)!important;
+}
+html[data-tz-theme="premium"][data-tz-surface="interior"] :is(.panel,.detail-panel,.box,.page:has(>.page-top),.page:has(>.top):not(:has(>.panel)),.games-hero,.player-card,.ranking-card) {
+  background:linear-gradient(155deg,#1b1f26,#101217 38%,#0a0c11 85%)!important;
+  border-color:#a6b0bd48!important;border-radius:18px!important;
+  box-shadow:0 20px 48px #0007,inset 0 1px #ffffff10!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html[data-tz-theme="premium"][data-tz-surface="interior"] :is(h1,.detail-title,.title,.brand) {
+  color:#edf1f5!important;text-shadow:none!important;font-weight:650!important;
+}
+html[data-tz-theme="premium"][data-tz-surface="interior"] :is(.tz-title-line,.line),
+html[data-tz-theme="premium"][data-tz-surface="interior"] .detail-title::after,
+html[data-tz-theme="premium"][data-tz-surface="interior"] .title-wrap::after {
+  background:linear-gradient(90deg,transparent,#9aaab9,#b6dce1,#95899c,transparent)!important;
+  box-shadow:none!important;height:1px!important;
+}
+html[data-tz-theme="premium"][data-tz-surface="interior"] :is(.detail-sub,.sub,.intro,.tagline,.subtitle,.condition,.extra,.status,.detail-status,.notice,.meta,.news-source,.astro-note,.hint,.feature span,.footer) {
+  color:#bdc6d1!important;text-shadow:none!important;
+}
+html[data-tz-theme="premium"][data-tz-surface="interior"] :is(.back,.detail-back,.games-home,.news-readmore,.news-arrow,.dayname,.location,.result-date,.tag,.field label,.standings th,.eyebrow,.hero small) {
+  color:#a3d8df!important;text-shadow:none!important;
+}
+html[data-tz-theme="premium"][data-tz-surface="interior"] :is(.news-item,.now,.day,.astro-card,.match,.table-wrap,.feature,.zone,.game-panel,.mode-card,.full-ranking,.online-ranking,.games-shell .glass,.games .card) {
+  background:linear-gradient(150deg,#1a2028,#10131a)!important;
+  border-color:#a5b3c036!important;border-radius:12px!important;
+  box-shadow:inset 0 1px #ffffff0b,0 6px 16px #0003!important;
+}
+html[data-tz-theme="premium"][data-tz-surface="interior"] :is(.news-item:hover,.news-item:focus-visible,.zone:hover,.mode-card:hover) {
+  border-color:#a9d6dd85!important;box-shadow:0 8px 20px #0006!important;
+}
+html[data-tz-theme="premium"][data-tz-surface="interior"] .news-item::before {background:#9ac4ce!important;box-shadow:none!important;}
+html[data-tz-theme="premium"][data-tz-surface="interior"] .news-item:nth-child(even)::before {background:#b4a1b7!important;box-shadow:none!important;}
+html[data-tz-theme="premium"][data-tz-surface="interior"] :is(.news-badge,.tags span,.secondary-badge) {
+  color:#c0dbe0!important;border-color:#a5b3c044!important;background:#ffffff06!important;box-shadow:none!important;
+}
+html[data-tz-theme="premium"][data-tz-surface="interior"] :is(.lang-select,.lang,.game-language,select,input:not([type="checkbox"]):not([type="radio"]),textarea) {
+  color:#e7edf4!important;background-color:#11151c!important;border-color:#a0aebb60!important;border-radius:9px!important;
+  box-shadow:none!important;
+}
+html[data-tz-theme="premium"][data-tz-surface="interior"] :is(.search button,.send,.horoscope-share,.share-sports,.mail,.game-listen-btn,.game-share-btn,.enter,.primary-action,.secondary-action,.play) {
+  background:linear-gradient(180deg,#f3f5f7,#b6bec7)!important;color:#181d25!important;
+  border:1px solid #e6eaef!important;border-radius:10px!important;
+  box-shadow:0 5px 15px #0005!important;text-shadow:none!important;
+}
+html[data-tz-theme="premium"][data-tz-surface="interior"] :is(.signs button,.pill,.game-tab,.decade-btn,.full-ranking-tab) {
+  background:#171d25!important;color:#e4e9ef!important;border-color:#a5b3c044!important;border-radius:9px!important;box-shadow:none!important;
+}
+html[data-tz-theme="premium"][data-tz-surface="interior"] :is(.signs button.active,.signs button:hover,.pill.active,.game-tab.active,.decade-btn.active,.full-ranking-tab.active) {
+  background:#253441!important;color:#e4fbff!important;border-color:#9acbd3!important;box-shadow:none!important;
+}
+html[data-tz-theme="premium"][data-tz-surface="interior"] :is(.result,.signature) {border-color:#a5b3c040!important;}
+html[data-tz-theme="premium"][data-tz-surface="interior"] :is(.astro-score,.share-icon) {color:#b3dce2!important;box-shadow:none!important;}
+html[data-tz-theme="premium"][data-tz-surface="interior"] .astro-card-love .astro-score {color:#dbb4d2!important;}
+html[data-tz-theme="premium"][data-tz-surface="interior"] .astro-card-health .astro-score {color:#b5d7c6!important;}
+html[data-tz-theme="premium"][data-tz-surface="interior"] .astro-meter span.on {background:#a1c5ce!important;box-shadow:none!important;}
+html[data-tz-theme="premium"][data-tz-surface="interior"] .astro-card-love .astro-meter span.on {background:#c59ab6!important;}
+html[data-tz-theme="premium"][data-tz-surface="interior"] .astro-card-health .astro-meter span.on {background:#a7cbb7!important;}
+html[data-tz-theme="premium"][data-tz-surface="interior"] .share-icon {color:#202b36!important;background:#dce4ec!important;}
+html[data-tz-theme="premium"][data-tz-surface="interior"] .hero h1 {
+  background-image:none!important;color:#e8edf2!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;
+}
+html[data-tz-theme="premium"][data-tz-surface="interior"] .zone::after {background:#bdc9d70b!important;}
+html[data-tz-theme="premium"][data-tz-surface="interior"] :is(.top,.games-topbar) {border-color:#a5b3c044!important;}
+html[data-tz-theme="premium"][data-tz-surface="interior"] .top a {color:#a3d8df!important;}
+html[data-tz-theme="premium"][data-tz-surface="interior"] :is(a,button,select,input,textarea):focus-visible {
+  outline:2px solid #a3d8df!important;outline-offset:3px;
+}
+/* Home news and weather are native SPA overlays rather than the standalone pages. */
+html[data-tz-theme="premium"] :is(#tz-spa-infos,#tz-spa-weather) {
+  background:#080a0e!important;color:#edf1f5!important;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif!important;
+}
+html[data-tz-theme="premium"] :is(.tz-spa-bg,.tz-weather-bg) {filter:saturate(.64) brightness(.46)!important;}
+html[data-tz-theme="premium"] :is(.tz-spa-panel,.tz-weather-panel) {
+  background:linear-gradient(155deg,#1b1f26,#101217 38%,#0a0c11 85%)!important;
+  border:1px solid #a6b0bd48!important;border-radius:18px!important;
+  box-shadow:0 20px 48px #0008,inset 0 1px #ffffff10!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html[data-tz-theme="premium"] :is(.tz-spa-title,.tz-weather-title) {color:#edf1f5!important;text-shadow:none!important;font-weight:650!important;}
+html[data-tz-theme="premium"] :is(.tz-weather-title + div),
+html[data-tz-theme="premium"] .tz-spa-title::after {
+  background:linear-gradient(90deg,transparent,#9aaab9,#b6dce1,#95899c,transparent)!important;
+  box-shadow:none!important;height:1px!important;
+}
+html[data-tz-theme="premium"] :is(.tz-spa-sub,.tz-weather-sub,.tz-spa-source,.tz-spa-status,.tz-weather-status) {color:#bdc6d1!important;}
+html[data-tz-theme="premium"] :is(.tz-spa-back,.tz-weather-back,.tz-spa-meta,.tz-spa-meta span,.tz-spa-readmore,.tz-weather-location,.tz-weather-day b) {color:#a3d8df!important;text-shadow:none!important;}
+html[data-tz-theme="premium"] :is(.tz-spa-news,.tz-weather-now,.tz-weather-day) {
+  background:linear-gradient(150deg,#1a2028,#10131a)!important;
+  color:#e4e9ef!important;border:1px solid #a5b3c036!important;
+  border-radius:12px!important;box-shadow:inset 0 1px #ffffff0b,0 6px 16px #0003!important;
+}
+html[data-tz-theme="premium"] .tz-spa-news::before {background:#9ac4ce!important;box-shadow:none!important;}
+html[data-tz-theme="premium"] .tz-spa-news:nth-child(even)::before {background:#b4a1b7!important;box-shadow:none!important;}
+html[data-tz-theme="premium"] :is(.tz-spa-news-title),
+html[data-tz-theme="premium"] .tz-spa-news::after {color:#eef2f6!important;text-shadow:none!important;}
+html[data-tz-theme="premium"] :is(.tz-spa-lang,.tz-weather-lang,.tz-weather-search input) {
+  background-color:#11151c!important;color:#e7edf4!important;border-color:#a0aebb60!important;border-radius:9px!important;
+}
+html[data-tz-theme="premium"] .tz-weather-search button {
+  background:linear-gradient(180deg,#f3f5f7,#b6bec7)!important;color:#181d25!important;border:1px solid #e6eaef!important;border-radius:10px!important;box-shadow:none!important;
+}
+html[data-tz-theme="premium"] :is(#tz-spa-infos,#tz-spa-weather) :is(a,button,select,input):focus-visible {outline:2px solid #a3d8df!important;outline-offset:3px;}
+
+html[data-tz-theme="premium"][data-tz-page="listen"] body {
+  background:radial-gradient(ellipse at 15% 10%,#252a34,transparent 48%),#080a0e!important;
+}
+html[data-tz-theme="premium"][data-tz-page="listen"] h1 {background-image:none!important;color:#edf1f5!important;}
+html[data-tz-theme="premium"][data-tz-surface="interior"] body:has(.zones)::after {background:radial-gradient(ellipse at 50% 20%,#c2d4e50d,transparent 50%)!important;}
+html[data-tz-theme="premium"][data-tz-surface="interior"] .news-meta {color:#b8c2ce!important;}
