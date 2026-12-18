@@ -594,6 +594,7 @@ html[data-tz-theme="premium"] .jaya-panel :is(button,input,select):focus-visible
       <button type="button" class="tz-welcome-choice" data-welcome-skin="cassette90">Cassette</button>
       <button type="button" class="tz-welcome-choice" data-welcome-skin="vinyl">Vinyle</button>
     </div>
+    <p class="tz-welcome-note" id="tz-welcome-note">Vous pourrez changer de lecteur à tout moment.</p>
     <button class="tz-welcome-continue" type="button" autofocus>Continuer sans choisir</button>
   </div>
 </dialog>
@@ -611,7 +612,8 @@ html[data-tz-theme="premium"] .jaya-panel :is(button,input,select):focus-visible
 #tz-reader-welcome [data-welcome-skin="classic"]{background:linear-gradient(145deg,#102b47,#27152f)!important;border-color:#5bb7d1!important;color:#b7f4ff!important}
 #tz-reader-welcome [data-welcome-skin="cassette90"]{background:linear-gradient(145deg,#33302a,#11110f)!important;border-color:#b69656!important;color:#f0d093!important}
 #tz-reader-welcome [data-welcome-skin="vinyl"]{background:linear-gradient(145deg,#38605b,#142f31)!important;border-color:#bfa162!important;color:#f2d89e!important}
-#tz-reader-welcome .tz-welcome-continue{display:block;margin:23px auto 0;padding:12px 14px;min-height:44px;background:transparent!important;border:0!important;color:#b9c5d3!important;font-size:14px;font-weight:500;cursor:pointer;box-shadow:none!important;text-decoration:underline;text-underline-offset:4px}
+#tz-reader-welcome .tz-welcome-note{font-size:13px;line-height:1.45;color:#c2cbd5;margin:20px 0 0}
+#tz-reader-welcome .tz-welcome-continue{display:block;margin:8px auto 0;padding:12px 14px;min-height:44px;background:transparent!important;border:0!important;color:#b9c5d3!important;font-size:14px;font-weight:500;cursor:pointer;box-shadow:none!important;text-decoration:underline;text-underline-offset:4px}
 #tz-reader-welcome button:focus-visible{outline:2px solid #ccebf0!important;outline-offset:3px}
 @media(max-width:600px){
   #tz-reader-welcome{width:calc(100vw - 22px);max-height:calc(100dvh - 24px);border-radius:18px}
@@ -628,7 +630,9 @@ html[data-tz-theme="premium"] .jaya-panel :is(button,input,select):focus-visible
  if(!dialog||!title||!sub||!skip)return;
  const key='technorizon-reader-welcome-v2';
  const T={fr:['Votre radio.','Votre style.','Choisissez votre lecteur.','Continuer sans choisir'],en:['Your radio.','Your style.','Choose your player.','Continue without choosing'],de:['Ihr Radio.','Ihr Stil.','Wählen Sie Ihren Player.','Ohne Auswahl fortfahren'],es:['Tu radio.','Tu estilo.','Elige tu reproductor.','Continuar sin elegir'],it:['La tua radio.','Il tuo stile.','Scegli il tuo lettore.','Continua senza scegliere'],pt:['A sua rádio.','O seu estilo.','Escolha o seu leitor.','Continuar sem escolher'],nl:['Jouw radio.','Jouw stijl.','Kies je speler.','Doorgaan zonder keuze'],pl:['Twoje radio.','Twój styl.','Wybierz odtwarzacz.','Kontynuuj bez wyboru'],ja:['あなたのラジオ。','あなたのスタイル。','プレーヤーを選択してください。','選択せずに続ける']};
- const t=T[document.documentElement.lang?.split('-')[0]]||T.fr;
+ const lang=document.documentElement.lang?.split('-')[0]||'fr',t=T[lang]||T.fr;
+ const notes={fr:'Vous pourrez changer de lecteur à tout moment.',en:'You can switch players at any time.',de:'Sie können den Player jederzeit wechseln.',es:'Podrás cambiar de reproductor en cualquier momento.',it:'Potrai cambiare lettore in qualsiasi momento.',pt:'Pode mudar de leitor a qualquer momento.',nl:'Je kunt op elk moment van speler wisselen.',pl:'Możesz zmienić odtwarzacz w dowolnym momencie.',ja:'プレーヤーはいつでも変更できます。'};
+ document.getElementById('tz-welcome-note').textContent=notes[lang]||notes.en;
  title.replaceChildren(document.createTextNode(t[0]),document.createElement('br'),document.createTextNode(t[1]));sub.textContent=t[2];skip.textContent=t[3];
  let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(_){}
  if(seen)return;
