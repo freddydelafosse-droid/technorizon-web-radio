@@ -754,6 +754,84 @@ html[data-tz-theme="bose"] .tz-bose{position:relative;margin:0 auto;width:100%;t
  #tz-reader-welcome [data-welcome-skin="bose"]{min-height:58px!important}
 }
 @media(prefers-reduced-motion:reduce){.tz-skin-host[data-skin="bose"].is-playing .tz-bose-driver{animation:none}}
+
+/* Black Hi-Fi refinement — original Technorizon industrial design. */
+html[data-tz-theme="bose"] .tz-bose{max-width:900px;filter:drop-shadow(0 18px 22px #000b)}
+.tz-bose-chassis{
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1.52fr) minmax(0,1.05fr);
+  gap:0;padding:7px;border:1px solid #66696b;border-radius:20px;
+  background:linear-gradient(180deg,#55585a 0%,#242628 2.5%,#141618 10%,#08090a 72%,#191b1d 95%,#35383a 100%);
+  box-shadow:inset 0 1px 1px #fff3,inset 0 -2px 2px #000c,0 3px 0 #070708,0 12px 25px #000b;
+}
+.tz-bose-grille{
+  border:1px solid #292b2d;border-radius:13px 2px 2px 13px;
+  background:linear-gradient(105deg,#111214,#252729 48%,#101112);
+  box-shadow:inset 1px 1px 3px #ffffff13,inset 0 -4px 12px #0008;
+}
+.tz-bose-grille:last-child{border-radius:2px 13px 13px 2px}
+.tz-bose-grille::after{
+  background:
+    linear-gradient(110deg,#ffffff06 0%,transparent 24%,#ffffff07 43%,transparent 70%,#0007 100%),
+    radial-gradient(circle at 50% 45%,#050506 0 24%,#090a0b 30%,#44474a 38%,#2b2e31 44%,#202225 53%,transparent 57%) 0 0/3px 3px;
+  opacity:1;box-shadow:inset 0 2px 5px #fff1,inset 0 -6px 12px #0007;
+}
+.tz-bose-driver{opacity:.13;width:86%;left:7%;border-color:#101113;box-shadow:0 0 12px #000}
+.tz-skin-host[data-skin="bose"].is-playing .tz-bose-driver{animation:none}
+.tz-bose-center{
+  padding:12px 10px 11px;gap:0;justify-content:space-between;
+  background:repeating-linear-gradient(0deg,#ffffff03 0 1px,#00000006 1px 2px,transparent 2px 4px),linear-gradient(100deg,#151618,#26282a 48%,#17191b);
+  border-left:1px solid #060708;border-right:1px solid #393b3d;
+  box-shadow:inset 0 1px #fff1,inset 0 -1px #fff1;
+}
+.tz-bose-display{
+  min-height:157px;gap:7px;padding:13px 8px 15px;border-radius:7px;border:1px solid #08090a;
+  background:linear-gradient(153deg,#ffffff10 0%,#ffffff04 27%,transparent 28%),linear-gradient(180deg,#0b0e10,#060809 65%,#0b0d0e);
+  box-shadow:inset 0 0 0 1px #45494c,inset 0 0 0 3px #0f1113,inset 0 8px 14px #0009,0 1px 0 #fff2;
+}
+.tz-bose-wordmark{font-size:clamp(10px,1.45vw,15px);font-weight:650;letter-spacing:.13em;color:#a6adb0;text-shadow:0 1px #000}
+.tz-bose-live{letter-spacing:.13em;color:#aeb9b9;font-size:9px}
+.tz-bose-live span{width:5px;height:5px;background:#d7e4dc;box-shadow:0 0 5px #cbd9ce5c}
+.tz-bose-artist{font-weight:540;letter-spacing:.045em;color:#e5efee;text-shadow:0 0 5px #c4dfd425}
+.tz-bose-track{color:#b6c1c1;font-weight:450}
+.tz-bose-controls{gap:clamp(5px,1.15vw,14px);margin-top:14px}
+.tz-bose-key{
+  flex:0 1 58px;height:45px;border:1px solid #08090a!important;border-radius:9px!important;
+  background:linear-gradient(180deg,#343638 0%,#26282a 8%,#161719 92%,#111214)!important;
+  color:#e4e6e6!important;box-shadow:0 0 0 1px #51535566,inset 0 1px 0 #ffffff17,0 2px 3px #0009!important;
+  font-family:Arial,sans-serif;font-size:13px!important;
+}
+.tz-bose-key[aria-pressed="true"]{background:linear-gradient(#1b1d1f,#101113)!important;border-color:#070809!important;box-shadow:0 0 0 1px #707577,inset 0 1px 3px #0009!important;color:#fff!important}
+.tz-bose-key:active{transform:translateY(1px)}
+.tz-bose-knob-ring{
+  width:67px;height:67px;padding:5px;box-sizing:border-box;border:1px solid #0b0c0d;
+  background:conic-gradient(from 224deg,#a4afb1 var(--tz-bose-arc,270deg),#35383a 0 272deg,#101113 272deg 360deg);
+  box-shadow:0 0 0 1px #333638,inset 0 0 0 2px #101214,0 3px 5px #000a;
+}
+.tz-bose-knob{
+  border:1px solid #62676a;
+  background:radial-gradient(circle at 47% 42%,#35383a 0%,#25282b 55%,#191b1e 69%,transparent 70%),
+    repeating-conic-gradient(#4b4d50 0deg 1deg,#151718 1deg 3deg);
+  box-shadow:inset 0 0 0 2px #1a1c1d,inset 0 1px 2px #fff3,0 3px 5px #000;
+}
+.tz-bose-knob i{width:2px;height:9px;top:5px;background:#d7dddd;box-shadow:0 0 3px #e2e8e94d}
+.tz-bose-volume-label{color:#a6aeb0;font-size:9px;letter-spacing:.11em}
+.tz-bose-feet{height:6px;margin:0 10%}
+.tz-bose-feet i{background:linear-gradient(180deg,#232527,#08090a);box-shadow:0 3px 7px #000c;width:13%;border-radius:0 0 3px 3px}
+@media(max-width:600px){
+ html[data-tz-theme="bose"] .tz-bose{width:100%}
+ .tz-bose-chassis{grid-template-columns:minmax(0,1fr) minmax(0,2.65fr) minmax(0,1fr);padding:4px;gap:0;border-radius:13px}
+ .tz-bose-grille{border-radius:8px 2px 2px 8px}.tz-bose-grille:last-child{border-radius:2px 8px 8px 2px}
+ .tz-bose-grille::after{background-size:auto,2.5px 2.5px}
+ .tz-bose-center{padding:9px 5px 10px}
+ .tz-bose-display{min-height:132px;padding:9px 5px 10px;gap:6px}
+ .tz-bose-wordmark{font-size:clamp(8px,2.5vw,11px);letter-spacing:.07em}
+ .tz-bose-artist{font-size:clamp(12px,3.8vw,16px)}.tz-bose-track{font-size:clamp(10px,3.1vw,13px)}
+ .tz-bose-controls{margin-top:12px;gap:5px}
+ .tz-bose-key{height:44px;min-width:30px;font-size:12px!important;border-radius:7px!important}
+ .tz-bose-knob-ring{width:50px;height:50px;padding:4px}
+ .tz-bose-knob i{top:4px;height:7px}
+ .tz-bose-volume-label{font-size:8px}
+}
 </style>
 <script id="tz-bose-controls">
 (()=> {
