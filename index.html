@@ -424,10 +424,7 @@ html[data-tz-theme="cassette90"] body #tz-spa-infos .tz-spa-meta span:last-child
   -webkit-text-fill-color:transparent!important;
   text-shadow:none!important;
 }
-:is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-brand-rizon {
-  background:linear-gradient(180deg,#dbfbff 5%,#55cfe9 44%,#16798f 52%,#9eeafb 85%,#3cb4d3)!important;
-  filter:drop-shadow(0 1px 5px #00ccff38)!important;
-}
+/* Keep the existing RIZON gradient and its Safari-safe text clipping. Do not reset background-clip with a background shorthand. */
 :is(html:not([data-tz-theme]),html[data-tz-theme="classic"]) .v2-brand-o {
   box-shadow:0 0 3px 1px #f2ffff,0 0 13px 3px #30d9ff70,0 0 25px 6px #1373e635!important;
 }
