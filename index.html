@@ -373,6 +373,7 @@ html[data-tz-theme="cassette90"] .v2-nav .v2-games-highlight:before,html[data-tz
         <div class="tz-bose-live"><span></span><b id="tz-bose-state">EN DIRECT</b></div>
         <div class="tz-bose-artist" id="tz-bose-artist">Technorizon.fr</div>
         <div class="tz-bose-track" id="tz-bose-track">La musique sans frontières</div>
+        <div class="tz-bose-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="tz-bose-brandplate" aria-label="Habillage Bose"><span class="tz-bose-logo-glyph" aria-hidden="true"></span></div>
       </div>
 
@@ -1062,5 +1063,36 @@ html[data-tz-theme="bose"] .jaya-form {background:#101011!important;border-color
 html[data-tz-theme="bose"] dialog[aria-label="Demander un titre"] {background:#0b0b0d!important;border-color:#a6a6aa77!important;color:#e4e4e6!important;}
 html[data-tz-theme="bose"] :is(dialog[aria-label="Demander un titre"] h2,#tz-request-status) {color:#dddde0!important;}
 html[data-tz-theme="bose"] #tz-request-search {background:#151516!important;color:#eeeef0!important;border-color:#a6a6aa66!important;}
+</style>
+
+<style id="tz-bose-equalizer-style">
+/* Decorative playback animation; no audio processing or player changes. */
+.tz-skin-host[data-skin="bose"] .tz-bose-equalizer {
+  display:flex;align-items:flex-end;justify-content:center;gap:3px;
+  width: min(90%, 132px);height:18px;flex:none;margin:1px auto 0;
+  pointer-events:none;overflow:hidden;
+}
+.tz-bose-equalizer i {
+  display:block;flex:0 1 2px;min-width:0;height:100%;
+  border-radius:1px;background:linear-gradient(to top,#577e7d,#badbd6);
+  opacity:.45;transform:scaleY(.13);transform-origin:center bottom;
+}
+.tz-skin-host[data-skin="bose"].is-playing .tz-bose-equalizer i {
+  opacity:.88;animation:tz-bose-eq .72s ease-in-out infinite alternate;
+}
+.tz-bose-equalizer i:nth-child(3n+1){animation-delay:-.43s!important;animation-duration:.61s!important}
+.tz-bose-equalizer i:nth-child(3n+2){animation-delay:-.18s!important;animation-duration:.91s!important}
+.tz-bose-equalizer i:nth-child(5n){animation-delay:-.75s!important;animation-duration:1.04s!important}
+.tz-bose-equalizer i:nth-child(7n){animation-delay:-.34s!important;animation-duration:.53s!important}
+@keyframes tz-bose-eq {
+  0%{transform:scaleY(.18)} 36%{transform:scaleY(.78)}
+  64%{transform:scaleY(.38)} 100%{transform:scaleY(1)}
+}
+@media(max-width:600px){
+  .tz-skin-host[data-skin="bose"] .tz-bose-equalizer{height:13px;gap:2px;width:min(90%,102px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .tz-skin-host[data-skin="bose"].is-playing .tz-bose-equalizer i{animation:none;transform:scaleY(.45)}
+}
 </style>
 </body></html>
