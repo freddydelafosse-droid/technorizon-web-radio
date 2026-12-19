@@ -416,7 +416,7 @@ html[data-tz-theme="cassette90"] body #tz-spa-infos .tz-spa-meta span:last-child
 .tz-skin-host[data-skin="cassette90"] .tz-tape>*:not(.tz-original-reels){display:none!important}
 </style>
 <script id="tz-original-reels-playback-sync">(function(){const start=()=>{const a=document.getElementById('v2-audio');if(!a)return;const sync=()=>document.documentElement.classList.toggle('tz-cassette-spinning',!a.paused&&!a.ended);['play','playing','pause','ended','emptied','error'].forEach(n=>a.addEventListener(n,sync));sync()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()})();</script>
-<script src="song-requests.js?v=6" defer></script><script id="tz-christmas-season-2026">(()=>{const h=document.getElementById('tz-christmas-hat-2026');if(!h)return;const start=Date.parse('2026-12-01T00:00:00+01:00'),end=Date.parse('2026-12-31T00:00:00+01:00');let timer;function sync(){clearTimeout(timer);const now=Date.now();h.style.display=now>=start&&now<end?'block':'none';h.closest('.v2-brand').style.paddingTop=now>=start&&now<end?'12px':'';if(now<end)timer=setTimeout(sync,Math.min(2147483647,(now<start?start:end)-now));}sync();window.addEventListener('pageshow',sync);document.addEventListener('visibilitychange',sync);})();</script>
+<script src="song-requests.js?v=7" defer></script><script id="tz-christmas-season-2026">(()=>{const h=document.getElementById('tz-christmas-hat-2026');if(!h)return;const start=Date.parse('2026-12-01T00:00:00+01:00'),end=Date.parse('2026-12-31T00:00:00+01:00');let timer;function sync(){clearTimeout(timer);const now=Date.now();h.style.display=now>=start&&now<end?'block':'none';h.closest('.v2-brand').style.paddingTop=now>=start&&now<end?'12px':'';if(now<end)timer=setTimeout(sync,Math.min(2147483647,(now<start?start:end)-now));}sync();window.addEventListener('pageshow',sync);document.addEventListener('visibilitychange',sync);})();</script>
 <style id="tz-four-skin-switch">.tz-skin-switch{flex-wrap:wrap} .tz-skin-choice{white-space:nowrap}</style>
 <style id="tz-premium-preview">
 
@@ -1122,4 +1122,11 @@ html[data-tz-theme="bose"] #tz-request-search {background:#151516!important;colo
   .tz-skin-host:is([data-skin="premium"],[data-skin="classic"]).is-playing .tz-player-original .radio-wave i{animation:none!important;transform:scaleY(.45)}
 }
 </style>
+<script id="tz-live-label-i18n">
+(()=>{const labels={"fr":"EN DIRECT","en":"LIVE","de":"LIVE","es":"EN DIRECTO","it":"IN DIRETTA","pt":"EM DIRETO","nl":"LIVE","pl":"NA ŻYWO","ja":"ライブ"};
+function localize(){const l=document.documentElement.lang.split('-')[0];const label=labels[l]||labels.en;document.querySelectorAll('.radio-live-text').forEach(el=>{if(el.textContent!==label)el.textContent=label})}
+window.addEventListener('technorizon-region-change',localize);
+document.addEventListener('DOMContentLoaded',localize,{once:true});localize();
+})();
+</script>
 </body></html>
