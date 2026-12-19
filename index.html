@@ -1095,4 +1095,31 @@ html[data-tz-theme="bose"] #tz-request-search {background:#151516!important;colo
   .tz-skin-host[data-skin="bose"].is-playing .tz-bose-equalizer i{animation:none;transform:scaleY(.45)}
 }
 </style>
+
+<style id="tz-premium-mp3-equalizer-fix">
+/* Keep both original bargraphs independent of the legacy paused marker.
+   Use the same compositor-friendly animation method as the Hi-Fi skin. */
+.tz-skin-host:is([data-skin="premium"],[data-skin="classic"]) .tz-player-original .radio-wave i {
+  transform-origin:center bottom;
+  transform:scaleY(.13);
+  animation:none!important;
+  opacity:.28;
+}
+.tz-skin-host:is([data-skin="premium"],[data-skin="classic"]).is-playing .tz-player-original .radio-wave i {
+  opacity:1!important;
+  animation:tz-original-bargraph .72s ease-in-out -.32s infinite alternate both!important;
+  animation-play-state:running!important;
+}
+.tz-skin-host:is([data-skin="premium"],[data-skin="classic"]).is-playing .tz-player-original .radio-wave i:nth-child(3n+1){animation-duration:.61s!important;animation-delay:-.43s!important}
+.tz-skin-host:is([data-skin="premium"],[data-skin="classic"]).is-playing .tz-player-original .radio-wave i:nth-child(3n+2){animation-duration:.91s!important;animation-delay:-.18s!important}
+.tz-skin-host:is([data-skin="premium"],[data-skin="classic"]).is-playing .tz-player-original .radio-wave i:nth-child(5n){animation-duration:1.04s!important;animation-delay:-.75s!important}
+.tz-skin-host:is([data-skin="premium"],[data-skin="classic"]).is-playing .tz-player-original .radio-wave i:nth-child(7n){animation-duration:.53s!important;animation-delay:-.34s!important}
+@keyframes tz-original-bargraph {
+  0%{transform:scaleY(.18)} 36%{transform:scaleY(.78)}
+  64%{transform:scaleY(.38)} 100%{transform:scaleY(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .tz-skin-host:is([data-skin="premium"],[data-skin="classic"]).is-playing .tz-player-original .radio-wave i{animation:none!important;transform:scaleY(.45)}
+}
+</style>
 </body></html>
