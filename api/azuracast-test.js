@@ -854,10 +854,11 @@ async function handler(req,res){
     else if(dow<=5&&h===18&&m===35){action="flash-replay";period="17";}
    }
 
-   // One autonomous intervention per hour, at :40 Europe/Paris.
-   // Editorial actions above keep their own schedules and protected retries.
-   // :40 avoids all official Infos/Meteo and Technoroscope slots.
-   const h24=!action&&m===40&&h>=6&&h<23;
+   // One autonomous intervention per hour at :40 Europe/Paris, with a single
+   // protected catch-up at :50. Queue/history/generation locks make :50 a no-op
+   // whenever :40 was already accepted or broadcast. Editorial actions keep
+   // their own schedules, and both minutes avoid their official slots.
+   const h24=!action&&(m===40||m===50)&&h>=6&&h<23;
 
    if(!action&&!h24){
     console.log("JAYA_QSTASH_IDLE",{minute,h,m,dow,at:now.toISOString()});
@@ -1203,8 +1204,8 @@ async function handler(req,res){
   }
   // Apply the hourly schedule to every autonomous caller, including old clocks.
   // Editorial actions and AutoDJ liners are independent of this guard.
-  if(!isWeather&&!isNews&&lm!==40){
-   return skip(res,"h24-hourly-schedule",{paris_hour:lh,paris_minute:lm,scheduled_minute:40});
+  if(!isWeather&&!isNews&&![40,50].includes(lm)){
+   return skip(res,"h24-hourly-schedule",{paris_hour:lh,paris_minute:lm,scheduled_minutes:[40,50]});
   }
   if(isNews||isWeather){
    const date=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
