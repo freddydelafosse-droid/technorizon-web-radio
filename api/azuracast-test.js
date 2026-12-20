@@ -1203,9 +1203,6 @@ async function handler(req,res){
   }
   // Apply the hourly schedule to every autonomous caller, including old clocks.
   // Editorial actions and AutoDJ liners are independent of this guard.
-  if(!isWeather&&!isNews&&parisDow(now)===7){
-   return skip(res,"h24-sunday-silence",{paris_weekday:7});
-  }
   if(!isWeather&&!isNews&&lm!==40){
    return skip(res,"h24-hourly-schedule",{paris_hour:lh,paris_minute:lm,scheduled_minute:40});
   }
