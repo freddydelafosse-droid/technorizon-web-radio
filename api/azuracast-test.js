@@ -857,7 +857,7 @@ async function handler(req,res){
    // One autonomous intervention per hour, at :40 Europe/Paris.
    // Editorial actions above keep their own schedules and protected retries.
    // :40 avoids all official Infos/Meteo and Technoroscope slots.
-   const h24=!action&&dow!==7&&m===40&&h>=6&&h<23;
+   const h24=!action&&m===40&&h>=6&&h<23;
 
    if(!action&&!h24){
     console.log("JAYA_QSTASH_IDLE",{minute,h,m,dow,at:now.toISOString()});
