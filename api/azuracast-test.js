@@ -211,6 +211,41 @@ function parisClock(date=new Date()){
  const values=Object.fromEntries(parts.map(p=>[p.type,p.value]));
  return Number(values.hour)*60+Number(values.minute);
 }
+// Grille H24 économique validée : priorité à la journée, silence le matin tôt
+// et après 20:30. Les rendez-vous éditoriaux gardent leur propre planification.
+const JAYA_H24_MINUTES=new Set([
+ 9*60+40,10*60+20,10*60+50,11*60+40,
+ 12*60+10,13*60+10,
+ 14*60+10,14*60+50,15*60+10,16*60+10,16*60+50,
+ 17*60+10,18*60+10,19*60+10,19*60+50,20*60+30
+]);
+function activeScheduledJayaProgram(date=new Date()){
+ const minute=parisClock(date),dow=parisDow(date);
+ return (JAYA_PROGRAM_GRID[dow]||[]).find(p=>p.active===true&&minute>=p.start&&minute<p.end)||null;
+}
+function specificShowName(value){
+ const normalized=normJaya(value);
+ return /(?:back in time|jade connexion|technorizon club|technorizon furax|technorizon mix|mix dj|funky sunday|hard zone|horizon 100 9|technorizon anthologie)/.test(normalized);
+}
+function activePlaylistName(nowPlaying){
+ const playlist=nowPlaying?.now_playing?.playlist??nowPlaying?.playlist??"";
+ return typeof playlist==="string"?playlist:String(playlist?.name||playlist?.text||playlist?.title||"");
+}
+async function h24SpecificShow(base,date=new Date()){
+ // La playlist réellement diffusée est prioritaire : si la grille AzuraCast
+ // change, le verrou suit l'antenne sans toucher aux flashs ni au Technoroscope.
+ try{
+  const response=await fetch(base+"/api/nowplaying/"+SID,{signal:AbortSignal.timeout(5000)});
+  if(response.ok){
+   const data=await response.json(),playlist=activePlaylistName(data);
+   if(specificShowName(playlist))return {blocked:true,source:"azuracast-live-playlist",program:playlist};
+  }
+ }catch(e){console.error("JAYA_H24_PROGRAM_CHECK",e?.message||e)}
+ // Secours en cas d'indisponibilité du flux public : la grille officielle
+ // connue empêche tout passage H24 au milieu d'une émission programmée.
+ const scheduled=activeScheduledJayaProgram(date);
+ return scheduled?{blocked:true,source:"official-program-grid",program:scheduled.name}:{blocked:false};
+}
 // Fenêtres éditoriales centralisées. Une seule source de vérité côté API.
 // Grille officielle Infos+Météo : 07:00, 09:00, 11:00, 12:30, 13:30, 15:30, 17:30, 18:30.
 // Nouvelles éditions : 07:00, 11:00, 13:30, 17:30. Rediffusions : 09:00, 12:30, 15:30, 18:30.
@@ -854,11 +889,9 @@ async function handler(req,res){
     else if(dow<=5&&h===18&&m===35){action="flash-replay";period="17";}
    }
 
-   // One autonomous intervention per hour at :40 Europe/Paris, with a single
-   // protected catch-up at :50. Queue/history/generation locks make :50 a no-op
-   // whenever :40 was already accepted or broadcast. Editorial actions keep
-   // their own schedules, and both minutes avoid their official slots.
-   const h24=!action&&(m===40||m===50)&&h>=6&&h<23;
+   // Grille H24 de journée validée. Les émissions spécifiques sont contrôlées
+   // une seconde fois dans l'API d'exécution, juste avant toute génération TTS.
+   const h24=!action&&JAYA_H24_MINUTES.has(minute);
 
    if(!action&&!h24){
     console.log("JAYA_QSTASH_IDLE",{minute,h,m,dow,at:now.toISOString()});
@@ -1195,17 +1228,19 @@ async function handler(req,res){
   // même s'il arrive près d'une heure de rendez-vous.
   const isWeather=forceWeather;
   const isNews=forceNews;
-  // Barrière d'exécution indépendante du planificateur : aucun passage H24
-  // automatique ne peut être généré, uploadé ou placé entre 23:00 et 06:00
-  // (heure de Paris), même en cas de retry QStash ou d'ancien cron GitHub.
-  if(!isWeather&&!isNews&&(lh>=23||lh<6)){
-   console.log("JAYA_H24_NIGHT_SILENCE",{hour:lh,minute:lm,window:"23:00-06:00"});
-   return skip(res,"h24-night-silence",{window:"23:00-06:00",paris_hour:lh,paris_minute:lm});
+  // Barrière d'exécution indépendante du planificateur : un ancien cron ou
+  // un retry ne peut pas consommer de crédits hors de la grille validée.
+  if(!isWeather&&!isNews&&!JAYA_H24_MINUTES.has(lh*60+lm)){
+   return skip(res,"h24-daytime-schedule",{paris_hour:lh,paris_minute:lm,scheduled_minutes:[...JAYA_H24_MINUTES]});
   }
-  // Apply the hourly schedule to every autonomous caller, including old clocks.
-  // Editorial actions and AutoDJ liners are independent of this guard.
-  if(!isWeather&&!isNews&&![40,50].includes(lm)){
-   return skip(res,"h24-hourly-schedule",{paris_hour:lh,paris_minute:lm,scheduled_minutes:[40,50]});
+  // Les émissions spécifiques prennent l'antenne sans intervention H24. Ce
+  // verrou ne s'applique pas aux Infos/Météo, au Technoroscope ni aux liners.
+  if(!isWeather&&!isNews){
+   const programLock=await h24SpecificShow(base,now);
+   if(programLock.blocked){
+    console.log("JAYA_H24_SPECIFIC_SHOW_LOCK",programLock);
+    return skip(res,"h24-specific-show",{program:programLock.program,source:programLock.source});
+   }
   }
   if(isNews||isWeather){
    const date=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
