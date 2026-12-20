@@ -1383,8 +1383,9 @@ async function handler(req,res){
    // Les flashs éditoriaux ne sont jamais remplacés par ce secours.
    const quotaMatch=ttsErrorDetail.match(/You have\s+(\d+)\s+credits remaining/i);
    const remainingCredits=quotaMatch?Number(quotaMatch[1]):0;
-   if(!isEditorial&&t.status===401&&/quota_exceeded/i.test(ttsErrorDetail)&&remainingCredits>=21){
+   if(!isEditorial&&t.status===401&&/quota_exceeded/i.test(ttsErrorDetail)&&remainingCredits>=12){
     const quotaFallbacks=[
+     "Jaya est là.",
      "Jaya sur Technorizon.",
      "Jaya, avec vous sur Technorizon.",
      "Jaya sur Technorizon, en musique.",
