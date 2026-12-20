@@ -1373,8 +1373,44 @@ async function handler(req,res){
    return skip(res,"empty-or-too-short-text");
   }
   const ttsPayload=await jayaTtsPayload(text,el);
-  const t=await fetch("https://api.elevenlabs.io/v1/text-to-speech/"+VOICE,{method:"POST",headers:{"xi-api-key":el,"Content-Type":"application/json","Accept":"audio/mpeg"},body:JSON.stringify(ttsPayload)});
-  if(!t.ok){const detail=await t.text().catch(()=>""),msg="TTS failed";console.error("JAYA_TTS",t.status,detail.slice(0,500));return res.status(502).json({ok:false,error:msg,status:t.status,stage:"tts"})}
+  let t=await fetch("https://api.elevenlabs.io/v1/text-to-speech/"+VOICE,{method:"POST",headers:{"xi-api-key":el,"Content-Type":"application/json","Accept":"audio/mpeg"},body:JSON.stringify(ttsPayload)});
+  let ttsErrorDetail="";
+  if(!t.ok){
+   ttsErrorDetail=await t.text().catch(()=>"");
+   // Continuité H24 en toute fin de quota : une seule seconde tentative, avec
+   // une phrase autonome très courte qui respecte exactement les crédits annoncés.
+   // Les flashs éditoriaux ne sont jamais remplacés par ce secours.
+   const quotaMatch=ttsErrorDetail.match(/You have\s+(\d+)\s+credits remaining/i);
+   const remainingCredits=quotaMatch?Number(quotaMatch[1]):0;
+   if(!isEditorial&&t.status===401&&/quota_exceeded/i.test(ttsErrorDetail)&&remainingCredits>=24){
+    const quotaFallbacks=[
+     "Jaya, avec vous sur Technorizon.",
+     "Jaya sur Technorizon, en musique.",
+     "Bonsoir, Jaya avec vous."
+    ];
+    let emergencyText="",emergencyPayload=null;
+    for(const candidate of quotaFallbacks){
+     const payload=await jayaTtsPayload(candidate,el);
+     if(String(payload?.text||"").length<=remainingCredits){
+      emergencyText=candidate;
+      emergencyPayload=payload;
+      break;
+     }
+    }
+    if(emergencyPayload){
+     console.warn("JAYA_TTS_QUOTA_FALLBACK",{remainingCredits,characters:String(emergencyPayload.text||"").length});
+     t=await fetch("https://api.elevenlabs.io/v1/text-to-speech/"+VOICE,{method:"POST",headers:{"xi-api-key":el,"Content-Type":"application/json","Accept":"audio/mpeg"},body:JSON.stringify(emergencyPayload)});
+     if(t.ok){
+      spokenText=emergencyText;
+      safeText=emergencyText;
+      ttsErrorDetail="";
+     }else{
+      ttsErrorDetail=await t.text().catch(()=>"");
+     }
+    }
+   }
+  }
+  if(!t.ok){const msg="TTS failed";console.error("JAYA_TTS",t.status,ttsErrorDetail.slice(0,500));return res.status(502).json({ok:false,error:msg,status:t.status,stage:"tts"})}
   const audio=await t.arrayBuffer();
   const contentType=String(t.headers.get("content-type")||"").toLowerCase();
   // Un MP3 Jaya normal fait plusieurs Ko. Un corps minuscule/non audio est bloqué avant AzuraCast.
