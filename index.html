@@ -337,6 +337,23 @@ overflow:hidden!important
 .tz-skin-host[data-skin="cassette90"] .tz-key-play{width:43px!important}.tz-skin-host[data-skin="cassette90"] .tz-key-stop{margin-right:3px!important}.tz-skin-host[data-skin="cassette90"] .tz-key-volume{width:31px!important}.tz-skin-host[data-skin="cassette90"] .tz-key-volume span{font-size:16px!important}.tz-skin-host[data-skin="cassette90"] .tz-deck-led{align-self:center;margin:0 3px 12px 0!important}
 .tz-skin-host[data-skin="cassette90"].is-playing .tz-key-play{box-shadow:inset 0 3px 6px #080909,0 1px 2px #000;transform:translateY(2px)}
 }
+
+/* Compact cassette on phones: keep the artwork and reel overlay in the same proportions. */
+@media(max-width:800px){
+.tz-skin-host[data-skin="cassette90"]{padding-top:7px!important;padding-bottom:7px!important;margin-bottom:16px!important}
+.tz-skin-host[data-skin="cassette90"] .tz-skin-switch{margin-bottom:5px!important}
+.tz-skin-host[data-skin="cassette90"] .tz-deck-top{padding-bottom:4px!important}
+.tz-skin-host[data-skin="cassette90"] .tz-deck-face{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:5px!important;padding:5px!important}
+.tz-skin-host[data-skin="cassette90"] .tz-tape{width:78%!important;max-width:320px!important;aspect-ratio:82/49!important;justify-self:center!important;transform:none!important}
+.tz-skin-host[data-skin="cassette90"] .tz-meter,.tz-skin-host[data-skin="cassette90"] .tz-deck-display{height:60px!important;min-height:60px!important;padding:6px 6px!important}
+.tz-skin-host[data-skin="cassette90"] .tz-meter-head{margin-bottom:2px!important}
+.tz-skin-host[data-skin="cassette90"] .tz-vu-row{height:14px!important}
+.tz-skin-host[data-skin="cassette90"] .tz-vu-bars{height:10px!important}
+.tz-skin-host[data-skin="cassette90"] .tz-vu-scale{margin-top:2px!important}
+.tz-skin-host[data-skin="cassette90"] .tz-deck-display:before{margin-bottom:5px!important}
+.tz-skin-host[data-skin="cassette90"] .tz-deck-display small{margin-top:3px!important}
+.tz-skin-host[data-skin="cassette90"] .tz-transport{padding-top:4px!important}
+}
 </style><style id="tz-global-era-theme">
 /* Global era theme: the selected player skin drives the whole Technorizon visual universe. */
 html[data-tz-theme="cassette90"] body{--era-metal:#25292b;--era-dark:#080a0b;--era-edge:#555b5e;--era-text:#e7e8e4;--era-muted:#9da3a2;--era-glow:#77e6c0}
