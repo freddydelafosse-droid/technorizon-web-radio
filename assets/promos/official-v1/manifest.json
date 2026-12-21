@@ -94,5 +94,83 @@
       "end": "20:00",
       "image": "https://www.technorizon.fr/assets/promos/official-v1/back-in-time-mix.jpg"
     }
+  ],
+  "services": [
+    {
+      "id": "infos",
+      "name": "Technorizon Infos",
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "times": [
+        "07:00",
+        "09:00",
+        "11:00",
+        "12:30",
+        "13:30",
+        "15:30",
+        "17:30",
+        "18:30"
+      ],
+      "weekendTimes": [
+        "07:00",
+        "09:00",
+        "11:00",
+        "12:30"
+      ],
+      "image": "https://www.technorizon.fr/assets/promos/official-v1/infos.jpg"
+    },
+    {
+      "id": "meteo",
+      "name": "Technorizon Météo",
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "times": [
+        "07:00",
+        "09:00",
+        "11:00",
+        "12:30",
+        "17:30",
+        "18:30"
+      ],
+      "weekendTimes": [
+        "07:00",
+        "09:00",
+        "11:00",
+        "12:30"
+      ],
+      "image": "https://www.technorizon.fr/assets/promos/official-v1/meteo.jpg"
+    },
+    {
+      "id": "technoroscope",
+      "name": "Technoroscope",
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "times": [
+        "07:15",
+        "08:15"
+      ],
+      "weekendTimes": [
+        "07:15",
+        "08:15"
+      ],
+      "image": "https://www.technorizon.fr/assets/promos/official-v1/technoroscope.jpg"
+    }
   ]
 }

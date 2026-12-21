@@ -247,7 +247,8 @@ async function h24SpecificShow(base,date=new Date()){
  return scheduled?{blocked:true,source:"official-program-grid",program:scheduled.name}:{blocked:false};
 }
 // Fenêtres éditoriales centralisées. Une seule source de vérité côté API.
-// Grille officielle Infos+Météo : 07:00, 09:00, 11:00, 12:30, 13:30, 15:30, 17:30, 18:30.
+// Grille Infos : 07:00, 09:00, 11:00, 12:30, 13:30, 15:30, 17:30, 18:30.
+// Météo : 07:00, 09:00, 11:00, 12:30, 17:30, 18:30. L'édition 13:30 et sa rediffusion 15:30 sont Infos seules.
 // Nouvelles éditions : 07:00, 11:00, 13:30, 17:30. Rediffusions : 09:00, 12:30, 15:30, 18:30.
 // Technoroscope 07:15/08:15 reste indépendant.
 // Strict broadcast-time admission: expired editorial slots are never replayed after recovery.
@@ -511,7 +512,7 @@ function generic(slot){
 }
 function weatherSky(code){if(code===0)return "un ciel bien dégagé";if(code<=3)return "un ciel partagé entre éclaircies et nuages";if(code===45||code===48)return "des brouillards par endroits";if(code>=51&&code<=67)return "des pluies ou averses";if(code>=71&&code<=77)return "quelques chutes de neige";if(code>=80&&code<=82)return "des averses";if(code>=95)return "un risque d'orages";return "un temps variable"}
 async function weatherBulletin({tomorrow=false}={}){const pool=[["Lille",50.6292,3.0573],["Paris",48.8566,2.3522],["Strasbourg",48.5734,7.7521],["Nantes",47.2184,-1.5536],["Bordeaux",44.8378,-0.5792],["Lyon",45.764,4.8357],["Marseille",43.2965,5.3698],["Rouen",49.4431,1.0993],["Rennes",48.1173,-1.6778],["Brest",48.3904,-4.4861],["Caen",49.1829,-0.3707],["Amiens",49.8941,2.2958],["Reims",49.2583,4.0317],["Dijon",47.322,5.0415],["Orléans",47.903,1.9093],["Tours",47.3941,0.6848],["Poitiers",46.5802,0.3404],["Limoges",45.8336,1.2611],["Clermont-Ferrand",45.7772,3.087],["Grenoble",45.1885,5.7245],["Toulouse",43.6047,1.4442],["Montpellier",43.6108,3.8767],["Nice",43.7102,7.262],["Perpignan",42.6887,2.8948]];const day=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());const seed=hash(day+"weather-cities");const cities=Array.from({length:4},(_,i)=>pool[(seed+i*7)%pool.length]);const settled=await Promise.allSettled(cities.map(async([city,latitude,longitude])=>{const u=new URL("https://api.open-meteo.com/v1/forecast");u.searchParams.set("latitude",latitude);u.searchParams.set("longitude",longitude);u.searchParams.set("daily","weather_code,temperature_2m_max,precipitation_probability_max");u.searchParams.set("timezone","Europe/Paris");u.searchParams.set("forecast_days",tomorrow?"2":"1");const r=await fetch(u);if(!r.ok)throw new Error("Weather "+city);const j=await r.json();return{city,max:Math.round(j.daily.temperature_2m_max[tomorrow?1:0]),rain:Math.round(j.daily.precipitation_probability_max[tomorrow?1:0]||0),code:Number(j.daily.weather_code[tomorrow?1:0]||0)}}));const data=settled.filter(x=>x.status==="fulfilled").map(x=>x.value);if(data.length<4)throw new Error("Weather data insufficient");const ordered=data.slice().sort((a,b)=>hash(day+a.city+"order")-hash(day+b.city+"order"));const wet=ordered.filter(x=>x.rain>=50).map(x=>x.city);const temps=ordered.map((x,i)=>(i===ordered.length-1?"et ":"")+x.max+" degrés à "+x.city).join(", ").replace(", et "," et ");const skyRows=ordered.slice(0,3).map(x=>({city:x.city,sky:weatherSky(x.code)}));const skyGroups=new Map();for(const x of skyRows){const a=skyGroups.get(x.sky)||[];a.push(x.city);skyGroups.set(x.sky,a)}let sky;if(skyGroups.size===1){const same=skyRows[0].sky;const variants=[same+" sur l'ensemble des zones suivies",same+" d'est en ouest sur les secteurs observés","une même tendance sur l'ensemble, avec "+same];sky=variants[hash(day+"weather-sky-group")%variants.length]}else{sky=Array.from(skyGroups.entries()).map(([s,cs])=>cs.length>1?s+" de "+cs[0]+" à "+cs[cs.length-1]:s+" vers "+cs[0]).join(", ")}return "Bonjour, ici Jaya avec votre météo nationale sur Technorizon.fr. "+(tomorrow?"Pour demain, ":"Aujourd'hui, ")+temps+". Côté ciel, "+sky+". "+(wet.length?"Le risque de pluie est plus marqué vers "+wet.slice(0,3).join(", ")+".":"Le risque de pluie reste globalement limité sur les villes suivies.")+" Et pour retrouver la météo détaillée de votre ville, rendez-vous sur Technorizon.fr, rubrique Météo. Très bonne écoute !"}
-async function newsBulletin(){
+async function newsBulletin({includeWeather=true}={}){
  const frenchReview=await frenchAntennaInstructions("accords conjugaison homophones ponctuation");
  const key=process.env.OPENAI_API_KEY;
  if(!key)throw new Error("News AI configuration missing");
@@ -541,7 +542,7 @@ async function newsBulletin(){
  const r=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({
   model:"gpt-6.1-terra",
   reasoning:{effort:"none"},
-  instructions:frenchReview+"\n"+"Tu es Jaya, animatrice radio de Technorizon. Prépare un flash d'actualité nationale et internationale en français oral naturel, factuel et neutre, d'environ 55 à 75 secondes. Sélectionne 3 à 4 informations importantes uniquement dans les éléments fournis, en variant si possible actualité française, internationale, économie/société, sciences/technologies ou culture selon ce qui est réellement présent dans les sources. Ne te contente pas d'énoncer les titres : résume chaque information en 1 à 2 phrases courtes lorsque les sources le permettent. Donne d'abord le fait principal, puis ajoute les détails concrets disponibles : lieu, personnes ou organismes concernés, contexte immédiat, chiffres présents dans les sources, décision annoncée et conséquence explicitement mentionnée. Explique brièvement pourquoi l'information est importante uniquement lorsque cela ressort directement des éléments fournis. Privilégie quelques sujets correctement expliqués plutôt qu'une succession rapide de gros titres. N'invente aucun fait, chiffre, nom, contexte, cause, conséquence ou évolution et n'extrapole jamais au-delà des sources. Si deux sources se contredisent, n'utilise pas l'information. Ne donne pas d'opinion. Commence par une courte accroche de flash infos. Enchaîne les informations comme une vraie animatrice radio, avec des transitions naturelles et variées. Évite explicitement la structure répétitive « D'abord / Ensuite / Et enfin » et n'utilise jamais ces trois marqueurs comme trame du bulletin. À la fin du flash, ne parle surtout PAS de retour à la musique, de titre à venir, de bonne écoute ou de fin de rendez-vous: la météo arrive immédiatement après. Termine simplement le flash par une phrase naturelle comme « Voilà pour l'essentiel de l'actualité, on passe maintenant à la météo. » Ton chaleureux, souriant et professionnel, mais plus posé que les interventions musicales. Règle absolue d'antenne: ne prononce jamais le prénom Willy. Si tu veux parler de lui ou de sa fonction, dis uniquement « le DJ ». Pas d'emoji, pas de guillemets, pas de didascalie.",
+  instructions:frenchReview+"\n"+"Tu es Jaya, animatrice radio de Technorizon. Prépare un flash d'actualité nationale et internationale en français oral naturel, factuel et neutre, d'environ 55 à 75 secondes. Sélectionne 3 à 4 informations importantes uniquement dans les éléments fournis, en variant si possible actualité française, internationale, économie/société, sciences/technologies ou culture selon ce qui est réellement présent dans les sources. Ne te contente pas d'énoncer les titres : résume chaque information en 1 à 2 phrases courtes lorsque les sources le permettent. Donne d'abord le fait principal, puis ajoute les détails concrets disponibles : lieu, personnes ou organismes concernés, contexte immédiat, chiffres présents dans les sources, décision annoncée et conséquence explicitement mentionnée. Explique brièvement pourquoi l'information est importante uniquement lorsque cela ressort directement des éléments fournis. Privilégie quelques sujets correctement expliqués plutôt qu'une succession rapide de gros titres. N'invente aucun fait, chiffre, nom, contexte, cause, conséquence ou évolution et n'extrapole jamais au-delà des sources. Si deux sources se contredisent, n'utilise pas l'information. Ne donne pas d'opinion. Commence par une courte accroche de flash infos. Enchaîne les informations comme une vraie animatrice radio, avec des transitions naturelles et variées. Évite explicitement la structure répétitive « D'abord / Ensuite / Et enfin » et n'utilise jamais ces trois marqueurs comme trame du bulletin. "+(includeWeather?"À la fin du flash, ne parle surtout PAS de retour à la musique, de titre à venir, de bonne écoute ou de fin de rendez-vous: la météo arrive immédiatement après. Termine simplement le flash par une phrase naturelle comme « Voilà pour l'essentiel de l'actualité, on passe maintenant à la météo. »":"À la fin du flash, il n'y a AUCUN bulletin météo. Ne produis aucune prévision météo ni annonce de transition vers la météo. Termine simplement par « Voilà pour l’essentiel de l’actualité. » sans formule de bonne écoute ni phrase annonçant la suite.")+" Ton chaleureux, souriant et professionnel, mais plus posé que les interventions musicales. Règle absolue d'antenne: ne prononce jamais le prénom Willy. Si tu veux parler de lui ou de sa fonction, dis uniquement « le DJ ». Pas d'emoji, pas de guillemets, pas de didascalie.",
   input:JSON.stringify({sources:items,recent_antenna_texts:recent,editorial_note:"Varie l'accroche et les transitions par rapport aux textes récents. Une information encore importante peut revenir, sans reprendre la même formulation. Évite D'abord, Ensuite, Et enfin."}),
   max_output_tokens:320
  })});
@@ -549,13 +550,13 @@ async function newsBulletin(){
   console.error("JAYA_NEWS_AI_HTTP",r.status);
   const h=items.slice(0,3).map(x=>cleanMeta(x.title)).filter(Boolean);
   if(!h.length)throw new Error("News AI "+r.status);
-  return "Bonjour, voici l’essentiel de l’actualité sur Technorizon. "+h.map((x,i)=>(i===0?x+".":i===1?" Autre information, "+x+".":" À retenir également, "+x+".")).join("")+" Voilà pour l’essentiel de l’actualité, on passe maintenant à la météo.";
+  return "Bonjour, voici l’essentiel de l’actualité sur Technorizon. "+h.map((x,i)=>(i===0?x+".":i===1?" Autre information, "+x+".":" À retenir également, "+x+".")).join("")+(includeWeather?" Voilà pour l’essentiel de l’actualité, on passe maintenant à la météo.":" Voilà pour l’essentiel de l’actualité.");
  }
  const j=await r.json(),out=(j.output_text||"").trim()||(j.output||[]).flatMap(x=>x.content||[]).filter(x=>x.type==="output_text"||x.type==="text").map(x=>x.text||x.value||"").join(" ").trim();
  if(!out){
   const h=items.slice(0,3).map(x=>cleanMeta(x.title)).filter(Boolean);
   if(!h.length)throw new Error("Empty news bulletin");
-  return "Bonjour, voici l’essentiel de l’actualité sur Technorizon. "+h.map((x,i)=>(i===0?x+".":i===1?" Autre information, "+x+".":" À retenir également, "+x+".")).join("")+" Voilà pour l’essentiel de l’actualité, on passe maintenant à la météo.";
+  return "Bonjour, voici l’essentiel de l’actualité sur Technorizon. "+h.map((x,i)=>(i===0?x+".":i===1?" Autre information, "+x+".":" À retenir également, "+x+".")).join("")+(includeWeather?" Voilà pour l’essentiel de l’actualité, on passe maintenant à la météo.":" Voilà pour l’essentiel de l’actualité.");
  }
  return out;
 }
@@ -867,7 +868,7 @@ async function handler(req,res){
    else if(h===9&&m===0){action="flash-replay";period="07";} // 09:00
    else if(h===11&&m===0) action="weather-now";           // 11:00
    else if(h===12&&m===30){action="flash-replay";period="11";} // 12:30
-   else if(dow<=5&&h===13&&m===30) action="weather-now";          // 13:30
+   else if(dow<=5&&h===13&&m===30) action="news-now";          // 13:30
    else if(dow<=5&&h===15&&m===30){action="flash-replay";period="13";} // 15:30
    else if(dow<=5&&h===17&&m===30) action="weather-now";          // 17:30
    else if(dow<=5&&h===18&&m===30){action="flash-replay";period="17";} // 18:30
@@ -883,7 +884,7 @@ async function handler(req,res){
     else if(h===9&&m===5){action="flash-replay";period="07";}
     else if(h===11&&m===5) action="weather-now";
     else if(h===12&&m===35){action="flash-replay";period="11";}
-    else if(dow<=5&&h===13&&m===35) action="weather-now";
+    else if(dow<=5&&h===13&&m===35) action="news-now";
     else if(dow<=5&&h===15&&m===35){action="flash-replay";period="13";}
     else if(dow<=5&&h===17&&m===35) action="weather-now";
     else if(dow<=5&&h===18&&m===35){action="flash-replay";period="17";}
@@ -1297,17 +1298,28 @@ async function handler(req,res){
   const nextSong=null;
   const isEditorial=isWeather||isNews;
   const mode=isEditorial?5:hash(String(slot)+"mode")%3;
+  const editorialPeriod=isEditorial?(lh<9?"07":lh<13?"11":lh<17?"13":"17"):"";
+  // La période 13 est Infos seules pour économiser les crédits. La règle
+  // s'applique aussi aux anciens appels weather-now et aux secours manuels.
+  // Le fichier et le verrou de la période restent identiques pour le replay 15:30.
+  const includeWeather=isEditorial&&editorialPeriod!=="13";
   let editorialText="";
   if(isEditorial){
    let news="";
-   try{news=await newsBulletin()}catch(e){console.error("JAYA_NEWS",e?.message||e)}
-   let weather="";
-   try{weather=await weatherBulletin({tomorrow:parisClock()>=17*60+10})}catch(e){console.error("JAYA_WEATHER",e?.message||e);weather="Pour la météo détaillée, rendez-vous sur Technorizon.fr, rubrique Météo."}
-   const nextFlashText=["Retrouvez les rendez-vous infos et météo tout au long de la journée sur Technorizon.","Pour rester informés, gardez Technorizon avec vous tout au long de la journée.","Infos et météo reviennent dans la journée sur Technorizon."][hash(String(slot)+"next")%3];
-   const weatherBody=weather.replace(/^Bonjour, ici Jaya avec votre météo nationale sur Technorizon\.fr\.\s*/i,"").replace(/\s*Très bonne écoute\s*!?\s*$/i,"").trim();
-   editorialText=(news?news+" ":"Bonjour, ici Jaya. On passe tout de suite à la météo. ")+weatherBody+" Très bonne écoute !";
+   try{news=await newsBulletin({includeWeather})}catch(e){console.error("JAYA_NEWS",e?.message||e)}
+   if(!includeWeather){
+    if(!news.trim())return res.status(502).json({ok:false,error:"News bulletin unavailable",stage:"news",weather_included:false});
+    // Protection supplémentaire au cas où le modèle reprend l'ancienne transition
+    // à la fin du bulletin : ne jamais annoncer une météo qui ne sera pas diffusée.
+    news=news.replace(/(?:\s*[,.;!?]\s*|\s+)(?:(?:et\s+)?(?:on|nous)\s+(?:passe|passons)\s+(?:maintenant\s+|tout de suite\s+)?(?:à|au)\s+(?:la\s+)?météo|(?:place|direction)\s+(?:maintenant\s+)?(?:à\s+)?(?:la\s+)?météo)[.!?\s]*$/iu,".").trim();
+    editorialText=news+" Très bonne écoute !";
+   }else{
+    let weather="";
+    try{weather=await weatherBulletin({tomorrow:parisClock()>=17*60+10})}catch(e){console.error("JAYA_WEATHER",e?.message||e);weather="Pour la météo détaillée, rendez-vous sur Technorizon.fr, rubrique Météo."}
+    const weatherBody=weather.replace(/^Bonjour, ici Jaya avec votre météo nationale sur Technorizon\.fr\.\s*/i,"").replace(/\s*Très bonne écoute\s*!?\s*$/i,"").trim();
+    editorialText=(news?news+" ":"Bonjour, ici Jaya. On passe tout de suite à la météo. ")+weatherBody+" Très bonne écoute !";
+   }
   }
-  const editorialPeriod=isEditorial?(lh<9?"07":lh<13?"11":lh<17?"13":"17"):"";
   const editorialDay=isEditorial?new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(now):"";
   // La minute du déclenchement fait varier la génération : un rattrapage à :45
   // ne doit jamais reproduire les mêmes candidats refusés à :40.
@@ -1524,7 +1536,7 @@ async function handler(req,res){
   if(qv.verified===false)console.warn("JAYA_QUEUE_ACCEPTED_PRELOADED",path);
   if(!isEditorial){rememberJaya(text);await persistJayaMemory(text,"h24",String(slot))}
   else await persistJayaMemory(text,"news_weather",editorialDay+"-"+editorialPeriod);
-  console.log("JAYA_AUTO_QUEUED",path,"verified-index",qv.index,nextSong||"generic",rawNextSong&&!nextSong?"brain-rejected":"brain-ok");return res.status(200).json({ok:true,state:"QUEUED",action:"queued",queued:true,queue_verified:qv.verified!==false,queue_accepted:qv.ok,queue_index:qv.index,file:path,announced:!isWeather&&mode<2?nextSong:null,brain_checked:!!rawNextSong,brain_validated:!!nextSong,mode:isEditorial?"news-weather":mode<2&&nextSong?"next-title":"general",text});
+  console.log("JAYA_AUTO_QUEUED",path,"verified-index",qv.index,nextSong||"generic",rawNextSong&&!nextSong?"brain-rejected":"brain-ok");return res.status(200).json({ok:true,state:"QUEUED",action:"queued",queued:true,queue_verified:qv.verified!==false,queue_accepted:qv.ok,queue_index:qv.index,file:path,announced:!isWeather&&mode<2?nextSong:null,brain_checked:!!rawNextSong,brain_validated:!!nextSong,mode:isEditorial?(includeWeather?"news-weather":"news-only"):mode<2&&nextSong?"next-title":"general",...(isEditorial?{weather_included:includeWeather,editorial_period:editorialPeriod}:{}),text});
  }catch(e){console.error("AzuraCast/Jaya",e?.stack||e?.message||e);return res.status(502).json({ok:false,error:"AzuraCast/Jaya unavailable",stage:"exception",detail:String(e?.message||e).slice(0,300)})}
 }
 
