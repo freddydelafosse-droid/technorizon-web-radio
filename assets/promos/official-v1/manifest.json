@@ -1,0 +1,98 @@
+{
+  "version": "2026-12-21",
+  "timezone": "Europe/Paris",
+  "usage": "Official French poster files for Technorizon.fr and Facebook. Do not substitute or redesign these images without approval. Localized website schedules use the same artwork.",
+  "shows": [
+    {
+      "id": "back-in-time-80",
+      "name": "Back In Time 80’s",
+      "days": [
+        "Monday"
+      ],
+      "start": "18:00",
+      "end": "20:00",
+      "image": "https://www.technorizon.fr/assets/promos/official-v1/back-in-time-80.jpg"
+    },
+    {
+      "id": "back-in-time-90",
+      "name": "Back In Time 90’s",
+      "days": [
+        "Tuesday"
+      ],
+      "start": "18:00",
+      "end": "20:00",
+      "image": "https://www.technorizon.fr/assets/promos/official-v1/back-in-time-90.jpg"
+    },
+    {
+      "id": "back-in-time-2000",
+      "name": "Back In Time 2000’s",
+      "days": [
+        "Wednesday"
+      ],
+      "start": "18:00",
+      "end": "20:00",
+      "image": "https://www.technorizon.fr/assets/promos/official-v1/back-in-time-2000.jpg"
+    },
+    {
+      "id": "back-in-time-2010",
+      "name": "Back In Time 2010’s",
+      "days": [
+        "Thursday"
+      ],
+      "start": "18:00",
+      "end": "20:00",
+      "image": "https://www.technorizon.fr/assets/promos/official-v1/back-in-time-2010.jpg"
+    },
+    {
+      "id": "back-in-time-2020",
+      "name": "Back In Time 2020’s",
+      "days": [
+        "Friday"
+      ],
+      "start": "18:00",
+      "end": "20:00",
+      "image": "https://www.technorizon.fr/assets/promos/official-v1/back-in-time-2020.jpg"
+    },
+    {
+      "id": "club",
+      "name": "Technorizon Club",
+      "days": [
+        "Thursday",
+        "Friday"
+      ],
+      "start": "20:00",
+      "end": "00:00",
+      "image": "https://www.technorizon.fr/assets/promos/official-v1/club.jpg"
+    },
+    {
+      "id": "furax",
+      "name": "Technorizon Furax",
+      "days": [
+        "Saturday"
+      ],
+      "start": "20:00",
+      "end": "00:00",
+      "image": "https://www.technorizon.fr/assets/promos/official-v1/furax.jpg"
+    },
+    {
+      "id": "anthologie",
+      "name": "Technorizon Anthologie",
+      "days": [
+        "Saturday"
+      ],
+      "start": "14:00",
+      "end": "17:00",
+      "image": "https://www.technorizon.fr/assets/promos/official-v1/anthologie.jpg"
+    },
+    {
+      "id": "back-in-time-mix",
+      "name": "Back In Time Mix",
+      "days": [
+        "Sunday"
+      ],
+      "start": "17:00",
+      "end": "20:00",
+      "image": "https://www.technorizon.fr/assets/promos/official-v1/back-in-time-mix.jpg"
+    }
+  ]
+}
