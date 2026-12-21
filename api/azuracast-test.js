@@ -574,8 +574,10 @@ async function horoscopeBulletin(){
  if(pools.length!==3||pools.some(p=>!Array.isArray(p)||!p.length||p.some(t=>typeof t!=="string"||!t.trim())))throw new Error("Invalid Technoroscope source");
  const signs=["Bélier","Taureau","Gémeaux","Cancer","Lion","Vierge","Balance","Scorpion","Sagittaire","Capricorne","Verseau","Poissons"];
  const rows=signs.map((sign,i)=>sign+" : "+pools.map((p,j)=>p[((day*[1,3,5][j]+i*[5,7,11][j]+j*3)%p.length+p.length)%p.length]).join(" "));
- const intros=["Bonjour, c'est Jaya, voici votre Technoroscope sur Technorizon.","Un petit détour par les étoiles avec Jaya, voici votre Technoroscope.","Place à votre Technoroscope, avec Jaya sur Technorizon."];
- return intros[day%intros.length]+" "+rows.join(" ")+" Retrouvez le Technoroscope chaque matin à sept heures quinze et huit heures quinze sur Technorizon, et votre horoscope complet sur Technorizon.fr.";
+ // Parrainage Spirit Road : remplace l’accroche habituelle pour limiter les crédits TTS.
+ // Le MP3 du matin comprend cette annonce; la rediffusion réutilise le même fichier.
+ const sponsorIntro="Votre Technoroscope avec Spirit Road, votre relais routier à Yerville. Auto, moto, camion… Toutes les routes mènent à Spirit Road !";
+ return sponsorIntro+" "+rows.join(" ")+" Retrouvez le Technoroscope chaque matin à sept heures quinze et huit heures quinze sur Technorizon, et votre horoscope complet sur Technorizon.fr.";
 }
 
 function normBrain(v){return cleanMeta(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
