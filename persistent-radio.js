@@ -1,41 +1,238 @@
-(()=>{
+(() => {
   'use strict';
-  const KEY='technorizon-radio-playing';
-  let wanted=false,retryTimer=0,userPauseUntil=0;
-  const audio=document.getElementById('v2-audio');
-  const playButton=document.getElementById('v2-play');
+  const audio = document.getElementById('v2-audio');
+  const button = document.getElementById('v2-play');
+  if (!audio || !button || window.technorizonRadio) return;
 
-  // Secondary pages must never create another audio stream.
-  if(!audio||!playButton)return;
+  // One transport for all five skins. Only this controller may play/load/pause.
+  const KEY = 'technorizon-radio-playing';
+  const delays = [1000, 3000, 7000];
+  const STALL_MS = 6000, START_MS = 12000, HEALTHY_MS = 20000;
+  let wanted = false, blocked = false, pending = false, attempts = 0;
+  let retry = null, generation = 0, resetNeeded = false;
+  let lastTime = audio.currentTime, lastProgress = Date.now(), healthySince = null;
+  let startedAt = 0, away = false, suspended = false;
 
-  const mark=playing=>{wanted=playing;try{sessionStorage.setItem(KEY,playing?'1':'0')}catch(e){}};
-  try{wanted=sessionStorage.getItem(KEY)==='1'}catch(e){}
-  const retry=delay=>{if(!wanted||retryTimer)return;retryTimer=setTimeout(async()=>{retryTimer=0;if(wanted&&audio.paused)await play()},delay)};
-  const play=async()=>{wanted=true;try{await audio.play();mark(true);return true}catch(e){retry(1200);return false}};
-  const pause=()=>{userPauseUntil=Date.now()+5000;wanted=false;if(retryTimer){clearTimeout(retryTimer);retryTimer=0}audio.pause();mark(false)};
-
-  audio.addEventListener('playing',()=>mark(true));
-  // A mobile browser/network interruption must not be mistaken for a user pause.
-  audio.addEventListener('pause',()=>{if(Date.now()<userPauseUntil){wanted=false;mark(false);return}if(wanted)retry(700)});
-  audio.addEventListener('ended',()=>retry(500));
-  audio.addEventListener('error',()=>retry(1200));
-  audio.addEventListener('stalled',()=>retry(900));
-  audio.addEventListener('abort',()=>retry(900));
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wanted&&audio.paused)retry(150)});
-  window.addEventListener('pageshow',()=>{if(wanted&&Date.now()>=userPauseUntil&&audio.paused)retry(150)});
-  // Let every player skin explicitly record a user pause before audio.pause() fires.
-  window.addEventListener('technorizon-user-pause',pause);
-
-  if('mediaSession' in navigator){
-    try{
-      navigator.mediaSession.metadata=new MediaMetadata({
-        title:'Technorizon.fr',
-        artist:'La musique sans frontières',
-        album:'Technorizon.fr',
-        artwork:[{src:'/ImageLogoFinal.png',sizes:'512x512',type:'image/png'}]
-      });
-      navigator.mediaSession.setActionHandler('play',play);
-      navigator.mediaSession.setActionHandler('pause',pause);
-    }catch(e){}
+  try { wanted = sessionStorage.getItem(KEY) === '1'; } catch (_) {}
+  const visible = () => !away && !suspended && !document.hidden;
+  const online = () => navigator.onLine !== false;
+  function save() { try { sessionStorage.setItem(KEY, wanted ? '1' : '0'); } catch (_) {} }
+  function cancelRetry() { if (retry !== null) clearTimeout(retry); retry = null; }
+  function resetProgress() {
+    lastTime = audio.currentTime;
+    lastProgress = Date.now();
+    healthySince = null;
   }
+  function render() {
+    const playing = !audio.paused && !audio.ended;
+    button.innerHTML = playing
+      ? '<span class="v2-player-icon v2-player-icon-pause"><i></i><i></i></span>'
+      : '<span class="v2-player-icon v2-player-icon-play"></span>';
+    button.setAttribute('aria-label', playing ? 'Pause' : 'Lecture');
+    button.setAttribute('aria-pressed', String(playing));
+    button.setAttribute('aria-busy', String(pending));
+    try { if (navigator.mediaSession) navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'; } catch (_) {}
+  }
+  function abortAttempt() {
+    ++generation;
+    pending = false;
+    audio.pause();
+  }
+  function stop() {
+    wanted = false;
+    blocked = false;
+    resetNeeded = true;
+    attempts = 0;
+    cancelRetry();
+    abortAttempt();
+    save();
+    render();
+  }
+  function giveUp() {
+    blocked = true;
+    resetNeeded = true;
+    cancelRetry();
+    abortAttempt();
+    render();
+  }
+  function scheduleRecovery(reload = false) {
+    if (!wanted || blocked) return;
+    resetNeeded ||= reload;
+    healthySince = null;
+    if (!visible() || !online() || pending || retry !== null) return;
+    if (attempts >= delays.length) { giveUp(); return; }
+    retry = setTimeout(() => {
+      retry = null;
+      if (!wanted || blocked || !visible() || !online() || pending) return;
+      if (!resetNeeded && !audio.paused && !audio.ended && !audio.error) return;
+      const reloadNow = resetNeeded || attempts > 0 || !!audio.error || audio.ended;
+      attempts++;
+      start(reloadNow);
+    }, delays[attempts]);
+  }
+  function start(reload = false) {
+    if (!wanted || blocked || pending || suspended || away) return;
+    cancelRetry();
+    const token = ++generation;
+    pending = true;
+    startedAt = Date.now();
+    resetNeeded = false;
+    resetProgress();
+    try {
+      if (reload || audio.error || audio.ended) {
+        // Abort the old request before reloading the same element and URL.
+        audio.pause();
+        audio.load();
+      }
+      const result = audio.play();
+      render();
+      Promise.resolve(result).then(() => {
+        if (token !== generation) return;
+        pending = false;
+        if (!wanted) { audio.pause(); render(); return; }
+        render();
+        if (audio.paused || audio.ended) scheduleRecovery(true);
+      }, error => failed(token, error));
+    } catch (error) { failed(token, error); }
+  }
+  function failed(token, error) {
+    if (token !== generation) return;
+    pending = false;
+    if (!wanted) return;
+    // Autoplay/audio-focus restrictions require a user gesture, not a loop.
+    if (error?.name === 'NotAllowedError') { giveUp(); return; }
+    render();
+    scheduleRecovery(true);
+  }
+  function play() {
+    wanted = true;
+    attempts = 0;
+    blocked = false;
+    save();
+    cancelRetry();
+    if (pending) {
+      // A repeated Play while the first call is still pending is not a second connection.
+      return;
+    }
+    const reload = resetNeeded || !!audio.error || audio.ended;
+    if (reload || audio.paused) start(reload);
+  }
+  function toggle() {
+    if (!audio.paused && !audio.ended) stop();
+    else play();
+  }
+
+  // The music quiz deliberately uses a different audio element. Hold the
+  // radio without forgetting intent until the quiz layer closes.
+  function suspend() {
+    if (suspended) return;
+    suspended = true;
+    cancelRetry();
+    if (wanted) resetNeeded = true;
+    abortAttempt();
+    render();
+  }
+  function resume() {
+    if (!suspended) return;
+    suspended = false;
+    foreground();
+  }
+  window.technorizonRadio = { play, stop, toggle, suspend, resume };
+  button.onclick = toggle;
+  audio.setAttribute('playsinline', '');
+  audio.addEventListener('playing', () => {
+    if (!wanted || blocked || away || suspended) { audio.pause(); return; }
+    render();
+  });
+  audio.addEventListener('play', () => {
+    if (!wanted || blocked || away || suspended) audio.pause();
+    render();
+  });
+  audio.addEventListener('pause', () => {
+    render();
+    if (wanted && !pending && audio.paused) scheduleRecovery();
+  });
+  for (const event of ['ended', 'error']) {
+    audio.addEventListener(event, () => {
+      render();
+      if (event === 'error' && !audio.error) return;
+      if (event === 'ended' && !audio.ended) return;
+      scheduleRecovery(true);
+    });
+  }
+
+  // A stream may still report "playing" while no audio time advances.
+  // Never reconnect merely because the browser emits a transient stalled/waiting event.
+  function check() {
+    if (!wanted || blocked || !visible() || !online()) return;
+    const now = Date.now();
+    if (pending) {
+      if (now - startedAt >= START_MS) {
+        abortAttempt();
+        scheduleRecovery(true);
+      }
+      return;
+    }
+    if (audio.paused || audio.ended || audio.error) {
+      scheduleRecovery(!!audio.error || audio.ended);
+      return;
+    }
+    if (audio.currentTime !== lastTime) {
+      const elapsed = now - lastProgress;
+      lastTime = audio.currentTime;
+      lastProgress = now;
+      // Buffering recovered on its own; don't cut a healthy stream to reconnect.
+      if (retry !== null && !audio.error && !audio.ended) {
+        cancelRetry();
+        resetNeeded = false;
+      }
+      if (elapsed >= STALL_MS || audio.readyState < 2) healthySince = null;
+      else {
+        if (healthySince === null) healthySince = now;
+        if (now - healthySince >= HEALTHY_MS) attempts = 0;
+      }
+    } else if (now - lastProgress >= STALL_MS) {
+      scheduleRecovery(true);
+    }
+  }
+  setInterval(check, 1000);
+
+  function foreground() {
+    if (!visible() || !wanted || blocked || !online()) return;
+    // Grant a newly foregrounded decoder time to resume before judging its progress.
+    resetProgress();
+    if (pending) check();
+    else if (audio.paused || audio.ended || audio.error || resetNeeded)
+      scheduleRecovery(!!audio.error || audio.ended);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { cancelRetry(); return; }
+    foreground();
+  });
+  window.addEventListener('focus', foreground);
+  window.addEventListener('online', foreground);
+  window.addEventListener('offline', () => { cancelRetry(); resetProgress(); });
+  window.addEventListener('pagehide', () => {
+    away = true;
+    cancelRetry();
+    // Prevent an old page from continuing to play after a real navigation.
+    if (wanted) { resetNeeded = true; abortAttempt(); render(); }
+  });
+  window.addEventListener('pageshow', () => { away = false; foreground(); });
+  window.addEventListener('technorizon-user-pause', stop);
+
+  if (navigator.mediaSession) {
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: 'Technorizon.fr', artist: 'La musique sans frontières',
+        album: 'Technorizon.fr',
+        artwork: [{ src: '/ImageLogoFinal.png', sizes: '512x512', type: 'image/png' }]
+      });
+    } catch (_) {}
+    for (const [action, handler] of [['play', play], ['pause', stop], ['stop', stop]]) {
+      try { navigator.mediaSession.setActionHandler(action, handler); } catch (_) {}
+    }
+  }
+  render();
+  foreground();
 })();
