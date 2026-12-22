@@ -4,7 +4,6 @@
   if (window.__TECHNORIZON_GAMES_NATIVE__) return;
   window.__TECHNORIZON_GAMES_NATIVE__ = true;
 
-  const mainAudio = document.getElementById('v2-audio');
   const originalTitle = document.title;
   const pages = {
     'infos.html': { page: 'infos', inlineScripts: true },
@@ -21,7 +20,6 @@
   };
   let layer = null;
   let opening = false;
-  let radioWasPlaying = false;
   let gameAudio = null;
   let temporaryStyles = [];
 
@@ -49,11 +47,6 @@
     new Function(`${source}\n//# sourceURL=${path}`)();
   };
 
-  const resumeRadio = () => {
-    if (!radioWasPlaying || !mainAudio || !mainAudio.paused) return;
-    mainAudio.play().catch(() => {});
-  };
-
   const closePage = event => {
     if (event) {
       event.preventDefault();
@@ -79,17 +72,15 @@
     delete window.title;
     delete window.sub;
     document.title = originalTitle;
-    resumeRadio();
+    window.technorizonRadio?.resume();
   };
 
   const openPage = async path => {
     if (opening) return;
     const config = pages[path];
-    const keepRadioPlaying = Boolean(radioWasPlaying || (mainAudio && !mainAudio.paused));
     if (layer) closePage();
     if (!config) return;
     opening = true;
-    radioWasPlaying = keepRadioPlaying;
 
     const region = localStorage.getItem('technorizon-region') ||
       (localStorage.getItem('technorizon-lang') === 'en' ? 'gb' : 'fr');
@@ -161,10 +152,9 @@
 
       gameAudio = config.page === 'games' ? host.querySelector('#blind-audio') : null;
       gameAudio?.addEventListener('play', () => {
-        if (mainAudio && !mainAudio.paused) mainAudio.pause();
+        window.technorizonRadio?.suspend();
       });
 
-      resumeRadio();
     } catch (error) {
       const host = layer?.querySelector('.tz-games-host');
       if (host) host.innerHTML = '<p style="padding:70px 20px;text-align:center;color:#aebdcb;font-family:Arial,sans-serif">Contenu momentanément indisponible.</p>';
