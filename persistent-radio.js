@@ -236,3 +236,5 @@
   render();
   foreground();
 })();
+// Écran verrouillé : titre en cours, nom de la radio et slogan conservés.
+(() => { if (!('mediaSession' in navigator)) return; let current = ''; const update = async () => { try { const response = await fetch('/api/nowplaying/technorizon', { cache: 'no-store' }); if (!response.ok) return; const data = await response.json(); const song = data && data.now_playing && data.now_playing.song; const title = song ? ((song.artist && song.title) ? song.artist + ' - ' + song.title : (song.text || song.title || '')).trim() : ''; if (!title || title === current) return; current = title; navigator.mediaSession.metadata = new MediaMetadata({ title, artist: 'Technorizon.fr \u2022 La musique sans fronti\u00e8res', album: '', artwork: [{ src: '/ImageLogoFinal.png', sizes: '512x512', type: 'image/png' }] }); } catch (_) {} }; update(); setInterval(update, 15000); })();
