@@ -7,10 +7,8 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
-import androidx.media3.common.util.UnstableApi;
 
 /** Notifications locales d'émission, réveil radio et reprogrammation au démarrage. */
-@UnstableApi
 public final class ReminderReceiver extends BroadcastReceiver {
     @Override public void onReceive(Context c, Intent intent) {
         String action = intent.getAction();

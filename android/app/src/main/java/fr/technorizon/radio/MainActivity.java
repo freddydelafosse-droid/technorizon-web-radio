@@ -15,6 +15,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import kotlin.OptIn;
 import androidx.media3.common.Player;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.session.MediaController;
@@ -45,7 +46,7 @@ import org.json.JSONObject;
  * Place libérée : titres à la demande promus sous le lecteur, émission en
  * cours / à suivre, accès rapides, condensé infos/météo, Jaya en bas.
  */
-@UnstableApi
+@OptIn(markerClass = UnstableApi.class)
 public final class MainActivity extends Activity {
     private static final String NOW_PLAYING_URL =
             "https://radio.technorizon.fr/api/nowplaying/technorizon";
