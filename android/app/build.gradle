@@ -19,6 +19,8 @@ android {
     }
 }
 dependencies {
+    // Java-compatible @OptIn recognized by Android lint for Media3 @UnstableApi.
+    implementation 'androidx.annotation:annotation-experimental:1.4.1'
     implementation 'androidx.media3:media3-exoplayer:1.8.0'
     implementation 'androidx.media3:media3-session:1.8.0'
     testImplementation 'junit:junit:4.13.2'
