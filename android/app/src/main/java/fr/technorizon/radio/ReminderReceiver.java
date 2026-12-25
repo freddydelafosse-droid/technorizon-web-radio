@@ -1,11 +1,13 @@
 package fr.technorizon.radio;
 
+import android.Manifest;
 import android.app.Notification;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Build;
 
 /** Notifications locales d'émission, réveil radio et reprogrammation au démarrage. */
@@ -49,6 +51,11 @@ public final class ReminderReceiver extends BroadcastReceiver {
                 .setAutoCancel(true)
                 .build();
         NotificationManager nm = c.getSystemService(NotificationManager.class);
-        if (nm != null) nm.notify((int) (System.currentTimeMillis() % 100000), notification);
+        boolean allowed = Build.VERSION.SDK_INT < 33
+                || c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                        == PackageManager.PERMISSION_GRANTED;
+        if (nm != null && allowed) {
+            nm.notify((int) (System.currentTimeMillis() % 100000), notification);
+        }
     }
 }

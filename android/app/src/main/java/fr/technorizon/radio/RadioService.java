@@ -18,6 +18,7 @@ public final class RadioService extends MediaSessionService {
     private final android.os.Handler handler =
             new android.os.Handler(android.os.Looper.getMainLooper());
     private final Runnable sleepCheck = new Runnable() {
+        @OptIn(markerClass = UnstableApi.class)
         @Override public void run() {
             long until = Prefs.sleepUntil(RadioService.this);
             if (until > 0 && System.currentTimeMillis() >= until) {
@@ -28,6 +29,7 @@ public final class RadioService extends MediaSessionService {
         }
     };
 
+    @OptIn(markerClass = UnstableApi.class)
     @Override public void onCreate() {
         super.onCreate();
         ExoPlayer player = new ExoPlayer.Builder(this)
@@ -41,6 +43,7 @@ public final class RadioService extends MediaSessionService {
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         session = new MediaSession.Builder(this, player).setSessionActivity(activity)
                 .setCallback(new MediaSession.Callback() {
+                    @OptIn(markerClass = UnstableApi.class)
                     @Override public MediaSession.ConnectionResult onConnect(
                             MediaSession s, MediaSession.ControllerInfo controller) {
                         if (controller.getUid() != android.os.Process.myUid()
@@ -67,6 +70,7 @@ public final class RadioService extends MediaSessionService {
         handler.post(sleepCheck);
     }
 
+    @OptIn(markerClass = UnstableApi.class)
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
         int result = super.onStartCommand(intent, flags, startId);
         if (intent != null && ACTION_PLAY.equals(intent.getAction()) && session != null) {
@@ -80,10 +84,12 @@ public final class RadioService extends MediaSessionService {
         return result;
     }
 
+    @OptIn(markerClass = UnstableApi.class)
     @Override public MediaSession onGetSession(MediaSession.ControllerInfo controller) {
         return session;
     }
 
+    @OptIn(markerClass = UnstableApi.class)
     @Override public void onDestroy() {
         if (session != null) {
             session.getPlayer().release();

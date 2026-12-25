@@ -1,6 +1,8 @@
 package fr.technorizon.radio;
 
 import android.net.Uri;
+import kotlin.OptIn;
+import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.MediaMetadata;
 import androidx.media3.common.MimeTypes;
@@ -40,6 +42,7 @@ final class Station {
         return "/jeux-musicaux.html".equals(exactPath) || "/techno-arcade.html".equals(exactPath);
     }
 
+    @OptIn(markerClass = UnstableApi.class)
     static MediaItem liveItem(String labels) {
         return new MediaItem.Builder().setMediaId("technorizon-live")
                 .setUri(STREAM).setMimeType(MimeTypes.AUDIO_MPEG)

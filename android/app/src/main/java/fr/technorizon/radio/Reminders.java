@@ -45,7 +45,7 @@ final class Reminders {
     private static void schedule(Context c, long atMs, PendingIntent pi) {
         AlarmManager am = c.getSystemService(AlarmManager.class);
         if (am == null) return;
-        if (canExact(c)) {
+        if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) {
             am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, atMs, pi);
         } else {
             am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, atMs, pi);

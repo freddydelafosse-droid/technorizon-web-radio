@@ -82,6 +82,7 @@ public final class MainActivity extends Activity {
         }
     };
     private final Player.Listener listener = new Player.Listener() {
+        @OptIn(markerClass = UnstableApi.class)
         @Override public void onEvents(Player player, Player.Events events) { refresh(); }
     };
 
@@ -515,27 +516,33 @@ public final class MainActivity extends Activity {
         handler.post(ticker);
     }
 
+    @OptIn(markerClass = UnstableApi.class)
     private void connect() {
         if (pending != null) return;
         SessionToken token = new SessionToken(this, new ComponentName(this, RadioService.class));
         ListenableFuture<MediaController> attempt = new MediaController.Builder(this, token).buildAsync();
         pending = attempt;
         refresh();
-        attempt.addListener(() -> {
-            if (pending != attempt) return;
-            try {
-                controller = attempt.get();
-                controller.addListener(listener);
-            } catch (ExecutionException | java.util.concurrent.CancellationException ignored) {
-                pending = null;
-            } catch (InterruptedException ignored) {
-                Thread.currentThread().interrupt();
-                pending = null;
-            }
-            refresh();
-        }, command -> new Handler(getMainLooper()).post(command));
+        attempt.addListener(() -> onControllerReady(attempt),
+                command -> new Handler(getMainLooper()).post(command));
     }
 
+    @OptIn(markerClass = UnstableApi.class)
+    private void onControllerReady(ListenableFuture<MediaController> attempt) {
+        if (pending != attempt) return;
+        try {
+            controller = attempt.get();
+            controller.addListener(listener);
+        } catch (ExecutionException | java.util.concurrent.CancellationException ignored) {
+            pending = null;
+        } catch (InterruptedException ignored) {
+            Thread.currentThread().interrupt();
+            pending = null;
+        }
+        refresh();
+    }
+
+    @OptIn(markerClass = UnstableApi.class)
     @Override protected void onStop() {
         visible = false;
         handler.removeCallbacks(ticker);
@@ -551,6 +558,7 @@ public final class MainActivity extends Activity {
         super.onDestroy();
     }
 
+    @OptIn(markerClass = UnstableApi.class)
     private void toggle() {
         if (controller == null) { connect(); return; }
         if (controller.getPlayWhenReady() && controller.getPlayerError() == null
@@ -568,6 +576,7 @@ public final class MainActivity extends Activity {
         refresh();
     }
 
+    @OptIn(markerClass = UnstableApi.class)
     private void refresh() {
         boolean active = controller != null && controller.isPlaying();
         play.setEnabled(controller != null || pending == null);
