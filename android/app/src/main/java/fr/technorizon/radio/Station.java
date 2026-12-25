@@ -1,7 +1,7 @@
 package fr.technorizon.radio;
 
 import android.net.Uri;
-import kotlin.OptIn;
+import androidx.annotation.OptIn;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.MediaMetadata;
