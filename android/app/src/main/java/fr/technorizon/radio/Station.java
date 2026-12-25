@@ -12,7 +12,9 @@ final class Station {
     enum Section {
         NEWS("infos.html", R.string.news), WEATHER("meteo.html", R.string.weather),
         HOROSCOPE("technoroscope.html", R.string.horoscope), SPORTS("sports.html", R.string.sports),
-        GAMES("jeux.html", R.string.games), DEDICATIONS("dedicaces.html", R.string.dedications),
+        GAMES("jeux.html", R.string.games), MUSIC_GAMES("jeux-musicaux.html", R.string.tab_games),
+        DEDICATIONS("dedicaces.html", R.string.dedications),
+        ARCADE("techno-arcade.html", R.string.games_arcade_title),
         CONTACT("contact.html", R.string.contact);
 
         final String path;

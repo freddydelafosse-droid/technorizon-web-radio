@@ -12,7 +12,20 @@ import androidx.media3.session.MediaSessionService;
 
 @UnstableApi
 public final class RadioService extends MediaSessionService {
+    static final String ACTION_PLAY = "fr.technorizon.radio.PLAY";
     private MediaSession session;
+    private final android.os.Handler handler =
+            new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable sleepCheck = new Runnable() {
+        @Override public void run() {
+            long until = Prefs.sleepUntil(RadioService.this);
+            if (until > 0 && System.currentTimeMillis() >= until) {
+                Prefs.setSleepUntil(RadioService.this, 0L);
+                if (session != null) session.getPlayer().pause();
+            }
+            handler.postDelayed(this, 20_000L);
+        }
+    };
 
     @Override public void onCreate() {
         super.onCreate();
@@ -50,6 +63,20 @@ public final class RadioService extends MediaSessionService {
                                 .setAvailablePlayerCommands(commands).build();
                     }
                 }).build();
+        handler.post(sleepCheck);
+    }
+
+    @Override public int onStartCommand(Intent intent, int flags, int startId) {
+        int result = super.onStartCommand(intent, flags, startId);
+        if (intent != null && ACTION_PLAY.equals(intent.getAction()) && session != null) {
+            Player player = session.getPlayer();
+            if (player.getPlaybackState() == Player.STATE_IDLE
+                    || player.getPlaybackState() == Player.STATE_ENDED) {
+                player.prepare();
+            }
+            player.play();
+        }
+        return result;
     }
 
     @Override public MediaSession onGetSession(MediaSession.ControllerInfo controller) {
