@@ -4,6 +4,7 @@ html{min-height:100%;background:var(--ink)}
 body{margin:0;min-width:320px;color:#f4fbff;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#020812}
 button,input{font:inherit}
 button{touch-action:manipulation}
+.bar,.top,.jaya,.hud,.panel,.overlay,.modal,.win,.gate,.stats,.mission,.world,.game-heading,.game-progress,.question-wrap,.jaya-game-host{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .games-page{position:relative;min-height:100vh;overflow:hidden}
 .games-bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(2,3,13,.15),rgba(2,3,13,.94)),url('/Fond-Technorizon-V2.png.png') center top/cover no-repeat}
 .games-bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,240,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,47,189,.055) 1px,transparent 1px);background-size:38px 38px;transform:perspective(500px) rotateX(58deg) scale(1.55);transform-origin:center bottom;opacity:.75}
@@ -486,3 +487,10 @@ html[data-games-theme="bose"] .gz-jaya-close{background:#151516;color:#e7e7e9}
   .online-rankings{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.gz-entry,.gz-row{transition:none}}
+
+/* Anti-zoom au toucher rapide (iOS) : le zoom pincé reste disponible. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,[role="button"],summary,label,input,select,textarea,.card,.play,.big,.pill,.ghost,.pad,.brick,.boost,.btn,.next,.back,.stage,.ringstage,.pads,.board,.game,.map,.boosts,.boosters,.game-stage,.answers,.mode-grid,.gz-entries,.gz-entry,.gz-nav,.radio-miniplayer{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,a,[role="button"],summary,.card,.play,.big,.pill,.ghost,.pad,.brick,.boost,.btn,.next,.back,.stage,.ringstage,.pads,.board,.game,.map,.boosts,.boosters,.game-stage,.answers,.mode-grid,.gz-entries,.gz-entry,.gz-nav,.radio-miniplayer{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.stage,.ringstage,.pads,canvas,.board{touch-action:none}
+input,select,textarea{font-size:16px!important;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}

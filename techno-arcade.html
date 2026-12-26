@@ -29,6 +29,14 @@ details{margin-top:16px;border:1px solid rgba(215,215,218,.16);border-radius:18p
 summary{padding:12px 2px;font-weight:800;cursor:pointer;color:#d7d7da}
 details p{color:#a7a7ae;font-size:14px;line-height:1.55;text-align:left}
 .foot{text-align:center;color:#7c7c84;font-size:12px;margin-top:28px}
+</style><style>
+/* Anti-zoom au toucher rapide (iOS) : le zoom pincé reste disponible. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,[role="button"],summary,label,input,select,textarea,.card,.play,.big,.pill,.ghost,.pad,.brick,.boost,.btn,.next,.back,.stage,.ringstage,.pads,.board,.game,.map,.boosts,.boosters,.game-stage,.answers,.mode-grid,.gz-entries,.gz-entry,.gz-nav,.radio-miniplayer{-webkit-tap-highlight-color:transparent;touch-action:manipulation!important}
+.bar,.top,.jaya,.hud,.panel,.overlay,.modal,.win,.gate,.stats,.mission,.world,.game-heading,.game-progress,.question-wrap,.jaya-game-host{-webkit-tap-highlight-color:transparent;touch-action:manipulation!important}
+button,a,[role="button"],summary,.card,.play,.big,.pill,.ghost,.pad,.brick,.boost,.btn,.next,.back,.stage,.ringstage,.pads,.board,.game,.map,.boosts,.boosters,.game-stage,.answers,.mode-grid,.gz-entries,.gz-entry,.gz-nav,.radio-miniplayer{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.stage,.ringstage,.pads,canvas,.board{touch-action:none!important}
+input,select,textarea{font-size:16px!important;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style></head><body><main class="wrap">
 <nav class="top"><a href="/jeux.html">← Game Zone</a>
 <span><button class="pill" id="theme" type="button">Premium</button>
