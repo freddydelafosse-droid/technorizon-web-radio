@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="/ImageLogoFinal.png">
   <link rel="apple-touch-icon" href="/ImageLogoFinal.png">
   <link rel="stylesheet" href="/style-v2.css?v=13">
-  <link rel="stylesheet" href="/jeux.css?v=18">
+  <link rel="stylesheet" href="/jeux.css?v=19">
 <title>Jeux musicaux avec Jaya | Technorizon.fr</title><meta name="description" content="Jouez gratuitement au Blind Test, à Hit ou Intox, au TechnoQuiz et à Techno-Brick World Tour dans la Game Zone de Technorizon.fr."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="author" content="Technorizon.fr"><link rel="canonical" href="https://www.technorizon.fr/jeux-musicaux.html"><meta property="og:locale" content="fr_FR"><meta property="og:type" content="website"><meta property="og:site_name" content="Technorizon.fr"><meta property="og:title" content="Jeux musicaux avec Jaya | Technorizon.fr"><meta property="og:description" content="Jouez gratuitement au Blind Test, à Hit ou Intox et au TechnoQuiz avec Jaya dans la Game Zone de Technorizon.fr."><meta property="og:url" content="https://www.technorizon.fr/jeux.html"><meta property="og:image" content="https://www.technorizon.fr/game-zone-share.jpg?v=2"><meta property="og:image:secure_url" content="https://www.technorizon.fr/game-zone-share.jpg?v=2"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Technorizon.fr — La musique sans frontières"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Jeux musicaux avec Jaya | Technorizon.fr"><meta name="twitter:description" content="Jouez gratuitement au Blind Test, à Hit ou Intox et au TechnoQuiz avec Jaya dans la Game Zone de Technorizon.fr."><meta name="twitter:image" content="https://www.technorizon.fr/game-zone-share.jpg?v=2"><link id="tz-era-shared-css" rel="stylesheet" href="/era-theme.css?v=6"></head>
 <body data-content-page="games">
   <div class="games-page">
@@ -70,12 +70,12 @@
             <small data-gz="quizCard">Artistes, titres et classiques électro : cinq questions, 75 points par bonne réponse.</small>
             <span class="game-home-cta" data-gz="play">Jouer →</span>
           </button>
-          <button class="game-home-card is-soon" type="button" data-home-game="defi" aria-describedby="defi-soon-note">
-            <span class="game-home-badge" data-gz="soon">EN PRÉPARATION</span>
+          <button class="game-home-card is-daily" type="button" data-home-game="defi" aria-describedby="defi-soon-note">
+            <span class="game-home-badge" data-gz="soon">AUJOURD’HUI</span>
             <span class="game-home-icon" aria-hidden="true">🏆</span>
             <strong data-gz="defiTitle">Défi du jour</strong>
-            <small id="defi-soon-note" data-gz="defiCard">Le même défi pour tous, chaque jour, avec le podium annoncé par Jaya. Ça arrive très bientôt !</small>
-            <span class="game-home-cta" data-gz="soonCta">Jaya te prévient bientôt</span>
+            <small id="defi-soon-note" data-gz="defiCard">5 questions, les mêmes pour tous aujourd’hui, podium annoncé par Jaya et ligue de la semaine.</small>
+            <span class="game-home-cta" data-gz="soonCta">Jouer le défi →</span>
           </button>
         </div>
         <p id="game-home-status" class="share-game-status" aria-live="polite"></p>
@@ -85,6 +85,7 @@
         <button class="game-tab active" data-game="blind" type="button"><span>🎧</span> Blind Test</button>
         <button class="game-tab" data-game="intox" type="button"><span>⚡</span> Hit ou Intox ?</button>
         <button class="game-tab" data-game="quiz" type="button"><span>🧠</span> TechnoQuiz</button>
+        <button class="game-tab" data-game="daily" type="button"><span>🏆</span> Défi du jour</button>
         
       </nav>
 
@@ -161,6 +162,16 @@
 
       
 
+      <section id="game-daily" class="game-panel glass" aria-labelledby="daily-title" hidden>
+        <div class="game-heading">
+          <div><span class="secondary-badge">🏆 DÉFI DU JOUR</span><h2 id="daily-title">Défi du jour</h2></div>
+          <div class="round-score"><span id="daily-round">0 / 5</span><strong id="daily-score">0 pts</strong></div>
+        </div>
+        <p class="game-lead">5 questions, les mêmes pour tous aujourd’hui. Un seul essai compté par jour, podium du jour et ligue de la semaine annoncés par Jaya.</p>
+        <div id="daily-stage" class="game-stage"></div>
+        <audio id="daily-audio" preload="none"></audio>
+      </section>
+
       <section class="player-card glass" aria-labelledby="profile-title">
         <div>
           <span class="eyebrow">PROFIL JOUEUR</span>
@@ -188,6 +199,8 @@
             <span id="badges-count"></span>
           </div>
           <ul id="badges-grid" class="badges-grid"></ul>
+          <div id="daily-objectives" class="daily-objectives"></div>
+          <p id="streak-freeze" class="streak-freeze" aria-live="polite"></p>
         </div>
       </section>
       <section class="ranking-card glass" aria-labelledby="ranking-title">
@@ -197,6 +210,17 @@
           <div class="online-ranking"><h3>🎉 Blind Test Soirée</h3><ol id="ranking-blind-party" class="ranking-list"></ol></div>
           <div class="online-ranking"><h3>⚡ Hit ou Intox ?</h3><ol id="ranking-intox" class="ranking-list"></ol></div>
           <div class="online-ranking"><h3>🧠 TechnoQuiz</h3><ol id="ranking-quiz" class="ranking-list"></ol></div>
+          <div class="online-ranking"><h3>🏆 Défi du jour</h3><ol id="ranking-daily" class="ranking-list"></ol></div>
+          <div class="online-ranking"><h3>📅 Ligue de la semaine</h3><ol id="ranking-league" class="ranking-list"></ol></div>
+        </div>
+        <div class="era-ranking">
+          <h3>🎚️ Classements par époque</h3>
+          <div class="era-ranking-tools">
+            <label>Jeu <select id="era-game"><option value="blind-express">⚡ Blind Test Express</option><option value="blind-party">🎉 Blind Test Soirée</option><option value="intox">⚡ Hit ou Intox ?</option><option value="quiz">🧠 TechnoQuiz</option></select></label>
+            <label>Époque <select id="era-decade"><option value="all">Toutes époques</option><option value="80s">80’s</option><option value="90s">90’s</option><option value="2000s">2000’s</option><option value="2010s">2010’s</option><option value="2020s">2020’s</option></select></label>
+          </div>
+          <ol id="ranking-era" class="ranking-list"></ol>
+          <p id="era-status" class="ranking-note" aria-live="polite"></p>
         </div>
         <div class="full-ranking-actions"><button id="open-full-ranking" class="secondary-action" type="button">🌍 Voir le classement complet</button></div>
         <p id="ranking-status" class="ranking-note" aria-live="polite"></p>
@@ -224,5 +248,5 @@
   </div>
   <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').then(registration=>registration.update()).catch(()=>{})}</script>
   <script src="/jeux-data.js?v=1" defer></script>
-  <script src="/jeux.js?v=20" defer></script>
+  <script src="/jeux.js?v=21" defer></script>
 </html>

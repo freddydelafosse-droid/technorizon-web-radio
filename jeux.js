@@ -314,8 +314,8 @@
   const jayaVaried = key => (JAYA_VARIED[lang] || JAYA_VARIED.en)[key];
   const pickVaried = list => list[Math.floor(Math.random() * list.length)];
   const GZ_COPY = {
-    fr: { homeEyebrow:'GAME ZONE TECHNORIZON', homeTitle:'Choisis ton défi', blindCard:'Écoute l’extrait, retrouve le titre. Express 5 ou soirée 25, de 1980 à aujourd’hui.', intoxCard:'Vrai hit ou belle intox ? Cinq affirmations pour tester ta culture dance.', quizCard:'Artistes, titres et classiques électro : cinq questions, 75 points par bonne réponse.', soon:'EN PRÉPARATION', defiTitle:'Défi du jour', defiCard:'Le même défi pour tous, chaque jour, avec le podium annoncé par Jaya. Ça arrive très bientôt !', soonCta:'Jaya te prévient bientôt', play:'Jouer →', levelEyebrow:'TON NIVEAU', badgesEyebrow:'TES BADGES', nextLevel:'Plus que {points} pts avant {level}', maxLevel:'Niveau maximum atteint 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image pour Facebook', imageSaved:'Image de résultat téléchargée ✓ Partage-la sur Facebook !', imageShared:'Image de résultat partagée ✓', levelUp:'🎉 Nouveau niveau : {level} !', newBadge:'🏅 Nouveau badge : {badge}', rankLabel:'Rang', levelLabel:'Niveau' },
-    en: { homeEyebrow:'TECHNORIZON GAME ZONE', homeTitle:'Pick your challenge', blindCard:'Listen to the clip, name the track. Express 5 or party 25, from 1980 to today.', intoxCard:'Real hit or clever myth? Five statements to test your dance knowledge.', quizCard:'Artists, tracks and electro classics: five questions, 75 points per correct answer.', soon:'COMING SOON', defiTitle:'Daily Challenge', defiCard:'The same challenge for everyone, every day, with Jaya announcing the podium. Coming very soon!', soonCta:'Jaya will announce it soon', play:'Play →', levelEyebrow:'YOUR LEVEL', badgesEyebrow:'YOUR BADGES', nextLevel:'{points} pts to go before {level}', maxLevel:'Maximum level reached 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image for Facebook', imageSaved:'Result image downloaded ✓ Share it on Facebook!', imageShared:'Result image shared ✓', levelUp:'🎉 New level: {level}!', newBadge:'🏅 New badge: {badge}', rankLabel:'Rank', levelLabel:'Level' }
+    fr: { homeEyebrow:'GAME ZONE TECHNORIZON', homeTitle:'Choisis ton défi', blindCard:'Écoute l’extrait, retrouve le titre. Express 5 ou soirée 25, de 1980 à aujourd’hui.', intoxCard:'Vrai hit ou belle intox ? Cinq affirmations pour tester ta culture dance.', quizCard:'Artistes, titres et classiques électro : cinq questions, 75 points par bonne réponse.', soon:'AUJOURD’HUI', defiTitle:'Défi du jour', defiCard:'5 questions, les mêmes pour tous aujourd’hui, podium annoncé par Jaya et ligue de la semaine.', soonCta:'Jouer le défi →', play:'Jouer →', levelEyebrow:'TON NIVEAU', badgesEyebrow:'TES BADGES', nextLevel:'Plus que {points} pts avant {level}', maxLevel:'Niveau maximum atteint 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image pour Facebook', imageSaved:'Image de résultat téléchargée ✓ Partage-la sur Facebook !', imageShared:'Image de résultat partagée ✓', levelUp:'🎉 Nouveau niveau : {level} !', newBadge:'🏅 Nouveau badge : {badge}', rankLabel:'Rang', levelLabel:'Niveau' },
+    en: { homeEyebrow:'TECHNORIZON GAME ZONE', homeTitle:'Pick your challenge', blindCard:'Listen to the clip, name the track. Express 5 or party 25, from 1980 to today.', intoxCard:'Real hit or clever myth? Five statements to test your dance knowledge.', quizCard:'Artists, tracks and electro classics: five questions, 75 points per correct answer.', soon:'TODAY', defiTitle:'Daily Challenge', defiCard:'5 questions, the same for everyone today, Jaya announcing the podium and the weekly league.', soonCta:'Play the challenge →', play:'Play →', levelEyebrow:'YOUR LEVEL', badgesEyebrow:'YOUR BADGES', nextLevel:'{points} pts to go before {level}', maxLevel:'Maximum level reached 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image for Facebook', imageSaved:'Result image downloaded ✓ Share it on Facebook!', imageShared:'Result image shared ✓', levelUp:'🎉 New level: {level}!', newBadge:'🏅 New badge: {badge}', rankLabel:'Rank', levelLabel:'Level' }
   };
   const gz = (key, vars = {}) => ((GZ_COPY[lang] || GZ_COPY.en)[key] || key).replace(/\{(\w+)\}/g, (_, n) => vars[n] ?? '');
 
@@ -541,14 +541,14 @@
   }));
   const hitIntoxBank = createHitIntoxBank();
   const technoQuizBank = createTechnoQuizBank();
-  const today = () => new Date().toISOString().slice(0, 10);
-  const yesterday = () => {
-    const d = new Date();
-    d.setDate(d.getDate() - 1);
-    return d.toISOString().slice(0, 10);
-  };
+  // Chantier 4 : toutes les dates de jeu sont en Europe/Paris.
+  const parisDate = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const addDaysStr = (date, days) => { const d = new Date(date + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); };
+  const mondayOf = date => { const d = new Date(date + 'T12:00:00Z'); const shift = (d.getUTCDay() + 6) % 7; return addDaysStr(date, -shift); };
+  const today = () => parisDate();
+  const yesterday = () => addDaysStr(today(), -1);
 
-  const defaultState = () => ({ name: '', points: 0, streak: 0, lastPlayed: '', gamesPlayed: 0, ranking: [], seen: {}, badges: [], stats: { correct: 0, bestCombo: 0, perfect: 0, weekend: false, byGame: {} } });
+  const defaultState = () => ({ name: '', points: 0, streak: 0, lastPlayed: '', gamesPlayed: 0, ranking: [], seen: {}, badges: [], stats: { correct: 0, bestCombo: 0, perfect: 0, weekend: false, byGame: {} }, daily: { lastDate: '', lastScore: 0, count: 0, best: 0 }, best: {}, goals: { date: '', games: {}, record: false, top10: false }, streakFreeze: 1, freezeWeek: '' });
   // Chantier 2 : niveaux et badges, calculés depuis le profil existant
   // (aucun point ni score déjà acquis n'est perdu, badges rétroactifs).
   const LEVELS = [
@@ -575,7 +575,9 @@
     { id: 'intox-pro', icon: '⚡', name: 'Détecteur d’intox', nameEn: 'Myth detector', test: p => (p.stats.byGame.intox || 0) >= 3 },
     { id: 'loyal', icon: '📅', name: 'Fidèle : 3 jours de série', nameEn: 'Loyal: 3-day streak', test: p => p.streak >= 3 },
     { id: 'weekend', icon: '🎉', name: 'Clubber du week-end', nameEn: 'Weekend clubber', test: p => Boolean(p.stats.weekend) },
-    { id: 'legend', icon: '👑', name: 'Légende Technorizon', nameEn: 'Technorizon Legend', test: p => p.points >= 15000 }
+    { id: 'legend', icon: '👑', name: 'Légende Technorizon', nameEn: 'Technorizon Legend', test: p => p.points >= 15000 },
+    { id: 'daily-first', icon: '🏆', name: 'Premier défi du jour', nameEn: 'First daily challenge', test: p => Boolean(p.daily && p.daily.count >= 1) },
+    { id: 'daily-regular', icon: '📅', name: 'Habitué du défi : 7 défis', nameEn: 'Daily regular: 7 challenges', test: p => Boolean(p.daily && p.daily.count >= 7) }
   ];
   const badgeName = badge => (lang === 'fr' ? badge.name : badge.nameEn);
   function earnedBadges() { return BADGES.filter(badge => { try { return badge.test(player); } catch { return false; } }); }
@@ -586,6 +588,12 @@
       state.stats = { ...defaultState().stats, ...(saved.stats || {}) };
       state.stats.byGame = { ...(saved.stats && saved.stats.byGame ? saved.stats.byGame : {}) };
       state.badges = Array.isArray(saved.badges) ? saved.badges : [];
+      state.daily = { ...defaultState().daily, ...(saved.daily || {}) };
+      state.best = saved.best && typeof saved.best === 'object' ? saved.best : {};
+      state.goals = { ...defaultState().goals, ...(saved.goals || {}) };
+      state.goals.games = saved.goals && saved.goals.games ? saved.goals.games : {};
+      state.streakFreeze = Number.isInteger(saved.streakFreeze) ? saved.streakFreeze : 1;
+      state.freezeWeek = saved.freezeWeek || '';
       return state;
     } catch { return defaultState(); }
   }
@@ -655,6 +663,7 @@
     }).join('');
     const count = $('#badges-count');
     if (count) count.textContent = gz('badgesCount', { earned: earned.length, total: BADGES.length });
+    if (typeof renderObjectives === 'function') renderObjectives();
     renderJayaWelcome();
   }
 
@@ -689,6 +698,7 @@
     } catch {
       if (status) status.textContent = 'Classements momentanément indisponibles.';
     }
+    if (typeof loadDailyBoards === 'function') loadDailyBoards();
   }
 
   let fullRankingGame = 'blind-express';
@@ -747,7 +757,7 @@
   });
   $('#load-more-ranking')?.addEventListener('click', () => fetchFullRanking());
 
-  async function submitOnlineScore(gameName, score) {
+  async function submitOnlineScore(gameName, score, era = 'all') {
     const game = GAME_KEYS[gameName] || (String(gameName).toLowerCase().includes('blind') ? 'blind-express' : null);
     if (!game || !player.name || !score) return;
     // Double écriture Blind Test : nouveau classement séparé + historique
@@ -759,21 +769,36 @@
         const response = await fetch('/api/game-leaderboard', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: player.name, game: target, score })
+          body: JSON.stringify({ name: player.name, game: target, score, era })
         });
         if (response.ok) ok = true;
       } catch {}
     }
     if (ok) await loadOnlineRankings();
+    else if (typeof queuePendingScore === 'function') queuePendingScore({ name: player.name, game, score, era });
   }
 
   function completeGame(game, score, meta = {}) {
     const levelBefore = playerLevel(player.points).current;
     const badgesBefore = new Set(player.badges || []);
     const date = today();
+    const week = mondayOf(date);
+    if (player.freezeWeek !== week) { player.streakFreeze = 1; player.freezeWeek = week; }
     if (player.lastPlayed !== date) {
-      player.streak = player.lastPlayed === yesterday() ? player.streak + 1 : 1;
+      if (player.lastPlayed === yesterday()) player.streak += 1;
+      else if (player.lastPlayed === addDaysStr(date, -2) && player.streak > 0 && (player.streakFreeze || 0) > 0) {
+        player.streakFreeze -= 1; player.streak += 1; meta.freezeUsed = true;
+      } else player.streak = 1;
       player.lastPlayed = date;
+    }
+    if (typeof ensureGoalsToday === 'function') {
+      const goals = ensureGoalsToday();
+      if (meta.historyKey) goals.games[meta.historyKey] = true;
+      player.best = player.best || {};
+      if (meta.historyKey && score > (player.best[meta.historyKey] || 0)) {
+        if ((player.best[meta.historyKey] || 0) > 0) goals.record = true;
+        player.best[meta.historyKey] = score;
+      }
     }
     player.points += score;
     player.gamesPlayed += 1;
@@ -786,11 +811,12 @@
     player.ranking.push({ name: player.name, score, game, at: Date.now() });
     player.ranking = player.ranking.sort((a, b) => b.score - a.score).slice(0, 20);
     saveState();
-    submitOnlineScore(game, score);
+    submitOnlineScore(game, score, meta.era || 'all');
     const levelAfter = playerLevel(player.points).current;
     return {
       levelUp: levelAfter.id !== levelBefore.id ? levelAfter : null,
-      newBadges: earnedBadges().filter(badge => !badgesBefore.has(badge.id))
+      newBadges: earnedBadges().filter(badge => !badgesBefore.has(badge.id)),
+      freezeUsed: Boolean(meta.freezeUsed)
     };
   }
 
@@ -825,6 +851,7 @@
     const lines = [];
     if (outcome.levelUp) lines.push(gz('levelUp', { level: levelName(outcome.levelUp) }));
     outcome.newBadges.forEach(badge => lines.push(gz('newBadge', { badge: badge.icon + ' ' + badgeName(badge) })));
+    if (outcome.freezeUsed && typeof dc === 'function') lines.push(dc('freezeSaved'));
     return lines.map(line => `<p class="result-unlock">${escapeHtml(line)}</p>`).join('');
   }
   function result(stage, game, score, restart, historyKey) {
@@ -837,7 +864,7 @@
     const finish = () => {
       if (!completed && player.name) {
         completed = true;
-        outcome = completeGame(game, score, { correct: correctCount, total: history.length, bestCombo, historyKey });
+        outcome = completeGame(game, score, { correct: correctCount, total: history.length, bestCombo, historyKey, era: decadeState[historyKey] || 'all' });
       }
     };
     finish();
@@ -1488,18 +1515,402 @@
     card.addEventListener('click', () => {
       const game = card.dataset.homeGame;
       if (game === 'defi') {
-        const welcome = $('#jaya-welcome');
-        if (welcome) welcome.textContent = jayaVaried('defiSoon');
-        const status = $('#game-home-status');
-        if (status) status.textContent = jayaVaried('defiSoon');
-        $('.games-hero')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelector('.game-tab[data-game="daily"]')?.click();
+        $('#game-daily')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (typeof renderDailyIntro === 'function') renderDailyIntro();
         return;
       }
       document.querySelector(`.game-tab[data-game="${game}"]`)?.click();
       $(`#game-${game}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
+  // ===== Chantier 4 : Défi du jour, ligue hebdomadaire, ères, objectifs =====
+  // Même défi pour tous : génération déterministe depuis la date Europe/Paris.
+  // Aucune donnée inventée : si la migration Supabase n'est pas encore appliquée,
+  // les scores sont mis en file locale et renvoyés automatiquement plus tard.
+  const DAILY_COPY = {
+    fr: { title:'Défi du jour', lead:'5 questions, les mêmes pour tous aujourd’hui : 3 Blind Test, 1 TechnoQuiz, 1 Hit ou Intox. Un seul essai compté par jour, score comparable pour le podium et la ligue de la semaine.',
+      start:'🏆 Jouer le défi du jour', replayFun:'Rejouer pour le plaisir (non compté)', already:'Tu as déjà relevé le défi aujourd’hui : {score} pts. Reviens demain pour le nouveau défi !',
+      jayaAnnounce:'Voici le défi du {date} ! 5 questions, les mêmes pour tout le monde. À toi de monter sur le podium 🏆',
+      podium:'Podium du jour', podiumEmpty:'Aucun score au podium pour le moment : sois le premier !', podiumPending:'Podium en attente d’activation du classement du jour. Ton score est conservé sur ton appareil et sera envoyé automatiquement.',
+      league:'Ligue de la semaine', leagueNote:'Somme des défis du jour, du lundi au dimanche. Remise à zéro chaque lundi.',
+      dailyBoard:'🏆 Défi du jour', leagueBoard:'📅 Ligue de la semaine',
+      objectives:'Objectifs du jour', objThree:'Terminer les trois jeux (Blind Test, Hit ou Intox, TechnoQuiz)', objRecord:'Battre un de tes records', objTop10:'Entrer dans le Top 10 du défi du jour',
+      freezeReady:'🛡️ Protection de série disponible : un jour manqué cette semaine ne cassera pas ta série.', freezeUsed:'🛡️ Protection de série utilisée cette semaine.', freezeSaved:'Ta protection de série a sauvé ta série ! 🛡️',
+      eraTitle:'Classements par époque', eraNote:'Meilleur score par joueur, pour le jeu et l’époque choisis. Les anciens classements généraux sont conservés.',
+      eraPending:'Classement par époque en attente d’activation. Tes scores généraux continuent d’être enregistrés.',
+      savedPending:'Score conservé sur ton appareil : il sera envoyé au classement dès son activation, rien n’est perdu.',
+      rankLine:'🏁 Ta position du jour : {rank}e · {score} pts', questionBlind:'Blind Test du défi', questionQuiz:'TechnoQuiz du défi', questionIntox:'Hit ou Intox du défi' },
+    en: { title:'Daily Challenge', lead:'5 questions, the same for everyone today: 3 Blind Test, 1 TechnoQuiz, 1 Hit or Myth. One counted attempt per day, comparable score for the podium and weekly league.',
+      start:'🏆 Play today’s challenge', replayFun:'Play again for fun (not counted)', already:'You already played today’s challenge: {score} pts. Come back tomorrow!',
+      jayaAnnounce:'Here is the {date} challenge! 5 questions, the same for everyone. Climb onto the podium 🏆',
+      podium:'Today’s podium', podiumEmpty:'No podium score yet: be the first!', podiumPending:'Podium waiting for the daily leaderboard activation. Your score is kept on your device and will be sent automatically.',
+      league:'Weekly league', leagueNote:'Sum of daily challenges, Monday to Sunday. Reset every Monday.',
+      dailyBoard:'🏆 Daily Challenge', leagueBoard:'📅 Weekly league',
+      objectives:'Today’s goals', objThree:'Finish all three games (Blind Test, Hit or Myth, TechnoQuiz)', objRecord:'Beat one of your records', objTop10:'Reach the Daily Challenge Top 10',
+      freezeReady:'🛡️ Streak protection available: one missed day this week will not break your streak.', freezeUsed:'🛡️ Streak protection used this week.', freezeSaved:'Your streak protection saved your streak! 🛡️',
+      eraTitle:'Era leaderboards', eraNote:'Best score per player for the chosen game and era. Existing overall leaderboards are kept.',
+      eraPending:'Era leaderboard waiting for activation. Your overall scores keep being saved.',
+      savedPending:'Score kept on your device: it will be sent to the leaderboard once activated, nothing is lost.',
+      rankLine:'🏁 Your rank today: #{rank} · {score} pts', questionBlind:'Challenge Blind Test', questionQuiz:'Challenge TechnoQuiz', questionIntox:'Challenge Hit or Myth' }
+  };
+  const dc = (key, vars = {}) => ((DAILY_COPY[lang] || DAILY_COPY.en)[key] || key).replace(/\{(\w+)\}/g, (_, n) => vars[n] ?? '');
+  const PENDING_KEY = 'technorizon-games-pending-v1';
+  function pendingQueue() { try { const q = JSON.parse(localStorage.getItem(PENDING_KEY) || '[]'); return Array.isArray(q) ? q : []; } catch { return []; } }
+  function queuePendingScore(item) {
+    try {
+      const q = pendingQueue().filter(entry => JSON.stringify(entry) !== JSON.stringify(item));
+      q.push(item);
+      localStorage.setItem(PENDING_KEY, JSON.stringify(q.slice(-50)));
+    } catch {}
+  }
+  async function flushPendingScores() {
+    const queue = pendingQueue();
+    if (!queue.length) return;
+    const remaining = [];
+    for (const item of queue) {
+      try {
+        const response = await fetch('/api/game-leaderboard', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(item) });
+        if (!response.ok) remaining.push(item);
+      } catch { remaining.push(item); }
+    }
+    try { localStorage.setItem(PENDING_KEY, JSON.stringify(remaining)); } catch {}
+    if (remaining.length < queue.length) { loadOnlineRankings(); loadDailyBoards(); }
+  }
+  function xmur3(str) {
+    let h = 1779033703 ^ str.length;
+    for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+    return () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^= h >>> 16) >>> 0; };
+  }
+  function mulberry32(seed) {
+    return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  const seededShuffle = (list, rng) => { const copy = [...list]; for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; } return copy; };
+  function dailyQuestions(date) {
+    const rng = mulberry32(xmur3('technorizon-daily-' + date + '-v1')());
+    const shuffled = seededShuffle(blindBank, rng);
+    const blindTracksPicked = [];
+    const usedTitles = new Set();
+    for (const track of shuffled) {
+      if (blindTracksPicked.length >= 3) break;
+      const key = normKey(track.title);
+      if (usedTitles.has(key)) continue;
+      usedTitles.add(key); blindTracksPicked.push(track);
+    }
+    const rest = shuffled.filter(track => !blindTracksPicked.includes(track));
+    const quizTrack = rest[0];
+    const intoxTrack = rest[1];
+    const wrongIntoxArtist = rest[2] ? primaryArtist(rest[2].artist) : 'Technorizon';
+    const intoxIsTrue = rng() < 0.5;
+    const blindQuestion = (track, qtype) => {
+      const correct = blindAnswerLabel(track, qtype);
+      const seen = new Set([normKey(correct), normKey(track.title), normKey(primaryArtist(track.artist))]);
+      const alternatives = [];
+      for (const item of seededShuffle(blindBank, rng)) {
+        if (alternatives.length >= 3) break;
+        if (item.id === track.id) continue;
+        const label = blindAnswerLabel(item, qtype);
+        if (seen.has(normKey(label))) continue;
+        if (qtype !== 'title' && normKey(primaryArtist(item.artist)) === normKey(primaryArtist(track.artist))) continue;
+        seen.add(normKey(label)); alternatives.push(label);
+      }
+      return { type: 'blind', track, qtype, correct, answers: seededShuffle([correct, ...alternatives], rng) };
+    };
+    const quizAlternatives = [];
+    const quizSeen = new Set([normKey(primaryArtist(quizTrack.artist))]);
+    for (const item of seededShuffle(blindBank, rng)) {
+      if (quizAlternatives.length >= 3) break;
+      const label = primaryArtist(item.artist);
+      if (quizSeen.has(normKey(label))) continue;
+      quizSeen.add(normKey(label)); quizAlternatives.push(label);
+    }
+    return [
+      blindQuestion(blindTracksPicked[0], 'title'),
+      { type: 'quiz', track: quizTrack, text: `Qui interprète « ${quizTrack.title} » ?`, correct: primaryArtist(quizTrack.artist), answers: seededShuffle([primaryArtist(quizTrack.artist), ...quizAlternatives], rng) },
+      blindQuestion(blindTracksPicked[1], 'artist'),
+      { type: 'intox', track: intoxTrack, text: `« ${intoxTrack.title} » est interprété par ${intoxIsTrue ? intoxTrack.artist : wrongIntoxArtist}.`, correct: intoxIsTrue ? 'true' : 'false',
+        detail: intoxIsTrue ? `Exact : « ${intoxTrack.title} » est bien interprété par ${intoxTrack.artist}.` : `Intox : « ${intoxTrack.title} » est interprété par ${intoxTrack.artist}.` },
+      blindQuestion(blindTracksPicked[2], 'both')
+    ];
+  }
+  const daily = { date: '', questions: [], index: 0, score: 0, combo: 0, locked: false, counted: true, firstPlayAt: 0, history: [] };
+  const dailyStage = $('#daily-stage');
+  const dailyAudio = $('#daily-audio');
+  function stopDailyAudio() { if (dailyAudio) { dailyAudio.pause(); dailyAudio.currentTime = 0; } }
+  function dailyDateLabel(date) {
+    try { return new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(date + 'T12:00:00Z')); }
+    catch { return date; }
+  }
+  function renderDailyIntro() {
+    if (!dailyStage) return;
+    const titleNode = $('#daily-title'); if (titleNode) titleNode.textContent = dc('title');
+    const leadNode = document.querySelector('#game-daily .game-lead'); if (leadNode) leadNode.textContent = dc('lead');
+    const date = today();
+    const done = player.daily && player.daily.lastDate === date;
+    const round = $('#daily-round'); if (round) round.textContent = done ? '5 / 5' : '0 / 5';
+    const scoreNode = $('#daily-score'); if (scoreNode) scoreNode.textContent = (done ? player.daily.lastScore : 0) + ' pts';
+    dailyStage.innerHTML = `${jayaHost(dc('jayaAnnounce', { date: dailyDateLabel(date) }))}
+      <p class="result-text">${escapeHtml(dc('lead'))}</p>
+      ${done ? `<p class="daily-already">${escapeHtml(dc('already', { score: player.daily.lastScore }))}</p>` : ''}
+      <button class="primary-action" id="daily-start" type="button">${escapeHtml(done ? dc('replayFun') : dc('start'))}</button>
+      <div class="daily-podium"><h3>🏆 ${escapeHtml(dc('podium'))}</h3><ol id="daily-podium-list" class="ranking-list"></ol><p id="daily-podium-status" class="ranking-note" aria-live="polite"></p></div>`;
+    $('#daily-start')?.addEventListener('click', () => startDaily(!done));
+    loadDailyPodium();
+  }
+  async function fetchBoard(params) {
+    const response = await fetch('/api/game-leaderboard?' + params, { cache: 'no-store' });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) { const error = new Error(data.error || 'leaderboard'); error.available = data.available; throw error; }
+    return data;
+  }
+  function boardRows(list, rows, emptyText) {
+    if (!list) return;
+    list.innerHTML = rows.length ? rows.map(rankingRow).join('')
+      : `<li><span class="ranking-rank">–</span><span class="ranking-name">${escapeHtml(emptyText)}</span><strong class="ranking-points">0 pt</strong></li>`;
+  }
+  async function loadDailyPodium() {
+    const list = $('#daily-podium-list'); const status = $('#daily-podium-status');
+    if (!list) return;
+    try {
+      const params = new URLSearchParams({ mode: 'daily', date: today(), limit: '3' });
+      if (player.name) params.set('me', player.name);
+      const data = await fetchBoard(params);
+      boardRows(list, (data.items || []).slice(0, 3), dc('podiumEmpty'));
+      if (status) status.textContent = data.me && data.me.rank ? dc('rankLine', { rank: data.me.rank, score: data.me.score }) : '';
+      if (data.me && data.me.rank && data.me.rank <= 10) { ensureGoalsToday(); player.goals.top10 = true; saveState(); }
+    } catch { boardRows(list, [], dc('podiumEmpty')); if (status) status.textContent = dc('podiumPending'); }
+  }
+  async function loadDailyBoards() {
+    const dailyList = $('#ranking-daily'); const leagueList = $('#ranking-league');
+    if (dailyList) {
+      try {
+        const params = new URLSearchParams({ mode: 'daily', date: today(), limit: '10' });
+        if (player.name) params.set('me', player.name);
+        const data = await fetchBoard(params);
+        boardRows(dailyList, data.items || [], dc('podiumEmpty'));
+      } catch { boardRows(dailyList, [], dc('podiumPending')); }
+    }
+    if (leagueList) {
+      try {
+        const params = new URLSearchParams({ mode: 'league', week: mondayOf(today()), limit: '10' });
+        if (player.name) params.set('me', player.name);
+        const data = await fetchBoard(params);
+        boardRows(leagueList, data.items || [], dc('podiumEmpty'));
+      } catch { boardRows(leagueList, [], dc('podiumPending')); }
+    }
+    loadEraBoard();
+  }
+  async function loadEraBoard() {
+    const list = $('#ranking-era'); const status = $('#era-status');
+    const gameSelect = $('#era-game'); const decadeSelect = $('#era-decade');
+    if (!list || !gameSelect || !decadeSelect) return;
+    try {
+      const params = new URLSearchParams({ mode: 'era', game: gameSelect.value, era: decadeSelect.value, limit: '10' });
+      if (player.name) params.set('me', player.name);
+      const data = await fetchBoard(params);
+      boardRows(list, data.items || [], dc('podiumEmpty'));
+      if (status) status.textContent = dc('eraNote');
+    } catch { boardRows(list, [], dc('eraPending')); if (status) status.textContent = dc('eraPending'); }
+  }
+  $('#era-game')?.addEventListener('change', loadEraBoard);
+  $('#era-decade')?.addEventListener('change', loadEraBoard);
+  function ensureGoalsToday() {
+    const date = today();
+    if (!player.goals || player.goals.date !== date) player.goals = { date, games: {}, record: false, top10: false };
+    return player.goals;
+  }
+  function renderObjectives() {
+    const node = $('#daily-objectives');
+    if (node) {
+      const goals = ensureGoalsToday();
+      const three = ['blind', 'intox', 'quiz'].every(key => goals.games && goals.games[key]);
+      const line = (done, key) => `<li class="${done ? 'is-done' : ''}"><span aria-hidden="true">${done ? '✅' : '⬜'}</span>${escapeHtml(dc(key))}</li>`;
+      node.innerHTML = `<span class="eyebrow">${escapeHtml(dc('objectives'))}</span><ul class="objectives-list">${line(three, 'objThree')}${line(Boolean(goals.record), 'objRecord')}${line(Boolean(goals.top10), 'objTop10')}</ul>`;
+    }
+    const freeze = $('#streak-freeze');
+    if (freeze) freeze.textContent = (player.streakFreeze || 0) > 0 ? dc('freezeReady') : dc('freezeUsed');
+  }
+  async function submitDailyScore(score, correct) {
+    if (!player.name) return false;
+    const payload = { mode: 'daily', name: player.name, score, correct, date: daily.date };
+    try {
+      const response = await fetch('/api/game-leaderboard', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      if (!response.ok) throw new Error('daily');
+      loadDailyBoards(); loadDailyPodium();
+      return true;
+    } catch { queuePendingScore(payload); return false; }
+  }
+  function startDaily(counted = true) {
+    stopDailyAudio(); stopBlindAudio();
+    daily.date = today();
+    daily.questions = dailyQuestions(daily.date);
+    daily.index = 0; daily.score = 0; daily.combo = 0; daily.locked = false;
+    daily.counted = counted; daily.history = [];
+    gameHistory.daily = daily.history;
+    const scoreNode = $('#daily-score'); if (scoreNode) scoreNode.textContent = '0 pts';
+    showDailyRound();
+  }
+  function dailyNext() {
+    daily.index += 1;
+    if (daily.index >= daily.questions.length) finishDaily();
+    else showDailyRound();
+  }
+  function dailyAnswerFeedback(correct, label, detail, points) {
+    daily.combo = correct ? daily.combo + 1 : 0;
+    if (correct) daily.score += points;
+    daily.history.push({ correct, label });
+    const scoreNode = $('#daily-score'); if (scoreNode) scoreNode.textContent = daily.score + ' pts';
+    const feedback = dailyStage.querySelector('.feedback');
+    if (feedback) { feedback.className = 'feedback ' + (correct ? 'good' : 'bad'); feedback.textContent = detail + (correct ? ` · +${points} pts` : ''); }
+    setJayaReaction(dailyStage, correct, daily.combo);
+    addNextButton(dailyStage.querySelector('.question-wrap'), dailyNext);
+  }
+  async function showDailyRound() {
+    daily.locked = false; daily.firstPlayAt = 0;
+    const question = daily.questions[daily.index];
+    const round = $('#daily-round'); if (round) round.textContent = `${daily.index + 1} / 5`;
+    const kindKey = question.type === 'blind' ? 'questionBlind' : question.type === 'quiz' ? 'questionQuiz' : 'questionIntox';
+    if (question.type !== 'blind') {
+      const answers = question.type === 'intox'
+        ? [{ value: 'true', label: t('hitTrue') }, { value: 'false', label: t('intoxFalse') }]
+        : question.answers.map(answer => ({ value: answer, label: answer }));
+      dailyStage.innerHTML = `<div class="question-wrap">${progressHtml(daily.index + 1, 5, daily.score, daily.combo)}<span class="question-label">${escapeHtml(dc(kindKey))} · ${daily.index + 1} / 5</span>${jayaHost(question.text)}<div class="answers">${answers.map(answer => `<button class="answer-btn" type="button" data-value="${escapeHtml(answer.value)}">${escapeHtml(answer.label)}</button>`).join('')}</div><p class="feedback" aria-live="polite"></p></div>`;
+      dailyStage.querySelectorAll('.answer-btn').forEach(button => button.addEventListener('click', () => {
+        if (daily.locked) return;
+        daily.locked = true; stopQuestionTimer();
+        const correct = button.dataset.value === question.correct;
+        dailyStage.querySelectorAll('.answer-btn').forEach(item => { item.disabled = true; if (item.dataset.value === question.correct) item.classList.add('correct'); });
+        if (!correct) button.classList.add('wrong');
+        const detail = question.type === 'intox' ? question.detail : (correct ? t('goodAnswer') : t('rightAnswer', { answer: question.correct }));
+        dailyAnswerFeedback(correct, question.type === 'intox' ? question.detail : `${question.track.artist} — ${question.track.title}`, detail, 100);
+      }));
+      startQuestionTimer(dailyStage, () => {
+        if (daily.locked) return;
+        daily.locked = true;
+        dailyStage.querySelectorAll('.answer-btn').forEach(item => { item.disabled = true; if (item.dataset.value === question.correct) item.classList.add('correct'); });
+        dailyAnswerFeedback(false, question.type === 'intox' ? question.detail : `${question.track.artist} — ${question.track.title}`, bt('timeUp'), 0);
+      }, 10);
+      return;
+    }
+    loading(dailyStage, t('preparing'));
+    try {
+      const preview = await fetchPreview(question.track);
+      dailyAudio.src = preview.url; dailyAudio.load();
+      const ask = question.qtype === 'artist' ? bt('askArtist') : question.qtype === 'both' ? bt('askBoth') : bt('askTitle');
+      dailyStage.innerHTML = `<div class="question-wrap">${progressHtml(daily.index + 1, 5, daily.score, daily.combo)}<span class="question-label">${escapeHtml(dc(kindKey))} · ${daily.index + 1} / 5 · ${escapeHtml(bt('diffFacile'))}</span>${jayaHost(ask)}<button class="audio-action" type="button">${escapeHtml(t('listen'))}</button><div class="answers">${question.answers.map(answer => `<button class="answer-btn locked-wait" type="button" disabled data-answer="${escapeHtml(answer)}">${escapeHtml(answer)}</button>`).join('')}</div><p class="feedback" aria-live="polite"></p></div>`;
+      const play = dailyStage.querySelector('.audio-action');
+      let timerStarted = false;
+      const startTimer = () => {
+        if (timerStarted) return; timerStarted = true;
+        startQuestionTimer(dailyStage, () => {
+          if (daily.locked) return;
+          daily.locked = true; stopDailyAudio();
+          dailyStage.querySelectorAll('.answer-btn').forEach(item => { item.disabled = true; if (item.dataset.answer === question.correct) item.classList.add('correct'); });
+          dailyAnswerFeedback(false, `${question.track.artist} — ${question.track.title}`, bt('timeUp') + ' ' + t('wasTrack', { artist: question.track.artist, title: question.track.title }), 0);
+        }, 22);
+      };
+      play.addEventListener('click', async () => {
+        try {
+          if (!dailyAudio.paused) { dailyAudio.pause(); play.textContent = t('listenAgain'); play.classList.remove('playing'); return; }
+          if (dailyAudio.ended || dailyAudio.currentTime >= 15) dailyAudio.currentTime = 0;
+          await dailyAudio.play();
+          if (!daily.firstPlayAt) daily.firstPlayAt = Date.now();
+          dailyStage.querySelectorAll('.answer-btn').forEach(b => { b.disabled = false; b.classList.remove('locked-wait'); });
+          startTimer();
+          play.textContent = t('pause'); play.classList.add('playing');
+        } catch { const f = dailyStage.querySelector('.feedback'); if (f) f.textContent = t('audioError'); }
+      });
+      dailyAudio.ontimeupdate = () => { if (dailyAudio.currentTime >= 15) { dailyAudio.pause(); play.textContent = t('listenAgain'); play.classList.remove('playing'); } };
+      dailyStage.querySelectorAll('.answer-btn').forEach(button => button.addEventListener('click', () => {
+        if (daily.locked) return;
+        daily.locked = true; stopQuestionTimer(); stopDailyAudio();
+        const correct = button.dataset.answer === question.correct;
+        const elapsed = daily.firstPlayAt ? (Date.now() - daily.firstPlayAt) / 1000 : 22;
+        const speed = Math.round(50 * Math.max(0, Math.min(1, 1 - elapsed / 22)));
+        dailyStage.querySelectorAll('.answer-btn').forEach(item => { item.disabled = true; if (item.dataset.answer === question.correct) item.classList.add('correct'); });
+        if (!correct) button.classList.add('wrong');
+        dailyAnswerFeedback(correct, `${question.track.artist} — ${question.track.title}`,
+          correct ? t('correctTrack', { artist: question.track.artist, title: question.track.title }) : t('wasTrack', { artist: question.track.artist, title: question.track.title }),
+          100 + speed);
+      }));
+    } catch {
+      // Extrait du défi indisponible : question remplacée par une question quiz
+      // sur le même titre, pour que le défi reste jouable et comparable en score.
+      daily.questions[daily.index] = { type: 'quiz', track: question.track, text: `Qui interprète « ${question.track.title} » ?`, correct: primaryArtist(question.track.artist),
+        answers: seededShuffle([primaryArtist(question.track.artist), ...daily.questions.filter(q => q.track && q.track.id !== question.track.id).map(q => primaryArtist(q.track.artist))].slice(0, 4), mulberry32(xmur3(daily.date + '-fallback-' + daily.index)())) };
+      showDailyRound();
+    }
+  }
+  function finishDaily() {
+    stopDailyAudio(); stopQuestionTimer();
+    const correctCount = daily.history.filter(item => item.correct).length;
+    let bestCombo = 0; let run = 0;
+    daily.history.forEach(item => { run = item.correct ? run + 1 : 0; bestCombo = Math.max(bestCombo, run); });
+    let completed = false; let outcome = null; let submitted = null;
+    const finish = async () => {
+      if (completed || !daily.counted) return;
+      if (!player.name) return;
+      completed = true;
+      player.daily = player.daily || { lastDate: '', lastScore: 0, count: 0, best: 0 };
+      player.daily.lastDate = daily.date;
+      player.daily.lastScore = daily.score;
+      player.daily.count = (player.daily.count || 0) + 1;
+      player.daily.best = Math.max(player.daily.best || 0, daily.score);
+      outcome = completeGame(dc('title'), daily.score, { correct: correctCount, total: 5, bestCombo, historyKey: 'daily', era: 'all' });
+      submitted = await submitDailyScore(daily.score, correctCount);
+      const status = dailyStage.querySelector('.daily-submit-status');
+      if (status) status.textContent = submitted ? '' : dc('savedPending');
+      const unlocks = dailyStage.querySelector('.result-unlocks');
+      if (unlocks) unlocks.innerHTML = unlocksHtml(outcome);
+      renderDailyIntroPodiumOnly();
+    };
+    const recap = daily.history.map(item => `<li class="${item.correct ? 'ok' : ''}">${item.correct ? '✅' : '❌'} ${escapeHtml(item.label)}</li>`).join('');
+    dailyStage.innerHTML = `${jayaHost(jayaFinalMessage(correctCount, 5), 'finish')}
+      <div class="result-score">${daily.score}</div>
+      <h3 class="result-title">${escapeHtml(dc('title'))} · ${escapeHtml(dailyDateLabel(daily.date))}</h3>
+      <p class="result-text">${daily.counted ? (player.name ? escapeHtml(t('added', { name: player.name })) : escapeHtml(t('yourNickname'))) : escapeHtml(dc('already', { score: player.daily ? player.daily.lastScore : daily.score }))}</p>
+      ${daily.counted && !player.name ? `<form class="result-name-form"><input maxlength="18" autocomplete="nickname" placeholder="${escapeHtml(t('nickname'))}" aria-label="${escapeHtml(t('yourNickname'))}"><button class="primary-action" type="submit">${escapeHtml(t('saveScore'))}</button></form>` : ''}
+      <div class="result-unlocks"></div>
+      <p class="daily-submit-status share-game-status" aria-live="polite"></p>
+      ${recap ? `<h4>${escapeHtml(t('recap'))}</h4><ol class="result-recap">${recap}</ol>` : ''}
+      <div class="daily-podium"><h3>🏆 ${escapeHtml(dc('podium'))}</h3><ol id="daily-podium-list" class="ranking-list"></ol><p id="daily-podium-status" class="ranking-note" aria-live="polite"></p></div>
+      <div class="result-actions">
+        <button class="primary-action" data-action="share" type="button">${escapeHtml(t('shareScore'))}</button>
+        <button class="secondary-action" data-action="image" type="button">${escapeHtml(gz('imageFacebook'))}</button>
+        <a class="secondary-action" href="/" target="_blank" rel="noopener">${escapeHtml(t('listenRadio'))}</a>
+      </div>
+      <p class="share-game-status" aria-live="polite"></p>`;
+    const renderDailyIntroPodiumOnly = () => loadDailyPodium();
+    dailyStage.querySelector('[data-action="share"]').addEventListener('click', async () => {
+      const url = 'https://www.technorizon.fr/jeux-musicaux.html';
+      const text = t('scoreShareText', { score: daily.score, game: dc('title') });
+      const status = dailyStage.querySelector('.share-game-status');
+      try {
+        if (navigator.share) await navigator.share({ title: 'Technorizon – Game Zone', text, url });
+        else { await navigator.clipboard.writeText(text + ' ' + url); if (status) status.textContent = 'Score copié ✓'; }
+      } catch (e) { if (e && e.name !== 'AbortError' && status) status.textContent = text + ' ' + url; }
+    });
+    dailyStage.querySelector('[data-action="image"]').addEventListener('click', async event => {
+      const status = dailyStage.querySelector('.share-game-status');
+      event.currentTarget.disabled = true;
+      try { await shareResultImage(dc('title'), daily.score, status); }
+      finally { event.currentTarget.disabled = false; }
+    });
+    const form = dailyStage.querySelector('.result-name-form');
+    if (form) form.addEventListener('submit', event => {
+      event.preventDefault();
+      const name = cleanName(form.querySelector('input').value);
+      if (!name) return;
+      player.name = name; saveState(); form.remove(); finish();
+    });
+    finish();
+    loadDailyPodium();
+  }
+  document.querySelectorAll('.game-tab').forEach(tab => tab.addEventListener('click', () => { if (tab.dataset.game !== 'daily') stopDailyAudio(); }));
+
   applyLanguage();
+  renderDailyIntro();
+  flushPendingScores();
   $('#blind-start').addEventListener('click', () => startBlind(5));
   $('#blind-party').addEventListener('click', () => startBlind(25));
   $('#intox-start').addEventListener('click', startIntox);
