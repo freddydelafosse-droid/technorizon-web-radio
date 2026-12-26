@@ -1,10 +1,13 @@
+import { createHash } from 'node:crypto';
+
 const GAME_RULES = {
   // Chantier 3 : bonus de rapidité/combos/difficulté, scores non multiples de 100.
   blind: { step: 1, max: 6500 }, // historique combiné, conservé
   'blind-express': { step: 1, max: 1500 },
   'blind-party': { step: 1, max: 6500 },
-  intox: { step: 75, max: 375 },
-  quiz: { step: 75, max: 375 },
+  // Chantier 6 : questions éditoriales 75/90/110 pts, max 550, pas de 5.
+  intox: { step: 5, max: 550 },
+  quiz: { step: 5, max: 550 },
   daily: { step: 1, max: 650 },
   brick: { step: 1, max: 10000000 },
   blast: { step: 1, max: 10000000 }
@@ -26,6 +29,61 @@ function cleanName(value) {
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 18);
+}
+
+// Chantier 8 : identité protégée, modération, anti-triche raisonnable.
+// Aucun lot promis : on fiabilise seulement les scores. Le code personnel
+// n'est jamais stocké en clair : empreinte SHA-256 salée par un secret
+// serveur (PLAYER_CODE_PEPPER si défini, sinon la clé Supabase serveur).
+const BLOCKED_NAME_PARTS = ['merde','putain','connard','connasse','salope','encule','nique','bite','couille','porn','nazi','hitler','fuck','shit','bitch','asshole'];
+const RESERVED_NAMES = ['technorizon','jaya','admin','administrateur','moderateur','moderation','officiel','official','freddy','gaby'];
+function normalizeNameKey(value) {
+  return cleanName(value).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[@4]/g, 'a').replace(/0/g, 'o').replace(/[1!|]/g, 'i')
+    .replace(/3/g, 'e').replace(/[5$]/g, 's').replace(/[^a-z0-9]/g, '');
+}
+function validPlayerName(name) {
+  if (!name || name.length < 2 || !/^[\p{L}\p{N} ._'-]+$/u.test(name)) return false;
+  const key = normalizeNameKey(name);
+  if (RESERVED_NAMES.some(word => key === word || key.startsWith(word))) return false;
+  if (BLOCKED_NAME_PARTS.some(word => key.includes(word))) return false;
+  return true;
+}
+const PLAYER_CODE = /^TZ-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/;
+function playerCodeHash(code, key) {
+  if (!PLAYER_CODE.test(String(code || ''))) return null;
+  const pepper = process.env.PLAYER_CODE_PEPPER || key || '';
+  return createHash('sha256').update(pepper + ':' + code).digest('hex');
+}
+const EVENT_ID = /^[A-Za-z0-9-]{8,64}$/;
+// Cohérence score / bonnes réponses, quand le client les fournit.
+// Anciens clients sans correct/total : bornes de score seules (pas de rejet).
+function plausibleScore(game, score, correct, total) {
+  if (correct === undefined || correct === null || correct === '') return true;
+  const c = Number(correct); const t = Number(total);
+  const expectedTotal = { 'blind-express': 5, 'blind-party': 25, intox: 5, quiz: 5, daily: 5 }[game];
+  if (!Number.isInteger(c) || c < 0) return false;
+  if (expectedTotal && Number.isInteger(t) && t !== expectedTotal) return false;
+  if (expectedTotal && c > expectedTotal) return false;
+  if (c === 0) return score === 0;
+  if (game === 'blind-express' || game === 'blind-party' || game === 'blind') {
+    return score >= 100 * c && score <= 255 * c;
+  }
+  if (game === 'intox' || game === 'quiz') return score >= 75 * c && score <= 110 * c;
+  if (game === 'daily') return score >= 100 * c && score <= Math.min(650, 150 * c);
+  return true;
+}
+// Limite d'envois best-effort par instance serveur : 30 POST / 10 min
+// par adresse + pseudo. La base applique aussi sa propre limite horaire.
+const rateBuckets = new Map();
+function rateLimited(req, name) {
+  const ip = String(req.headers?.['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
+  const bucketKey = ip + '|' + normalizeNameKey(name);
+  const now = Date.now(); const windowMs = 10 * 60 * 1000;
+  const hits = (rateBuckets.get(bucketKey) || []).filter(at => now - at < windowMs);
+  hits.push(now); rateBuckets.set(bucketKey, hits);
+  if (rateBuckets.size > 5000) rateBuckets.clear();
+  return hits.length > 30;
 }
 
 function send(res, status, payload) {
@@ -96,9 +154,10 @@ async function handleDailyLeagueEra(req, res, url, headers) {
     const correct = Number(req.body?.correct);
     const date = String(req.body?.date || '');
     const todayParis = parisToday();
-    if (name.length < 2 || !/^[\p{L}\p{N} ._'-]+$/u.test(name)) return send(res, 400, { error: 'Pseudo invalide.' });
+    if (!validPlayerName(name)) return send(res, 400, { error: 'Pseudo invalide.' });
+    if (rateLimited(req, name)) return send(res, 429, { error: 'Trop d’envois, réessaie dans quelques minutes.' });
     if (!Number.isInteger(score) || score < 0 || score > 650) return send(res, 400, { error: 'Score invalide.' });
-    if (!Number.isInteger(correct) || correct < 0 || correct > 5) return send(res, 400, { error: 'Score invalide.' });
+    if (!Number.isInteger(correct) || correct < 0 || correct > 5 || !plausibleScore('daily', score, correct, 5)) return send(res, 400, { error: 'Score invalide.' });
     // Jour courant Europe/Paris, avec grâce d'un jour pour une partie finie après minuit.
     if (!isDate(date) || (date !== todayParis && date !== addDaysStr(todayParis, -1))) return send(res, 400, { error: 'Date du défi invalide.' });
     const result = await rpc(url, headers, 'submit_daily_score', { p_player_name: name, p_date: date, p_score: score, p_correct: correct });
@@ -119,7 +178,8 @@ async function handleDailyLeagueEra(req, res, url, headers) {
 const DUEL_TOKEN = /^[A-Za-z0-9_-]{8,32}$/;
 function validDuelScore(score, correct) {
   return Number.isInteger(score) && score >= 0 && score <= 650 &&
-    Number.isInteger(correct) && correct >= 0 && correct <= 5;
+    Number.isInteger(correct) && correct >= 0 && correct <= 5 &&
+    plausibleScore('daily', score, correct, 5);
 }
 async function handleDuel(req, res, url, headers) {
   if (req.method === 'GET') {
@@ -136,7 +196,7 @@ async function handleDuel(req, res, url, headers) {
     const name = cleanName(req.body?.name);
     const score = Number(req.body?.score);
     const correct = Number(req.body?.correct);
-    if (!DUEL_TOKEN.test(token) || name.length < 2 || !/^[\p{L}\p{N} ._'-]+$/u.test(name) || !validDuelScore(score, correct)) {
+    if (!DUEL_TOKEN.test(token) || !validPlayerName(name) || !validDuelScore(score, correct)) {
       return send(res, 400, { error: 'Duel invalide.' });
     }
     if (action === 'create') {
@@ -231,30 +291,51 @@ export default async function handler(req, res) {
       const score = Number(req.body?.score);
       const rule = GAME_RULES[game];
 
-      if (name.length < 2 || !/^[\p{L}\p{N} ._'-]+$/u.test(name)) {
+      if (!validPlayerName(name)) {
         return send(res, 400, { error: 'Pseudo invalide.' });
       }
-      if (!rule || !Number.isInteger(score) || score <= 0 || score > rule.max || score % rule.step !== 0) {
+      if (rateLimited(req, name)) return send(res, 429, { error: 'Trop d’envois, réessaie dans quelques minutes.' });
+      if (!rule || !Number.isInteger(score) || score <= 0 || score > rule.max || score % rule.step !== 0 ||
+          !plausibleScore(game, score, req.body?.correct, req.body?.total)) {
         return send(res, 400, { error: 'Score invalide.' });
       }
 
-      const response = await fetch(`${url}/rest/v1/rpc/submit_game_score`, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({ p_player_name: name, p_game: game, p_score: score })
+      // Chantier 8 : envoi vérifié (identité + anti-doublon) si la migration
+      // est appliquée ; sinon repli automatique sur l'ancienne fonction,
+      // aucun score perdu pendant l'attente d'activation.
+      const codeHash = playerCodeHash(req.body?.playerCode, key);
+      const eventId = EVENT_ID.test(String(req.body?.eventId || '')) ? String(req.body.eventId) : null;
+      let verified = false; let identity = codeHash ? 'pending' : 'legacy';
+      const v2 = await rpc(url, headers, 'submit_game_score_v2', {
+        p_player_name: name, p_game: game, p_score: score,
+        p_code_hash: codeHash, p_event_id: eventId,
+        p_correct: Number.isInteger(Number(req.body?.correct)) && req.body?.correct !== undefined ? Number(req.body.correct) : null
       });
-      if (!response.ok) throw new Error(`Supabase leaderboard POST ${response.status}`);
+      if (v2.ok) {
+        const status = typeof v2.data === 'string' ? v2.data : (v2.data && v2.data.status) || 'recorded';
+        verified = status === 'verified' || status === 'bound';
+        identity = status;
+        if (status === 'duplicate') return send(res, 200, { ok: true, duplicate: true, verified, identity });
+        if (status === 'rate_limited') return send(res, 429, { error: 'Trop d’envois, réessaie dans quelques minutes.' });
+      } else {
+        const response = await fetch(`${url}/rest/v1/rpc/submit_game_score`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ p_player_name: name, p_game: game, p_score: score })
+        });
+        if (!response.ok) throw new Error(`Supabase leaderboard POST ${response.status}`);
+      }
       // Chantier 4 : événement par époque, au mieux. Sans migration, le score
       // général ci-dessus reste enregistré, seul le classement par époque attend.
       let eraStored = false;
       const era = String(req.body?.era || 'all').toLowerCase();
-      if (ERA_GAMES.includes(game) && ERAS.includes(era)) {
+      if (identity !== 'mismatch' && ERA_GAMES.includes(game) && ERAS.includes(era)) {
         try {
           const eraResult = await rpc(url, headers, 'submit_score_event', { p_player_name: name, p_game: game, p_era: era, p_score: score });
           eraStored = eraResult.ok;
         } catch {}
       }
-      return send(res, 200, { ok: true, eraStored });
+      return send(res, 200, { ok: true, eraStored, verified, identity });
     }
 
     res.setHeader('Allow', 'GET, POST');
