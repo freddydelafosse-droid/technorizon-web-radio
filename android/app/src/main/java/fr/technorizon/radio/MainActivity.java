@@ -27,10 +27,6 @@ import java.io.Reader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDate;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -38,7 +34,7 @@ import java.util.concurrent.Executors;
 import org.json.JSONObject;
 
 /**
- * Écran Direct (0.9.0, un seul écran, skins premium/Bose du site) : le lecteur est condensé dans la carte
+ * Écran Direct (0.12.0, un seul écran, skins premium/Bose du site) : le lecteur est condensé dans la carte
  * « titre en cours » — pochette, titre/artiste/titre suivant (API AzuraCast
  * réelle) et bouton lecture/pause rond du skin du site (cyan pâle premium, argent Bose) sur la droite de la carte.
  * Skins du site : premium graphite/platine (fond #080a0e, cartes
@@ -47,7 +43,9 @@ import org.json.JSONObject;
  * Sans doublon (0.11.0) : un seul chemin par fonction. La navigation basse
  * est le seul accès aux cinq pages ; le Direct garde le lecteur, les titres
  * à la demande (seul accès dédicaces), le condensé Infos·Météo en lecture
- * seule, Partager, le bandeau des émissions en affichage seul et Jaya.
+ * seule, Partager, le bandeau dynamique du site « Nos émissions &
+ * nos partenaires » (affiches émissions et partenaires, chargées
+ * depuis technorizon.fr) et Jaya petite en bas.
  * Aucun défilement de page : chaque bloc prend une part pondérée de la
  * hauteur restante, tout est visible d'un coup dans l'écran du téléphone.
  */
@@ -56,8 +54,6 @@ public final class MainActivity extends Activity {
     private static final String NOW_PLAYING_URL =
             "https://radio.technorizon.fr/api/nowplaying/technorizon";
     private static final long REFRESH_MS = 25_000L;
-    private static final DateTimeFormatter CLOCK =
-            DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT);
 
     private Button play;
     private TextView status;
@@ -65,14 +61,11 @@ public final class MainActivity extends Activity {
     private TextView trackTitle;
     private TextView trackArtist;
     private TextView nextTrack;
-        private TextView showsBanner;
+    private PromoCarousel promo;
     private TextView weatherLine;
     private TextView newsLine;
     private int tickCount;
     private String lastArtUrl = "";
-    private String lastBannerText = "";
-    private List<ProgrammeSchedule.Entry> cachedEntries;
-    private LocalDate cachedEntriesDay;
     private Button favourite;
     private String currentTrack = "";
     private String uiSignature;
@@ -85,7 +78,6 @@ public final class MainActivity extends Activity {
         @Override public void run() {
             if (!visible) return;
             fetchNowPlaying();
-            updateProgramme();
             if (tickCount++ % 12 == 0) fetchWeatherAndNews();
             handler.postDelayed(this, REFRESH_MS);
         }
@@ -113,7 +105,7 @@ public final class MainActivity extends Activity {
         logo.setImageResource(R.drawable.logo_officiel);
         logo.setAdjustViewBounds(true);
         logo.setContentDescription(getString(R.string.app_name));
-        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(Ui.dp(this, 128), -2);
+        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(Ui.dp(this, 104), -2);
         logoLp.topMargin = Ui.dp(this, 0);
         body.addView(logo, logoLp);
         // Le slogan « La musique sans frontières » est intégré au logo officiel.
@@ -125,16 +117,28 @@ public final class MainActivity extends Activity {
 
         // --- Lecteur condensé dans la carte titre en cours (lecture/pause à droite) ---
         // Parts pondérées : la somme remplit exactement la hauteur restante.
-        Ui.addWeighted(body, nowPlayingCard(), 6, 2.6f);
-        Ui.addWeighted(body, requestsCard(), 6, 1f);
-        Ui.addWeighted(body, dailyCard(), 6, 1.7f);
-        Ui.addWeighted(body, shareButton(), 6, 0.75f);
+        Ui.addWeighted(body, nowPlayingCard(), 5, 2.4f);
+        Ui.addWeighted(body, requestsCard(), 5, 0.75f);
+        Ui.addWeighted(body, dailyCard(), 5, 1.4f);
+        Ui.addWeighted(body, shareButton(), 5, 0.55f);
+        // Bandeau dynamique du site, à la place de l'ancien bandeau texte
+        // défilant (sans doublon : les programmes restent sur leur page).
+        promo = new PromoCarousel(this);
+        // Scène exactement 16/9 comme sur le site, sur S20+ comme sur
+        // S26 Ultra : hauteur calculée depuis la largeur utile, jamais
+        // étirée par la hauteur de l'écran (pas de bandes vides).
+        android.util.DisplayMetrics metrics = getResources().getDisplayMetrics();
+        float widthDp = metrics.widthPixels / metrics.density;
+        float contentDp = Math.min(widthDp, 460f) - 32f;
+        int promoHeight = Math.round((52f * Ui.scale()
+                + (contentDp - 14f * Ui.scale()) * 9f / 16f) * metrics.density);
+        LinearLayout.LayoutParams promoLp = new LinearLayout.LayoutParams(-1, promoHeight);
+        promoLp.topMargin = Ui.dp(this, 5);
+        body.addView(promo.build(), promoLp);
 
-        root.addView(showsBanner());
         root.addView(jayaBar());
         root.addView(Ui.bottomNav(this, Ui.TAB_LIVE));
         setContentView(root);
-        updateProgramme();
         refresh();
     }
 
@@ -184,7 +188,7 @@ public final class MainActivity extends Activity {
         controls.setGravity(Gravity.CENTER_HORIZONTAL);
         play = Ui.button(this, R.string.play, true);
         play.setText("▶");
-        play.setTextSize(24 * Prefs.textScale(this));
+        play.setTextSize(24 * Prefs.textScale(this) * Ui.scale());
         play.setContentDescription(getString(R.string.play));
         play.setMinHeight(0);
         play.setPadding(0, 0, 0, 0);
@@ -195,7 +199,7 @@ public final class MainActivity extends Activity {
         controls.addView(play, new LinearLayout.LayoutParams(Ui.dp(this, 54), Ui.dp(this, 54)));
         favourite = Ui.button(this, R.string.favourite_add, false);
         favourite.setText("♡");
-        favourite.setTextSize(17 * Prefs.textScale(this));
+        favourite.setTextSize(17 * Prefs.textScale(this) * Ui.scale());
         favourite.setMinHeight(0);
         favourite.setPadding(0, Ui.dp(this, 2), 0, Ui.dp(this, 2));
         favourite.setContentDescription(getString(R.string.favourite_add));
@@ -233,7 +237,7 @@ public final class MainActivity extends Activity {
     /** Partager la station : seule action de ce type, grande zone tactile. */
     private Button shareButton() {
         Button share = Ui.button(this, R.string.share, false);
-        share.setTextSize(16 * Prefs.textScale(this));
+        share.setTextSize(16 * Prefs.textScale(this) * Ui.scale());
         share.setOnClickListener(v -> shareStation());
         return share;
     }
@@ -353,34 +357,6 @@ public final class MainActivity extends Activity {
         return "🌧";
     }
 
-    /**
-     * Bandeau dynamique défilant des émissions, en bas de la page Direct,
-     * juste au-dessus de Jaya : émission en cours et émissions à venir
-     * (grille embarquée, heure de Paris), couleurs premium du site.
-     * Affichage seul : l'accès Programmes se fait par la navigation basse.
-     * Le texte défile en boucle (marquee) et se rafraîchit avec le ticker.
-     */
-    private LinearLayout showsBanner() {
-        LinearLayout banner = new LinearLayout(this);
-        banner.setOrientation(LinearLayout.HORIZONTAL);
-        banner.setGravity(Gravity.CENTER_VERTICAL);
-        banner.setBackground(Ui.gradient(this, Ui.ACCENT_LIGHT, Ui.CYAN, 0, Ui.ACCENT_DEEP));
-        int hp = Ui.dp(this, 14), vp = Ui.dp(this, 5);
-        banner.setPadding(hp, vp, hp, vp);
-        banner.setContentDescription(getString(R.string.tab_programmes));
-        banner.addView(Ui.text(this, "●", 13, Ui.INK, true));
-        showsBanner = Ui.text(this, getString(R.string.programme_none), 15, Ui.INK, true);
-        showsBanner.setSingleLine(true);
-        showsBanner.setEllipsize(android.text.TextUtils.TruncateAt.MARQUEE);
-        showsBanner.setMarqueeRepeatLimit(-1);
-        showsBanner.setHorizontallyScrolling(true);
-        showsBanner.setSelected(true);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
-        lp.setMarginStart(Ui.dp(this, 10));
-        banner.addView(showsBanner, lp);
-        return banner;
-    }
-
     private LinearLayout jayaBar() {
         LinearLayout jayaRow = new LinearLayout(this);
         jayaRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -484,61 +460,6 @@ public final class MainActivity extends Activity {
         return out.toString();
     }
 
-    // --- Émission en cours / à suivre depuis la grille embarquée ---
-    // Grille lue une fois par jour et gardée en mémoire : le ticker de 25 s
-    // ne relit plus le fichier sur le fil principal, et le bandeau ne
-    // redémarre son défilement que si son texte change vraiment.
-    private void updateProgramme() {
-        try {
-            LocalDate today = LocalDate.now(ProgrammeSchedule.PARIS);
-            if (cachedEntries == null || !today.equals(cachedEntriesDay)) {
-                try (Reader source = new InputStreamReader(
-                        getAssets().open("programmes.txt"), StandardCharsets.UTF_8)) {
-                    cachedEntries = ProgrammeSchedule.from(source)
-                            .between(today.minusDays(1), 3);
-                }
-                cachedEntriesDay = today;
-            }
-            ZonedDateTime now = ZonedDateTime.now(ProgrammeSchedule.PARIS);
-            ProgrammeSchedule.Entry current = null;
-            int shown = 0;
-            StringBuilder banner = new StringBuilder();
-            banner.append(getString(R.string.tab_programmes).toUpperCase(Locale.ROOT));
-            for (ProgrammeSchedule.Entry e : cachedEntries) {
-                if (!now.isBefore(e.startsAt) && now.isBefore(e.endsAt)) current = e;
-            }
-            if (current != null) {
-                banner.append("  ◆  ").append(getString(R.string.now_on_air))
-                        .append(" · ").append(CLOCK.format(current.startsAt))
-                        .append(" – ").append(CLOCK.format(current.endsAt))
-                        .append(" · ").append(current.title);
-            }
-            for (ProgrammeSchedule.Entry e : cachedEntries) {
-                if (e.startsAt.isAfter(now) && shown < 6) {
-                    banner.append("  ◆  ")
-                            .append(getString(R.string.programme_next,
-                                    CLOCK.format(e.startsAt) + " · " + e.title));
-                    shown++;
-                }
-            }
-            if (current == null && shown == 0) {
-                banner.append("  ◆  ").append(getString(R.string.programme_none));
-            }
-            banner.append("  ◆  ");
-            setBannerText(banner.toString());
-        } catch (Exception ignored) {
-            setBannerText(getString(R.string.tab_programmes)
-                    + "  ◆  " + getString(R.string.programme_none) + "  ◆  ");
-        }
-    }
-
-    private void setBannerText(String text) {
-        if (showsBanner == null || text.equals(lastBannerText)) return;
-        lastBannerText = text;
-        showsBanner.setText(text);
-        showsBanner.setSelected(true);
-    }
-
     private void refreshFavourite() {
         if (favourite == null) return;
         boolean fav = Prefs.isFavourite(this, currentTrack);
@@ -557,6 +478,7 @@ public final class MainActivity extends Activity {
     @Override protected void onStart() {
         super.onStart();
         visible = true;
+        if (promo != null) promo.start();
         connect();
         handler.removeCallbacks(ticker);
         handler.post(ticker);
@@ -600,6 +522,7 @@ public final class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        if (promo != null) promo.destroy();
         io.shutdownNow();
         super.onDestroy();
     }

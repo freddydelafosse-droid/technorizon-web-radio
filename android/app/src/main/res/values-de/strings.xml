@@ -162,4 +162,9 @@
     <string name="skin_detail">Gleiche Premium- und Bose-Designs wie auf der Website Technorizon.fr.</string>
     <string name="skin_premium">Premium</string>
     <string name="skin_bose">Bose</string>
+    <string name="promo_title">Unsere Sendungen &amp; unsere Partner</string>
+    <string name="promo_weekdays">Montag bis Freitag</string>
+    <string name="promo_thu_fri">Donnerstag und Freitag</string>
+    <string name="promo_daily">Jeden Tag</string>
+    <string name="promo_opening_soon">Eröffnung demnächst</string>
 </resources>

@@ -31,6 +31,34 @@ final class Ui {
     // Mutables : Prefs.applyUi applique skin + contraste avant
     // construction des écrans.
     static boolean BOSE = false;
+    // 0.12.0 (retour testeur DJ, 26 décembre 2026) : meilleur rendu sur
+    // Galaxy S20+ que sur Galaxy S26 Ultra. Sur très grand écran haut et
+    // dense, les tailles fixes en dp restaient celles d'un écran moyen :
+    // cartes étirées par les poids, zones vides, textes et boutons
+    // relativement trop petits. SCALE grandit donc doucement toutes les
+    // dimensions dp et les textes quand l'écran dépasse le format de
+    // référence (~360 x 800 dp), plafonné pour ne jamais déborder.
+    static float SCALE = 1f;
+
+    static float scale() { return SCALE; }
+
+    static void computeScale(Context c) {
+        android.util.DisplayMetrics m = c.getResources().getDisplayMetrics();
+        float widthDp = m.widthPixels / m.density;
+        float heightDp = m.heightPixels / m.density;
+        float byWidth = widthDp / 360f;
+        float byHeight = heightDp / 800f;
+        SCALE = Math.max(1f, Math.min(1.18f, Math.min(byWidth, byHeight)));
+    }
+
+    /** Largeur utile plafonnée : sur écran très large, le contenu reste
+     *  centré avec des marges latérales plutôt que démesurément étiré. */
+    static int sidePadding(Context c, int base) {
+        android.util.DisplayMetrics m = c.getResources().getDisplayMetrics();
+        float widthDp = m.widthPixels / m.density;
+        float extra = Math.max(0f, (widthDp - 460f) / 2f);
+        return dp(c, base + extra);
+    }
     static int BACK = 0xff080a0e;
     static int PANEL = 0xff0a0c11;
     static int STROKE = 0x48a6b0bd;
@@ -70,7 +98,7 @@ final class Ui {
     }
 
     static int dp(Context c, float n) {
-        return Math.round(n * c.getResources().getDisplayMetrics().density);
+        return Math.round(n * SCALE * c.getResources().getDisplayMetrics().density);
     }
 
     static GradientDrawable bg(Context c, int color, int radius, int stroke) {
@@ -103,7 +131,7 @@ final class Ui {
     static TextView text(Context c, CharSequence content, float size, int color, boolean bold) {
         TextView t = new TextView(c);
         t.setText(content);
-        t.setTextSize(size * Prefs.textScale(c));
+        t.setTextSize(size * SCALE * Prefs.textScale(c));
         t.setTextColor(color);
         t.setIncludeFontPadding(false);
         if (bold) t.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
@@ -114,7 +142,7 @@ final class Ui {
         Button b = new Button(c);
         b.setText(label);
         b.setAllCaps(false);
-        b.setTextSize(15 * Prefs.textScale(b.getContext()));
+        b.setTextSize(15 * SCALE * Prefs.textScale(b.getContext()));
         b.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         b.setMinHeight(dp(c, 48));
         b.setPadding(dp(c, 10), dp(c, 6), dp(c, 10), dp(c, 6));
@@ -175,11 +203,11 @@ final class Ui {
     @SuppressWarnings("deprecation")
     static void applyInsets(View root, int h, int top, int bottom) {
         Context c = root.getContext();
-        root.setPadding(dp(c, h), dp(c, top), dp(c, h), dp(c, bottom));
+        root.setPadding(sidePadding(c, h), dp(c, top), sidePadding(c, h), dp(c, bottom));
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             int[] m = insetValues(insets);
-            v.setPadding(dp(c, h) + m[0], dp(c, top) + m[1],
-                    dp(c, h) + m[2], dp(c, bottom) + m[3]);
+            v.setPadding(sidePadding(c, h) + m[0], dp(c, top) + m[1],
+                    sidePadding(c, h) + m[2], dp(c, bottom) + m[3]);
             return insets;
         });
         root.requestApplyInsets();
@@ -191,11 +219,11 @@ final class Ui {
      *  que le corps pondéré se réduit dans la hauteur restante. */
     static void applyRootInsets(View root, View body, int h, int top, int bottom) {
         Context c = root.getContext();
-        body.setPadding(dp(c, h), dp(c, top), dp(c, h), dp(c, bottom));
+        body.setPadding(sidePadding(c, h), dp(c, top), sidePadding(c, h), dp(c, bottom));
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             int[] m = insetValues(insets);
             v.setPadding(m[0], 0, m[2], m[3]);
-            body.setPadding(dp(c, h), dp(c, top) + m[1], dp(c, h), dp(c, bottom));
+            body.setPadding(sidePadding(c, h), dp(c, top) + m[1], sidePadding(c, h), dp(c, bottom));
             return insets;
         });
         root.requestApplyInsets();
@@ -235,7 +263,7 @@ final class Ui {
         Class<?>[] targets = {MainActivity.class, DailyActivity.class, ProgrammesActivity.class, GamesActivity.class, MoreActivity.class};
         for (int i = 0; i < labels.length; i++) {
             Button b = button(a, labels[i], false);
-            b.setTextSize(11 * Prefs.textScale(a));
+            b.setTextSize(11 * SCALE * Prefs.textScale(a));
             b.setMinHeight(dp(a, 52));
             b.setPadding(dp(a, 1), dp(a, 5), dp(a, 1), dp(a, 5));
             if (i == active) {

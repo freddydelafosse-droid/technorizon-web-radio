@@ -40,7 +40,7 @@ public final class SectionActivity extends Activity {
         head.setGravity(android.view.Gravity.CENTER_VERTICAL);
         Button back = Ui.button(this, R.string.back, false);
         back.setText("‹");
-        back.setTextSize(22 * Prefs.textScale(this));
+        back.setTextSize(22 * Prefs.textScale(this) * Ui.scale());
         back.setContentDescription(getString(R.string.back));
         back.setOnClickListener(v -> finish());
         head.addView(back, new LinearLayout.LayoutParams(Ui.dp(this, 52), Ui.dp(this, 52)));

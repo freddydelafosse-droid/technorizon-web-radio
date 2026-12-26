@@ -163,4 +163,9 @@
     <string name="skin_detail">Same premium and Bose looks as the Technorizon.fr website.</string>
     <string name="skin_premium">Premium</string>
     <string name="skin_bose">Bose</string>
+    <string name="promo_title">Our shows &amp; our partners</string>
+    <string name="promo_weekdays">Monday to Friday</string>
+    <string name="promo_thu_fri">Thursday and Friday</string>
+    <string name="promo_daily">Every day</string>
+    <string name="promo_opening_soon">Opening soon</string>
 </resources>

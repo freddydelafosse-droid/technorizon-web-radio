@@ -162,4 +162,9 @@
     <string name="skin_detail">Technorizon.fr サイトと同じプレミアムと Bose の見た目です。</string>
     <string name="skin_premium">Premium</string>
     <string name="skin_bose">Bose</string>
+    <string name="promo_title">番組とパートナー</string>
+    <string name="promo_weekdays">月曜から金曜</string>
+    <string name="promo_thu_fri">木曜と金曜</string>
+    <string name="promo_daily">毎日</string>
+    <string name="promo_opening_soon">近日オープン</string>
 </resources>

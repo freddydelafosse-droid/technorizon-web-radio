@@ -121,7 +121,7 @@ public final class ProgrammesActivity extends Activity {
                     : day.getDayOfWeek().getDisplayName(TextStyle.SHORT, locale);
             Button b = Ui.button(this, R.string.day_today, false);
             b.setText(label);
-            b.setTextSize(12 * Prefs.textScale(this));
+            b.setTextSize(12 * Prefs.textScale(this) * Ui.scale());
             b.setMinHeight(Ui.dp(this, 48));
             b.setPadding(Ui.dp(this, 2), Ui.dp(this, 4), Ui.dp(this, 2), Ui.dp(this, 4));
             if (i == selectedDay) Ui.decorate(b, Ui.ACTIVE, Ui.ACCENT, Ui.ACCENT);

@@ -47,6 +47,7 @@ final class Prefs {
 
     /** Applique l'habillage du site (premium/Bose) et le contraste à Ui. */
     static void applyUi(Context c) {
+        Ui.computeScale(c);
         Ui.applySkin(boseSkin(c), highContrast(c));
     }
 

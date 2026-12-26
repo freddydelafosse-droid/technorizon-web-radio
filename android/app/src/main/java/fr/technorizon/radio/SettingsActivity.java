@@ -39,7 +39,7 @@ public final class SettingsActivity extends Activity {
         head.setGravity(android.view.Gravity.CENTER_VERTICAL);
         Button back = Ui.button(this, R.string.back, false);
         back.setText("‹");
-        back.setTextSize(22 * Prefs.textScale(this));
+        back.setTextSize(22 * Prefs.textScale(this) * Ui.scale());
         back.setContentDescription(getString(R.string.back));
         back.setOnClickListener(v -> finish());
         head.addView(back, new LinearLayout.LayoutParams(Ui.dp(this, 52), Ui.dp(this, 52)));
@@ -61,7 +61,7 @@ public final class SettingsActivity extends Activity {
         for (int m : minutes) {
             Button b = Ui.button(this, m == 0 ? R.string.sleep_off : R.string.sleep_minutes, false);
             if (m > 0) b.setText(getString(R.string.sleep_minutes, m));
-            b.setTextSize(12 * Prefs.textScale(this));
+            b.setTextSize(12 * Prefs.textScale(this) * Ui.scale());
             b.setMinHeight(Ui.dp(this, 48));
             b.setPadding(Ui.dp(this, 2), Ui.dp(this, 4), Ui.dp(this, 2), Ui.dp(this, 4));
             b.setOnClickListener(v -> {
@@ -82,12 +82,12 @@ public final class SettingsActivity extends Activity {
         wakeLine.setMaxLines(2);
         Ui.add(wakeCard, wakeLine, 2);
         Button setWake = Ui.button(this, R.string.wake_set, false);
-        setWake.setTextSize(12 * Prefs.textScale(this));
+        setWake.setTextSize(12 * Prefs.textScale(this) * Ui.scale());
         setWake.setMinHeight(Ui.dp(this, 48));
         setWake.setOnClickListener(v -> pickWake());
         Ui.add(wakeCard, setWake, 6);
         Button clearWake = Ui.button(this, R.string.wake_disable, false);
-        clearWake.setTextSize(12 * Prefs.textScale(this));
+        clearWake.setTextSize(12 * Prefs.textScale(this) * Ui.scale());
         clearWake.setMinHeight(Ui.dp(this, 48));
         clearWake.setOnClickListener(v -> {
             Prefs.clearWake(this);
@@ -104,7 +104,7 @@ public final class SettingsActivity extends Activity {
         remindDetail.setEllipsize(android.text.TextUtils.TruncateAt.END);
         Ui.add(remindCard, remindDetail, 2);
         Button toggleReminders = Ui.button(this, R.string.show_notifications, false);
-        toggleReminders.setTextSize(12 * Prefs.textScale(this));
+        toggleReminders.setTextSize(12 * Prefs.textScale(this) * Ui.scale());
         toggleReminders.setMinHeight(Ui.dp(this, 48));
         toggleReminders.setOnClickListener(v -> {
             boolean on = !Prefs.showReminders(this);
@@ -117,7 +117,7 @@ public final class SettingsActivity extends Activity {
         Ui.add(remindCard, toggleReminders, 6);
         if (!Reminders.canExact(this)) {
             Button exact = Ui.button(this, R.string.exact_alarm_needed, false);
-            exact.setTextSize(11 * Prefs.textScale(this));
+            exact.setTextSize(11 * Prefs.textScale(this) * Ui.scale());
             exact.setMinHeight(Ui.dp(this, 48));
             exact.setOnClickListener(v -> {
                 if (Build.VERSION.SDK_INT >= 31) {
@@ -140,7 +140,7 @@ public final class SettingsActivity extends Activity {
         int[] labels = {R.string.text_normal, R.string.text_large, R.string.text_xlarge};
         for (int i = 0; i < scales.length; i++) {
             Button b = Ui.button(this, labels[i], false);
-            b.setTextSize(12 * Prefs.textScale(this));
+            b.setTextSize(12 * Prefs.textScale(this) * Ui.scale());
             b.setMinHeight(Ui.dp(this, 48));
             final float scale = scales[i];
             if (Math.abs(Prefs.textScale(this) - scale) < 0.01f) {
@@ -154,7 +154,7 @@ public final class SettingsActivity extends Activity {
         }
         Ui.add(accessCard, textRow, 6);
         Button contrast = Ui.button(this, R.string.contrast, false);
-        contrast.setTextSize(12 * Prefs.textScale(this));
+        contrast.setTextSize(12 * Prefs.textScale(this) * Ui.scale());
         contrast.setMinHeight(Ui.dp(this, 48));
         contrast.setOnClickListener(v -> {
             Prefs.setHighContrast(this, !Prefs.highContrast(this));

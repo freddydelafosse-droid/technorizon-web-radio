@@ -110,7 +110,7 @@ public final class DailyActivity extends Activity {
             Button tab = Ui.button(this, tabLabels[i], false);
             // GRAND onglet pleine largeur : icône au-dessus, libellé en gros.
             tab.setText(tabIcons[i] + "\n" + getString(tabLabels[i]));
-            tab.setTextSize(18 * Prefs.textScale(this));
+            tab.setTextSize(18 * Prefs.textScale(this) * Ui.scale());
             tab.setMinHeight(Ui.dp(this, 104));
             tab.setPadding(Ui.dp(this, 4), Ui.dp(this, 10), Ui.dp(this, 4), Ui.dp(this, 10));
             tab.setOnClickListener(v -> selectTab(tabButtons, panels, index));
