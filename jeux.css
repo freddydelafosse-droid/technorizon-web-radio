@@ -150,3 +150,43 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .full-ranking-tabs{grid-template-columns:1fr 1fr}
   .games-logo{width:min(260px,72%)}
 }
+
+/* ===== Chantier 2 (26/12/2026) — Game Zone premium animée par Jaya =====
+   Grandes cartes, niveaux, badges. Premium graphite/platine, Bose noir mat,
+   aucun jaune criard. Couche réversible, jeux et scores inchangés. */
+.jaya-welcome{margin-top:12px!important;padding:11px 15px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,rgba(163,216,223,.10),rgba(255,255,255,.03));color:#edf1f5!important;font-size:15px!important;font-weight:750;line-height:1.45}
+html[data-games-theme="bose"] .jaya-welcome{background:linear-gradient(160deg,rgba(215,215,218,.10),rgba(255,255,255,.02))}
+.game-home{margin:18px 0 6px}
+.game-home-head{text-align:center;margin-bottom:14px}
+.game-home-head h2{margin:6px 0 0;font-size:clamp(24px,4vw,34px)}
+.game-home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.game-home-card{position:relative;min-height:218px;padding:22px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;border:1px solid var(--line);border-radius:20px;color:#edf1f5;background:linear-gradient(160deg,#1b1f26,#101217 55%,#0a0c11);box-shadow:0 16px 44px rgba(0,0,0,.42);cursor:pointer;transition:transform .18s ease,border-color .18s ease}
+html[data-games-theme="bose"] .game-home-card{background:linear-gradient(160deg,#151516,#080809 55%,#040405)}
+.game-home-card:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.game-home-card strong{font-size:21px;line-height:1.15}
+.game-home-card small{color:var(--muted);font-size:14px;line-height:1.5;flex:1}
+.game-home-icon{width:58px;height:58px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:28px;background:rgba(163,216,223,.08)}
+html[data-games-theme="bose"] .game-home-icon{background:rgba(215,215,218,.07)}
+.game-home-cta{font-weight:950;color:var(--cyan)}
+.game-home-card.is-soon{border-style:dashed}
+.game-home-badge{position:absolute;top:14px;right:14px;padding:5px 9px;border:1px solid var(--line);border-radius:999px;color:var(--cyan);font-size:9px;font-weight:950;letter-spacing:1.4px}
+.profile-progress{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px}
+.level-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.level-head strong{font-size:21px}
+.level-head #player-level-next{color:var(--muted);font-size:13px;font-weight:750}
+.level-track{height:10px;margin:12px 0 18px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden}
+.level-track span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--cyan),#eef4f7);transition:width .4s ease}
+.badges-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.badges-head #badges-count{color:var(--muted);font-size:13px;font-weight:800}
+.badges-grid{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:9px}
+.badge-chip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:800;background:rgba(163,216,223,.07)}
+.badge-chip.is-locked{opacity:.42;filter:grayscale(1)}
+.badge-chip.is-earned{border-color:var(--cyan);color:#fff}
+.result-unlock{margin:10px 0 0;padding:11px 15px;border:1px solid var(--cyan);border-radius:13px;background:rgba(163,216,223,.10);font-weight:900}
+@media(max-width:980px){.game-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .game-home-grid{grid-template-columns:1fr}
+  .game-home-card{min-height:0;padding:18px}
+  .jaya-welcome{font-size:14px!important}
+  .badge-chip{font-size:12px;padding:7px 11px}
+}

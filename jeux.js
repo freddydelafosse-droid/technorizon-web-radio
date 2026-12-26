@@ -281,15 +281,63 @@
     pl:{label:'JAYA · PROWADZĄCA',blindAsk:'Słuchaj uważnie… Rozpoznasz ten utwór?',correct:'Brawo! Dobra odpowiedź 😎',wrong:'Prawie! Spójrz na poprawną odpowiedź 😉',finished:'Koniec gry! Zobaczmy Twój wynik.'},
     ja:{label:'JAYA · ゲームホスト',blindAsk:'よく聴いて… この曲がわかるかな？',correct:'正解！お見事 😎',wrong:'惜しい！正解を確認してね 😉',finished:'ゲーム終了！スコアを見てみよう。'}
   };
+
+  // Chantier 2 : Jaya maîtresse de cérémonie, réactions variées
+  const JAYA_VARIED = {
+    fr: {
+      correct: ['Bien joué ! Tu as trouvé 😎', 'Yes ! Ça, c’est un vrai hit 🎧', 'Excellent, tu connais tes classiques !', 'Bravo, la piste de danse est à toi ✨'],
+      wrong: ['Presque ! Regarde bien la bonne réponse 😉', 'Raté de peu… La prochaine est pour toi !', 'Ce n’était pas celui-là, mais tu vas te rattraper 🎶'],
+      combo: '🔥 {count} bonnes réponses d’affilée ! Tu es en feu, continue !',
+      welcomeNew: 'Bienvenue dans la Game Zone ! Moi c’est Jaya, je vais animer tes parties. Choisis un jeu pour commencer 🎧',
+      welcomeBack: 'Content de te revoir {name} ! Niveau {level}, on continue sur la piste ? 🎧',
+      welcomeStreak: '🔥 {streak} jours de série, {name} ! Jaya est fière de toi, on garde le rythme ?',
+      finalPerfect: 'Sans faute ! Performance de légende, je m’incline 😎🏆',
+      finalGreat: 'Superbe partie ! Tu connais vraiment ta dance 🎧✨',
+      finalGood: 'Bien joué ! Encore un effort et le podium est à toi 🎶',
+      finalEncourage: 'Partie terminée ! Chaque partie te rapproche du niveau supérieur, rejoue quand tu veux 😉',
+      defiSoon: 'Le Défi du jour arrive très bientôt : même défi pour tous, podium chaque jour. Je te préviendrai ici même 🏆'
+    },
+    en: {
+      correct: ['Well played! You got it 😎', 'Yes! That is a real hit 🎧', 'Excellent, you know your classics!', 'Bravo, the dancefloor is yours ✨'],
+      wrong: ['Almost! Take a look at the correct answer 😉', 'Just missed it… The next one is yours!', 'Not that one, but you will bounce back 🎶'],
+      combo: '🔥 {count} correct answers in a row! You are on fire, keep going!',
+      welcomeNew: 'Welcome to the Game Zone! I am Jaya, your game host. Pick a game to start 🎧',
+      welcomeBack: 'Good to see you again {name}! Level {level}, shall we keep dancing? 🎧',
+      welcomeStreak: '🔥 {streak}-day streak, {name}! Jaya is proud of you, keep the rhythm going?',
+      finalPerfect: 'Flawless! A legendary performance 😎🏆',
+      finalGreat: 'Great game! You really know your dance music 🎧✨',
+      finalGood: 'Well played! One more push and the podium is yours 🎶',
+      finalEncourage: 'Game over! Every game brings you closer to the next level, play again anytime 😉',
+      defiSoon: 'The Daily Challenge is coming very soon: same challenge for everyone, a podium every day. I will announce it right here 🏆'
+    }
+  };
+  const jayaVaried = key => (JAYA_VARIED[lang] || JAYA_VARIED.en)[key];
+  const pickVaried = list => list[Math.floor(Math.random() * list.length)];
+  const GZ_COPY = {
+    fr: { homeEyebrow:'GAME ZONE TECHNORIZON', homeTitle:'Choisis ton défi', blindCard:'Écoute l’extrait, retrouve le titre. Express 5 ou soirée 25, de 1980 à aujourd’hui.', intoxCard:'Vrai hit ou belle intox ? Cinq affirmations pour tester ta culture dance.', quizCard:'Artistes, titres et classiques électro : cinq questions, 75 points par bonne réponse.', soon:'EN PRÉPARATION', defiTitle:'Défi du jour', defiCard:'Le même défi pour tous, chaque jour, avec le podium annoncé par Jaya. Ça arrive très bientôt !', soonCta:'Jaya te prévient bientôt', play:'Jouer →', levelEyebrow:'TON NIVEAU', badgesEyebrow:'TES BADGES', nextLevel:'Plus que {points} pts avant {level}', maxLevel:'Niveau maximum atteint 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image pour Facebook', imageSaved:'Image de résultat téléchargée ✓ Partage-la sur Facebook !', imageShared:'Image de résultat partagée ✓', levelUp:'🎉 Nouveau niveau : {level} !', newBadge:'🏅 Nouveau badge : {badge}', rankLabel:'Rang', levelLabel:'Niveau' },
+    en: { homeEyebrow:'TECHNORIZON GAME ZONE', homeTitle:'Pick your challenge', blindCard:'Listen to the clip, name the track. Express 5 or party 25, from 1980 to today.', intoxCard:'Real hit or clever myth? Five statements to test your dance knowledge.', quizCard:'Artists, tracks and electro classics: five questions, 75 points per correct answer.', soon:'COMING SOON', defiTitle:'Daily Challenge', defiCard:'The same challenge for everyone, every day, with Jaya announcing the podium. Coming very soon!', soonCta:'Jaya will announce it soon', play:'Play →', levelEyebrow:'YOUR LEVEL', badgesEyebrow:'YOUR BADGES', nextLevel:'{points} pts to go before {level}', maxLevel:'Maximum level reached 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image for Facebook', imageSaved:'Result image downloaded ✓ Share it on Facebook!', imageShared:'Result image shared ✓', levelUp:'🎉 New level: {level}!', newBadge:'🏅 New badge: {badge}', rankLabel:'Rank', levelLabel:'Level' }
+  };
+  const gz = (key, vars = {}) => ((GZ_COPY[lang] || GZ_COPY.en)[key] || key).replace(/\{(\w+)\}/g, (_, n) => vars[n] ?? '');
   const jayaCopy = key => (JAYA_HOST[lang] || JAYA_HOST.fr)[key];
   const jayaHost = (message, mood = 'ask') => `<div class="jaya-game-host ${mood}"><img class="jaya-game-avatar" src="/JayaV2.jpg" alt="Jaya"><div class="jaya-game-bubble"><span class="jaya-game-name">${escapeHtml(jayaCopy('label'))}</span><p class="jaya-game-text">${escapeHtml(message)}</p></div></div>`;
-  function setJayaReaction(stage, correct) {
+  function setJayaReaction(stage, correct, combo = 0) {
     const host = stage.querySelector('.jaya-game-host');
     if (!host) return;
     host.classList.remove('ask', 'correct', 'wrong');
     host.classList.add(correct ? 'correct' : 'wrong');
     const message = host.querySelector('.jaya-game-text');
-    if (message) message.textContent = jayaCopy(correct ? 'correct' : 'wrong');
+    if (!message) return;
+    if (correct && combo >= 3) message.textContent = jayaVaried('combo').replace('{count}', combo);
+    else if (JAYA_VARIED[lang]) message.textContent = pickVaried(jayaVaried(correct ? 'correct' : 'wrong'));
+    else message.textContent = jayaCopy(correct ? 'correct' : 'wrong');
+  }
+  function jayaFinalMessage(correctCount, totalCount) {
+    if (!totalCount) return jayaCopy('finished');
+    const ratio = correctCount / totalCount;
+    if (ratio === 1) return jayaVaried('finalPerfect');
+    if (ratio >= 0.8) return jayaVaried('finalGreat');
+    if (ratio >= 0.5) return jayaVaried('finalGood');
+    return jayaVaried('finalEncourage');
   }
 
   const t = (key, vars = {}) => (I18N[lang][key] || I18N.fr[key] || key).replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? '');
@@ -336,6 +384,8 @@
     const rankingSearchButton = document.querySelector('#ranking-search-form button'); if (rankingSearchButton) rankingSearchButton.textContent = rc[3];
     const loadMore = document.querySelector('#load-more-ranking'); if (loadMore) loadMore.textContent = rc[4];
     const closeRanking = document.querySelector('#close-full-ranking'); if (closeRanking) closeRanking.setAttribute('aria-label', rc[5]);
+    document.querySelectorAll('[data-gz]').forEach(node => { node.textContent = gz(node.dataset.gz); });
+    if (typeof renderProfile === 'function' && typeof player !== 'undefined') renderProfile();
   }
 
 
@@ -459,10 +509,46 @@
     return d.toISOString().slice(0, 10);
   };
 
-  const defaultState = () => ({ name: '', points: 0, streak: 0, lastPlayed: '', gamesPlayed: 0, ranking: [], seen: {} });
+  const defaultState = () => ({ name: '', points: 0, streak: 0, lastPlayed: '', gamesPlayed: 0, ranking: [], seen: {}, badges: [], stats: { correct: 0, bestCombo: 0, perfect: 0, weekend: false, byGame: {} } });
+  // Chantier 2 : niveaux et badges, calculés depuis le profil existant
+  // (aucun point ni score déjà acquis n'est perdu, badges rétroactifs).
+  const LEVELS = [
+    { id: 'decouverte', name: 'Découverte', nameEn: 'Discovery', min: 0 },
+    { id: 'clubber', name: 'Clubber', nameEn: 'Clubber', min: 1500 },
+    { id: 'resident', name: 'Résident', nameEn: 'Resident', min: 6000 },
+    { id: 'legende', name: 'Légende Technorizon', nameEn: 'Technorizon Legend', min: 15000 }
+  ];
+  const levelName = level => (lang === 'fr' ? level.name : level.nameEn);
+  function playerLevel(points) {
+    let current = LEVELS[0];
+    LEVELS.forEach(level => { if (points >= level.min) current = level; });
+    const next = LEVELS[LEVELS.indexOf(current) + 1] || null;
+    const progress = next ? Math.min(100, Math.round(((points - current.min) / (next.min - current.min)) * 100)) : 100;
+    return { current, next, progress };
+  }
+  const BADGES = [
+    { id: 'first-game', icon: '🎧', name: 'Première partie', nameEn: 'First game', test: p => p.gamesPlayed >= 1 },
+    { id: 'five-games', icon: '🎶', name: 'Habitué de la Game Zone', nameEn: 'Game Zone regular', test: p => p.gamesPlayed >= 5 },
+    { id: 'on-fire', icon: '🔥', name: 'En feu : 5 d’affilée', nameEn: 'On fire: 5 in a row', test: p => (p.stats.bestCombo || 0) >= 5 },
+    { id: 'flawless', icon: '⭐', name: 'Sans faute', nameEn: 'Flawless', test: p => (p.stats.perfect || 0) >= 1 },
+    { id: 'blind-fan', icon: '🎵', name: 'Oreille d’or (Blind Test)', nameEn: 'Golden ear (Blind Test)', test: p => (p.stats.byGame.blind || 0) >= 3 },
+    { id: 'quiz-brain', icon: '🧠', name: 'Cerveau électro', nameEn: 'Electro brain', test: p => (p.stats.byGame.quiz || 0) >= 3 },
+    { id: 'intox-pro', icon: '⚡', name: 'Détecteur d’intox', nameEn: 'Myth detector', test: p => (p.stats.byGame.intox || 0) >= 3 },
+    { id: 'loyal', icon: '📅', name: 'Fidèle : 3 jours de série', nameEn: 'Loyal: 3-day streak', test: p => p.streak >= 3 },
+    { id: 'weekend', icon: '🎉', name: 'Clubber du week-end', nameEn: 'Weekend clubber', test: p => Boolean(p.stats.weekend) },
+    { id: 'legend', icon: '👑', name: 'Légende Technorizon', nameEn: 'Technorizon Legend', test: p => p.points >= 15000 }
+  ];
+  const badgeName = badge => (lang === 'fr' ? badge.name : badge.nameEn);
+  function earnedBadges() { return BADGES.filter(badge => { try { return badge.test(player); } catch { return false; } }); }
   function loadState() {
-    try { return { ...defaultState(), ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') }; }
-    catch { return defaultState(); }
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      const state = { ...defaultState(), ...saved };
+      state.stats = { ...defaultState().stats, ...(saved.stats || {}) };
+      state.stats.byGame = { ...(saved.stats && saved.stats.byGame ? saved.stats.byGame : {}) };
+      state.badges = Array.isArray(saved.badges) ? saved.badges : [];
+      return state;
+    } catch { return defaultState(); }
   }
   let player = loadState();
 
@@ -493,12 +579,44 @@
   // pour enregistrer le score au classement.
   function ensureProfile() { return true; }
 
+  function renderJayaWelcome() {
+    const node = $('#jaya-welcome');
+    if (!node) return;
+    const level = levelName(playerLevel(player.points).current);
+    if (player.name && player.streak >= 2) node.textContent = jayaVaried('welcomeStreak').replace('{streak}', player.streak).replace('{name}', player.name);
+    else if (player.name) node.textContent = jayaVaried('welcomeBack').replace('{name}', player.name).replace('{level}', level);
+    else node.textContent = jayaVaried('welcomeNew');
+  }
   function renderProfile() {
     $('#player-name').value = player.name;
     $('#total-points').textContent = player.points;
     $('#daily-streak').textContent = player.streak;
     $('#games-played').textContent = player.gamesPlayed;
-
+    const { current, next, progress } = playerLevel(player.points);
+    const levelNode = $('#player-level-name');
+    if (levelNode) levelNode.textContent = levelName(current);
+    const nextNode = $('#player-level-next');
+    if (nextNode) nextNode.textContent = next ? gz('nextLevel', { points: next.min - player.points, level: levelName(next) }) : gz('maxLevel');
+    const fill = $('#player-level-fill');
+    if (fill) fill.style.width = progress + '%';
+    const bar = $('#player-level-bar');
+    if (bar) bar.setAttribute('aria-valuenow', String(progress));
+    const earned = earnedBadges();
+    const earnedIds = earned.map(badge => badge.id);
+    // Synchronisation silencieuse : les badges déjà mérités par l'ancien
+    // profil sont reconnus sans annonce, seuls les nouveaux sont célébrés.
+    if (JSON.stringify(player.badges) !== JSON.stringify(earnedIds)) {
+      player.badges = earnedIds;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(player)); } catch {}
+    }
+    const grid = $('#badges-grid');
+    if (grid) grid.innerHTML = BADGES.map(badge => {
+      const has = earnedIds.includes(badge.id);
+      return `<li class="badge-chip ${has ? 'is-earned' : 'is-locked'}" title="${escapeHtml(badgeName(badge))}"><span aria-hidden="true">${badge.icon}</span>${escapeHtml(badgeName(badge))}</li>`;
+    }).join('');
+    const count = $('#badges-count');
+    if (count) count.textContent = gz('badgesCount', { earned: earned.length, total: BADGES.length });
+    renderJayaWelcome();
   }
 
   function escapeHtml(value) {
@@ -610,7 +728,9 @@
     if (ok) await loadOnlineRankings();
   }
 
-  function completeGame(game, score) {
+  function completeGame(game, score, meta = {}) {
+    const levelBefore = playerLevel(player.points).current;
+    const badgesBefore = new Set(player.badges || []);
     const date = today();
     if (player.lastPlayed !== date) {
       player.streak = player.lastPlayed === yesterday() ? player.streak + 1 : 1;
@@ -618,10 +738,21 @@
     }
     player.points += score;
     player.gamesPlayed += 1;
+    player.stats.correct = (player.stats.correct || 0) + (meta.correct || 0);
+    player.stats.bestCombo = Math.max(player.stats.bestCombo || 0, meta.bestCombo || 0);
+    if (meta.total && meta.correct === meta.total) player.stats.perfect = (player.stats.perfect || 0) + 1;
+    const day = new Date().getDay();
+    if (day === 0 || day === 6) player.stats.weekend = true;
+    if (meta.historyKey) player.stats.byGame[meta.historyKey] = (player.stats.byGame[meta.historyKey] || 0) + 1;
     player.ranking.push({ name: player.name, score, game, at: Date.now() });
     player.ranking = player.ranking.sort((a, b) => b.score - a.score).slice(0, 20);
     saveState();
     submitOnlineScore(game, score);
+    const levelAfter = playerLevel(player.points).current;
+    return {
+      levelUp: levelAfter.id !== levelBefore.id ? levelAfter : null,
+      newBadges: earnedBadges().filter(badge => !badgesBefore.has(badge.id))
+    };
   }
 
   $('#profile-form').addEventListener('submit', event => {
@@ -650,21 +781,40 @@
   }
 
   const gameHistory = { blind: [], intox: [], quiz: [] };
+  function unlocksHtml(outcome) {
+    if (!outcome) return '';
+    const lines = [];
+    if (outcome.levelUp) lines.push(gz('levelUp', { level: levelName(outcome.levelUp) }));
+    outcome.newBadges.forEach(badge => lines.push(gz('newBadge', { badge: badge.icon + ' ' + badgeName(badge) })));
+    return lines.map(line => `<p class="result-unlock">${escapeHtml(line)}</p>`).join('');
+  }
   function result(stage, game, score, restart, historyKey) {
+    const history = gameHistory[historyKey] || [];
+    const correctCount = history.filter(item => item.correct).length;
+    let bestCombo = 0; let run = 0;
+    history.forEach(item => { run = item.correct ? run + 1 : 0; bestCombo = Math.max(bestCombo, run); });
     let completed = false;
-    const finish = () => { if (!completed && player.name) { completed = true; completeGame(game, score); } };
+    let outcome = null;
+    const finish = () => {
+      if (!completed && player.name) {
+        completed = true;
+        outcome = completeGame(game, score, { correct: correctCount, total: history.length, bestCombo, historyKey });
+      }
+    };
     finish();
     const recap = (gameHistory[historyKey] || []).map(item =>
       `<li class="${item.correct ? 'ok' : ''}">${item.correct ? '✅' : '❌'} ${escapeHtml(item.label)}</li>`).join('');
-    stage.innerHTML = `${jayaHost(jayaCopy('finished'), 'finish')}
+    stage.innerHTML = `${jayaHost(jayaFinalMessage(correctCount, history.length), 'finish')}
       <div class="result-score">${score}</div>
       <h3 class="result-title">${escapeHtml(t('finished'))}</h3>
       <p class="result-text">${player.name ? escapeHtml(t('added', { name: player.name })) : escapeHtml(t('yourNickname'))}</p>
       ${player.name ? '' : `<form class="result-name-form"><input maxlength="18" autocomplete="nickname" placeholder="${escapeHtml(t('nickname'))}" aria-label="${escapeHtml(t('yourNickname'))}"><button class="primary-action" type="submit">${escapeHtml(t('saveScore'))}</button></form>`}
+      <div class="result-unlocks">${unlocksHtml(outcome)}</div>
       ${recap ? `<h4>${escapeHtml(t('recap'))}</h4><ol class="result-recap">${recap}</ol>` : ''}
       <div class="result-actions">
         <button class="primary-action" data-action="replay" type="button">${escapeHtml(t('replay'))}</button>
         <button class="secondary-action" data-action="share" type="button">${escapeHtml(t('shareScore'))}</button>
+        <button class="secondary-action" data-action="image" type="button">${escapeHtml(gz('imageFacebook'))}</button>
         <a class="secondary-action" href="/" target="_blank" rel="noopener">${escapeHtml(t('listenRadio'))}</a>
       </div>
       <p class="share-game-status" aria-live="polite"></p>`;
@@ -678,6 +828,12 @@
         else { await navigator.clipboard.writeText(text + ' ' + url); if (status) status.textContent = 'Score copié ✓'; }
       } catch (e) { if (e && e.name !== 'AbortError' && status) status.textContent = text + ' ' + url; }
     });
+    stage.querySelector('[data-action="image"]').addEventListener('click', async event => {
+      const status = stage.querySelector('.share-game-status');
+      event.currentTarget.disabled = true;
+      try { await shareResultImage(game, score, status); }
+      finally { event.currentTarget.disabled = false; }
+    });
     const form = stage.querySelector('.result-name-form');
     if (form) form.addEventListener('submit', event => {
       event.preventDefault();
@@ -686,10 +842,99 @@
       player.name = name;
       saveState();
       finish();
+      const unlocks = stage.querySelector('.result-unlocks');
+      if (unlocks) unlocks.innerHTML = unlocksHtml(outcome);
       form.remove();
       stage.querySelector('.result-text').textContent = t('added', { name: player.name });
     });
   }
+
+  // Chantier 2 : image de résultat 1200x630 pour Facebook
+  // (score, rang ou niveau, logo officiel, Jaya, slogan).
+  function loadShareImage(src) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+  async function myOnlineRank(game) {
+    const key = GAME_KEYS[game];
+    if (!key || !player.name) return null;
+    try {
+      const params = new URLSearchParams({ game: key, limit: '1', full: '1', me: player.name });
+      const response = await fetch('/api/game-leaderboard?' + params, { cache: 'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(2500) : undefined });
+      if (!response.ok) return null;
+      const data = await response.json();
+      return data.me && data.me.rank ? data.me.rank : null;
+    } catch { return null; }
+  }
+  async function buildResultImage(game, score) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200; canvas.height = 630;
+    const ctx = canvas.getContext('2d');
+    const bose = document.documentElement.dataset.gamesTheme === 'bose';
+    const bg = ctx.createLinearGradient(0, 0, 1200, 630);
+    if (bose) { bg.addColorStop(0, '#151516'); bg.addColorStop(1, '#040405'); }
+    else { bg.addColorStop(0, '#1b1f26'); bg.addColorStop(0.55, '#101217'); bg.addColorStop(1, '#0a0c11'); }
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, 1200, 630);
+    ctx.strokeStyle = bose ? 'rgba(220,220,225,.35)' : 'rgba(163,216,223,.45)';
+    ctx.lineWidth = 3; ctx.strokeRect(24, 24, 1152, 582);
+    const [logo, jaya] = await Promise.all([loadShareImage('/ImageLogoFinal.png'), loadShareImage('/JayaV2.jpg')]);
+    if (logo) {
+      const w = 300; const h = w * logo.height / logo.width;
+      ctx.drawImage(logo, 64, 36, w, h);
+    }
+    if (jaya) {
+      ctx.save();
+      ctx.beginPath(); ctx.arc(1010, 190, 110, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+      const side = Math.min(jaya.width, jaya.height);
+      ctx.drawImage(jaya, (jaya.width - side) / 2, (jaya.height - side) / 2, side, side, 900, 80, 220, 220);
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(1010, 190, 110, 0, Math.PI * 2);
+      ctx.strokeStyle = bose ? '#d7d7da' : '#a3d8df'; ctx.lineWidth = 4; ctx.stroke();
+    }
+    const rank = await myOnlineRank(game);
+    const level = levelName(playerLevel(player.points).current);
+    ctx.fillStyle = bose ? '#d7d7da' : '#a3d8df';
+    ctx.font = '800 30px system-ui, sans-serif';
+    ctx.fillText('GAME ZONE TECHNORIZON', 64, 250);
+    ctx.fillStyle = '#f2f5f7';
+    ctx.font = '900 64px system-ui, sans-serif';
+    ctx.fillText(game, 64, 330);
+    ctx.font = '900 110px system-ui, sans-serif';
+    ctx.fillText(score + ' pts', 64, 455);
+    ctx.font = '700 36px system-ui, sans-serif';
+    ctx.fillStyle = '#c7d2da';
+    const who = player.name ? player.name + ' · ' : '';
+    ctx.fillText(who + (rank ? gz('rankLabel') + ' #' + rank + ' · ' : '') + gz('levelLabel') + ' ' + level, 64, 520);
+    ctx.font = '800 34px system-ui, sans-serif';
+    ctx.fillStyle = bose ? '#e7e7e9' : '#edf1f5';
+    ctx.fillText('Technorizon.fr — La musique sans frontières', 64, 578);
+    return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  }
+  async function shareResultImage(game, score, status) {
+    const blob = await buildResultImage(game, score);
+    if (!blob) { if (status) status.textContent = t('scoreShareText', { score, game }); return; }
+    const file = new File([blob], 'technorizon-game-zone-score.png', { type: 'image/png' });
+    const text = t('scoreShareText', { score, game });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ title: 'Technorizon – Game Zone', text, files: [file] });
+        if (status) status.textContent = gz('imageShared');
+        return;
+      } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url; link.download = 'technorizon-game-zone-score.png';
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    if (status) status.textContent = gz('imageSaved');
+  }
+
   function progressHtml(current, total, score, combo) {
     const pct = total ? Math.round((current / total) * 100) : 0;
     return `<div class="game-progress"><div class="game-progress-meta"><span>${escapeHtml(t('questionOf', { current, total }))}</span><span>${score} pts${combo > 1 ? ' · 🔥 ' + escapeHtml(t('streakCombo', { count: combo })) : ''}</span></div><div class="game-progress-track"><span class="game-progress-fill" style="width:${pct}%"></span></div></div>`;
@@ -856,7 +1101,7 @@
     const feedback = blindStage.querySelector('.feedback');
     feedback.className = `feedback ${correct ? 'good' : 'bad'}`;
     feedback.textContent = correct ? t('correctTrack', { artist: track.artist, title: track.title }) : t('wasTrack', { artist: track.artist, title: track.title });
-    setJayaReaction(blindStage, correct);
+    setJayaReaction(blindStage, correct, blind.combo);
     addNextButton(blindStage.querySelector('.question-wrap'), () => {
       blind.index += 1;
       if (blind.index >= blind.total) result(blindStage, blind.total === 25 ? t('blindPartyName') : 'Blind Test', blind.score, () => startBlind(blind.total), 'blind');
@@ -907,7 +1152,7 @@
     const feedback = intoxStage.querySelector('.feedback');
     feedback.className = `feedback ${correct ? 'good' : 'bad'}`;
     feedback.textContent = `${correct ? t('wellDone') : t('missed')} ${question.detail}`;
-    setJayaReaction(intoxStage, correct);
+    setJayaReaction(intoxStage, correct, intox.combo);
     addNextButton(intoxStage.querySelector('.question-wrap'), () => {
       intox.index += 1;
       if (intox.index >= ROUNDS) result(intoxStage, t('intoxGameName'), intox.score, startIntox, 'intox');
@@ -959,7 +1204,7 @@
     const feedback = quizStage.querySelector('.feedback');
     feedback.className = `feedback ${correct ? 'good' : 'bad'}`;
     feedback.textContent = correct ? t('goodAnswer') : t('rightAnswer', { answer: question.answers[question.correct] });
-    setJayaReaction(quizStage, correct);
+    setJayaReaction(quizStage, correct, quiz.combo);
     addNextButton(quizStage.querySelector('.question-wrap'), () => {
       quiz.index += 1;
       if (quiz.index >= ROUNDS) result(quizStage, 'TechnoQuiz', quiz.score, startQuiz, 'quiz');
@@ -1000,6 +1245,23 @@
     document.querySelector('.game-tab[data-game="blind"]')?.click();
     $('#game-blind')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     startBlind(5);
+  });
+
+  // Chantier 2 : grandes cartes d'accueil de la Game Zone
+  document.querySelectorAll('[data-home-game]').forEach(card => {
+    card.addEventListener('click', () => {
+      const game = card.dataset.homeGame;
+      if (game === 'defi') {
+        const welcome = $('#jaya-welcome');
+        if (welcome) welcome.textContent = jayaVaried('defiSoon');
+        const status = $('#game-home-status');
+        if (status) status.textContent = jayaVaried('defiSoon');
+        $('.games-hero')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      document.querySelector(`.game-tab[data-game="${game}"]`)?.click();
+      $(`#game-${game}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   });
   applyLanguage();
   $('#blind-start').addEventListener('click', () => startBlind(5));

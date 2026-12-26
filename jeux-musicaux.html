@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="/ImageLogoFinal.png">
   <link rel="apple-touch-icon" href="/ImageLogoFinal.png">
   <link rel="stylesheet" href="/style-v2.css?v=13">
-  <link rel="stylesheet" href="/jeux.css?v=16">
+  <link rel="stylesheet" href="/jeux.css?v=17">
 <title>Jeux musicaux avec Jaya | Technorizon.fr</title><meta name="description" content="Jouez gratuitement au Blind Test, à Hit ou Intox, au TechnoQuiz et à Techno-Brick World Tour dans la Game Zone de Technorizon.fr."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="author" content="Technorizon.fr"><link rel="canonical" href="https://www.technorizon.fr/jeux-musicaux.html"><meta property="og:locale" content="fr_FR"><meta property="og:type" content="website"><meta property="og:site_name" content="Technorizon.fr"><meta property="og:title" content="Jeux musicaux avec Jaya | Technorizon.fr"><meta property="og:description" content="Jouez gratuitement au Blind Test, à Hit ou Intox et au TechnoQuiz avec Jaya dans la Game Zone de Technorizon.fr."><meta property="og:url" content="https://www.technorizon.fr/jeux.html"><meta property="og:image" content="https://www.technorizon.fr/game-zone-share.jpg?v=2"><meta property="og:image:secure_url" content="https://www.technorizon.fr/game-zone-share.jpg?v=2"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Technorizon.fr — La musique sans frontières"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Jeux musicaux avec Jaya | Technorizon.fr"><meta name="twitter:description" content="Jouez gratuitement au Blind Test, à Hit ou Intox et au TechnoQuiz avec Jaya dans la Game Zone de Technorizon.fr."><meta name="twitter:image" content="https://www.technorizon.fr/game-zone-share.jpg?v=2"><link id="tz-era-shared-css" rel="stylesheet" href="/era-theme.css?v=6"></head>
 <body data-content-page="games">
   <div class="games-page">
@@ -34,6 +34,7 @@
             <span class="eyebrow">GAME ZONE · AVEC JAYA</span>
             <h1>Choisis ton jeu.<br><span>Défie tes amis</span></h1>
             <p>La musique sans frontières — Blind Test, Hit ou Intox et TechnoQuiz, sans inscription pour commencer.</p>
+            <p id="jaya-welcome" class="jaya-welcome" aria-live="polite">Bienvenue dans la Game Zone ! Moi c’est Jaya, je vais animer tes parties 🎧</p>
           </div>
         </div>
         <div class="game-share-actions">
@@ -44,6 +45,41 @@
         <p id="share-game-status" class="share-game-status" aria-live="polite"></p>
       </header>
 
+
+      <section class="game-home" aria-labelledby="game-home-title">
+        <div class="game-home-head">
+          <span class="eyebrow" data-gz="homeEyebrow">GAME ZONE TECHNORIZON</span>
+          <h2 id="game-home-title" data-gz="homeTitle">Choisis ton défi</h2>
+        </div>
+        <div class="game-home-grid">
+          <button class="game-home-card" type="button" data-home-game="blind">
+            <span class="game-home-icon" aria-hidden="true">🎧</span>
+            <strong>Blind Test</strong>
+            <small data-gz="blindCard">Écoute l’extrait, retrouve le titre. Express 5 ou soirée 25, de 1980 à aujourd’hui.</small>
+            <span class="game-home-cta" data-gz="play">Jouer →</span>
+          </button>
+          <button class="game-home-card" type="button" data-home-game="intox">
+            <span class="game-home-icon" aria-hidden="true">⚡</span>
+            <strong>Hit ou Intox ?</strong>
+            <small data-gz="intoxCard">Vrai hit ou belle intox ? Cinq affirmations pour tester ta culture dance.</small>
+            <span class="game-home-cta" data-gz="play">Jouer →</span>
+          </button>
+          <button class="game-home-card" type="button" data-home-game="quiz">
+            <span class="game-home-icon" aria-hidden="true">🧠</span>
+            <strong>TechnoQuiz</strong>
+            <small data-gz="quizCard">Artistes, titres et classiques électro : cinq questions, 75 points par bonne réponse.</small>
+            <span class="game-home-cta" data-gz="play">Jouer →</span>
+          </button>
+          <button class="game-home-card is-soon" type="button" data-home-game="defi" aria-describedby="defi-soon-note">
+            <span class="game-home-badge" data-gz="soon">EN PRÉPARATION</span>
+            <span class="game-home-icon" aria-hidden="true">🏆</span>
+            <strong data-gz="defiTitle">Défi du jour</strong>
+            <small id="defi-soon-note" data-gz="defiCard">Le même défi pour tous, chaque jour, avec le podium annoncé par Jaya. Ça arrive très bientôt !</small>
+            <span class="game-home-cta" data-gz="soonCta">Jaya te prévient bientôt</span>
+          </button>
+        </div>
+        <p id="game-home-status" class="share-game-status" aria-live="polite"></p>
+      </section>
 
       <nav class="game-tabs" aria-label="Choisir un jeu" role="tablist">
         <button class="game-tab active" data-game="blind" type="button"><span>🎧</span> Blind Test</button>
@@ -115,6 +151,19 @@
           <div><strong id="daily-streak">0</strong><span>jours de série</span></div>
           <div><strong id="games-played">0</strong><span>parties</span></div>
         </div>
+        <div class="profile-progress">
+          <div class="level-head">
+            <span class="eyebrow" data-gz="levelEyebrow">TON NIVEAU</span>
+            <strong id="player-level-name">Découverte</strong>
+            <span id="player-level-next"></span>
+          </div>
+          <div class="level-track" role="progressbar" aria-label="Progression vers le niveau suivant" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="player-level-bar"><span id="player-level-fill"></span></div>
+          <div class="badges-head">
+            <span class="eyebrow" data-gz="badgesEyebrow">TES BADGES</span>
+            <span id="badges-count"></span>
+          </div>
+          <ul id="badges-grid" class="badges-grid"></ul>
+        </div>
       </section>
       <section class="ranking-card glass" aria-labelledby="ranking-title">
         <div><span class="eyebrow">TOP JOUEURS</span><h2 id="ranking-title">Classements en ligne</h2></div>
@@ -150,5 +199,5 @@
   </div>
   <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').then(registration=>registration.update()).catch(()=>{})}</script>
   <script src="/jeux-data.js?v=1" defer></script>
-  <script src="/jeux.js?v=18" defer></script>
+  <script src="/jeux.js?v=19" defer></script>
 </html>
