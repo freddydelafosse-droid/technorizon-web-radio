@@ -241,3 +241,33 @@ html[data-games-theme="bose"] .request-track-btn{background:linear-gradient(90de
 html[data-games-theme="bose"] .era-ranking-tools select{background:#101010}
 @media(max-width:820px){.game-tabs{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.game-tabs{grid-template-columns:repeat(2,1fr)}.era-ranking-tools label{flex:1}.era-ranking-tools select{flex:1;min-width:0}}
+
+/* Chantier 5 : duels entre amis et mode soirée (Premium graphite/platine, Bose noir mat) */
+.game-tabs{grid-template-columns:repeat(6,1fr)}
+.game-home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.duel-turn{margin:0 0 10px;font-weight:950;color:var(--cyan);text-align:center}
+.duel-versus{font-size:18px;font-weight:950;text-align:center}
+.duel-paste{display:grid;gap:10px;width:min(560px,100%);margin:22px auto 0;text-align:left}
+.duel-paste label{font-weight:900}
+.duel-paste input,.duel-link,.party-name input{min-height:52px;padding:12px 15px;border:1px solid var(--line);border-radius:14px;background:#10141b;color:#edf1f5;font-weight:750;width:100%}
+.duel-link-zone{display:grid;gap:12px;width:min(560px,100%);margin:18px auto 0;text-align:left}
+.duel-link-label{font-weight:900}
+.duel-share{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.duel-share .secondary-action{color:#edf1f5;background:#171c24;border:1px solid var(--line);min-height:48px}
+.duel-qr{display:block;width:min(296px,80vw);height:auto;margin:0 auto;border-radius:16px;border:1px solid var(--line);background:#fff}
+.party-count{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:16px 0}
+.party-count .secondary-action{color:#edf1f5;background:#171c24;border:1px solid var(--line);min-height:48px}
+.party-count .secondary-action:disabled{opacity:.4}
+.party-names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(620px,100%);margin:0 auto}
+.party-name{display:grid;gap:6px;text-align:left;font-weight:850}
+.party-teams{display:flex;gap:10px;align-items:center;justify-content:center;margin:18px 0;font-weight:900;min-height:48px}
+.party-teams input{width:24px;height:24px;accent-color:var(--cyan)}
+.party-scoreboard{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}
+.party-chip{padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);font-weight:800}
+.party-chip.team-a{border-color:var(--cyan)}
+.party-chip.team-b{border-color:var(--pink)}
+.party-ranking{width:min(560px,100%);margin:16px auto 0;text-align:left}
+html[data-games-theme="bose"] .duel-paste input,html[data-games-theme="bose"] .duel-link,html[data-games-theme="bose"] .party-name input{background:#0b0b0c;color:#e7e7e9}
+html[data-games-theme="bose"] .duel-share .secondary-action,html[data-games-theme="bose"] .party-count .secondary-action{background:#151516;color:#e7e7e9}
+@media(max-width:980px){.game-tabs{grid-template-columns:repeat(3,1fr)}.game-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.game-tabs{grid-template-columns:repeat(2,1fr)}.game-home-grid{grid-template-columns:1fr}.party-names{grid-template-columns:1fr}}

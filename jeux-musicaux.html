@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="/ImageLogoFinal.png">
   <link rel="apple-touch-icon" href="/ImageLogoFinal.png">
   <link rel="stylesheet" href="/style-v2.css?v=13">
-  <link rel="stylesheet" href="/jeux.css?v=19">
+  <link rel="stylesheet" href="/jeux.css?v=20">
 <title>Jeux musicaux avec Jaya | Technorizon.fr</title><meta name="description" content="Jouez gratuitement au Blind Test, à Hit ou Intox, au TechnoQuiz et à Techno-Brick World Tour dans la Game Zone de Technorizon.fr."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="author" content="Technorizon.fr"><link rel="canonical" href="https://www.technorizon.fr/jeux-musicaux.html"><meta property="og:locale" content="fr_FR"><meta property="og:type" content="website"><meta property="og:site_name" content="Technorizon.fr"><meta property="og:title" content="Jeux musicaux avec Jaya | Technorizon.fr"><meta property="og:description" content="Jouez gratuitement au Blind Test, à Hit ou Intox et au TechnoQuiz avec Jaya dans la Game Zone de Technorizon.fr."><meta property="og:url" content="https://www.technorizon.fr/jeux.html"><meta property="og:image" content="https://www.technorizon.fr/game-zone-share.jpg?v=2"><meta property="og:image:secure_url" content="https://www.technorizon.fr/game-zone-share.jpg?v=2"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Technorizon.fr — La musique sans frontières"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Jeux musicaux avec Jaya | Technorizon.fr"><meta name="twitter:description" content="Jouez gratuitement au Blind Test, à Hit ou Intox et au TechnoQuiz avec Jaya dans la Game Zone de Technorizon.fr."><meta name="twitter:image" content="https://www.technorizon.fr/game-zone-share.jpg?v=2"><link id="tz-era-shared-css" rel="stylesheet" href="/era-theme.css?v=6"></head>
 <body data-content-page="games">
   <div class="games-page">
@@ -70,6 +70,18 @@
             <small data-gz="quizCard">Artistes, titres et classiques électro : cinq questions, 75 points par bonne réponse.</small>
             <span class="game-home-cta" data-gz="play">Jouer →</span>
           </button>
+          <button class="game-home-card" type="button" data-home-game="duel">
+            <span class="game-home-icon" aria-hidden="true">⚔️</span>
+            <strong>Duel entre amis</strong>
+            <small data-gz="duelCard">Joue 5 questions, envoie ton lien, ton ami joue les mêmes.</small>
+            <span class="game-home-cta" data-gz="play">Jouer →</span>
+          </button>
+          <button class="game-home-card" type="button" data-home-game="party">
+            <span class="game-home-icon" aria-hidden="true">🎉</span>
+            <strong>Mode soirée</strong>
+            <small data-gz="partyCard">2 à 6 joueurs, même téléphone, équipes et manche finale.</small>
+            <span class="game-home-cta" data-gz="play">Jouer →</span>
+          </button>
           <button class="game-home-card is-daily" type="button" data-home-game="defi" aria-describedby="defi-soon-note">
             <span class="game-home-badge" data-gz="soon">AUJOURD’HUI</span>
             <span class="game-home-icon" aria-hidden="true">🏆</span>
@@ -86,6 +98,8 @@
         <button class="game-tab" data-game="intox" type="button"><span>⚡</span> Hit ou Intox ?</button>
         <button class="game-tab" data-game="quiz" type="button"><span>🧠</span> TechnoQuiz</button>
         <button class="game-tab" data-game="daily" type="button"><span>🏆</span> Défi du jour</button>
+        <button class="game-tab" data-game="duel" type="button"><span>⚔️</span> Duel</button>
+        <button class="game-tab" data-game="party" type="button"><span>🎉</span> Soirée</button>
         
       </nav>
 
@@ -172,6 +186,26 @@
         <audio id="daily-audio" preload="none"></audio>
       </section>
 
+      <section id="game-duel" class="game-panel glass" aria-labelledby="duel-title" hidden>
+        <div class="game-heading">
+          <div><span class="secondary-badge">⚔️ DUEL ASYNCHRONE</span><h2 id="duel-title">Duel entre amis</h2></div>
+          <div class="round-score"><span id="duel-round">0 / 5</span><strong id="duel-score">0 pts</strong></div>
+        </div>
+        <p class="game-lead">5 questions, les mêmes pour toi et ton ami. Tu joues, tu envoies ton lien, il joue quand il veut. Revanche incluse, aucun temps réel.</p>
+        <div id="duel-stage" class="game-stage"></div>
+        <audio id="duel-audio" preload="none"></audio>
+      </section>
+
+      <section id="game-party" class="game-panel glass" aria-labelledby="party-title" hidden>
+        <div class="game-heading">
+          <div><span class="secondary-badge">🎉 MÊME TÉLÉPHONE</span><h2 id="party-title">Mode soirée</h2></div>
+          <div class="round-score"><span id="party-round">0 / 0</span><strong id="party-score">0 pts</strong></div>
+        </div>
+        <p class="game-lead">2 à 6 joueurs sur le même téléphone, chacun son tour, équipes possibles, manche finale et podium animé par Jaya.</p>
+        <div id="party-stage" class="game-stage"></div>
+        <audio id="party-audio" preload="none"></audio>
+      </section>
+
       <section class="player-card glass" aria-labelledby="profile-title">
         <div>
           <span class="eyebrow">PROFIL JOUEUR</span>
@@ -248,5 +282,5 @@
   </div>
   <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').then(registration=>registration.update()).catch(()=>{})}</script>
   <script src="/jeux-data.js?v=1" defer></script>
-  <script src="/jeux.js?v=21" defer></script>
+  <script src="/jeux.js?v=22" defer></script>
 </html>

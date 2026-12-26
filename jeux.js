@@ -314,8 +314,8 @@
   const jayaVaried = key => (JAYA_VARIED[lang] || JAYA_VARIED.en)[key];
   const pickVaried = list => list[Math.floor(Math.random() * list.length)];
   const GZ_COPY = {
-    fr: { homeEyebrow:'GAME ZONE TECHNORIZON', homeTitle:'Choisis ton défi', blindCard:'Écoute l’extrait, retrouve le titre. Express 5 ou soirée 25, de 1980 à aujourd’hui.', intoxCard:'Vrai hit ou belle intox ? Cinq affirmations pour tester ta culture dance.', quizCard:'Artistes, titres et classiques électro : cinq questions, 75 points par bonne réponse.', soon:'AUJOURD’HUI', defiTitle:'Défi du jour', defiCard:'5 questions, les mêmes pour tous aujourd’hui, podium annoncé par Jaya et ligue de la semaine.', soonCta:'Jouer le défi →', play:'Jouer →', levelEyebrow:'TON NIVEAU', badgesEyebrow:'TES BADGES', nextLevel:'Plus que {points} pts avant {level}', maxLevel:'Niveau maximum atteint 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image pour Facebook', imageSaved:'Image de résultat téléchargée ✓ Partage-la sur Facebook !', imageShared:'Image de résultat partagée ✓', levelUp:'🎉 Nouveau niveau : {level} !', newBadge:'🏅 Nouveau badge : {badge}', rankLabel:'Rang', levelLabel:'Niveau' },
-    en: { homeEyebrow:'TECHNORIZON GAME ZONE', homeTitle:'Pick your challenge', blindCard:'Listen to the clip, name the track. Express 5 or party 25, from 1980 to today.', intoxCard:'Real hit or clever myth? Five statements to test your dance knowledge.', quizCard:'Artists, tracks and electro classics: five questions, 75 points per correct answer.', soon:'TODAY', defiTitle:'Daily Challenge', defiCard:'5 questions, the same for everyone today, Jaya announcing the podium and the weekly league.', soonCta:'Play the challenge →', play:'Play →', levelEyebrow:'YOUR LEVEL', badgesEyebrow:'YOUR BADGES', nextLevel:'{points} pts to go before {level}', maxLevel:'Maximum level reached 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image for Facebook', imageSaved:'Result image downloaded ✓ Share it on Facebook!', imageShared:'Result image shared ✓', levelUp:'🎉 New level: {level}!', newBadge:'🏅 New badge: {badge}', rankLabel:'Rank', levelLabel:'Level' }
+    fr: { homeEyebrow:'GAME ZONE TECHNORIZON', homeTitle:'Choisis ton défi', blindCard:'Écoute l’extrait, retrouve le titre. Express 5 ou soirée 25, de 1980 à aujourd’hui.', intoxCard:'Vrai hit ou belle intox ? Cinq affirmations pour tester ta culture dance.', quizCard:'Artistes, titres et classiques électro : cinq questions, 75 points par bonne réponse.', soon:'AUJOURD’HUI', defiTitle:'Défi du jour', defiCard:'5 questions, les mêmes pour tous aujourd’hui, podium annoncé par Jaya et ligue de la semaine.', soonCta:'Jouer le défi →', play:'Jouer →', levelEyebrow:'TON NIVEAU', badgesEyebrow:'TES BADGES', nextLevel:'Plus que {points} pts avant {level}', maxLevel:'Niveau maximum atteint 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image pour Facebook', imageSaved:'Image de résultat téléchargée ✓ Partage-la sur Facebook !', imageShared:'Image de résultat partagée ✓', levelUp:'🎉 Nouveau niveau : {level} !', newBadge:'🏅 Nouveau badge : {badge}', rankLabel:'Rang', levelLabel:'Niveau', duelCard:'Joue 5 questions, envoie ton lien, ton ami joue les mêmes.', partyCard:'2 à 6 joueurs, même téléphone, équipes et manche finale.' },
+    en: { homeEyebrow:'TECHNORIZON GAME ZONE', homeTitle:'Pick your challenge', blindCard:'Listen to the clip, name the track. Express 5 or party 25, from 1980 to today.', intoxCard:'Real hit or clever myth? Five statements to test your dance knowledge.', quizCard:'Artists, tracks and electro classics: five questions, 75 points per correct answer.', soon:'TODAY', defiTitle:'Daily Challenge', defiCard:'5 questions, the same for everyone today, Jaya announcing the podium and the weekly league.', soonCta:'Play the challenge →', play:'Play →', levelEyebrow:'YOUR LEVEL', badgesEyebrow:'YOUR BADGES', nextLevel:'{points} pts to go before {level}', maxLevel:'Maximum level reached 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image for Facebook', imageSaved:'Result image downloaded ✓ Share it on Facebook!', imageShared:'Result image shared ✓', levelUp:'🎉 New level: {level}!', newBadge:'🏅 New badge: {badge}', rankLabel:'Rank', levelLabel:'Level', duelCard:'Play 5 questions, send your link, your friend plays the same ones.', partyCard:'2 to 6 players, same phone, teams and a final round.' }
   };
   const gz = (key, vars = {}) => ((GZ_COPY[lang] || GZ_COPY.en)[key] || key).replace(/\{(\w+)\}/g, (_, n) => vars[n] ?? '');
 
@@ -548,7 +548,7 @@
   const today = () => parisDate();
   const yesterday = () => addDaysStr(today(), -1);
 
-  const defaultState = () => ({ name: '', points: 0, streak: 0, lastPlayed: '', gamesPlayed: 0, ranking: [], seen: {}, badges: [], stats: { correct: 0, bestCombo: 0, perfect: 0, weekend: false, byGame: {} }, daily: { lastDate: '', lastScore: 0, count: 0, best: 0 }, best: {}, goals: { date: '', games: {}, record: false, top10: false }, streakFreeze: 1, freezeWeek: '' });
+  const defaultState = () => ({ name: '', points: 0, streak: 0, lastPlayed: '', gamesPlayed: 0, ranking: [], seen: {}, badges: [], stats: { correct: 0, bestCombo: 0, perfect: 0, weekend: false, byGame: {} }, daily: { lastDate: '', lastScore: 0, count: 0, best: 0 }, best: {}, goals: { date: '', games: {}, record: false, top10: false }, streakFreeze: 1, freezeWeek: '', duel: { created: 0, played: 0, wins: 0 }, party: { played: 0 } });
   // Chantier 2 : niveaux et badges, calculés depuis le profil existant
   // (aucun point ni score déjà acquis n'est perdu, badges rétroactifs).
   const LEVELS = [
@@ -577,7 +577,10 @@
     { id: 'weekend', icon: '🎉', name: 'Clubber du week-end', nameEn: 'Weekend clubber', test: p => Boolean(p.stats.weekend) },
     { id: 'legend', icon: '👑', name: 'Légende Technorizon', nameEn: 'Technorizon Legend', test: p => p.points >= 15000 },
     { id: 'daily-first', icon: '🏆', name: 'Premier défi du jour', nameEn: 'First daily challenge', test: p => Boolean(p.daily && p.daily.count >= 1) },
-    { id: 'daily-regular', icon: '📅', name: 'Habitué du défi : 7 défis', nameEn: 'Daily regular: 7 challenges', test: p => Boolean(p.daily && p.daily.count >= 7) }
+    { id: 'daily-regular', icon: '📅', name: 'Habitué du défi : 7 défis', nameEn: 'Daily regular: 7 challenges', test: p => Boolean(p.daily && p.daily.count >= 7) },
+    { id: 'duel-first', icon: '⚔️', name: 'Premier duel', nameEn: 'First duel', test: p => Boolean(p.duel && ((p.duel.created || 0) + (p.duel.played || 0)) >= 1) },
+    { id: 'duel-win', icon: '🏆', name: 'Vainqueur en duel', nameEn: 'Duel winner', test: p => Boolean(p.duel && (p.duel.wins || 0) >= 1) },
+    { id: 'party-host', icon: '🎉', name: 'Ambianceur de soirée', nameEn: 'Party host', test: p => Boolean(p.party && (p.party.played || 0) >= 1) }
   ];
   const badgeName = badge => (lang === 'fr' ? badge.name : badge.nameEn);
   function earnedBadges() { return BADGES.filter(badge => { try { return badge.test(player); } catch { return false; } }); }
@@ -594,6 +597,8 @@
       state.goals.games = saved.goals && saved.goals.games ? saved.goals.games : {};
       state.streakFreeze = Number.isInteger(saved.streakFreeze) ? saved.streakFreeze : 1;
       state.freezeWeek = saved.freezeWeek || '';
+      state.duel = { ...defaultState().duel, ...(saved.duel || {}) };
+      state.party = { ...defaultState().party, ...(saved.party || {}) };
       return state;
     } catch { return defaultState(); }
   }
@@ -881,10 +886,12 @@
         <button class="primary-action" data-action="replay" type="button">${escapeHtml(t('replay'))}</button>
         <button class="secondary-action" data-action="share" type="button">${escapeHtml(t('shareScore'))}</button>
         <button class="secondary-action" data-action="image" type="button">${escapeHtml(gz('imageFacebook'))}</button>
+        <button class="secondary-action" data-action="duel" type="button">⚔️ Défier un ami</button>
         <a class="secondary-action" href="/" target="_blank" rel="noopener">${escapeHtml(t('listenRadio'))}</a>
       </div>
       <p class="share-game-status" aria-live="polite"></p>`;
     stage.querySelector('[data-action="replay"]').addEventListener('click', restart);
+    stage.querySelector('[data-action="duel"]')?.addEventListener('click', () => { if (typeof openGamePanel === 'function') openGamePanel('duel'); if (typeof startDuelCreate === 'function') startDuelCreate(''); });
     stage.querySelector('[data-action="share"]').addEventListener('click', async () => {
       const url = 'https://www.technorizon.fr/jeux-musicaux.html';
       const text = t('scoreShareText', { score, game });
@@ -1586,8 +1593,8 @@
     return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   }
   const seededShuffle = (list, rng) => { const copy = [...list]; for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; } return copy; };
-  function dailyQuestions(date) {
-    const rng = mulberry32(xmur3('technorizon-daily-' + date + '-v1')());
+  function seededQuestions(seedKey) {
+    const rng = mulberry32(xmur3('technorizon-' + seedKey + '-v1')());
     const shuffled = seededShuffle(blindBank, rng);
     const blindTracksPicked = [];
     const usedTitles = new Set();
@@ -1633,6 +1640,7 @@
       blindQuestion(blindTracksPicked[2], 'both')
     ];
   }
+  const dailyQuestions = date => seededQuestions('daily-' + date);
   const daily = { date: '', questions: [], index: 0, score: 0, combo: 0, locked: false, counted: true, firstPlayAt: 0, history: [] };
   const dailyStage = $('#daily-stage');
   const dailyAudio = $('#daily-audio');
@@ -1907,6 +1915,809 @@
     loadDailyPodium();
   }
   document.querySelectorAll('.game-tab').forEach(tab => tab.addEventListener('click', () => { if (tab.dataset.game !== 'daily') stopDailyAudio(); }));
+
+  // ===== Chantier 5 : Duels entre amis (asynchrone par lien) et Mode soirée =====
+  // Aucun temps réel. Le lien de duel est autonome (graine + score du créateur
+  // encodés dans le fragment d'URL, jamais envoyé au serveur par le navigateur) :
+  // l'ami joue exactement les mêmes questions déterministes, même avant
+  // l'activation de la migration Supabase chantier 5. Quand le serveur est
+  // actif, le duel y est aussi enregistré : le premier résultat d'adversaire
+  // fait foi, le créateur ne peut pas être son propre adversaire, expiration
+  // 30 jours. Sans serveur, les enregistrements partent en file locale et
+  // sont renvoyés automatiquement, aucun score perdu. Identité par pseudo
+  // seul, comme le reste de la Game Zone : le score du lien est déclaratif
+  // tant que le serveur ne l'a pas confirmé, c'est dit honnêtement au joueur.
+  const DUEL_COPY = {
+    fr: { duelTitle:'Duel entre amis', duelLead:'5 questions, les mêmes pour toi et ton ami : 3 Blind Test, 1 TechnoQuiz, 1 Hit ou Intox. Tu joues, tu envoies ton lien, ton ami joue les mêmes questions quand il veut. Aucun temps réel, chacun à son rythme.',
+      create:'⚔️ Créer un duel et jouer', createNote:'Ton score part dans le lien : ton ami devra faire mieux sur les mêmes questions.',
+      pasteLabel:'Tu as reçu un lien de duel ?', pastePlaceholder:'Colle le lien de duel ici', pasteBtn:'Ouvrir ce duel', pasteBad:'Ce lien de duel est illisible. Vérifie que tu l’as copié en entier.',
+      stats:'Tes duels : {created} créé(s) · {played} relevé(s) · {wins} victoire(s)',
+      challengeFrom:'{name} te défie sur Technorizon !', challengeScore:'Score à battre : {score} pts ({correct} / 5 bonnes réponses), sur les mêmes 5 questions.',
+      challengeJaya:'{name} a marqué {score} pts. Même défi, mêmes questions : à toi de faire mieux, je compte les points ⚔️',
+      playDuel:'⚔️ Relever le duel', alreadyPlayed:'Tu as déjà relevé ce duel sur cet appareil. Tu peux rejouer pour le plaisir, le résultat compté ne changera pas.',
+      alreadyDone:'Ce duel est déjà terminé : {opponent} a marqué {score} pts contre {creator} ({creatorScore} pts).',
+      serverOk:'Duel confirmé par le serveur Technorizon ✓', serverPending:'Lien autonome : le score du créateur est celui du lien, l’enregistrement serveur se fera automatiquement dès son activation.',
+      yourTurn:'À toi de jouer, mêmes questions que {name} !',
+      creatorDone:'Ton duel est prêt !', creatorJaya:'{score} pts, beau défi ! Envoie ton lien : ton ami jouera exactement les mêmes questions ⚔️',
+      linkLabel:'Ton lien de duel (valable 30 jours)', copy:'📋 Copier le lien', copied:'Lien de duel copié ✓', shareNative:'↗ Partager', facebook:'Facebook', messenger:'Messenger', whatsapp:'WhatsApp',
+      qrNote:'Ou fais scanner ce QR code (généré sur ton appareil, aucun service externe) :',
+      shareText:'⚔️ Je te défie sur la Game Zone Technorizon ! J’ai marqué {score} pts sur 5 questions. À toi de jouer les mêmes questions et de faire mieux :',
+      win:'🏆 Tu gagnes le duel !', lose:'{name} garde l’avantage…', draw:'Égalité parfaite !',
+      versus:'{me} : {myScore} pts · {name} : {score} pts',
+      jayaWin:'Victoire ! {myScore} pts contre {score}, la piste est à toi 🏆', jayaLose:'{name} gagne {score} à {myScore}. La revanche est pour toi, je le sens ⚔️', jayaDraw:'{myScore} partout ! Impossible de vous départager, il faut une revanche 😎',
+      revenge:'🔁 Revanche : je joue et j’envoie mon lien', newDuel:'⚔️ Nouveau duel',
+      sameName:'Tu ne peux pas relever ton propre duel avec le même pseudo. Choisis un autre pseudo pour jouer ce duel.',
+      resultShareText:'⚔️ Duel Technorizon : {myScore} pts contre {score} pts pour {name}. Qui veut relever le prochain défi ?',
+      partyTitle:'Mode soirée', partyLead:'2 à 6 joueurs sur le même téléphone, chacun son tour. Scores séparés, équipes possibles, manche finale entre les deux meilleurs, podium animé par Jaya.',
+      partyCard:'2 à 6 joueurs, même téléphone, équipes et manche finale.', duelCard:'Joue 5 questions, envoie ton lien, ton ami joue les mêmes.',
+      players:'Joueurs', addPlayer:'+ Joueur', removePlayer:'− Joueur', playerN:'Joueur {n}', teams:'Jouer en 2 équipes', teamA:'Équipe A', teamB:'Équipe B',
+      startParty:'🎉 Lancer la soirée', partyNote:'3 questions par joueur, puis manche finale : les 2 meilleurs, 3 questions chacun, points doublés.',
+      turnOf:'Au tour de {name}', finalTitle:'Manche finale', finalJaya:'Place à la finale ! {a} contre {b}, 3 questions chacun, points doublés. Que le meilleur gagne 🔥',
+      finalBtn:'🔥 Lancer la manche finale', podium:'Podium de la soirée', winnerJaya:'🏆 {name} remporte la soirée avec {score} pts ! Jaya valide, la piste de danse est à toi 🎉',
+      teamWin:'{team} remporte la soirée : {score} pts', replayParty:'🔁 Rejouer avec les mêmes joueurs', newParty:'🎉 Nouvelle soirée',
+      pts:'pts', correctOf:'{correct} bonnes réponses', sharePartyText:'🎉 Soirée Technorizon : {name} gagne avec {score} pts ! Qui veut la revanche ?',
+      questionDuel:'Question du duel', questionParty:'Question de soirée' },
+    en: { duelTitle:'Friend duel', duelLead:'5 questions, the same for you and your friend: 3 Blind Test, 1 TechnoQuiz, 1 Hit or Myth. You play, send your link, your friend plays the same questions whenever they like. No real time, everyone at their own pace.',
+      create:'⚔️ Create a duel and play', createNote:'Your score travels in the link: your friend must beat it on the same questions.',
+      pasteLabel:'Did you receive a duel link?', pastePlaceholder:'Paste the duel link here', pasteBtn:'Open this duel', pasteBad:'This duel link cannot be read. Check you copied it in full.',
+      stats:'Your duels: {created} created · {played} accepted · {wins} win(s)',
+      challengeFrom:'{name} challenges you on Technorizon!', challengeScore:'Score to beat: {score} pts ({correct} / 5 correct), on the same 5 questions.',
+      challengeJaya:'{name} scored {score} pts. Same challenge, same questions: beat it, I am counting ⚔️',
+      playDuel:'⚔️ Accept the duel', alreadyPlayed:'You already played this duel on this device. You can replay for fun, the counted result will not change.',
+      alreadyDone:'This duel is already finished: {opponent} scored {score} pts against {creator} ({creatorScore} pts).',
+      serverOk:'Duel confirmed by the Technorizon server ✓', serverPending:'Self-contained link: the creator score is the one in the link, server registration will happen automatically once activated.',
+      yourTurn:'Your turn, same questions as {name}!',
+      creatorDone:'Your duel is ready!', creatorJaya:'{score} pts, nice challenge! Send your link: your friend will play exactly the same questions ⚔️',
+      linkLabel:'Your duel link (valid 30 days)', copy:'📋 Copy the link', copied:'Duel link copied ✓', shareNative:'↗ Share', facebook:'Facebook', messenger:'Messenger', whatsapp:'WhatsApp',
+      qrNote:'Or let them scan this QR code (generated on your device, no external service):',
+      shareText:'⚔️ I challenge you in the Technorizon Game Zone! I scored {score} pts on 5 questions. Play the same questions and beat me:',
+      win:'🏆 You win the duel!', lose:'{name} keeps the lead…', draw:'Perfect draw!',
+      versus:'{me}: {myScore} pts · {name}: {score} pts',
+      jayaWin:'Victory! {myScore} pts to {score}, the dancefloor is yours 🏆', jayaLose:'{name} wins {score} to {myScore}. The rematch is yours, I can feel it ⚔️', jayaDraw:'{myScore} each! Impossible to split you, rematch needed 😎',
+      revenge:'🔁 Rematch: I play and send my link', newDuel:'⚔️ New duel',
+      sameName:'You cannot accept your own duel with the same nickname. Pick another nickname to play this duel.',
+      resultShareText:'⚔️ Technorizon duel: {myScore} pts against {score} pts for {name}. Who wants the next challenge?',
+      partyTitle:'Party mode', partyLead:'2 to 6 players on the same phone, taking turns. Separate scores, optional teams, a final round between the top two, podium hosted by Jaya.',
+      partyCard:'2 to 6 players, same phone, teams and a final round.', duelCard:'Play 5 questions, send your link, your friend plays the same ones.',
+      players:'Players', addPlayer:'+ Player', removePlayer:'− Player', playerN:'Player {n}', teams:'Play in 2 teams', teamA:'Team A', teamB:'Team B',
+      startParty:'🎉 Start the party', partyNote:'3 questions per player, then the final: top 2, 3 questions each, double points.',
+      turnOf:'{name} to play', finalTitle:'Final round', finalJaya:'Time for the final! {a} against {b}, 3 questions each, double points. May the best win 🔥',
+      finalBtn:'🔥 Start the final round', podium:'Party podium', winnerJaya:'🏆 {name} wins the party with {score} pts! Jaya approves, the dancefloor is yours 🎉',
+      teamWin:'{team} wins the party: {score} pts', replayParty:'🔁 Play again, same players', newParty:'🎉 New party',
+      pts:'pts', correctOf:'{correct} correct answers', sharePartyText:'🎉 Technorizon party: {name} wins with {score} pts! Who wants a rematch?',
+      questionDuel:'Duel question', questionParty:'Party question' }
+  };
+  const dp = (key, vars = {}) => ((DUEL_COPY[lang] || DUEL_COPY.en)[key] || key).replace(/\{(\w+)\}/g, (_, n) => vars[n] ?? '');
+  const duelStage = $('#duel-stage');
+  const duelAudio = $('#duel-audio');
+  const partyStage = $('#party-stage');
+  const partyAudio = $('#party-audio');
+  function stopDuelAudio() { [duelAudio, partyAudio].forEach(a => { if (a) { a.pause(); a.currentTime = 0; } }); }
+  document.querySelectorAll('.game-tab').forEach(tab => tab.addEventListener('click', () => { if (!['duel', 'party'].includes(tab.dataset.game)) stopDuelAudio(); }));
+
+  const randomToken = (length = 12) => {
+    const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+    const bytes = new Uint8Array(length);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+    else for (let i = 0; i < length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    return [...bytes].map(b => alphabet[b % alphabet.length]).join('');
+  };
+  const fnvCheck = text => { let h = 0x811c9dc5; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); };
+  const b64urlEncode = text => btoa(unescape(encodeURIComponent(text))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const b64urlDecode = text => decodeURIComponent(escape(atob(text.replace(/-/g, '+').replace(/_/g, '/'))));
+  function duelLink(payload) {
+    const body = b64urlEncode(JSON.stringify(payload));
+    return 'https://www.technorizon.fr/jeux-musicaux.html#duel=' + body + '.' + fnvCheck(body);
+  }
+  function parseDuelPayload(raw) {
+    try {
+      const text = String(raw || '').trim();
+      const match = text.match(/duel=([A-Za-z0-9_-]+\.[a-z0-9]+)/) || text.match(/^([A-Za-z0-9_-]+\.[a-z0-9]+)$/);
+      if (!match) return null;
+      const [body, check] = match[1].split('.');
+      if (fnvCheck(body) !== check) return null;
+      const data = JSON.parse(b64urlDecode(body));
+      if (!data || data.v !== 1) return null;
+      const token = String(data.t || ''); const seed = String(data.s || '');
+      const from = cleanName(String(data.f || ''));
+      const score = Number(data.sc); const correct = Number(data.co);
+      if (!/^[A-Za-z0-9_-]{8,32}$/.test(token) || !/^[A-Za-z0-9_-]{8,32}$/.test(seed)) return null;
+      if (from.length < 2 || !Number.isInteger(score) || score < 0 || score > 650 || !Number.isInteger(correct) || correct < 0 || correct > 5) return null;
+      return { token, seed, from, score, correct, parent: /^[A-Za-z0-9_-]{8,32}$/.test(String(data.p || '')) ? String(data.p) : '' };
+    } catch { return null; }
+  }
+  const DUEL_PLAYED_KEY = 'technorizon-duels-played-v1';
+  const playedDuels = () => { try { const v = JSON.parse(localStorage.getItem(DUEL_PLAYED_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
+  function markDuelPlayed(token) { try { localStorage.setItem(DUEL_PLAYED_KEY, JSON.stringify([...new Set([...playedDuels(), token])].slice(-100))); } catch {} }
+
+  // Questions déterministes : même générateur que le défi du jour (chantier 4),
+  // graine du duel au lieu de la date. Mêmes questions, mêmes réponses, même ordre.
+  const duelQuestions = seed => seededQuestions('duel-' + seed);
+  function makeSeededQuestion(rng, track, kind, pool) {
+    if (kind === 'quiz') {
+      const correct = primaryArtist(track.artist); const seen = new Set([normKey(correct)]); const alts = [];
+      for (const item of seededShuffle(pool, rng)) { if (alts.length >= 3) break; const label = primaryArtist(item.artist); if (seen.has(normKey(label))) continue; seen.add(normKey(label)); alts.push(label); }
+      return { type: 'quiz', track, text: `Qui interprète « ${track.title} » ?`, correct, answers: seededShuffle([correct, ...alts], rng) };
+    }
+    if (kind === 'intox') {
+      const other = seededShuffle(pool, rng).find(item => normKey(primaryArtist(item.artist)) !== normKey(primaryArtist(track.artist)));
+      const isTrue = rng() < 0.5;
+      return { type: 'intox', track, text: `« ${track.title} » est interprété par ${isTrue ? track.artist : (other ? primaryArtist(other.artist) : 'Technorizon')}.`, correct: isTrue ? 'true' : 'false',
+        detail: isTrue ? `Exact : « ${track.title} » est bien interprété par ${track.artist}.` : `Intox : « ${track.title} » est interprété par ${track.artist}.` };
+    }
+    const qtype = kind === 'blind-artist' ? 'artist' : kind === 'blind-both' ? 'both' : 'title';
+    const correct = blindAnswerLabel(track, qtype);
+    const seen = new Set([normKey(correct), normKey(track.title), normKey(primaryArtist(track.artist))]); const alts = [];
+    for (const item of seededShuffle(pool, rng)) {
+      if (alts.length >= 3) break;
+      if (item.id === track.id) continue;
+      const label = blindAnswerLabel(item, qtype);
+      if (seen.has(normKey(label))) continue;
+      if (qtype !== 'title' && normKey(primaryArtist(item.artist)) === normKey(primaryArtist(track.artist))) continue;
+      seen.add(normKey(label)); alts.push(label);
+    }
+    return { type: 'blind', track, qtype, correct, answers: seededShuffle([correct, ...alts], rng) };
+  }
+  function partyQuestions(seed, count, offset = 0) {
+    const rng = mulberry32(xmur3('technorizon-party-' + seed + '-' + offset + '-v1')());
+    const kinds = ['blind-title', 'quiz', 'blind-artist', 'intox', 'blind-both'];
+    const usedTitles = new Set(); const tracks = [];
+    for (const track of seededShuffle(blindBank, rng)) {
+      if (tracks.length >= count) break;
+      const key = normKey(track.title);
+      if (usedTitles.has(key)) continue;
+      usedTitles.add(key); tracks.push(track);
+    }
+    return tracks.map((track, i) => makeSeededQuestion(rng, track, kinds[(i + offset) % kinds.length], blindBank));
+  }
+
+  // Moteur commun duel/soirée : barème du défi du jour (comparable),
+  // Blind Test 100 + rapidité jusqu'à 50 (extrait 15 s, fenêtre 22 s),
+  // quiz/intox 100. Multiplicateur par question pour la manche finale.
+  function runMixedGame({ stage, audio, questions, owners, multipliers, headerFor, scoreNode, roundNode, fallbackSeed, onFinish, initialScores, initialCorrects }) {
+    const playerCount = Math.max(...owners) + 1;
+    const state = { index: 0, locked: false, firstPlayAt: 0,
+      scores: initialScores ? [...initialScores] : Array(playerCount).fill(0),
+      corrects: initialCorrects ? [...initialCorrects] : Array(playerCount).fill(0),
+      combos: Array(playerCount).fill(0), history: [] };
+    const totalScore = () => state.scores.reduce((a, b) => a + b, 0);
+    function syncHead() {
+      if (roundNode) roundNode.textContent = `${Math.min(state.index + 1, questions.length)} / ${questions.length}`;
+      if (scoreNode) scoreNode.textContent = totalScore() + ' pts';
+    }
+    function next() {
+      state.index += 1;
+      if (state.index >= questions.length) { stopQuestionTimer(); if (audio) audio.pause(); onFinish(state); }
+      else show();
+    }
+    function feedback(correct, label, detail, points) {
+      const owner = owners[state.index];
+      state.combos[owner] = correct ? state.combos[owner] + 1 : 0;
+      if (correct) { state.scores[owner] += points; state.corrects[owner] += 1; }
+      state.history.push({ correct, label, owner, points: correct ? points : 0 });
+      syncHead();
+      const node = stage.querySelector('.feedback');
+      if (node) { node.className = 'feedback ' + (correct ? 'good' : 'bad'); node.textContent = detail + (correct ? ` · +${points} pts` : ''); }
+      setJayaReaction(stage, correct, state.combos[owner]);
+      addNextButton(stage.querySelector('.question-wrap'), next);
+    }
+    async function show() {
+      state.locked = false; state.firstPlayAt = 0;
+      const question = questions[state.index];
+      const mult = (multipliers && multipliers[state.index]) || 1;
+      syncHead();
+      const head = headerFor ? headerFor(state.index, state) : '';
+      const progress = progressHtml(state.index + 1, questions.length, state.scores[owners[state.index]], state.combos[owners[state.index]]);
+      if (question.type !== 'blind') {
+        const answers = question.type === 'intox'
+          ? [{ value: 'true', label: t('hitTrue') }, { value: 'false', label: t('intoxFalse') }]
+          : question.answers.map(answer => ({ value: answer, label: answer }));
+        stage.innerHTML = `<div class="question-wrap">${head}${progress}<span class="question-label">${state.index + 1} / ${questions.length}${mult > 1 ? ' · ×' + mult : ''}</span>${jayaHost(question.text)}<div class="answers">${answers.map(a => `<button class="answer-btn" type="button" data-value="${escapeHtml(a.value)}">${escapeHtml(a.label)}</button>`).join('')}</div><p class="feedback" aria-live="polite"></p></div>`;
+        stage.querySelectorAll('.answer-btn').forEach(button => button.addEventListener('click', () => {
+          if (state.locked) return;
+          state.locked = true; stopQuestionTimer();
+          const correct = button.dataset.value === question.correct;
+          stage.querySelectorAll('.answer-btn').forEach(item => { item.disabled = true; if (item.dataset.value === question.correct) item.classList.add('correct'); });
+          if (!correct) button.classList.add('wrong');
+          const detail = question.type === 'intox' ? question.detail : (correct ? t('goodAnswer') : t('rightAnswer', { answer: question.correct }));
+          feedback(correct, question.type === 'intox' ? question.detail : `${question.track.artist} — ${question.track.title}`, detail, 100 * mult);
+        }));
+        startQuestionTimer(stage, () => {
+          if (state.locked) return;
+          state.locked = true;
+          stage.querySelectorAll('.answer-btn').forEach(item => { item.disabled = true; if (item.dataset.value === question.correct) item.classList.add('correct'); });
+          feedback(false, question.type === 'intox' ? question.detail : `${question.track.artist} — ${question.track.title}`, bt('timeUp'), 0);
+        }, 10);
+        return;
+      }
+      loading(stage, t('preparing'));
+      try {
+        const preview = await fetchPreview(question.track);
+        audio.src = preview.url; audio.load();
+        const nextQ = questions[state.index + 1];
+        if (nextQ && nextQ.type === 'blind') fetchPreview(nextQ.track).catch(() => {});
+        const ask = question.qtype === 'artist' ? bt('askArtist') : question.qtype === 'both' ? bt('askBoth') : bt('askTitle');
+        stage.innerHTML = `<div class="question-wrap">${head}${progress}<span class="question-label">${state.index + 1} / ${questions.length} · ${escapeHtml(bt('diffFacile'))}${mult > 1 ? ' · ×' + mult : ''}</span>${jayaHost(ask)}<button class="audio-action" type="button">${escapeHtml(t('listen'))}</button><div class="answers">${question.answers.map(a => `<button class="answer-btn locked-wait" type="button" disabled data-answer="${escapeHtml(a)}">${escapeHtml(a)}</button>`).join('')}</div><p class="feedback" aria-live="polite"></p></div>`;
+        const play = stage.querySelector('.audio-action');
+        let timerStarted = false;
+        const startTimer = () => {
+          if (timerStarted) return; timerStarted = true;
+          startQuestionTimer(stage, () => {
+            if (state.locked) return;
+            state.locked = true; audio.pause();
+            stage.querySelectorAll('.answer-btn').forEach(item => { item.disabled = true; if (item.dataset.answer === question.correct) item.classList.add('correct'); });
+            feedback(false, `${question.track.artist} — ${question.track.title}`, bt('timeUp') + ' ' + t('wasTrack', { artist: question.track.artist, title: question.track.title }), 0);
+          }, 22);
+        };
+        play.addEventListener('click', async () => {
+          try {
+            if (!audio.paused) { audio.pause(); play.textContent = t('listenAgain'); play.classList.remove('playing'); return; }
+            if (audio.ended || audio.currentTime >= 15) audio.currentTime = 0;
+            await audio.play();
+            if (!state.firstPlayAt) state.firstPlayAt = Date.now();
+            stage.querySelectorAll('.answer-btn').forEach(b => { b.disabled = false; b.classList.remove('locked-wait'); });
+            startTimer();
+            play.textContent = t('pause'); play.classList.add('playing');
+          } catch { const f = stage.querySelector('.feedback'); if (f) f.textContent = t('audioError'); }
+        });
+        audio.ontimeupdate = () => { if (audio.currentTime >= 15) { audio.pause(); play.textContent = t('listenAgain'); play.classList.remove('playing'); } };
+        stage.querySelectorAll('.answer-btn').forEach(button => button.addEventListener('click', () => {
+          if (state.locked) return;
+          state.locked = true; stopQuestionTimer(); audio.pause();
+          const correct = button.dataset.answer === question.correct;
+          const elapsed = state.firstPlayAt ? (Date.now() - state.firstPlayAt) / 1000 : 22;
+          const speed = Math.round(50 * Math.max(0, Math.min(1, 1 - elapsed / 22)));
+          stage.querySelectorAll('.answer-btn').forEach(item => { item.disabled = true; if (item.dataset.answer === question.correct) item.classList.add('correct'); });
+          if (!correct) button.classList.add('wrong');
+          feedback(correct, `${question.track.artist} — ${question.track.title}`,
+            correct ? t('correctTrack', { artist: question.track.artist, title: question.track.title }) : t('wasTrack', { artist: question.track.artist, title: question.track.title }),
+            (100 + speed) * mult);
+        }));
+      } catch {
+        // Extrait indisponible : même titre en question quiz, partie toujours jouable.
+        const rng = mulberry32(xmur3((fallbackSeed || 'mixed') + '-fallback-' + state.index)());
+        questions[state.index] = makeSeededQuestion(rng, question.track, 'quiz', blindBank);
+        show();
+      }
+    }
+    show();
+    return state;
+  }
+
+  // QR code généré localement (mode octet, correction M, versions 1 à 10),
+  // aucun service externe, aucune donnée envoyée.
+  function qrMatrix(text) {
+    const EC_M = [null,
+      { ec: 10, groups: [[1, 16]] }, { ec: 16, groups: [[1, 28]] }, { ec: 26, groups: [[1, 44]] },
+      { ec: 18, groups: [[2, 32]] }, { ec: 24, groups: [[2, 43]] }, { ec: 16, groups: [[4, 27]] },
+      { ec: 18, groups: [[4, 31]] }, { ec: 22, groups: [[2, 38], [2, 39]] }, { ec: 22, groups: [[3, 36], [2, 37]] },
+      { ec: 26, groups: [[4, 43], [1, 44]] }];
+    const ALIGN = [null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+    const REMAINDER = [0, 0, 7, 7, 7, 7, 7, 0, 0, 0, 0];
+    const VERSION_INFO = { 7: 0x07C94, 8: 0x085BC, 9: 0x09A99, 10: 0x0A4D3 };
+    const bytes = [...unescape(encodeURIComponent(text))].map(c => c.charCodeAt(0));
+    let version = 0; let dataCapacity = 0;
+    for (let v = 1; v <= 10; v++) {
+      dataCapacity = EC_M[v].groups.reduce((sum, [n, cw]) => sum + n * cw, 0);
+      const headerBits = 4 + (v <= 9 ? 8 : 16);
+      if (headerBits + bytes.length * 8 <= dataCapacity * 8) { version = v; break; }
+    }
+    if (!version) return null;
+    const bits = [];
+    const pushBits = (value, length) => { for (let i = length - 1; i >= 0; i--) bits.push((value >>> i) & 1); };
+    pushBits(0b0100, 4); pushBits(bytes.length, version <= 9 ? 8 : 16);
+    bytes.forEach(b => pushBits(b, 8));
+    pushBits(0, Math.min(4, dataCapacity * 8 - bits.length));
+    while (bits.length % 8) bits.push(0);
+    const data = [];
+    for (let i = 0; i < bits.length; i += 8) data.push(bits.slice(i, i + 8).reduce((a, b) => (a << 1) | b, 0));
+    for (let pad = 0xEC; data.length < dataCapacity; pad ^= 0xEC ^ 0x11) data.push(pad);
+    // Reed-Solomon sur GF(256), polynôme primitif 0x11D
+    const EXP = new Array(512); const LOG = new Array(256);
+    for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11D; }
+    for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+    const gfMul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
+    function rsRemainder(block, degree) {
+      // Générateur g(x) = produit (x - alpha^i), coefficients décroissants,
+      // puis division polynomiale directe du bloc complété par des zéros.
+      let gen = [1];
+      for (let i = 0; i < degree; i++) {
+        const next = new Array(gen.length + 1).fill(0);
+        gen.forEach((coef, j) => { next[j] ^= coef; next[j + 1] ^= gfMul(coef, EXP[i]); });
+        gen = next;
+      }
+      const msg = [...block, ...new Array(degree).fill(0)];
+      for (let i = 0; i < block.length; i++) {
+        const coef = msg[i];
+        if (coef) gen.forEach((g, j) => { msg[i + j] ^= gfMul(g, coef); });
+      }
+      return msg.slice(block.length);
+    }
+    const blocks = []; let offset = 0;
+    EC_M[version].groups.forEach(([count, cw]) => {
+      for (let i = 0; i < count; i++) { const block = data.slice(offset, offset + cw); offset += cw; blocks.push({ data: block, ec: rsRemainder(block, EC_M[version].ec) }); }
+    });
+    const codewords = [];
+    const maxData = Math.max(...blocks.map(b => b.data.length));
+    for (let i = 0; i < maxData; i++) blocks.forEach(b => { if (i < b.data.length) codewords.push(b.data[i]); });
+    for (let i = 0; i < EC_M[version].ec; i++) blocks.forEach(b => codewords.push(b.ec[i]));
+    const finalBits = [];
+    codewords.forEach(cw => { for (let i = 7; i >= 0; i--) finalBits.push((cw >>> i) & 1); });
+    for (let i = 0; i < REMAINDER[version]; i++) finalBits.push(0);
+    const size = version * 4 + 17;
+    function baseMatrix() {
+      const m = Array.from({ length: size }, () => new Array(size).fill(null));
+      const set = (x, y, v) => { if (x >= 0 && x < size && y >= 0 && y < size) m[y][x] = v; };
+      const finder = (cx, cy) => {
+        for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+          const dist = Math.max(Math.abs(dx), Math.abs(dy));
+          set(cx + dx, cy + dy, dist !== 2 && dist !== 4 ? 1 : 0);
+        }
+      };
+      finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+      for (let i = 8; i < size - 8; i++) { set(i, 6, i % 2 === 0 ? 1 : 0); set(6, i, i % 2 === 0 ? 1 : 0); }
+      const centers = ALIGN[version];
+      centers.forEach(cy => centers.forEach(cx => {
+        if ((cx === 6 && cy === 6) || (cx === 6 && cy === size - 7) || (cx === size - 7 && cy === 6)) return;
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++)
+          set(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1 ? 1 : 0);
+      }));
+      // Zones réservées : format (et version si >= 7), module sombre
+      for (let i = 0; i < 9; i++) { if (m[8][i] === null) m[8][i] = 0; if (m[i][8] === null) m[i][8] = 0; }
+      for (let i = 0; i < 8; i++) { m[8][size - 1 - i] = 0; m[size - 1 - i][8] = 0; }
+      m[size - 8][8] = 1;
+      if (version >= 7) for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) { m[i][size - 11 + j] = 0; m[size - 11 + j][i] = 0; }
+      return m;
+    }
+    const MASKS = [
+      (x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x) => x % 3 === 0,
+      (x, y) => (x + y) % 3 === 0, (x, y) => (Math.floor(y / 2) + Math.floor(x / 3)) % 2 === 0,
+      (x, y) => ((x * y) % 2) + ((x * y) % 3) === 0,
+      (x, y) => (((x * y) % 2) + ((x * y) % 3)) % 2 === 0,
+      (x, y) => (((x + y) % 2) + ((x * y) % 3)) % 2 === 0
+    ];
+    function build(mask) {
+      const m = baseMatrix();
+      let bitIndex = 0; let upward = true;
+      for (let right = size - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (let vert = 0; vert < size; vert++) {
+          const y = upward ? size - 1 - vert : vert;
+          for (let j = 0; j < 2; j++) {
+            const x = right - j;
+            if (m[y][x] !== null) continue;
+            let bit = bitIndex < finalBits.length ? finalBits[bitIndex++] : 0;
+            if (MASKS[mask](x, y)) bit ^= 1;
+            m[y][x] = bit;
+          }
+        }
+        upward = !upward;
+      }
+      // Information de format, niveau M = 00
+      let formatData = mask; let rem = formatData;
+      for (let i = 0; i < 10; i++) rem = (rem << 1) ^ (((rem >>> 9) & 1) ? 0x537 : 0);
+      const format = ((formatData << 10) | (rem & 0x3FF)) ^ 0x5412;
+      const bit = i => (format >>> i) & 1;
+      for (let i = 0; i <= 5; i++) m[i][8] = bit(i);
+      m[7][8] = bit(6); m[8][8] = bit(7); m[8][7] = bit(8);
+      for (let i = 9; i < 15; i++) m[8][14 - i] = bit(i);
+      for (let i = 0; i < 8; i++) m[8][size - 1 - i] = bit(i);
+      for (let i = 8; i < 15; i++) m[size - 15 + i][8] = bit(i);
+      m[size - 8][8] = 1;
+      if (version >= 7) {
+        const info = VERSION_INFO[version];
+        for (let i = 0; i < 18; i++) { const b = (info >>> i) & 1; m[Math.floor(i / 3)][i % 3 + size - 11] = b; m[i % 3 + size - 11][Math.floor(i / 3)] = b; }
+      }
+      return m;
+    }
+    function penalty(m) {
+      let score = 0;
+      const lines = [...m, ...m[0].map((_, x) => m.map(row => row[x]))];
+      lines.forEach(line => {
+        let runColor = line[0]; let run = 1;
+        for (let i = 1; i <= line.length; i++) {
+          if (i < line.length && line[i] === runColor) run++;
+          else { if (run >= 5) score += 3 + (run - 5); runColor = line[i]; run = 1; }
+        }
+        const text = line.join('');
+        ['10111010000', '00001011101'].forEach(pattern => {
+          let at = text.indexOf(pattern);
+          while (at !== -1) { score += 40; at = text.indexOf(pattern, at + 1); }
+        });
+      });
+      for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++)
+        if (m[y][x] === m[y][x + 1] && m[y][x] === m[y + 1][x] && m[y][x] === m[y + 1][x + 1]) score += 3;
+      const dark = m.flat().reduce((a, b) => a + b, 0);
+      const percent = dark * 100 / (size * size);
+      score += Math.floor(Math.abs(percent - 50) / 5) * 10;
+      return score;
+    }
+    let best = null; let bestScore = Infinity;
+    for (let mask = 0; mask < 8; mask++) {
+      const candidate = build(mask); const score = penalty(candidate);
+      if (score < bestScore) { bestScore = score; best = candidate; }
+    }
+    return best;
+  }
+  function drawQr(canvas, text) {
+    const matrix = qrMatrix(text);
+    if (!matrix || !canvas) return false;
+    const quiet = 4; const scale = 8; const size = matrix.length;
+    canvas.width = (size + quiet * 2) * scale; canvas.height = canvas.width;
+    const ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return false;
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#0a0c11';
+    matrix.forEach((row, y) => row.forEach((cell, x) => { if (cell) ctx.fillRect((x + quiet) * scale, (y + quiet) * scale, scale, scale); }));
+    return true;
+  }
+
+  function shareButtonsHtml() {
+    return `<div class="duel-share">
+      <button class="secondary-action" type="button" data-share="native">${escapeHtml(dp('shareNative'))}</button>
+      <button class="secondary-action" type="button" data-share="facebook">${escapeHtml(dp('facebook'))}</button>
+      <button class="secondary-action" type="button" data-share="messenger">${escapeHtml(dp('messenger'))}</button>
+      <button class="secondary-action" type="button" data-share="whatsapp">${escapeHtml(dp('whatsapp'))}</button>
+      <button class="secondary-action" type="button" data-share="copy">${escapeHtml(dp('copy'))}</button>
+    </div><p class="share-game-status" aria-live="polite"></p>`;
+  }
+  function bindShareButtons(stage, text, url) {
+    const status = stage.querySelector('.share-game-status');
+    stage.querySelectorAll('[data-share]').forEach(button => button.addEventListener('click', async () => {
+      const kind = button.dataset.share;
+      const full = text + ' ' + url;
+      try {
+        if (kind === 'native' && navigator.share) { await navigator.share({ title: 'Technorizon – Game Zone', text, url }); return; }
+        if (kind === 'facebook') { window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) + '&quote=' + encodeURIComponent(text), '_blank', 'noopener'); return; }
+        if (kind === 'whatsapp') { window.open('https://wa.me/?text=' + encodeURIComponent(full), '_blank', 'noopener'); return; }
+        if (kind === 'messenger') {
+          // Pas d'identifiant d'application Facebook : lien profond Messenger,
+          // repli copie si l'application n'est pas là.
+          window.location.href = 'fb-messenger://share/?link=' + encodeURIComponent(url);
+          setTimeout(async () => { try { await navigator.clipboard.writeText(full); if (status) status.textContent = dp('copied'); } catch {} }, 600);
+          return;
+        }
+        await navigator.clipboard.writeText(kind === 'copy' ? url : full);
+        if (status) status.textContent = dp('copied');
+      } catch (e) { if (e && e.name !== 'AbortError' && status) status.textContent = full; }
+    }));
+  }
+  async function duelServer(payload) {
+    try {
+      const response = await fetch('/api/game-leaderboard', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'duel', ...payload }) });
+      if (!response.ok) throw new Error('duel');
+      return await response.json().catch(() => ({ ok: true }));
+    } catch { queuePendingScore({ mode: 'duel', ...payload }); return null; }
+  }
+  async function fetchServerDuel(token) {
+    try {
+      const response = await fetch('/api/game-leaderboard?mode=duel&token=' + encodeURIComponent(token), { cache: 'no-store' });
+      if (!response.ok) return null;
+      const data = await response.json().catch(() => null);
+      return data && data.duel ? data.duel : null;
+    } catch { return null; }
+  }
+  function openGamePanel(game) {
+    document.querySelector(`.game-tab[data-game="${game}"]`)?.click();
+    $(`#game-${game}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function duelStatsLine() {
+    const d = player.duel || { created: 0, played: 0, wins: 0 };
+    return dp('stats', { created: d.created || 0, played: d.played || 0, wins: d.wins || 0 });
+  }
+  function renderDuelIntro() {
+    if (!duelStage) return;
+    $('#duel-round').textContent = '0 / 5'; $('#duel-score').textContent = '0 pts';
+    duelStage.innerHTML = `${jayaHost(dp('duelLead'))}
+      <p class="result-text">${escapeHtml(dp('createNote'))}</p>
+      <button class="primary-action" id="duel-create" type="button">${escapeHtml(dp('create'))}</button>
+      <form id="duel-paste-form" class="duel-paste">
+        <label for="duel-paste">${escapeHtml(dp('pasteLabel'))}</label>
+        <input id="duel-paste" type="text" autocomplete="off" placeholder="${escapeHtml(dp('pastePlaceholder'))}">
+        <button class="secondary-action" type="submit">${escapeHtml(dp('pasteBtn'))}</button>
+        <p class="share-game-status" aria-live="polite"></p>
+      </form>
+      <p class="ranking-note">${escapeHtml(duelStatsLine())}</p>`;
+    $('#duel-create').addEventListener('click', () => startDuelCreate(''));
+    $('#duel-paste-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const incoming = parseDuelPayload($('#duel-paste').value);
+      if (!incoming) { duelStage.querySelector('.share-game-status').textContent = dp('pasteBad'); return; }
+      renderDuelChallenge(incoming);
+    });
+  }
+  function nameFormHtml() {
+    return player.name ? '' : `<form class="result-name-form"><input maxlength="18" autocomplete="nickname" placeholder="${escapeHtml(t('nickname'))}" aria-label="${escapeHtml(t('yourNickname'))}"><button class="primary-action" type="submit">${escapeHtml(t('saveScore'))}</button></form>`;
+  }
+  function startDuelCreate(parentToken) {
+    stopDuelAudio(); stopBlindAudio(); stopDailyAudio();
+    const seed = randomToken(12); const token = randomToken(12);
+    runMixedGame({
+      stage: duelStage, audio: duelAudio, questions: duelQuestions(seed), owners: [0, 0, 0, 0, 0],
+      scoreNode: $('#duel-score'), roundNode: $('#duel-round'), fallbackSeed: 'duel-' + seed,
+      headerFor: () => `<p class="duel-turn">⚔️ ${escapeHtml(dp('duelTitle'))}</p>`,
+      onFinish: state => finishDuelCreate({ token, seed, parent: parentToken, score: state.scores[0], correct: state.corrects[0], history: state.history })
+    });
+  }
+  function finishDuelCreate(result) {
+    let completed = false; let outcome = null;
+    const recap = result.history.map(item => `<li class="${item.correct ? 'ok' : ''}">${item.correct ? '✅' : '❌'} ${escapeHtml(item.label)}</li>`).join('');
+    duelStage.innerHTML = `${jayaHost(dp('creatorJaya', { score: result.score }), 'finish')}
+      <div class="result-score">${result.score}</div>
+      <h3 class="result-title">${escapeHtml(dp('creatorDone'))}</h3>
+      <p class="result-text">${player.name ? escapeHtml(t('added', { name: player.name })) : escapeHtml(t('yourNickname'))}</p>
+      ${nameFormHtml()}
+      <div class="result-unlocks"></div>
+      <div class="duel-link-zone"></div>
+      ${recap ? `<h4>${escapeHtml(t('recap'))}</h4><ol class="result-recap">${recap}</ol>` : ''}`;
+    const showLink = () => {
+      const payload = { v: 1, t: result.token, s: result.seed, f: player.name, sc: result.score, co: result.correct, p: result.parent || '' };
+      const url = duelLink(payload);
+      const zone = duelStage.querySelector('.duel-link-zone');
+      zone.innerHTML = `<label class="duel-link-label" for="duel-link">${escapeHtml(dp('linkLabel'))}</label>
+        <input id="duel-link" class="duel-link" type="text" readonly value="${escapeHtml(url)}">
+        ${shareButtonsHtml()}
+        <p class="ranking-note">${escapeHtml(dp('qrNote'))}</p>
+        <canvas id="duel-qr" class="duel-qr" width="296" height="296" aria-label="QR code du lien de duel"></canvas>
+        <p class="ranking-note duel-server-note" aria-live="polite"></p>
+        <div class="result-actions"><button class="secondary-action" data-action="new-duel" type="button">${escapeHtml(dp('newDuel'))}</button>
+        <a class="secondary-action" href="/" target="_blank" rel="noopener">${escapeHtml(t('listenRadio'))}</a></div>`;
+      bindShareButtons(zone, dp('shareText', { score: result.score }), url);
+      drawQr(zone.querySelector('#duel-qr'), url);
+      zone.querySelector('[data-action="new-duel"]').addEventListener('click', () => startDuelCreate(''));
+      duelServer({ action: 'create', token: result.token, seed: result.seed, name: player.name, score: result.score, correct: result.correct, parent: result.parent || '' })
+        .then(data => { const note = zone.querySelector('.duel-server-note'); if (note) note.textContent = data ? dp('serverOk') : dp('serverPending'); });
+    };
+    const finish = () => {
+      if (completed || !player.name) return;
+      completed = true;
+      player.duel = player.duel || { created: 0, played: 0, wins: 0 };
+      player.duel.created = (player.duel.created || 0) + 1;
+      outcome = completeGame(dp('duelTitle'), result.score, { correct: result.correct, total: 5, historyKey: 'duel' });
+      const unlocks = duelStage.querySelector('.result-unlocks');
+      if (unlocks) unlocks.innerHTML = unlocksHtml(outcome);
+      showLink();
+    };
+    const form = duelStage.querySelector('.result-name-form');
+    if (form) form.addEventListener('submit', event => {
+      event.preventDefault();
+      const name = cleanName(form.querySelector('input').value);
+      if (!name) return;
+      player.name = name; saveState(); form.remove();
+      duelStage.querySelector('.result-text').textContent = t('added', { name: player.name });
+      finish();
+    });
+    finish();
+  }
+  async function renderDuelChallenge(incoming) {
+    if (!duelStage) return;
+    openGamePanel('duel');
+    $('#duel-round').textContent = '0 / 5'; $('#duel-score').textContent = '0 pts';
+    duelStage.innerHTML = `${jayaHost(dp('challengeJaya', { name: incoming.from, score: incoming.score }))}
+      <h3 class="result-title">${escapeHtml(dp('challengeFrom', { name: incoming.from }))}</h3>
+      <p class="result-text">${escapeHtml(dp('challengeScore', { score: incoming.score, correct: incoming.correct }))}</p>
+      <p class="ranking-note duel-server-note" aria-live="polite"></p>
+      <div class="duel-challenge-actions"></div>`;
+    const server = await fetchServerDuel(incoming.token);
+    const note = duelStage.querySelector('.duel-server-note');
+    const actions = duelStage.querySelector('.duel-challenge-actions');
+    if (!actions) return;
+    if (server) {
+      incoming.from = cleanName(server.creator_name || incoming.from);
+      incoming.score = Number(server.creator_score) || 0;
+      incoming.correct = Number(server.creator_correct) || 0;
+      incoming.seed = String(server.seed || incoming.seed);
+      if (note) note.textContent = dp('serverOk');
+      duelStage.querySelector('.result-title').textContent = dp('challengeFrom', { name: incoming.from });
+      duelStage.querySelector('.result-text').textContent = dp('challengeScore', { score: incoming.score, correct: incoming.correct });
+      if (server.opponent_name) {
+        actions.innerHTML = `<p class="result-text">${escapeHtml(dp('alreadyDone', { opponent: server.opponent_name, score: server.opponent_score, creator: incoming.from, creatorScore: incoming.score }))}</p>
+          <div class="result-actions"><button class="primary-action" data-action="revenge" type="button">${escapeHtml(dp('revenge'))}</button>
+          <button class="secondary-action" data-action="play-fun" type="button">${escapeHtml(dp('playDuel'))}</button></div>`;
+        actions.querySelector('[data-action="revenge"]').addEventListener('click', () => startDuelCreate(incoming.token));
+        actions.querySelector('[data-action="play-fun"]').addEventListener('click', () => startDuelAccept(incoming, false));
+        return;
+      }
+    } else if (note) note.textContent = dp('serverPending');
+    const already = playedDuels().includes(incoming.token);
+    actions.innerHTML = `${already ? `<p class="result-text">${escapeHtml(dp('alreadyPlayed'))}</p>` : ''}
+      <button class="primary-action" data-action="accept" type="button">${escapeHtml(dp('playDuel'))}</button>`;
+    actions.querySelector('[data-action="accept"]').addEventListener('click', () => startDuelAccept(incoming, !already));
+  }
+  function startDuelAccept(incoming, counted) {
+    stopDuelAudio(); stopBlindAudio(); stopDailyAudio();
+    runMixedGame({
+      stage: duelStage, audio: duelAudio, questions: duelQuestions(incoming.seed), owners: [0, 0, 0, 0, 0],
+      scoreNode: $('#duel-score'), roundNode: $('#duel-round'), fallbackSeed: 'duel-' + incoming.seed,
+      headerFor: () => `<p class="duel-turn">⚔️ ${escapeHtml(dp('yourTurn', { name: incoming.from }))}</p>`,
+      onFinish: state => finishDuelAccept(incoming, counted, state)
+    });
+  }
+  function finishDuelAccept(incoming, counted, state) {
+    const myScore = state.scores[0]; const myCorrect = state.corrects[0];
+    let completed = false; let outcome = null;
+    const verdict = myScore > incoming.score ? dp('win') : myScore < incoming.score ? dp('lose', { name: incoming.from }) : dp('draw');
+    const jaya = myScore > incoming.score ? dp('jayaWin', { myScore, score: incoming.score })
+      : myScore < incoming.score ? dp('jayaLose', { name: incoming.from, score: incoming.score, myScore })
+      : dp('jayaDraw', { myScore });
+    const recap = state.history.map(item => `<li class="${item.correct ? 'ok' : ''}">${item.correct ? '✅' : '❌'} ${escapeHtml(item.label)}</li>`).join('');
+    duelStage.innerHTML = `${jayaHost(jaya, 'finish')}
+      <div class="result-score">${myScore}</div>
+      <h3 class="result-title">${escapeHtml(verdict)}</h3>
+      <p class="duel-versus">${escapeHtml(dp('versus', { me: player.name || 'Toi', myScore, name: incoming.from, score: incoming.score }))}</p>
+      <p class="result-text">${player.name ? escapeHtml(t('added', { name: player.name })) : escapeHtml(t('yourNickname'))}</p>
+      ${nameFormHtml()}
+      <div class="result-unlocks"></div>
+      <p class="ranking-note duel-server-note" aria-live="polite"></p>
+      ${recap ? `<h4>${escapeHtml(t('recap'))}</h4><ol class="result-recap">${recap}</ol>` : ''}
+      <div class="result-actions">
+        <button class="primary-action" data-action="revenge" type="button">${escapeHtml(dp('revenge'))}</button>
+        <button class="secondary-action" data-action="new-duel" type="button">${escapeHtml(dp('newDuel'))}</button>
+        <a class="secondary-action" href="/" target="_blank" rel="noopener">${escapeHtml(t('listenRadio'))}</a>
+      </div>
+      ${shareButtonsHtml()}`;
+    bindShareButtons(duelStage, dp('resultShareText', { myScore, score: incoming.score, name: incoming.from }), 'https://www.technorizon.fr/jeux-musicaux.html');
+    duelStage.querySelector('[data-action="revenge"]').addEventListener('click', () => startDuelCreate(incoming.token));
+    duelStage.querySelector('[data-action="new-duel"]').addEventListener('click', () => startDuelCreate(''));
+    const finish = () => {
+      if (completed || !player.name) return;
+      const note = duelStage.querySelector('.duel-server-note');
+      if (counted && player.name.toLocaleLowerCase() === incoming.from.toLocaleLowerCase()) {
+        if (note) note.textContent = dp('sameName');
+        return;
+      }
+      completed = true;
+      player.duel = player.duel || { created: 0, played: 0, wins: 0 };
+      if (counted) {
+        player.duel.played = (player.duel.played || 0) + 1;
+        if (myScore > incoming.score) player.duel.wins = (player.duel.wins || 0) + 1;
+        markDuelPlayed(incoming.token);
+      }
+      outcome = completeGame(dp('duelTitle'), myScore, { correct: myCorrect, total: 5, historyKey: 'duel' });
+      const unlocks = duelStage.querySelector('.result-unlocks');
+      if (unlocks) unlocks.innerHTML = unlocksHtml(outcome);
+      const versus = duelStage.querySelector('.duel-versus');
+      if (versus) versus.textContent = dp('versus', { me: player.name, myScore, name: incoming.from, score: incoming.score });
+      if (counted) {
+        duelServer({ action: 'result', token: incoming.token, name: player.name, score: myScore, correct: myCorrect })
+          .then(data => { if (note) note.textContent = data ? dp('serverOk') : dp('serverPending'); });
+      }
+    };
+    const form = duelStage.querySelector('.result-name-form');
+    if (form) form.addEventListener('submit', event => {
+      event.preventDefault();
+      const name = cleanName(form.querySelector('input').value);
+      if (!name) return;
+      player.name = name; saveState(); form.remove();
+      duelStage.querySelector('.result-text').textContent = t('added', { name: player.name });
+      finish();
+    });
+    finish();
+  }
+
+  // ===== Mode soirée : 2 à 6 joueurs, même téléphone =====
+  const PARTY_SETUP_KEY = 'technorizon-party-setup-v1';
+  let partySetup = (() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PARTY_SETUP_KEY) || '{}');
+      const names = Array.isArray(saved.names) ? saved.names.slice(0, 6).map(n => cleanName(String(n || ''))) : [];
+      while (names.length < 4) names.push('');
+      return { count: Math.min(6, Math.max(2, Number(saved.count) || 4)), names, teams: Boolean(saved.teams) };
+    } catch { return { count: 4, names: ['', '', '', ''], teams: false }; }
+  })();
+  function savePartySetup() { try { localStorage.setItem(PARTY_SETUP_KEY, JSON.stringify(partySetup)); } catch {} }
+  function partyNames() {
+    const seen = new Map();
+    return partySetup.names.slice(0, partySetup.count).map((name, i) => {
+      let clean = cleanName(name) || dp('playerN', { n: i + 1 });
+      const key = clean.toLocaleLowerCase();
+      if (seen.has(key)) clean = (clean + ' ' + (i + 1)).slice(0, 18);
+      seen.set(clean.toLocaleLowerCase(), true);
+      return clean;
+    });
+  }
+  function renderPartySetup() {
+    if (!partyStage) return;
+    $('#party-round').textContent = '0 / 0'; $('#party-score').textContent = '0 pts';
+    const names = partySetup.names;
+    partyStage.innerHTML = `${jayaHost(dp('partyLead'))}
+      <div class="party-count"><span>${escapeHtml(dp('players'))} : <strong>${partySetup.count}</strong></span>
+        <button class="secondary-action" type="button" data-party-count="-1" ${partySetup.count <= 2 ? 'disabled' : ''}>${escapeHtml(dp('removePlayer'))}</button>
+        <button class="secondary-action" type="button" data-party-count="1" ${partySetup.count >= 6 ? 'disabled' : ''}>${escapeHtml(dp('addPlayer'))}</button></div>
+      <div class="party-names">${Array.from({ length: partySetup.count }, (_, i) => `
+        <label class="party-name"><span>${escapeHtml(dp('playerN', { n: i + 1 }))}${partySetup.teams ? ' · ' + escapeHtml(i % 2 ? dp('teamB') : dp('teamA')) : ''}</span>
+        <input type="text" maxlength="18" autocomplete="off" data-party-name="${i}" value="${escapeHtml(names[i] || (i === 0 ? player.name : ''))}" placeholder="${escapeHtml(dp('playerN', { n: i + 1 }))}"></label>`).join('')}
+      </div>
+      <label class="party-teams"><input type="checkbox" id="party-teams" ${partySetup.teams ? 'checked' : ''}> ${escapeHtml(dp('teams'))}</label>
+      <p class="result-text">${escapeHtml(dp('partyNote'))}</p>
+      <button class="primary-action" id="party-start" type="button">${escapeHtml(dp('startParty'))}</button>`;
+    const syncNames = () => partyStage.querySelectorAll('[data-party-name]').forEach(input => { partySetup.names[Number(input.dataset.partyName)] = cleanName(input.value); });
+    partyStage.querySelectorAll('[data-party-count]').forEach(button => button.addEventListener('click', () => {
+      syncNames();
+      partySetup.count = Math.min(6, Math.max(2, partySetup.count + Number(button.dataset.partyCount)));
+      while (partySetup.names.length < partySetup.count) partySetup.names.push('');
+      savePartySetup(); renderPartySetup();
+    }));
+    partyStage.querySelector('#party-teams').addEventListener('change', event => { syncNames(); partySetup.teams = event.target.checked; savePartySetup(); renderPartySetup(); });
+    partyStage.querySelector('#party-start').addEventListener('click', () => { syncNames(); savePartySetup(); startParty(); });
+  }
+  function partyScoreboard(names, teams, scores) {
+    return `<div class="party-scoreboard">${names.map((name, i) => `<span class="party-chip${teams ? (i % 2 ? ' team-b' : ' team-a') : ''}">${escapeHtml(name)} · <strong>${scores[i]} pts</strong></span>`).join('')}</div>`;
+  }
+  function startParty() {
+    stopDuelAudio(); stopBlindAudio(); stopDailyAudio();
+    const names = partyNames(); const teams = partySetup.teams;
+    const seed = randomToken(10);
+    const perPlayer = 3; const total = names.length * perPlayer;
+    const owners = Array.from({ length: total }, (_, i) => i % names.length);
+    runMixedGame({
+      stage: partyStage, audio: partyAudio, questions: partyQuestions(seed, total, 0), owners,
+      scoreNode: $('#party-score'), roundNode: $('#party-round'), fallbackSeed: 'party-' + seed,
+      headerFor: (index, state) => `<p class="duel-turn">🎉 ${escapeHtml(dp('turnOf', { name: names[owners[index]] }))}${teams ? ' · ' + escapeHtml(owners[index] % 2 ? dp('teamB') : dp('teamA')) : ''}</p>${partyScoreboard(names, teams, state.scores)}`,
+      onFinish: state => renderPartyFinal(names, teams, seed, state)
+    });
+  }
+  function renderPartyFinal(names, teams, seed, mainState) {
+    const ranked = names.map((name, i) => ({ name, i, score: mainState.scores[i], correct: mainState.corrects[i] }))
+      .sort((a, b) => b.score - a.score || b.correct - a.correct || a.i - b.i);
+    let finalists;
+    if (teams) {
+      const bestOf = parity => ranked.find(entry => entry.i % 2 === parity);
+      finalists = [bestOf(0), bestOf(1)].filter(Boolean);
+      if (finalists.length < 2) finalists = ranked.slice(0, 2);
+    } else finalists = ranked.slice(0, 2);
+    partyStage.innerHTML = `${jayaHost(dp('finalJaya', { a: finalists[0].name, b: finalists[1].name }))}
+      <h3 class="result-title">🔥 ${escapeHtml(dp('finalTitle'))}</h3>
+      ${partyScoreboard(names, teams, mainState.scores)}
+      <ol class="ranking-list party-ranking">${ranked.map((entry, i) => `<li><span class="ranking-rank">${['🥇', '🥈', '🥉'][i] || i + 1}</span><span class="ranking-name">${escapeHtml(entry.name)}${teams ? ' · ' + escapeHtml(entry.i % 2 ? dp('teamB') : dp('teamA')) : ''}</span><strong class="ranking-points">${entry.score} pts</strong></li>`).join('')}</ol>
+      <div class="result-actions"><button class="primary-action" id="party-final-start" type="button">${escapeHtml(dp('finalBtn'))}</button></div>`;
+    $('#party-final-start').addEventListener('click', () => {
+      const owners = Array.from({ length: 6 }, (_, i) => finalists[i % 2].i);
+      runMixedGame({
+        stage: partyStage, audio: partyAudio, questions: partyQuestions(seed, 6, 7), owners,
+        multipliers: [2, 2, 2, 2, 2, 2],
+        initialScores: mainState.scores, initialCorrects: mainState.corrects,
+        scoreNode: $('#party-score'), roundNode: $('#party-round'), fallbackSeed: 'party-final-' + seed,
+        headerFor: (index, state) => `<p class="duel-turn">🔥 ${escapeHtml(dp('finalTitle'))} · ${escapeHtml(dp('turnOf', { name: names[owners[index]] }))}</p>${partyScoreboard(names, teams, state.scores)}`,
+        onFinish: state => renderPartyPodium(names, teams, state)
+      });
+    });
+  }
+  function renderPartyPodium(names, teams, state) {
+    const ranked = names.map((name, i) => ({ name, i, score: state.scores[i], correct: state.corrects[i] }))
+      .sort((a, b) => b.score - a.score || b.correct - a.correct || a.i - b.i);
+    const winner = ranked[0];
+    const teamTotals = teams ? [0, 1].map(parity => names.reduce((sum, _, i) => sum + (i % 2 === parity ? state.scores[i] : 0), 0)) : null;
+    player.party = player.party || { played: 0 };
+    player.party.played = (player.party.played || 0) + 1;
+    const outcome = completeGame(dp('partyTitle'), 0, { correct: 0, total: 0, historyKey: 'party' });
+    partyStage.innerHTML = `${jayaHost(dp('winnerJaya', { name: winner.name, score: winner.score }), 'finish')}
+      <h3 class="result-title">🏆 ${escapeHtml(dp('podium'))}</h3>
+      <ol class="ranking-list party-ranking">${ranked.map((entry, i) => `<li class="${i === 0 ? 'is-me' : ''}"><span class="ranking-rank">${['🥇', '🥈', '🥉'][i] || i + 1}</span><span class="ranking-name">${escapeHtml(entry.name)}${teams ? ' · ' + escapeHtml(entry.i % 2 ? dp('teamB') : dp('teamA')) : ''} · ${escapeHtml(dp('correctOf', { correct: entry.correct }))}</span><strong class="ranking-points">${entry.score} pts</strong></li>`).join('')}</ol>
+      ${teams ? `<p class="duel-versus">${escapeHtml(dp('teamWin', { team: teamTotals[0] >= teamTotals[1] ? dp('teamA') : dp('teamB'), score: Math.max(...teamTotals) }))} · ${escapeHtml(dp('teamA'))} ${teamTotals[0]} pts · ${escapeHtml(dp('teamB'))} ${teamTotals[1]} pts</p>` : ''}
+      <div class="result-unlocks">${unlocksHtml(outcome)}</div>
+      <div class="result-actions">
+        <button class="primary-action" data-action="replay-party" type="button">${escapeHtml(dp('replayParty'))}</button>
+        <button class="secondary-action" data-action="new-party" type="button">${escapeHtml(dp('newParty'))}</button>
+        <a class="secondary-action" href="/" target="_blank" rel="noopener">${escapeHtml(t('listenRadio'))}</a>
+      </div>
+      ${shareButtonsHtml()}`;
+    bindShareButtons(partyStage, dp('sharePartyText', { name: winner.name, score: winner.score }), 'https://www.technorizon.fr/jeux-musicaux.html');
+    partyStage.querySelector('[data-action="replay-party"]').addEventListener('click', startParty);
+    partyStage.querySelector('[data-action="new-party"]').addEventListener('click', renderPartySetup);
+  }
+  document.querySelectorAll('[data-home-game="duel"], [data-home-game="party"]').forEach(card => {
+    card.addEventListener('click', () => openGamePanel(card.dataset.homeGame));
+  });
+  renderDuelIntro();
+  renderPartySetup();
+  const incomingDuel = parseDuelPayload(window.location.hash || '');
+  if (incomingDuel) renderDuelChallenge(incomingDuel);
+  window.addEventListener('hashchange', () => {
+    const next = parseDuelPayload(window.location.hash || '');
+    if (next) renderDuelChallenge(next);
+  });
+
 
   applyLanguage();
   renderDailyIntro();
