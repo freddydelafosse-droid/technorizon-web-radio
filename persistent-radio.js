@@ -6,8 +6,9 @@
 
   // One transport for all five skins. Only this controller may play/load/pause.
   const KEY = 'technorizon-radio-playing';
-  const delays = [1000, 3000, 7000];
-  const STALL_MS = 6000, START_MS = 12000, HEALTHY_MS = 20000;
+  const delays = [2000, 5000, 10000, 20000, 30000];
+  const STALL_MS = 15000, START_MS = 20000, HEALTHY_MS = 20000;
+  const STREAM_URL = 'https://radio.technorizon.fr/listen/technorizon/radio.mp3';
   let wanted = false, blocked = false, pending = false, attempts = 0;
   let retry = null, generation = 0, resetNeeded = false;
   let lastTime = audio.currentTime, lastProgress = Date.now(), healthySince = null;
@@ -65,7 +66,7 @@
       retry = null;
       if (!wanted || blocked || !visible() || !online() || pending) return;
       if (!resetNeeded && !audio.paused && !audio.ended && !audio.error) return;
-      const reloadNow = resetNeeded || attempts > 0 || !!audio.error || audio.ended;
+      const reloadNow = (resetNeeded && attempts > 0) || !!audio.error || audio.ended;
       attempts++;
       start(reloadNow);
     }, delays[attempts]);
@@ -79,9 +80,12 @@
     resetNeeded = false;
     resetProgress();
     try {
+      audio.muted = false;
       if (reload || audio.error || audio.ended) {
-        // Abort the old request before reloading the same element and URL.
+        // Fresh connection: iOS Safari can keep a dead buffered connection
+        // on the same URL, so reconnect with a cache-busting query.
         audio.pause();
+        audio.src = STREAM_URL + '?t=' + Date.now();
         audio.load();
       }
       const result = audio.play();
@@ -99,8 +103,12 @@
     if (token !== generation) return;
     pending = false;
     if (!wanted) return;
-    // Autoplay/audio-focus restrictions require a user gesture, not a loop.
-    if (error?.name === 'NotAllowedError') { giveUp(); return; }
+    // Autoplay restrictions require a user gesture. Do not give up for
+    // good: keep the intent, show the honest paused state, and let the
+    // next tap or foreground return retry from a fresh connection.
+    if (error?.name === 'NotAllowedError') {
+      blocked = true; resetNeeded = true; cancelRetry(); render(); return;
+    }
     render();
     scheduleRecovery(true);
   }
@@ -195,10 +203,15 @@
       scheduleRecovery(true);
     }
   }
+  // Buffering signals grant grace instead of triggering a hard reconnect.
+  for (const event of ['waiting', 'stalled']) {
+    audio.addEventListener(event, () => { lastProgress = Date.now(); });
+  }
   setInterval(check, 1000);
 
   function foreground() {
-    if (!visible() || !wanted || blocked || !online()) return;
+    if (!visible() || !wanted || !online()) return;
+    if (blocked) { blocked = false; attempts = 0; }
     // Grant a newly foregrounded decoder time to resume before judging its progress.
     resetProgress();
     if (pending) check();
