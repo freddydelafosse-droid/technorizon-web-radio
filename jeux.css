@@ -271,3 +271,15 @@ html[data-games-theme="bose"] .duel-paste input,html[data-games-theme="bose"] .d
 html[data-games-theme="bose"] .duel-share .secondary-action,html[data-games-theme="bose"] .party-count .secondary-action{background:#151516;color:#e7e7e9}
 @media(max-width:980px){.game-tabs{grid-template-columns:repeat(3,1fr)}.game-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.game-tabs{grid-template-columns:repeat(2,1fr)}.game-home-grid{grid-template-columns:1fr}.party-names{grid-template-columns:1fr}}
+
+/* Chantier 6 : Hit ou Intox et TechnoQuiz éditoriaux */
+.ed-picker{margin-top:.6rem}
+.ed-note{margin:.45rem 0 .2rem;font-size:.86rem;line-height:1.45;opacity:.82}
+.ed-explain{display:block;margin-top:.55rem;padding:.65rem .8rem;border-radius:.8rem;background:rgba(163,216,223,.10);border:1px solid rgba(163,216,223,.35);font-size:.92rem;line-height:1.5;text-align:left}
+html[data-games-theme="bose"] .ed-explain{background:rgba(231,231,233,.07);border-color:rgba(231,231,233,.30)}
+.ed-cover{width:min(220px,62vw);aspect-ratio:1;margin:.8rem auto;border-radius:1rem;overflow:hidden;border:1px solid rgba(163,216,223,.40);background:rgba(163,216,223,.08);display:grid;place-items:center}
+.ed-cover img{width:100%;height:100%;object-fit:cover;filter:blur(16px) saturate(1.15);transform:scale(1.12);transition:filter .45s ease,transform .45s ease}
+.ed-cover.revealed img{filter:none;transform:none}
+.ed-cover-wait{padding:1rem;text-align:center;font-size:.9rem;opacity:.85}
+html[data-games-theme="bose"] .ed-cover{border-color:rgba(231,231,233,.35);background:rgba(231,231,233,.06)}
+@media (prefers-reduced-motion:reduce){.ed-cover img{transition:none}}

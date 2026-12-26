@@ -38,9 +38,9 @@
       express: '<span>⚡</span><strong>Partie express</strong><small>5 extraits · partie rapide</small>',
       party: '<span>🎉</span><strong>Soirée entre amis</strong><small>25 extraits · chacun son tour !</small>',
       trueFalse: 'VRAI OU FAUX', intoxLead: 'Une affirmation musicale s’affiche. À toi de décider si c’est un hit… ou une intox.',
-      intoxIntro: 'Cinq affirmations pour tester ta culture musicale.', intoxStart: 'Jouer à Hit ou Intox',
+      intoxIntro: 'Cinq affirmations éditoriales et classiques pour tester ta culture dance, explication après chaque réponse.', intoxStart: 'Jouer à Hit ou Intox',
       electro: 'CULTURE ÉLECTRO', quizLead: 'Artistes, titres et classiques : cinq questions pour montrer ce que tu sais.',
-      quizIntro: 'Une bonne réponse rapporte 75 points.', quizStart: 'Lancer le TechnoQuiz',
+      quizIntro: 'Anecdotes, années, pochettes floutées et émissions Technorizon : explication après chaque réponse.', quizStart: 'Lancer le TechnoQuiz',
       topPlayers: 'TOP JOUEURS', rankingTitle: 'Classements en ligne',
       rankingNote: '',
       footer: '© 2026 Technorizon.fr · La musique sans frontières',
@@ -72,9 +72,9 @@
       express: '<span>⚡</span><strong>Quick game</strong><small>5 clips · fast round</small>',
       party: '<span>🎉</span><strong>Friends’ night</strong><small>25 clips · take turns!</small>',
       trueFalse: 'TRUE OR FALSE', intoxLead: 'A music statement appears. Decide whether it is a hit… or a myth.',
-      intoxIntro: 'Five statements to test your music knowledge.', intoxStart: 'Play Hit or Myth',
+      intoxIntro: 'Five editorial and classic statements to test your dance knowledge, with an explanation after each answer.', intoxStart: 'Play Hit or Myth',
       electro: 'ELECTRONIC MUSIC', quizLead: 'Artists, tracks and classics: five questions to show what you know.',
-      quizIntro: 'Each correct answer earns 75 points.', quizStart: 'Start TechnoQuiz',
+      quizIntro: 'Anecdotes, years, blurred covers and Technorizon shows: an explanation after each answer.', quizStart: 'Start TechnoQuiz',
       topPlayers: 'TOP PLAYERS', rankingTitle: 'Leaderboard on this device',
       rankingNote: 'The online global leaderboard will arrive after this first version is approved.',
       footer: '© 2026 Technorizon.fr · Music without borders',
@@ -314,8 +314,8 @@
   const jayaVaried = key => (JAYA_VARIED[lang] || JAYA_VARIED.en)[key];
   const pickVaried = list => list[Math.floor(Math.random() * list.length)];
   const GZ_COPY = {
-    fr: { homeEyebrow:'GAME ZONE TECHNORIZON', homeTitle:'Choisis ton défi', blindCard:'Écoute l’extrait, retrouve le titre. Express 5 ou soirée 25, de 1980 à aujourd’hui.', intoxCard:'Vrai hit ou belle intox ? Cinq affirmations pour tester ta culture dance.', quizCard:'Artistes, titres et classiques électro : cinq questions, 75 points par bonne réponse.', soon:'AUJOURD’HUI', defiTitle:'Défi du jour', defiCard:'5 questions, les mêmes pour tous aujourd’hui, podium annoncé par Jaya et ligue de la semaine.', soonCta:'Jouer le défi →', play:'Jouer →', levelEyebrow:'TON NIVEAU', badgesEyebrow:'TES BADGES', nextLevel:'Plus que {points} pts avant {level}', maxLevel:'Niveau maximum atteint 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image pour Facebook', imageSaved:'Image de résultat téléchargée ✓ Partage-la sur Facebook !', imageShared:'Image de résultat partagée ✓', levelUp:'🎉 Nouveau niveau : {level} !', newBadge:'🏅 Nouveau badge : {badge}', rankLabel:'Rang', levelLabel:'Niveau', duelCard:'Joue 5 questions, envoie ton lien, ton ami joue les mêmes.', partyCard:'2 à 6 joueurs, même téléphone, équipes et manche finale.' },
-    en: { homeEyebrow:'TECHNORIZON GAME ZONE', homeTitle:'Pick your challenge', blindCard:'Listen to the clip, name the track. Express 5 or party 25, from 1980 to today.', intoxCard:'Real hit or clever myth? Five statements to test your dance knowledge.', quizCard:'Artists, tracks and electro classics: five questions, 75 points per correct answer.', soon:'TODAY', defiTitle:'Daily Challenge', defiCard:'5 questions, the same for everyone today, Jaya announcing the podium and the weekly league.', soonCta:'Play the challenge →', play:'Play →', levelEyebrow:'YOUR LEVEL', badgesEyebrow:'YOUR BADGES', nextLevel:'{points} pts to go before {level}', maxLevel:'Maximum level reached 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image for Facebook', imageSaved:'Result image downloaded ✓ Share it on Facebook!', imageShared:'Result image shared ✓', levelUp:'🎉 New level: {level}!', newBadge:'🏅 New badge: {badge}', rankLabel:'Rank', levelLabel:'Level', duelCard:'Play 5 questions, send your link, your friend plays the same ones.', partyCard:'2 to 6 players, same phone, teams and a final round.' }
+    fr: { homeEyebrow:'GAME ZONE TECHNORIZON', homeTitle:'Choisis ton défi', blindCard:'Écoute l’extrait, retrouve le titre. Express 5 ou soirée 25, de 1980 à aujourd’hui.', intoxCard:'Vrai hit ou belle intox ? Anecdotes relues, niveaux Facile, Club, Expert, explication à chaque réponse.', quizCard:'Anecdotes, années, ordre chronologique, pochettes floutées, Jaya et émissions Technorizon.', soon:'AUJOURD’HUI', defiTitle:'Défi du jour', defiCard:'5 questions, les mêmes pour tous aujourd’hui, podium annoncé par Jaya et ligue de la semaine.', soonCta:'Jouer le défi →', play:'Jouer →', levelEyebrow:'TON NIVEAU', badgesEyebrow:'TES BADGES', nextLevel:'Plus que {points} pts avant {level}', maxLevel:'Niveau maximum atteint 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image pour Facebook', imageSaved:'Image de résultat téléchargée ✓ Partage-la sur Facebook !', imageShared:'Image de résultat partagée ✓', levelUp:'🎉 Nouveau niveau : {level} !', newBadge:'🏅 Nouveau badge : {badge}', rankLabel:'Rang', levelLabel:'Niveau', duelCard:'Joue 5 questions, envoie ton lien, ton ami joue les mêmes.', partyCard:'2 à 6 joueurs, même téléphone, équipes et manche finale.' },
+    en: { homeEyebrow:'TECHNORIZON GAME ZONE', homeTitle:'Pick your challenge', blindCard:'Listen to the clip, name the track. Express 5 or party 25, from 1980 to today.', intoxCard:'Real hit or clever myth? Reviewed anecdotes, Easy, Club and Expert levels, explanation after each answer.', quizCard:'Anecdotes, years, chronology, blurred covers, Jaya and Technorizon shows.', soon:'TODAY', defiTitle:'Daily Challenge', defiCard:'5 questions, the same for everyone today, Jaya announcing the podium and the weekly league.', soonCta:'Play the challenge →', play:'Play →', levelEyebrow:'YOUR LEVEL', badgesEyebrow:'YOUR BADGES', nextLevel:'{points} pts to go before {level}', maxLevel:'Maximum level reached 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image for Facebook', imageSaved:'Result image downloaded ✓ Share it on Facebook!', imageShared:'Result image shared ✓', levelUp:'🎉 New level: {level}!', newBadge:'🏅 New badge: {badge}', rankLabel:'Rank', levelLabel:'Level', duelCard:'Play 5 questions, send your link, your friend plays the same ones.', partyCard:'2 to 6 players, same phone, teams and a final round.' }
   };
   const gz = (key, vars = {}) => ((GZ_COPY[lang] || GZ_COPY.en)[key] || key).replace(/\{(\w+)\}/g, (_, n) => vars[n] ?? '');
 
@@ -421,6 +421,7 @@
     const closeRanking = document.querySelector('#close-full-ranking'); if (closeRanking) closeRanking.setAttribute('aria-label', rc[5]);
     document.querySelectorAll('[data-gz]').forEach(node => { node.textContent = gz(node.dataset.gz); });
     if (typeof renderBlindSetup === 'function') renderBlindSetup();
+    if (typeof renderEditorialSetup === 'function') renderEditorialSetup();
     if (typeof renderProfile === 'function' && typeof player !== 'undefined') renderProfile();
   }
 
@@ -491,9 +492,9 @@
     ];
   });
 
-  const makeQuiz = (id, decade, text, correctAnswer, alternatives) => {
+  const makeQuiz = (id, decade, text, correctAnswer, alternatives, detail) => {
     const answers = shuffle([correctAnswer, ...alternatives.filter(item => item !== correctAnswer).slice(0, 3)]);
-    return { id, decade, text, answers, correct: answers.indexOf(correctAnswer) };
+    return { id, decade, text, answers, correct: answers.indexOf(correctAnswer), detail: detail || '' };
   };
 
   const createTechnoQuizBank = () => blindTracks.flatMap((track, index, tracks) => {
@@ -507,10 +508,10 @@
     const decadeAlts = sample(otherDecades, 3);
     const reverseTitleAlts = sample(titles.slice().reverse(), 3);
     return [
-      makeQuiz(`quiz-artist-${track.id}`, decade, `Qui interprète « ${track.title} » ?`, track.artist, artistAlts),
-      makeQuiz(`quiz-title-${track.id}`, decade, `Quel titre de ${track.artist} figure dans la sélection Technorizon ?`, track.title, titleAlts),
-      makeQuiz(`quiz-decade-${track.id}`, decade, `À quelle décennie appartient cette version de « ${track.title} » ?`, decadeLabel(decade), decadeAlts.map(decadeLabel)),
-      makeQuiz(`quiz-match-${track.id}`, decade, `Lequel de ces titres correspond à ${track.artist} ?`, track.title, reverseTitleAlts)
+      makeQuiz(`quiz-artist-${track.id}`, decade, `Qui interprète « ${track.title} » ?`, track.artist, artistAlts, `« ${track.title} » est interprété par ${track.artist}, classique des ${decadeLabel(decade)} de la banque Technorizon.`),
+      makeQuiz(`quiz-title-${track.id}`, decade, `Quel titre de ${track.artist} figure dans la sélection Technorizon ?`, track.title, titleAlts, `« ${track.title} » de ${track.artist} figure dans la sélection Technorizon des ${decadeLabel(decade)}.`),
+      makeQuiz(`quiz-decade-${track.id}`, decade, `À quelle décennie appartient cette version de « ${track.title} » ?`, decadeLabel(decade), decadeAlts.map(decadeLabel), `Cette version de « ${track.title} » de ${track.artist} est classée dans les ${decadeLabel(decade)}.`),
+      makeQuiz(`quiz-match-${track.id}`, decade, `Lequel de ces titres correspond à ${track.artist} ?`, track.title, reverseTitleAlts, `« ${track.title} » correspond bien à ${track.artist}.`)
     ];
   });
 
@@ -541,6 +542,239 @@
   }));
   const hitIntoxBank = createHitIntoxBank();
   const technoQuizBank = createTechnoQuizBank();
+  // Chantier 6 : banque éditoriale relue (Hit ou Intox + TechnoQuiz).
+  // Faits vérifiés le 26/12/2026 (sources dans LISEZ-MOI-CHANTIER-6.txt) ;
+  // en cas de doute d'année (sortie locale vs internationale), la question
+  // a été écartée ou ramenée à la décennie. Paroles : uniquement des
+  // accroches très courtes, souvent le titre lui-même. Les questions
+  // Technorizon/Jaya reposent sur les faits donnés par Freddy et la grille
+  // des affiches d'émissions du site. Aucune anecdote inventée.
+  // Format quiz : [niveau, décennie, catégorie, question, bonne réponse,
+  //   [3 mauvaises réponses], explication, pochette optionnelle {artist,title}]
+  const ED_QUIZ_RAW = [
+    // ---- Facile ----
+    ['facile','90s','Anecdote','Daft Punk, c’est…','Un duo français',['Un trio allemand','Un DJ solo suédois','Un groupe britannique'],'Daft Punk réunissait Thomas Bangalter et Guy-Manuel de Homem-Christo, duo français formé à Paris.'],
+    ['facile','90s','Classique','Qui interprète « What Is Love » ?','Haddaway',['Dr. Alban','Ice MC','Captain Hollywood'],'« What Is Love » de Haddaway est un classique Eurodance de 1993.'],
+    ['facile','90s','DJ / producteur','Qui est derrière « Sandstorm » ?','Darude',['Sash!','ATB','Robert Miles'],'« Sandstorm » est le titre instrumental du Finlandais Darude, sorti en Finlande en octobre 1999.'],
+    ['facile','90s','Classique','Quel groupe interprète « Blue (Da Ba Dee) » ?','Eiffel 65',['Aqua','Vengaboys','Scooter'],'Eiffel 65 est le groupe italien derrière « Blue (Da Ba Dee) », phénomène dance de la fin des années 1990.'],
+    ['facile','90s','Classique','Quel titre est interprété par Gala ?','Freed From Desire',['Be My Lover','No Limit','Ecuador'],'« Freed From Desire » est le classique dance de Gala, dans les années 1990.'],
+    ['facile','80s','Année de sortie','En quelle année est sorti « Pump Up the Jam » de Technotronic ?','1989',['1995','2001','2011'],'« Pump Up the Jam » de Technotronic, projet belge, est sorti en 1989.'],
+    ['facile','90s','Classique','« Rhythm Is a Dancer » est signé…','SNAP!',['Faithless','2 Unlimited','Culture Beat'],'« Rhythm Is a Dancer » de SNAP! est sorti en 1992.'],
+    ['facile','2010s','Année de sortie','« Levels » d’Avicii est sorti en…','2011',['2005','2015','2020'],'« Levels » du DJ suédois Avicii est sorti en single en 2011.'],
+    ['facile','2010s','DJ / producteur','Qui a sorti « Animals » en 2013 ?','Martin Garrix',['Tiësto','Hardwell','Afrojack'],'Le Néerlandais Martin Garrix s’est fait connaître mondialement avec « Animals » en 2013.'],
+    ['facile','all','Technorizon','Quel est le slogan de Technorizon.fr ?','La musique sans frontières',['La dance en continu','Le son des clubs','100 % hits'],'Le slogan de Technorizon.fr est « La musique sans frontières ».'],
+    ['facile','all','Jaya & The Brain','Qui est Jaya sur Technorizon.fr ?','L’animatrice IA autonome de la radio',['La mascotte du site','Une DJ invitée le samedi','La voix des publicités'],'Jaya est l’animatrice IA autonome de Technorizon.fr, présentée par Freddy comme la seule de ce type en France.'],
+    ['facile','all','Émissions Technorizon','Le Technoroscope, c’est…','L’horoscope version Technorizon',['La météo du week-end','Le classement des titres','L’émission du samedi soir'],'Le Technoroscope est l’horoscope de Technorizon, diffusé tous les jours à 7 h 15 et 8 h 15.'],
+    ['facile','all','Émissions Technorizon','Back In Time 90’s, c’est quel jour ?','Le mardi, de 18 h à 20 h',['Le lundi, de 18 h à 20 h','Le vendredi, de 20 h à minuit','Le dimanche, de 17 h à 20 h'],'Back In Time décline les décennies en semaine de 18 h à 20 h : 80’s le lundi, 90’s le mardi, 2000’s le mercredi, 2010’s le jeudi, 2020’s le vendredi.'],
+    ['facile','all','Émissions Technorizon','Technorizon Club est diffusé…','Le jeudi et le vendredi, de 20 h à minuit',['Le samedi, de 14 h à 17 h','Tous les jours à 7 h 15','Le dimanche, de 17 h à 20 h'],'Technorizon Club occupe les soirées du jeudi et du vendredi, de 20 h à minuit.'],
+    ['facile','all','Émissions Technorizon','Technorizon Furax, c’est…','Le samedi, de 20 h à minuit',['Le mardi, de 18 h à 20 h','Le jeudi, de 20 h à minuit','Le dimanche matin'],'Technorizon Furax met le feu le samedi soir, de 20 h à minuit.'],
+    ['facile','all','Technorizon','Sur quelle fréquence FM les émissions spéciales de Freddy sont-elles diffusées ?','Horizon FM 100.9',['Horizon FM 98.5','Horizon FM 102.3','Horizon FM 106.7'],'Les émissions FM de Freddy sont diffusées sur Horizon FM 100.9, deux vendredis par mois de 20 h à 23 h.'],
+    ['facile','90s','Paroles à compléter','Complète l’accroche : « What is ___ ? »','Love',['Life','Time','Night'],'L’accroche culte de Haddaway demande « What is love ? », c’est aussi le titre du morceau.'],
+    ['facile','90s','Paroles à compléter','Complète le titre de Gala : « Freed From ___ »','Desire',['Fever','Dancing','Tonight'],'Le titre complet est « Freed From Desire ».'],
+    ['facile','90s','Paroles à compléter','Complète le titre de La Bouche : « Be My ___ »','Lover',['Dancer','Baby','Angel'],'Le titre complet est « Be My Lover », classique Eurodance de La Bouche.'],
+    ['facile','90s','Pochette floutée','Cette pochette floutée, c’est quel titre ?','What Is Love',['Rhythm Is a Dancer','No Limit','Be My Lover'],'C’était la pochette de « What Is Love » de Haddaway.',{artist:'Haddaway',title:'What Is Love'}],
+    ['facile','2010s','Pochette floutée','Cette pochette floutée, c’est quel titre ?','Levels',['Animals','Titanium','Feel So Close'],'C’était la pochette de « Levels » d’Avicii, sorti en 2011.',{artist:'Avicii',title:'Levels'}],
+    ['facile','all','Remettre dans l’ordre','Quel est le bon ordre chronologique ?','Pump Up the Jam → Rhythm Is a Dancer → What Is Love → Levels',['What Is Love → Pump Up the Jam → Levels → Rhythm Is a Dancer','Levels → What Is Love → Rhythm Is a Dancer → Pump Up the Jam','Rhythm Is a Dancer → Pump Up the Jam → What Is Love → Levels'],'Ordre : « Pump Up the Jam » (1989), « Rhythm Is a Dancer » (1992), « What Is Love » (1993), « Levels » (2011).'],
+    ['facile','2010s','DJ / producteur','Martin Garrix est un DJ…','Néerlandais',['Suédois','Français','Allemand'],'Martin Garrix, de son vrai nom Martijn Garritsen, est néerlandais.'],
+    ['facile','2010s','Anecdote','Swedish House Mafia vient de quel pays ?','La Suède',['La Norvège','Le Danemark','La Finlande'],'Swedish House Mafia est le trio suédois d’Axwell, Sebastian Ingrosso et Steve Angello.'],
+    // ---- Club ----
+    ['club','90s','DJ / producteur','Dans Stardust, quel membre vient de Daft Punk ?','Thomas Bangalter',['Guy-Manuel de Homem-Christo','Alan Braxe','Benjamin Diamond'],'Stardust réunissait Thomas Bangalter (Daft Punk), le DJ Alan Braxe et le chanteur Benjamin Diamond.'],
+    ['club','2000s','Anecdote','« Lady (Hear Me Tonight) » de Modjo sample quel titre de Chic ?','Soup for One',['Le Freak','Good Times','I Want Your Love'],'« Lady » de Modjo, sorti en 2000, est construit sur un sample de « Soup for One » de Chic.'],
+    ['club','90s','Anecdote','« Music Sounds Better with You » sample « Fate » de…','Chaka Khan',['Donna Summer','Diana Ross','Gloria Gaynor'],'Le titre de Stardust (1998) sample un riff de guitare de « Fate » de Chaka Khan, sorti en 1981.'],
+    ['club','90s','Année de sortie','« Insomnia » de Faithless est sorti en…','1995',['1990','1999','2004'],'« Insomnia » du groupe britannique Faithless est sorti en single en novembre 1995.'],
+    ['club','90s','DJ / producteur','Qui assure la voix parlée de Faithless sur « Insomnia » ?','Maxi Jazz',['Rollo Armstrong','Sister Bliss','Jamie Catto'],'Maxi Jazz est la voix de Faithless ; Rollo Armstrong et Sister Bliss produisent et composent avec lui.'],
+    ['club','2000s','Anecdote','Qui chante sur « One More Time » de Daft Punk ?','Romanthony',['Benjamin Diamond','Pharrell Williams','Julian Casablancas'],'« One More Time », premier single de l’album Discovery, est interprété par le chanteur américain Romanthony.'],
+    ['club','2000s','Année de sortie','L’album « Discovery » de Daft Punk est sorti en…','2001',['1997','2005','2013'],'Discovery, deuxième album de Daft Punk, est sorti le 12 mars 2001 ; Homework date de 1997.'],
+    ['club','2010s','Anecdote','Qui chante sur « Don’t You Worry Child » de Swedish House Mafia ?','John Martin',['Avicii','John Newman','Sam Smith'],'La voix de « Don’t You Worry Child » (2012) est celle du chanteur suédois John Martin.'],
+    ['club','2010s','DJ / producteur','Quels sont les trois membres de Swedish House Mafia ?','Axwell, Sebastian Ingrosso, Steve Angello',['Axwell, Alesso, Avicii','Ingrosso, Garrix, Tiësto','Angello, Guetta, Solveig'],'Le trio suédois réunit Axwell, Sebastian Ingrosso et Steve Angello.'],
+    ['club','2010s','DJ / producteur','Armin van Buuren anime depuis 2001 l’émission radio…','A State of Trance',['Club Life','Global DJ Broadcast','Trance Around the World'],'Le Néerlandais Armin van Buuren anime A State of Trance depuis mars 2001.'],
+    ['club','2010s','DJ / producteur','Le vrai nom de Martin Garrix est…','Martijn Garritsen',['Tijs Verwest','Tim Bergling','Nick van de Wall'],'Martin Garrix s’appelle Martijn Garritsen ; Tijs Verwest, c’est Tiësto.'],
+    ['club','90s','DJ / producteur','Darude vient de quel pays ?','La Finlande',['La Suède','L’Allemagne','Les Pays-Bas'],'Darude est le producteur finlandais Ville Virtanen.'],
+    ['club','90s','Anecdote','Eiffel 65 vient de quel pays ?','L’Italie',['La France','L’Espagne','L’Allemagne'],'Eiffel 65 est un groupe italien, formé de Gabry Ponte, Jeffrey Jey et Maurizio Lobina.'],
+    ['club','90s','Anecdote','Alice Deejay, derrière « Better Off Alone », c’était…','Un projet studio néerlandais, incarné par Judith Pronk',['Une DJ solo britannique','Un duo français','Une chanteuse allemande'],'Alice Deejay était un projet studio néerlandais, dont la chanteuse Judith Pronk était le visage.'],
+    ['club','all','Remettre dans l’ordre','Quel est le bon ordre chronologique ?','Insomnia → Music Sounds Better with You → Lady → Levels',['Lady → Insomnia → Levels → Music Sounds Better with You','Music Sounds Better with You → Insomnia → Lady → Levels','Levels → Lady → Music Sounds Better with You → Insomnia'],'Ordre : « Insomnia » (1995), « Music Sounds Better with You » (1998), « Lady » (2000), « Levels » (2011).'],
+    ['club','all','Remettre dans l’ordre','Quel est le bon ordre chronologique ?','Rhythm Is a Dancer → What Is Love → Insomnia → Sandstorm',['What Is Love → Rhythm Is a Dancer → Sandstorm → Insomnia','Sandstorm → Insomnia → What Is Love → Rhythm Is a Dancer','Insomnia → Sandstorm → Rhythm Is a Dancer → What Is Love'],'Ordre : « Rhythm Is a Dancer » (1992), « What Is Love » (1993), « Insomnia » (1995), « Sandstorm » (1999).'],
+    ['club','2010s','Année de sortie','« Animals » de Martin Garrix est sorti en…','2013',['2011','2016','2019'],'« Animals » est sorti en juin 2013 et a propulsé Martin Garrix, alors adolescent.'],
+    ['club','all','Émissions Technorizon','Back In Time 80’s, c’est quel jour ?','Le lundi, de 18 h à 20 h',['Le mardi, de 18 h à 20 h','Le samedi, de 14 h à 17 h','Le dimanche, de 17 h à 20 h'],'La semaine Back In Time commence le lundi avec les 80’s, de 18 h à 20 h.'],
+    ['club','all','Émissions Technorizon','Back In Time 2000’s, c’est quel jour ?','Le mercredi, de 18 h à 20 h',['Le lundi, de 18 h à 20 h','Le jeudi, de 20 h à minuit','Le vendredi, de 18 h à 20 h'],'Le mercredi de 18 h à 20 h, place aux 2000’s dans Back In Time.'],
+    ['club','all','Émissions Technorizon','Le Technoroscope passe à quelles heures ?','7 h 15 et 8 h 15, tous les jours',['7 h et 9 h, en semaine','12 h 30 et 18 h 30','20 h, le jeudi et le vendredi'],'Le Technoroscope est diffusé tous les jours à 7 h 15 et 8 h 15.'],
+    ['club','all','Jaya & The Brain','The Brain, sur Technorizon, c’est…','Le cerveau artificiel créé pour Jaya',['Le nom du studio','Le logiciel de programmation','Le surnom du DJ résident'],'The Brain est le cerveau artificiel que Freddy a créé pour Jaya, nourri de l’ADN de ses interventions en direct.'],
+    ['club','90s','Pochette floutée','Cette pochette floutée, c’est quel titre ?','Sandstorm',['Blue (Da Ba Dee)','Better Off Alone','Insomnia'],'C’était la pochette de « Sandstorm » de Darude.',{artist:'Darude',title:'Sandstorm'}],
+    ['club','90s','Paroles à compléter','Complète l’accroche : « I’m ___ (Da Ba Dee) »','Blue',['Free','Yours','Alive'],'L’accroche d’Eiffel 65 est « I’m blue », comme le titre « Blue (Da Ba Dee) ».'],
+    ['club','90s','Année de sortie','« Rhythm Is a Dancer » de SNAP! est sorti en…','1992',['1989','1996','2000'],'« Rhythm Is a Dancer » de SNAP! est sorti en 1992.'],
+    // ---- Expert ----
+    ['expert','90s','Anecdote','Stardust s’est formé pour une prestation dans quel club parisien ?','Le Rex Club',['Le Palace','Les Bains','Le Queen'],'Stardust s’est formé pour une représentation au Rex Club à Paris, en décembre 1997.'],
+    ['expert','90s','Anecdote','Combien de titres Stardust a-t-il sortis ?','Un seul : Music Sounds Better with You',['Deux albums','Trois singles','Un album et deux singles'],'« Music Sounds Better with You » (1998) est l’unique chanson de Stardust.'],
+    ['expert','2000s','DJ / producteur','Quels sont les deux membres de Modjo ?','Romain Tranchart et Yann Destagnol',['Thomas Bangalter et Alan Braxe','Guy-Manuel de Homem-Christo et Benjamin Diamond','Bob Sinclar et Martin Solveig'],'Modjo réunissait Romain Tranchart et le chanteur Yann Destagnol.'],
+    ['expert','2010s','Anecdote','En quelle année Daft Punk a-t-il annoncé sa séparation ?','2021',['2013','2017','2024'],'Daft Punk a annoncé sa séparation le 22 février 2021, après vingt-huit ans de carrière.'],
+    ['expert','90s','Année de sortie','Le premier album de Daft Punk, « Homework », est sorti en…','1997',['1993','2001','2005'],'Homework est sorti en 1997, avec notamment « Da Funk » et « Around the World » ; Discovery a suivi en 2001.'],
+    ['expert','90s','DJ / producteur','Qui a composé « Insomnia » de Faithless ?','Sister Bliss, Maxi Jazz et Rollo Armstrong',['Maxi Jazz seul','Rollo Armstrong seul','Sister Bliss et Jamie Catto'],'« Insomnia » a été composé par Sister Bliss, Maxi Jazz et Rollo Armstrong.'],
+    ['expert','90s','Anecdote','« Insomnia » est extrait de quel album de Faithless ?','Reverence',['Sunday 8PM','Outrospective','No Roots'],'« Insomnia » figure sur Reverence, le premier album de Faithless.'],
+    ['expert','90s','DJ / producteur','Quels sont les trois membres d’Eiffel 65 ?','Gabry Ponte, Jeffrey Jey, Maurizio Lobina',['Gabry Ponte, Alan Braxe, Benjamin Diamond','Jeffrey Jey, Romain Tranchart, Yann Destagnol','Maurizio Lobina, Thomas Bangalter, Guy-Manuel de Homem-Christo'],'Le trio italien Eiffel 65 réunit Gabry Ponte, Jeffrey Jey et Maurizio Lobina.'],
+    ['expert','2010s','Anecdote','« Don’t You Worry Child » était…','Le dernier single de Swedish House Mafia avant sa séparation',['Le premier single du trio','Un titre de l’album Paradise Again','Une reprise d’Avicii'],'Sorti en 2012, « Don’t You Worry Child » a été le dernier single du trio avant sa séparation début 2013.'],
+    ['expert','2000s','Anecdote','Tiësto a joué en direct lors de quel événement en 2004 ?','La cérémonie d’ouverture des Jeux olympiques d’Athènes',['La Coupe du monde de football','L’Eurovision','Les Jeux olympiques de Paris'],'Le Néerlandais Tiësto a mixé lors de la cérémonie d’ouverture des Jeux olympiques d’Athènes en 2004.'],
+    ['expert','2010s','Anecdote','Qu’est-ce qui a donné envie à Martin Garrix de devenir DJ ?','Voir Tiësto aux Jeux olympiques d’Athènes en 2004, à 8 ans',['Un concert de David Guetta à Paris','Le film « Human Traffic »','Une platine offerte par son école'],'À 8 ans, Martin Garrix a vu son compatriote Tiësto jouer aux Jeux olympiques d’Athènes en 2004.'],
+    ['expert','all','Remettre dans l’ordre','Quel est le bon ordre chronologique ?','Pump Up the Jam → Insomnia → Music Sounds Better with You → Discovery',['Insomnia → Pump Up the Jam → Discovery → Music Sounds Better with You','Music Sounds Better with You → Insomnia → Pump Up the Jam → Discovery','Discovery → Music Sounds Better with You → Insomnia → Pump Up the Jam'],'Ordre : « Pump Up the Jam » (1989), « Insomnia » (1995), « Music Sounds Better with You » (1998), l’album Discovery (2001).'],
+    ['expert','all','Remettre dans l’ordre','Quel titre est le plus ancien des quatre ?','Sandstorm',['Lady (Hear Me Tonight)','Levels','Animals'],'« Sandstorm » date de 1999, avant « Lady » (2000), « Levels » (2011) et « Animals » (2013).'],
+    ['expert','2010s','Année de sortie','« Don’t You Worry Child » est sorti en…','2012',['2010','2014','2018'],'« Don’t You Worry Child » de Swedish House Mafia avec John Martin est sorti en septembre 2012.'],
+    ['expert','90s','Année de sortie','« Music Sounds Better with You » est sorti en…','1998',['1995','2000','2003'],'L’unique titre de Stardust est sorti le 20 juillet 1998.'],
+    ['expert','all','Émissions Technorizon','Les émissions FM de Freddy sur Horizon FM 100.9, c’est…','Deux vendredis par mois, de 20 h à 23 h',['Tous les vendredis, de 20 h à minuit','Deux samedis par mois, de 14 h à 17 h','Tous les jours à 18 h'],'Les émissions spéciales FM ont lieu deux vendredis par mois, de 20 h à 23 h, sur Horizon FM 100.9.'],
+    ['expert','all','Émissions Technorizon','Back In Time Mix, c’est quand ?','Le dimanche, de 17 h à 20 h',['Le samedi, de 20 h à minuit','Le lundi, de 18 h à 20 h','Le vendredi, de 20 h à 23 h'],'Back In Time Mix clôt la semaine le dimanche, de 17 h à 20 h.'],
+    ['expert','all','Émissions Technorizon','Technorizon Anthologie, c’est quand ?','Le samedi, de 14 h à 17 h',['Le samedi, de 20 h à minuit','Le dimanche, de 17 h à 20 h','Le mercredi, de 18 h à 20 h'],'Technorizon Anthologie occupe le samedi après-midi, de 14 h à 17 h, avant Furax le soir.'],
+    ['expert','all','Jaya & The Brain','Comment Technorizon présente-t-elle Jaya ?','Comme la seule animatrice IA autonome de France',['Comme la première DJ robot d’Europe','Comme une voix de synthèse de secours','Comme l’assistante du DJ résident'],'Freddy présente Jaya comme la seule animatrice IA « autonome » de France, avec des interventions spontanées.'],
+    ['expert','all','Jaya & The Brain','Qui a créé The Brain, le cerveau artificiel de Jaya ?','Freddy, le fondateur de Technorizon',['Une start-up parisienne','Le DJ résident','Un auditeur de la radio'],'The Brain a été créé par Freddy pour Jaya, nourri de l’ADN de ses interventions en direct.'],
+    ['expert','90s','Pochette floutée','Cette pochette floutée, c’est quel titre ?','Insomnia',['Sandstorm','Children','Ecuador'],'C’était la pochette d’« Insomnia » de Faithless, sorti en 1995.',{artist:'Faithless',title:'Insomnia'}],
+    ['expert','90s','Paroles à compléter','Complète l’accroche d’Alice Deejay : « Do you think you’re better off ___ ? »','Alone',['Dancing','Tonight','Free'],'L’accroche demande « Do you think you’re better off alone ? », comme le titre « Better Off Alone ».'],
+    ['expert','90s','DJ / producteur','Le vrai nom de Tiësto est…','Tijs Verwest',['Martijn Garritsen','Armin van Buuren','Nick van de Wall'],'Tiësto s’appelle Tijs Verwest et vient de Breda, aux Pays-Bas.'],
+    ['expert','2000s','Anecdote','« One More Time » est le premier single de quel album ?','Discovery',['Homework','Human After All','Random Access Memories'],'« One More Time », sorti en single en novembre 2000, ouvre l’ère Discovery (2001).']
+    ,['facile','80s','Année de sortie','En quelle année est sorti « Ride on Time » de Black Box ?','1989',['1985','1993','1997'],'« Ride on Time » est sorti en single en juillet 1989.'],
+    ['facile','2020s','Année de sortie','En quelle année est sorti « Prada » de cassö, RAYE et D-Block Europe ?','2023',['2020','2021','2025'],'« Prada » est sorti en single le 11 août 2023.'],
+    ['club','80s','Anecdote','Black Box, le groupe de « Ride on Time », vient de quel pays ?','Italie',['France','Belgique','Suède'],'Black Box est un groupe house italien.'],
+    ['club','2020s','Année de sortie','En quelle année est sorti « B.O.T.A. (Baddest of Them All) » d’Eliza Rose et Interplanetary Criminal ?','2022',['2019','2024','2016'],'« B.O.T.A. » est d’abord sorti le 15 juin 2022 sur le label d’Eliza Rose.'],
+    ['expert','80s','Anecdote','La première version de « Ride on Time » samplait la voix de quelle chanteuse ?','Loleatta Holloway',['Martha Wash','Donna Summer','Chaka Khan'],'Le sample venait de « Love Sensation » de Loleatta Holloway ; une nouvelle voix a ensuite été enregistrée après le conflit de droits.'],
+    ['expert','2020s','Anecdote','« Prada » de cassö est né d’un remix de quel titre de D-Block Europe et RAYE ?','Ferrari Horses',['Prada Shoes','Ferrari Red','London Horses'],'cassö a remixé « Ferrari Horses », avant la sortie officielle sous le titre « Prada » en 2023.']
+  ];
+  // Format intox : [niveau, décennie, catégorie, affirmation, vrai?, explication]
+  const ED_INTOX_RAW = [
+    // ---- Facile ----
+    ['facile','90s','Anecdote','Daft Punk était un duo français.',true,'Thomas Bangalter et Guy-Manuel de Homem-Christo formaient Daft Punk, duo formé à Paris.'],
+    ['facile','90s','Classique','« Sandstorm » est interprété par David Guetta.',false,'« Sandstorm » est un titre du Finlandais Darude.'],
+    ['facile','90s','Classique','« Blue (Da Ba Dee) » est un titre d’Eiffel 65.',true,'Le groupe italien Eiffel 65 a signé ce tube dance de la fin des années 1990.'],
+    ['facile','90s','Classique','« Rhythm Is a Dancer » est interprété par Faithless.',false,'Ce titre est signé SNAP! ; Faithless est notamment connu pour « Insomnia ».'],
+    ['facile','80s','Année de sortie','« Pump Up the Jam » est sorti au début des années 1990.',false,'Technotronic a sorti « Pump Up the Jam » en 1989.'],
+    ['facile','90s','Classique','« No Limit » est un titre de La Bouche.',false,'« No Limit » est signé 2 Unlimited ; La Bouche, c’est « Be My Lover ».'],
+    ['facile','2010s','DJ / producteur','Avicii était un DJ suédois.',true,'Avicii, auteur de « Levels » (2011), était suédois.'],
+    ['facile','all','Technorizon','Le slogan de Technorizon.fr est « La musique sans frontières ».',true,'C’est bien le slogan de la radio, affiché sur le site et les visuels.'],
+    ['facile','all','Jaya & The Brain','Jaya est une animatrice IA autonome.',true,'Jaya intervient de façon autonome et spontanée à l’antenne de Technorizon.fr.'],
+    ['facile','all','Émissions Technorizon','Technorizon Furax passe le samedi soir.',true,'Technorizon Furax est diffusé le samedi de 20 h à minuit.'],
+    ['facile','all','Émissions Technorizon','Le Technoroscope est l’émission du samedi soir.',false,'Le Technoroscope est l’horoscope de Technorizon, tous les jours à 7 h 15 et 8 h 15.'],
+    ['facile','all','Technorizon','Les émissions FM de Freddy passent sur Horizon FM 100.9.',true,'Elles ont lieu deux vendredis par mois, de 20 h à 23 h, sur Horizon FM 100.9.'],
+    ['facile','90s','Classique','« What Is Love » est un titre de Haddaway.',true,'Le titre de Haddaway, sorti en 1993, est un incontournable de l’Eurodance.'],
+    ['facile','90s','Classique','« Freed From Desire » est interprété par Corona.',false,'« Freed From Desire » est interprété par Gala ; Corona, c’est « The Rhythm of the Night ».'],
+    ['facile','2010s','Année de sortie','« Animals » de Martin Garrix est sorti en 2016.',false,'« Animals » est sorti en juin 2013.'],
+    ['facile','all','Émissions Technorizon','Back In Time 90’s passe le lundi soir.',false,'Le lundi, c’est Back In Time 80’s ; les 90’s, c’est le mardi, de 18 h à 20 h.'],
+    ['facile','all','Émissions Technorizon','Technorizon Club passe le jeudi et le vendredi soir.',true,'Technorizon Club occupe le jeudi et le vendredi, de 20 h à minuit.'],
+    ['facile','90s','Paroles à compléter','Dans « What Is Love », Haddaway demande ce qu’est l’amour.',true,'L’accroche « What is love ? » est devenue culte.'],
+    ['facile','2010s','Anecdote','Swedish House Mafia est un duo suédois.',false,'Axwell, Sebastian Ingrosso et Steve Angello forment le trio suédois.'],
+    ['facile','90s','Classique','« Children » est un titre de Faithless.',false,'« Children » est son titre instrumental emblématique des années 1990.'],
+    // ---- Club ----
+    ['club','90s','DJ / producteur','Thomas Bangalter faisait partie de Stardust.',true,'Stardust réunissait Thomas Bangalter, Alan Braxe et Benjamin Diamond.'],
+    ['club','2000s','Anecdote','« Lady » de Modjo sample un titre de Daft Punk.',false,'« Lady (Hear Me Tonight) », sorti en 2000, est construit sur ce sample de Chic.'],
+    ['club','90s','Anecdote','« Music Sounds Better with You » sample un titre de Donna Summer.',false,'Le sample vient de « Fate » de Chaka Khan, sorti en 1981.'],
+    ['club','90s','Année de sortie','« Insomnia » de Faithless est sorti en 1999.',false,'« Insomnia » est sorti en single en novembre 1995.'],
+    ['club','90s','DJ / producteur','Maxi Jazz était la voix de Faithless.',true,'Maxi Jazz assurait la voix, avec Rollo Armstrong et Sister Bliss à la production.'],
+    ['club','2000s','Anecdote','C’est Pharrell Williams qui chante sur « One More Time ».',false,'La voix de « One More Time » est celle de Romanthony.'],
+    ['club','2000s','Année de sortie','L’album « Discovery » de Daft Punk est sorti en 1997.',false,'Discovery est sorti le 12 mars 2001.'],
+    ['club','2010s','Anecdote','John Martin chante sur « Don’t You Worry Child ».',true,'Le chanteur suédois John Martin assure la voix de ce titre de 2012.'],
+    ['club','2010s','DJ / producteur','Armin van Buuren anime A State of Trance depuis 2011.',false,'Son émission radio hebdomadaire a débuté en mars 2001.'],
+    ['club','2010s','DJ / producteur','Le vrai nom de Martin Garrix est Tijs Verwest.',false,'Martin Garrix s’appelle Martijn Garritsen ; Tijs Verwest, c’est Tiësto.'],
+    ['club','90s','DJ / producteur','Darude est un producteur allemand.',false,'Darude, de son vrai nom Ville Virtanen, est finlandais.'],
+    ['club','90s','Anecdote','Eiffel 65 est un groupe italien.',true,'Gabry Ponte, Jeffrey Jey et Maurizio Lobina forment le trio italien.'],
+    ['club','90s','Anecdote','Alice Deejay était une DJ solo britannique.',false,'C’était un projet studio néerlandais, incarné par la chanteuse Judith Pronk.'],
+    ['club','all','Remettre dans l’ordre','« Insomnia » est sorti avant « Music Sounds Better with You ».',true,'« Insomnia » date de 1995, le titre de Stardust de 1998.'],
+    ['club','all','Émissions Technorizon','Back In Time 2000’s passe le mercredi de 18 h à 20 h.',true,'La semaine Back In Time : 80’s lundi, 90’s mardi, 2000’s mercredi, 2010’s jeudi, 2020’s vendredi.'],
+    ['club','all','Émissions Technorizon','Le Technoroscope passe à 9 h 15 et 10 h 15.',false,'L’horoscope de Technorizon est diffusé tous les jours à ces deux horaires.'],
+    ['club','all','Jaya & The Brain','The Brain est le cerveau artificiel créé pour Jaya.',true,'Freddy l’a créé pour Jaya, nourri de l’ADN de ses interventions en direct.'],
+    ['club','90s','Année de sortie','« Rhythm Is a Dancer » est sorti en 1988.',false,'Le titre de SNAP! est sorti en 1992.'],
+    ['club','2010s','Année de sortie','« Levels » d’Avicii est sorti en 2015.',false,'« Levels » est sorti en single en 2011.'],
+    ['club','90s','Paroles à compléter','Dans « Blue (Da Ba Dee) », l’accroche dit « I’m blue ».',true,'C’est l’accroche culte d’Eiffel 65, reprise dans le titre.'],
+    // ---- Expert ----
+    ['expert','90s','Anecdote','Stardust s’est formé pour une prestation au Rex Club à Paris.',true,'Le trio s’est formé pour une représentation au Rex Club, en décembre 1997.'],
+    ['expert','90s','Anecdote','Stardust a sorti trois albums studio.',false,'Stardust n’a sorti qu’une seule chanson : « Music Sounds Better with You » (1998).'],
+    ['expert','2000s','DJ / producteur','Modjo réunissait Romain Tranchart et Yann Destagnol.',true,'Ce sont les deux membres du duo français derrière « Lady ».'],
+    ['expert','2010s','Anecdote','Daft Punk a annoncé sa séparation en 2016.',false,'L’annonce date du 22 février 2021.'],
+    ['expert','90s','Année de sortie','« Homework », premier album de Daft Punk, est sorti en 2001.',false,'Homework est sorti en 1997 ; 2001, c’est Discovery.'],
+    ['expert','90s','Anecdote','« Insomnia » figure sur l’album « Reverence » de Faithless.',true,'C’est le premier album du groupe britannique.'],
+    ['expert','2010s','Anecdote','« Don’t You Worry Child » a été le dernier single de Swedish House Mafia avant sa séparation.',true,'Sorti en 2012, il a précédé la séparation du trio début 2013.'],
+    ['expert','2000s','Anecdote','Tiësto a mixé à la cérémonie d’ouverture des Jeux olympiques d’Athènes en 2004.',true,'Le DJ néerlandais y a joué en direct, une première pour un DJ à ce niveau.'],
+    ['expert','2010s','Anecdote','Martin Garrix a eu envie de devenir DJ après avoir vu Tiësto aux Jeux olympiques.',true,'Il avait 8 ans lors de la cérémonie d’Athènes en 2004.'],
+    ['expert','all','Remettre dans l’ordre','« Sandstorm » est plus ancien que « Lady » de Modjo.',true,'« Sandstorm » date de 1999, « Lady » de 2000.'],
+    ['expert','2010s','Année de sortie','« Don’t You Worry Child » est sorti en 2008.',false,'Le single est sorti en septembre 2012.'],
+    ['expert','90s','Année de sortie','« Music Sounds Better with You » est sorti en 2003.',false,'L’unique titre de Stardust est sorti le 20 juillet 1998.'],
+    ['expert','all','Émissions Technorizon','Les émissions FM de Freddy ont lieu tous les vendredis.',false,'Elles ont lieu deux vendredis par mois, de 20 h à 23 h, sur Horizon FM 100.9.'],
+    ['expert','all','Émissions Technorizon','Back In Time Mix passe le dimanche de 17 h à 20 h.',true,'C’est le rendez-vous du dimanche après-midi sur Technorizon.fr.'],
+    ['expert','all','Émissions Technorizon','Technorizon Anthologie passe le samedi de 14 h à 17 h.',true,'Elle précède Technorizon Furax, le samedi de 20 h à minuit.'],
+    ['expert','all','Jaya & The Brain','Freddy présente Jaya comme la seule animatrice IA autonome de France.',true,'C’est ainsi qu’il présente Jaya, aux interventions autonomes et spontanées.'],
+    ['expert','all','Jaya & The Brain','The Brain a été créé par une start-up parisienne.',false,'The Brain a été créé par Freddy, le fondateur de Technorizon, pour Jaya.'],
+    ['expert','90s','DJ / producteur','Le vrai nom de Tiësto est Tijs Verwest.',true,'Le DJ néerlandais Tiësto s’appelle Tijs Verwest.'],
+    ['expert','2000s','Anecdote','« One More Time » est le premier single extrait de « Discovery ».',true,'Il est sorti en single en novembre 2000, avant l’album en 2001.'],
+    ['expert','90s','DJ / producteur','Gabry Ponte n’a jamais fait partie d’Eiffel 65.',false,'Avec Jeffrey Jey et Maurizio Lobina, il formait le trio italien.']
+    ,['facile','80s','Année de sortie','« Ride on Time » de Black Box est sorti en 1989.',true,'Le single est sorti en juillet 1989.'],
+    ['facile','2020s','Année de sortie','« Prada » de cassö, RAYE et D-Block Europe est sorti en 2020.',false,'Le single est sorti le 11 août 2023.'],
+    ['club','80s','Anecdote','Black Box est un groupe français.',false,'Black Box est un groupe house italien.'],
+    ['club','2020s','Année de sortie','« B.O.T.A. » d’Eliza Rose et Interplanetary Criminal est sorti en 2019.',false,'« B.O.T.A. » est sorti en 2022.'],
+    ['expert','80s','Anecdote','La voix samplée dans la première version de « Ride on Time » était celle de Loleatta Holloway.',true,'Le sample venait de « Love Sensation » ; après le conflit de droits, Heather Small a réenregistré la voix.'],
+    ['expert','2020s','Anecdote','« Prada » est né d’un remix de « Ferrari Horses ».',true,'cassö a d’abord remixé « Ferrari Horses » de D-Block Europe et RAYE, avant la sortie officielle en 2023.']
+  ];
+  const ED_LEVELS = {
+    facile: { points: 75, seconds: 15, editorial: 3, labelFr: 'Facile', labelEn: 'Easy' },
+    club: { points: 90, seconds: 10, editorial: 4, labelFr: 'Club', labelEn: 'Club' },
+    expert: { points: 110, seconds: 7, editorial: 5, labelFr: 'Expert', labelEn: 'Expert' }
+  };
+  const ED_COPY = {
+    fr: { level:'Niveau', note:'Questions éditoriales relues par Jaya : anecdotes, années, ordre chronologique, émissions Technorizon. Facile 75 pts · Club 90 pts · Expert 110 pts.', explain:'💡 Le saviez-vous ?', coverLoading:'Pochette floutée…', coverHint:'Pochette indisponible, indice : artiste {artist}', timeUp:'Temps écoulé !' },
+    en: { level:'Level', note:'Editorial questions reviewed by Jaya: anecdotes, years, chronology, Technorizon shows. Easy 75 pts · Club 90 pts · Expert 110 pts.', explain:'💡 Did you know?', coverLoading:'Blurred cover…', coverHint:'Cover unavailable, hint: artist {artist}', timeUp:'Time up!' }
+  };
+  const ed = key => (ED_COPY[lang] || ED_COPY.en)[key] || key;
+  const edLevelLabel = level => (lang === 'fr' ? ED_LEVELS[level].labelFr : ED_LEVELS[level].labelEn);
+  const editorialSettings = (() => {
+    const fallback = { intox: 'facile', quiz: 'facile' };
+    try {
+      const saved = JSON.parse(localStorage.getItem('technorizon-editorial-settings-v1') || '{}');
+      return { intox: ED_LEVELS[saved.intox] ? saved.intox : fallback.intox, quiz: ED_LEVELS[saved.quiz] ? saved.quiz : fallback.quiz };
+    } catch { return fallback; }
+  })();
+  function saveEditorialSettings() { try { localStorage.setItem('technorizon-editorial-settings-v1', JSON.stringify(editorialSettings)); } catch {} }
+  function renderEditorialSetup() {
+    document.querySelectorAll('[data-ed-note]').forEach(node => { node.textContent = ed('note'); });
+    document.querySelectorAll('[data-ed-level-label]').forEach(node => { node.textContent = ed('level'); });
+    document.querySelectorAll('[data-ed-diff]').forEach(btn => {
+      const game = btn.dataset.edGame;
+      btn.textContent = edLevelLabel(btn.dataset.edDiff) + ' · ' + ED_LEVELS[btn.dataset.edDiff].points + ' pts';
+      const active = editorialSettings[game] === btn.dataset.edDiff;
+      btn.classList.toggle('active', active); btn.setAttribute('aria-pressed', String(active));
+    });
+  }
+  document.querySelectorAll('[data-ed-diff]').forEach(btn => btn.addEventListener('click', () => {
+    editorialSettings[btn.dataset.edGame] = btn.dataset.edDiff; saveEditorialSettings(); renderEditorialSetup();
+  }));
+  const editorialQuizBank = ED_QUIZ_RAW.map((row, index) => {
+    const [level, decade, cat, text, good, bad, detail, cover] = row;
+    return { id: `ed-quiz-${index + 1}`, level, decade, cat, text, answers: [good, ...bad], correct: 0, detail, cover: cover || null, editorial: true };
+  });
+  const editorialIntoxBank = ED_INTOX_RAW.map((row, index) => {
+    const [level, decade, cat, text, answer, detail] = row;
+    return { id: `ed-intox-${index + 1}`, level, decade, cat, text, answer, detail, editorial: true };
+  });
+  // Mélange éditorial + généré selon le niveau. Les questions éditoriales
+  // d'une autre époque sont exclues quand une époque précise est choisie ;
+  // les questions Technorizon/Jaya (décennie « all ») ne sortent qu'en
+  // « Toutes époques ». Anti-répétition par niveau et époque, aucun score perdu.
+  function drawEditorialMix(game, generatedBank, editorialBank) {
+    const level = editorialSettings[game];
+    const decade = decadeState[game];
+    const edPool = editorialBank.filter(q => q.level === level && (decade === 'all' || q.decade === decade));
+    const genPool = questionsForDecade(generatedBank, decade);
+    const wanted = Math.min(ED_LEVELS[level].editorial, ROUNDS);
+    const edChosen = edPool.length ? drawUnseen(edPool, Math.min(wanted, edPool.length), `${game}-ed-${level}-${decade}`) : [];
+    const genChosen = genPool.length ? drawUnseen(genPool, ROUNDS - edChosen.length, `${game}-${decade}`) : [];
+    let questions = shuffle([...edChosen, ...genChosen]);
+    if (questions.length < ROUNDS) { // repli sûr, partie toujours complète
+      const rest = shuffle([...editorialBank, ...generatedBank]).filter(q => !questions.includes(q));
+      questions = [...questions, ...rest.slice(0, ROUNDS - questions.length)];
+    }
+    // Réponses mélangées à chaque partie (la bonne réponse est stockée en 1re position)
+    return questions.map(q => {
+      if (!Array.isArray(q.answers)) return q;
+      const good = q.answers[q.correct];
+      const answers = shuffle(q.answers);
+      return { ...q, answers, correct: answers.indexOf(good) };
+    });
+  }
+  const edBadge = question => question && question.editorial
+    ? ` · ${escapeHtml(question.cat)} · ${escapeHtml(edLevelLabel(question.level))}` : '';
+  const edExplain = question => question && question.detail
+    ? `<span class="ed-explain"><strong>${escapeHtml(ed('explain'))}</strong> ${escapeHtml(question.detail)}</span>` : '';
   // Chantier 4 : toutes les dates de jeu sont en Europe/Paris.
   const parisDate = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const addDaysStr = (date, days) => { const d = new Date(date + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); };
@@ -1380,12 +1614,12 @@
   }
 
   // Hit ou Intox
-  const intox = { questions: [], index: 0, score: 0, locked: false, combo: 0 };
+  const intox = { questions: [], index: 0, score: 0, locked: false, combo: 0, level: 'facile' };
   const intoxStage = $('#intox-stage');
   function startIntox() {
     if (!ensureProfile()) return;
-    const pool = questionsForDecade(hitIntoxBank, decadeState.intox);
-    intox.questions = drawUnseen(pool.length >= ROUNDS ? pool : intoxQuestions, ROUNDS, `intox-${decadeState.intox}`);
+    intox.level = editorialSettings.intox;
+    intox.questions = drawEditorialMix('intox', hitIntoxBank, editorialIntoxBank);
     intox.index = 0;
     intox.score = 0;
     intox.combo = 0;
@@ -1397,13 +1631,13 @@
     intox.locked = false;
     const question = intox.questions[intox.index];
     $('#intox-round').textContent = `${intox.index + 1} / ${ROUNDS}`;
-    intoxStage.innerHTML = `<div class="question-wrap">${progressHtml(intox.index + 1, ROUNDS, intox.score, intox.combo)}<span class="question-label">${escapeHtml(t('statement', { number: intox.index + 1 }))}</span>${jayaHost(question.text)}<div class="answers"><button class="answer-btn" type="button" data-value="true">${escapeHtml(t('hitTrue'))}</button><button class="answer-btn" type="button" data-value="false">${escapeHtml(t('intoxFalse'))}</button></div><p class="feedback" aria-live="polite"></p></div>`;
+    intoxStage.innerHTML = `<div class="question-wrap">${progressHtml(intox.index + 1, ROUNDS, intox.score, intox.combo)}<span class="question-label">${escapeHtml(t('statement', { number: intox.index + 1 }))}${edBadge(question)}</span>${jayaHost(question.text)}<div class="answers"><button class="answer-btn" type="button" data-value="true">${escapeHtml(t('hitTrue'))}</button><button class="answer-btn" type="button" data-value="false">${escapeHtml(t('intoxFalse'))}</button></div><p class="feedback" aria-live="polite"></p></div>`;
     intoxStage.querySelectorAll('.answer-btn').forEach(button => button.addEventListener('click', () => answerIntox(button, question)));
-    startQuestionTimer(intoxStage, () => { intox.combo = 0; gameHistory.intox.push({ correct: false, label: question.detail || question.text }); timeoutRound(intoxStage, intox, item => (item.dataset.value === 'true') === question.answer, 'Temps écoulé ! ' + question.detail, () => {
+    startQuestionTimer(intoxStage, () => { intox.combo = 0; gameHistory.intox.push({ correct: false, label: question.detail || question.text }); timeoutRound(intoxStage, intox, item => (item.dataset.value === 'true') === question.answer, ed('timeUp') + ' ' + question.detail, () => {
       intox.index += 1;
       if (intox.index >= ROUNDS) result(intoxStage, t('intoxGameName'), intox.score, startIntox, 'intox');
       else showIntoxRound();
-    }); });
+    }); }, ED_LEVELS[intox.level].seconds);
   }
   function answerIntox(button, question) {
     if (intox.locked) return;
@@ -1412,7 +1646,7 @@
     const correct = (button.dataset.value === 'true') === question.answer;
     intox.combo = correct ? intox.combo + 1 : 0;
     gameHistory.intox.push({ correct, label: question.detail || question.text });
-    if (correct) intox.score += 75;
+    if (correct) intox.score += ED_LEVELS[intox.level].points;
     $('#intox-score').textContent = `${intox.score} pts`;
     intoxStage.querySelectorAll('.answer-btn').forEach(item => {
       item.disabled = true;
@@ -1421,7 +1655,7 @@
     if (!correct) button.classList.add('wrong');
     const feedback = intoxStage.querySelector('.feedback');
     feedback.className = `feedback ${correct ? 'good' : 'bad'}`;
-    feedback.textContent = `${correct ? t('wellDone') : t('missed')} ${question.detail}`;
+    feedback.innerHTML = escapeHtml(correct ? t('wellDone') : t('missed')) + (question.editorial ? edExplain(question) : ' ' + escapeHtml(question.detail || ''));
     setJayaReaction(intoxStage, correct, intox.combo);
     addNextButton(intoxStage.querySelector('.question-wrap'), () => {
       intox.index += 1;
@@ -1431,12 +1665,12 @@
   }
 
   // TechnoQuiz
-  const quiz = { questions: [], index: 0, score: 0, locked: false, combo: 0 };
+  const quiz = { questions: [], index: 0, score: 0, locked: false, combo: 0, level: 'facile' };
   const quizStage = $('#quiz-stage');
   function startQuiz() {
     if (!ensureProfile()) return;
-    const pool = questionsForDecade(technoQuizBank, decadeState.quiz);
-    quiz.questions = drawUnseen(pool.length >= ROUNDS ? pool : quizQuestions, ROUNDS, `quiz-${decadeState.quiz}`);
+    quiz.level = editorialSettings.quiz;
+    quiz.questions = drawEditorialMix('quiz', technoQuizBank, editorialQuizBank);
     quiz.index = 0;
     quiz.score = 0;
     quiz.combo = 0;
@@ -1448,13 +1682,20 @@
     quiz.locked = false;
     const question = quiz.questions[quiz.index];
     $('#quiz-round').textContent = `${quiz.index + 1} / ${ROUNDS}`;
-    quizStage.innerHTML = `<div class="question-wrap">${progressHtml(quiz.index + 1, ROUNDS, quiz.score, quiz.combo)}<span class="question-label">${escapeHtml(t('question', { number: quiz.index + 1 }))}</span>${jayaHost(question.text)}<div class="answers">${question.answers.map((answer, index) => `<button class="answer-btn" type="button" data-index="${index}">${escapeHtml(answer)}</button>`).join('')}</div><p class="feedback" aria-live="polite"></p></div>`;
+    quizStage.innerHTML = `<div class="question-wrap">${progressHtml(quiz.index + 1, ROUNDS, quiz.score, quiz.combo)}<span class="question-label">${escapeHtml(t('question', { number: quiz.index + 1 }))}${edBadge(question)}</span>${jayaHost(question.text)}${question.cover ? `<div class="ed-cover" aria-label="${escapeHtml(ed('coverLoading'))}"><span class="ed-cover-wait">${escapeHtml(ed('coverLoading'))}</span></div>` : ''}<div class="answers">${question.answers.map((answer, index) => `<button class="answer-btn" type="button" data-index="${index}">${escapeHtml(answer)}</button>`).join('')}</div><p class="feedback" aria-live="polite"></p></div>`;
+    if (question.cover) {
+      const coverBox = quizStage.querySelector('.ed-cover');
+      fetchPreview(question.cover).then(preview => {
+        if (!coverBox.isConnected || !preview.artwork) throw new Error('cover');
+        coverBox.innerHTML = `<img src="${escapeHtml(preview.artwork)}" alt="" loading="lazy">`;
+      }).catch(() => { if (coverBox.isConnected) coverBox.innerHTML = `<span class="ed-cover-wait">${escapeHtml(ed('coverHint').replace('{artist}', question.cover.artist))}</span>`; });
+    }
     quizStage.querySelectorAll('.answer-btn').forEach(button => button.addEventListener('click', () => answerQuiz(button, question)));
-    startQuestionTimer(quizStage, () => { quiz.combo = 0; gameHistory.quiz.push({ correct: false, label: question.answers[question.correct] }); timeoutRound(quizStage, quiz, item => Number(item.dataset.index) === question.correct, 'Temps écoulé ! ' + t('rightAnswer', { answer: question.answers[question.correct] }), () => {
+    startQuestionTimer(quizStage, () => { quiz.combo = 0; gameHistory.quiz.push({ correct: false, label: question.answers[question.correct] }); quizStage.querySelector('.ed-cover')?.classList.add('revealed'); timeoutRound(quizStage, quiz, item => Number(item.dataset.index) === question.correct, ed('timeUp') + ' ' + t('rightAnswer', { answer: question.answers[question.correct] }) + (question.detail ? ' ' + question.detail : ''), () => {
       quiz.index += 1;
       if (quiz.index >= ROUNDS) result(quizStage, 'TechnoQuiz', quiz.score, startQuiz, 'quiz');
       else showQuizRound();
-    }); });
+    }); }, ED_LEVELS[quiz.level].seconds);
   }
   function answerQuiz(button, question) {
     if (quiz.locked) return;
@@ -1464,7 +1705,7 @@
     const correct = chosen === question.correct;
     quiz.combo = correct ? quiz.combo + 1 : 0;
     gameHistory.quiz.push({ correct, label: question.answers[question.correct] });
-    if (correct) quiz.score += 75;
+    if (correct) quiz.score += ED_LEVELS[quiz.level].points;
     $('#quiz-score').textContent = `${quiz.score} pts`;
     quizStage.querySelectorAll('.answer-btn').forEach(item => {
       item.disabled = true;
@@ -1473,7 +1714,8 @@
     if (!correct) button.classList.add('wrong');
     const feedback = quizStage.querySelector('.feedback');
     feedback.className = `feedback ${correct ? 'good' : 'bad'}`;
-    feedback.textContent = correct ? t('goodAnswer') : t('rightAnswer', { answer: question.answers[question.correct] });
+    quizStage.querySelector('.ed-cover')?.classList.add('revealed');
+    feedback.innerHTML = escapeHtml(correct ? t('goodAnswer') : t('rightAnswer', { answer: question.answers[question.correct] })) + edExplain(question);
     setJayaReaction(quizStage, correct, quiz.combo);
     addNextButton(quizStage.querySelector('.question-wrap'), () => {
       quiz.index += 1;
