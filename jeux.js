@@ -57,7 +57,7 @@
       trackBy: '« {title} » est interprété par {artist}.', whoPerforms: 'Qui interprète « {title} » ?',
       whichTitle: 'Quel titre est interprété par {artist} ?', question: 'QUESTION {number}',
       goodAnswer: 'Bonne réponse !', rightAnswer: 'La bonne réponse était : {answer}', next: 'Question suivante →',
-      blindPartyName: 'Blind Test Soirée', intoxGameName: 'Hit ou Intox'
+      blindPartyName: 'Blind Test Soirée', intoxGameName: 'Hit ou Intox', playNow: '▶ Jouer maintenant', shareScore: '↗ Partager mon score', listenRadio: '🎧 Écouter Technorizon', recap: 'Récapitulatif de ta partie', saveScore: 'Enregistrer mon score', yourNickname: 'Ton pseudo pour le classement', scoreShareText: 'J’ai marqué {score} pts à {game} sur la Game Zone Technorizon ! À toi de faire mieux :', streakCombo: 'Série de {count} bonnes réponses', questionOf: 'Question {current} / {total}'
     },
     en: {
       title: 'Technorizon Games — Blind Test, Hit or Myth and TechnoQuiz',
@@ -91,7 +91,7 @@
       trackBy: '“{title}” is performed by {artist}.', whoPerforms: 'Who performs “{title}”?',
       whichTitle: 'Which track is performed by {artist}?', question: 'QUESTION {number}',
       goodAnswer: 'Correct!', rightAnswer: 'The correct answer was: {answer}', next: 'Next question →',
-      blindPartyName: 'Blind Test Party', intoxGameName: 'Hit or Myth'
+      blindPartyName: 'Blind Test Party', intoxGameName: 'Hit or Myth', playNow: '▶ Play now', shareScore: '↗ Share my score', listenRadio: '🎧 Listen to Technorizon', recap: 'Your game recap', saveScore: 'Save my score', yourNickname: 'Your leaderboard nickname', scoreShareText: 'I scored {score} pts at {game} in the Technorizon Game Zone! Can you beat me?', streakCombo: '{count} correct answers in a row', questionOf: 'Question {current} / {total}'
     },
     de: {
       title: 'Technorizon Spiele — Blind Test, Hit oder Mythos und TechnoQuiz',
@@ -292,7 +292,7 @@
     if (message) message.textContent = jayaCopy(correct ? 'correct' : 'wrong');
   }
 
-  const t = (key, vars = {}) => (I18N[lang][key] || key).replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? '');
+  const t = (key, vars = {}) => (I18N[lang][key] || I18N.fr[key] || key).replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? '');
   const setText = (selector, key) => { const node = document.querySelector(selector); if (node) node.textContent = t(key); };
   const setHtml = (selector, key) => { const node = document.querySelector(selector); if (node) node.innerHTML = t(key); };
   function applyLanguage() {
@@ -489,12 +489,9 @@
     return value.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 18);
   }
 
-  function ensureProfile() {
-    if (player.name) return true;
-    $('#player-name').focus();
-    $('#profile-form').classList.add('needs-name');
-    return false;
-  }
+  // Chantier 1 : on joue d'abord, le pseudo n'est demandé qu'à la fin
+  // pour enregistrer le score au classement.
+  function ensureProfile() { return true; }
 
   function renderProfile() {
     $('#player-name').value = player.name;
@@ -508,7 +505,7 @@
     return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   }
 
-  const GAME_KEYS = { 'Blind Test': 'blind', 'Blind Test Soirée': 'blind', 'Blind Test Party': 'blind', 'Hit ou Intox': 'intox', 'Hit or Myth': 'intox', 'TechnoQuiz': 'quiz' };
+  const GAME_KEYS = { 'Blind Test': 'blind-express', 'Blind Test Soirée': 'blind-party', 'Blind Test Party': 'blind-party', 'Hit ou Intox': 'intox', 'Hit or Myth': 'intox', 'TechnoQuiz': 'quiz' };
 
   function rankingRow(row, index) {
     const medals = ['🥇','🥈','🥉'];
@@ -518,7 +515,7 @@
   async function loadOnlineRankings() {
     const status = $('#ranking-status');
     try {
-      const games = ['blind', 'intox', 'quiz'];
+      const games = ['blind-express', 'blind-party', 'intox', 'quiz'];
       const results = await Promise.all(games.map(async game => {
         const response = await fetch(`/api/game-leaderboard?game=${game}&limit=10`, { cache: 'no-store' });
         if (!response.ok) throw new Error('leaderboard');
@@ -537,7 +534,7 @@
     }
   }
 
-  let fullRankingGame = 'blind';
+  let fullRankingGame = 'blind-express';
   let fullRankingOffset = 0;
   const FULL_RANKING_PAGE = 50;
 
@@ -594,16 +591,23 @@
   $('#load-more-ranking')?.addEventListener('click', () => fetchFullRanking());
 
   async function submitOnlineScore(gameName, score) {
-    const game = GAME_KEYS[gameName] || (String(gameName).toLowerCase().includes('blind') ? 'blind' : null);
+    const game = GAME_KEYS[gameName] || (String(gameName).toLowerCase().includes('blind') ? 'blind-express' : null);
     if (!game || !player.name || !score) return;
-    try {
-      const response = await fetch('/api/game-leaderboard', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: player.name, game, score })
-      });
-      if (response.ok) await loadOnlineRankings();
-    } catch {}
+    // Double écriture Blind Test : nouveau classement séparé + historique
+    // « blind » conservé, pour ne perdre aucun score existant.
+    const targets = game.startsWith('blind-') ? [game, 'blind'] : [game];
+    let ok = false;
+    for (const target of targets) {
+      try {
+        const response = await fetch('/api/game-leaderboard', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: player.name, game: target, score })
+        });
+        if (response.ok) ok = true;
+      } catch {}
+    }
+    if (ok) await loadOnlineRankings();
   }
 
   function completeGame(game, score) {
@@ -645,10 +649,50 @@
     stage.innerHTML = `<div class="loading-ring"></div><p>${escapeHtml(text)}</p>`;
   }
 
-  function result(stage, game, score, restart) {
-    completeGame(game, score);
-    stage.innerHTML = `${jayaHost(jayaCopy('finished'), 'finish')}<div class="result-score">${score}</div><h3 class="result-title">${escapeHtml(t('finished'))}</h3><p class="result-text">${escapeHtml(t('added', { name: player.name }))}</p><button class="primary-action" type="button">${escapeHtml(t('replay'))}</button>`;
-    stage.querySelector('button').addEventListener('click', restart);
+  const gameHistory = { blind: [], intox: [], quiz: [] };
+  function result(stage, game, score, restart, historyKey) {
+    let completed = false;
+    const finish = () => { if (!completed && player.name) { completed = true; completeGame(game, score); } };
+    finish();
+    const recap = (gameHistory[historyKey] || []).map(item =>
+      `<li class="${item.correct ? 'ok' : ''}">${item.correct ? '✅' : '❌'} ${escapeHtml(item.label)}</li>`).join('');
+    stage.innerHTML = `${jayaHost(jayaCopy('finished'), 'finish')}
+      <div class="result-score">${score}</div>
+      <h3 class="result-title">${escapeHtml(t('finished'))}</h3>
+      <p class="result-text">${player.name ? escapeHtml(t('added', { name: player.name })) : escapeHtml(t('yourNickname'))}</p>
+      ${player.name ? '' : `<form class="result-name-form"><input maxlength="18" autocomplete="nickname" placeholder="${escapeHtml(t('nickname'))}" aria-label="${escapeHtml(t('yourNickname'))}"><button class="primary-action" type="submit">${escapeHtml(t('saveScore'))}</button></form>`}
+      ${recap ? `<h4>${escapeHtml(t('recap'))}</h4><ol class="result-recap">${recap}</ol>` : ''}
+      <div class="result-actions">
+        <button class="primary-action" data-action="replay" type="button">${escapeHtml(t('replay'))}</button>
+        <button class="secondary-action" data-action="share" type="button">${escapeHtml(t('shareScore'))}</button>
+        <a class="secondary-action" href="/" target="_blank" rel="noopener">${escapeHtml(t('listenRadio'))}</a>
+      </div>
+      <p class="share-game-status" aria-live="polite"></p>`;
+    stage.querySelector('[data-action="replay"]').addEventListener('click', restart);
+    stage.querySelector('[data-action="share"]').addEventListener('click', async () => {
+      const url = 'https://www.technorizon.fr/jeux-musicaux.html';
+      const text = t('scoreShareText', { score, game });
+      const status = stage.querySelector('.share-game-status');
+      try {
+        if (navigator.share) await navigator.share({ title: 'Technorizon – Game Zone', text, url });
+        else { await navigator.clipboard.writeText(text + ' ' + url); if (status) status.textContent = 'Score copié ✓'; }
+      } catch (e) { if (e && e.name !== 'AbortError' && status) status.textContent = text + ' ' + url; }
+    });
+    const form = stage.querySelector('.result-name-form');
+    if (form) form.addEventListener('submit', event => {
+      event.preventDefault();
+      const name = cleanName(form.querySelector('input').value);
+      if (!name) return;
+      player.name = name;
+      saveState();
+      finish();
+      form.remove();
+      stage.querySelector('.result-text').textContent = t('added', { name: player.name });
+    });
+  }
+  function progressHtml(current, total, score, combo) {
+    const pct = total ? Math.round((current / total) * 100) : 0;
+    return `<div class="game-progress"><div class="game-progress-meta"><span>${escapeHtml(t('questionOf', { current, total }))}</span><span>${score} pts${combo > 1 ? ' · 🔥 ' + escapeHtml(t('streakCombo', { count: combo })) : ''}</span></div><div class="game-progress-track"><span class="game-progress-fill" style="width:${pct}%"></span></div></div>`;
   }
 
   // Chronomètre anti-triche : 10 secondes par question
@@ -695,7 +739,7 @@
   }
 
   // Blind Test
-  const blind = { questions: [], index: 0, score: 0, locked: false, total: ROUNDS };
+  const blind = { questions: [], index: 0, score: 0, locked: false, total: ROUNDS, combo: 0 };
   const blindStage = $('#blind-stage');
   const blindAudio = $('#blind-audio');
   function stopBlindAudio() {
@@ -712,10 +756,28 @@
     blind.questions = drawUnseen(pool, blind.total, `blind-${decadeState.blind}`);
     blind.index = 0;
     blind.score = 0;
+    blind.combo = 0;
+    gameHistory.blind = [];
     $('#blind-score').textContent = '0 pts';
     await loadBlindRound();
   }
 
+  const previewCache = new Map();
+  function fetchPreview(track) {
+    const key = track.artist + '|' + track.title;
+    if (!previewCache.has(key)) {
+      previewCache.set(key, (async () => {
+        const params = new URLSearchParams({ artist: track.artist, title: track.title });
+        const response = await fetch(`/api/game-preview?${params}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error('preview');
+        const data = await response.json();
+        if (!data.previewUrl) throw new Error('preview');
+        const pre = new Audio(); pre.preload = 'auto'; pre.src = data.previewUrl;
+        return data.previewUrl;
+      })().catch(error => { previewCache.delete(key); throw error; }));
+    }
+    return previewCache.get(key);
+  }
   async function loadBlindRound() {
     stopBlindAudio();
     blind.locked = false;
@@ -723,16 +785,13 @@
     $('#blind-round').textContent = `${blind.index + 1} / ${blind.total}`;
     loading(blindStage, t('preparing'));
     try {
-      const params = new URLSearchParams({ artist: track.artist, title: track.title });
-      const response = await fetch(`/api/game-preview?${params}`, { cache: 'no-store' });
-      if (!response.ok) throw new Error('preview');
-      const data = await response.json();
-      if (!data.previewUrl) throw new Error('preview');
-      blindAudio.src = data.previewUrl;
+      blindAudio.src = await fetchPreview(track);
+      const nextTrack = blind.questions[blind.index + 1];
+      if (nextTrack) fetchPreview(nextTrack).catch(() => {});
       blindAudio.load();
       const alternatives = sample(tracksForDecade(decadeState.blind).filter(item => item.title !== track.title), 3).map(item => item.title);
       const answers = shuffle([track.title, ...alternatives]);
-      blindStage.innerHTML = `<div class="question-wrap"><span class="question-label">${escapeHtml(t('clip', { number: blind.index + 1 }))}</span>${jayaHost(jayaCopy('blindAsk'))}<button class="audio-action" type="button">${escapeHtml(t('listen'))}</button><div class="answers">${answers.map(answer => `<button class="answer-btn" type="button" data-answer="${escapeHtml(answer)}">${escapeHtml(answer)}</button>`).join('')}</div><p class="feedback" aria-live="polite"></p></div>`;
+      blindStage.innerHTML = `<div class="question-wrap">${progressHtml(blind.index + 1, blind.total, blind.score, blind.combo)}<span class="question-label">${escapeHtml(t('clip', { number: blind.index + 1 }))}</span>${jayaHost(jayaCopy('blindAsk'))}<button class="audio-action" type="button">${escapeHtml(t('listen'))}</button><div class="answers">${answers.map(answer => `<button class="answer-btn locked-wait" type="button" disabled data-answer="${escapeHtml(answer)}">${escapeHtml(answer)}</button>`).join('')}</div><p class="feedback" aria-live="polite"></p></div>`;
       const play = blindStage.querySelector('.audio-action');
       let timerStarted = false;
       const startBlindTimer = () => {
@@ -740,9 +799,10 @@
         timerStarted = true;
         startQuestionTimer(blindStage, () => {
           stopBlindAudio();
+          blind.combo = 0; gameHistory.blind.push({ correct: false, label: `${track.artist} — ${track.title}` });
           timeoutRound(blindStage, blind, item => item.dataset.answer === track.title, 'Temps écoulé !', () => {
             blind.index += 1;
-            if (blind.index >= blind.total) result(blindStage, blind.total === 25 ? t('blindPartyName') : 'Blind Test', blind.score, () => startBlind(blind.total));
+            if (blind.index >= blind.total) result(blindStage, blind.total === 25 ? t('blindPartyName') : 'Blind Test', blind.score, () => startBlind(blind.total), 'blind');
             else loadBlindRound();
           });
         });
@@ -750,7 +810,9 @@
       play.addEventListener('click', async () => {
         try {
           if (blindAudio.paused) {
+            if (blindAudio.ended || blindAudio.currentTime >= 15) blindAudio.currentTime = 0;
             await blindAudio.play();
+            blindStage.querySelectorAll('.answer-btn').forEach(b => { b.disabled = false; b.classList.remove('locked-wait'); });
             startBlindTimer();
             play.textContent = t('pause');
             play.classList.add('playing');
@@ -761,6 +823,7 @@
           }
         } catch { blindStage.querySelector('.feedback').textContent = t('audioError'); }
       });
+      blindAudio.onended = () => { play.textContent = t('listenAgain'); play.classList.remove('playing'); };
       blindAudio.ontimeupdate = () => {
         if (blindAudio.currentTime >= 15) { blindAudio.pause(); play.textContent = t('listenAgain'); play.classList.remove('playing'); }
       };
@@ -781,6 +844,8 @@
     blind.locked = true;
     stopBlindAudio();
     const correct = button.dataset.answer === track.title;
+    blind.combo = correct ? blind.combo + 1 : 0;
+    gameHistory.blind.push({ correct, label: `${track.artist} — ${track.title}` });
     if (correct) blind.score += 100;
     $('#blind-score').textContent = `${blind.score} pts`;
     blindStage.querySelectorAll('.answer-btn').forEach(item => {
@@ -794,13 +859,13 @@
     setJayaReaction(blindStage, correct);
     addNextButton(blindStage.querySelector('.question-wrap'), () => {
       blind.index += 1;
-      if (blind.index >= blind.total) result(blindStage, blind.total === 25 ? t('blindPartyName') : 'Blind Test', blind.score, () => startBlind(blind.total));
+      if (blind.index >= blind.total) result(blindStage, blind.total === 25 ? t('blindPartyName') : 'Blind Test', blind.score, () => startBlind(blind.total), 'blind');
       else loadBlindRound();
     });
   }
 
   // Hit ou Intox
-  const intox = { questions: [], index: 0, score: 0, locked: false };
+  const intox = { questions: [], index: 0, score: 0, locked: false, combo: 0 };
   const intoxStage = $('#intox-stage');
   function startIntox() {
     if (!ensureProfile()) return;
@@ -808,6 +873,8 @@
     intox.questions = drawUnseen(pool.length >= ROUNDS ? pool : intoxQuestions, ROUNDS, `intox-${decadeState.intox}`);
     intox.index = 0;
     intox.score = 0;
+    intox.combo = 0;
+    gameHistory.intox = [];
     $('#intox-score').textContent = '0 pts';
     showIntoxRound();
   }
@@ -815,19 +882,21 @@
     intox.locked = false;
     const question = intox.questions[intox.index];
     $('#intox-round').textContent = `${intox.index + 1} / ${ROUNDS}`;
-    intoxStage.innerHTML = `<div class="question-wrap"><span class="question-label">${escapeHtml(t('statement', { number: intox.index + 1 }))}</span>${jayaHost(question.text)}<div class="answers"><button class="answer-btn" type="button" data-value="true">${escapeHtml(t('hitTrue'))}</button><button class="answer-btn" type="button" data-value="false">${escapeHtml(t('intoxFalse'))}</button></div><p class="feedback" aria-live="polite"></p></div>`;
+    intoxStage.innerHTML = `<div class="question-wrap">${progressHtml(intox.index + 1, ROUNDS, intox.score, intox.combo)}<span class="question-label">${escapeHtml(t('statement', { number: intox.index + 1 }))}</span>${jayaHost(question.text)}<div class="answers"><button class="answer-btn" type="button" data-value="true">${escapeHtml(t('hitTrue'))}</button><button class="answer-btn" type="button" data-value="false">${escapeHtml(t('intoxFalse'))}</button></div><p class="feedback" aria-live="polite"></p></div>`;
     intoxStage.querySelectorAll('.answer-btn').forEach(button => button.addEventListener('click', () => answerIntox(button, question)));
-    startQuestionTimer(intoxStage, () => timeoutRound(intoxStage, intox, item => (item.dataset.value === 'true') === question.answer, 'Temps écoulé ! ' + question.detail, () => {
+    startQuestionTimer(intoxStage, () => { intox.combo = 0; gameHistory.intox.push({ correct: false, label: question.detail || question.text }); timeoutRound(intoxStage, intox, item => (item.dataset.value === 'true') === question.answer, 'Temps écoulé ! ' + question.detail, () => {
       intox.index += 1;
-      if (intox.index >= ROUNDS) result(intoxStage, t('intoxGameName'), intox.score, startIntox);
+      if (intox.index >= ROUNDS) result(intoxStage, t('intoxGameName'), intox.score, startIntox, 'intox');
       else showIntoxRound();
-    }));
+    }); });
   }
   function answerIntox(button, question) {
     if (intox.locked) return;
     stopQuestionTimer();
     intox.locked = true;
     const correct = (button.dataset.value === 'true') === question.answer;
+    intox.combo = correct ? intox.combo + 1 : 0;
+    gameHistory.intox.push({ correct, label: question.detail || question.text });
     if (correct) intox.score += 75;
     $('#intox-score').textContent = `${intox.score} pts`;
     intoxStage.querySelectorAll('.answer-btn').forEach(item => {
@@ -841,13 +910,13 @@
     setJayaReaction(intoxStage, correct);
     addNextButton(intoxStage.querySelector('.question-wrap'), () => {
       intox.index += 1;
-      if (intox.index >= ROUNDS) result(intoxStage, t('intoxGameName'), intox.score, startIntox);
+      if (intox.index >= ROUNDS) result(intoxStage, t('intoxGameName'), intox.score, startIntox, 'intox');
       else showIntoxRound();
     });
   }
 
   // TechnoQuiz
-  const quiz = { questions: [], index: 0, score: 0, locked: false };
+  const quiz = { questions: [], index: 0, score: 0, locked: false, combo: 0 };
   const quizStage = $('#quiz-stage');
   function startQuiz() {
     if (!ensureProfile()) return;
@@ -855,6 +924,8 @@
     quiz.questions = drawUnseen(pool.length >= ROUNDS ? pool : quizQuestions, ROUNDS, `quiz-${decadeState.quiz}`);
     quiz.index = 0;
     quiz.score = 0;
+    quiz.combo = 0;
+    gameHistory.quiz = [];
     $('#quiz-score').textContent = '0 pts';
     showQuizRound();
   }
@@ -862,13 +933,13 @@
     quiz.locked = false;
     const question = quiz.questions[quiz.index];
     $('#quiz-round').textContent = `${quiz.index + 1} / ${ROUNDS}`;
-    quizStage.innerHTML = `<div class="question-wrap"><span class="question-label">${escapeHtml(t('question', { number: quiz.index + 1 }))}</span>${jayaHost(question.text)}<div class="answers">${question.answers.map((answer, index) => `<button class="answer-btn" type="button" data-index="${index}">${escapeHtml(answer)}</button>`).join('')}</div><p class="feedback" aria-live="polite"></p></div>`;
+    quizStage.innerHTML = `<div class="question-wrap">${progressHtml(quiz.index + 1, ROUNDS, quiz.score, quiz.combo)}<span class="question-label">${escapeHtml(t('question', { number: quiz.index + 1 }))}</span>${jayaHost(question.text)}<div class="answers">${question.answers.map((answer, index) => `<button class="answer-btn" type="button" data-index="${index}">${escapeHtml(answer)}</button>`).join('')}</div><p class="feedback" aria-live="polite"></p></div>`;
     quizStage.querySelectorAll('.answer-btn').forEach(button => button.addEventListener('click', () => answerQuiz(button, question)));
-    startQuestionTimer(quizStage, () => timeoutRound(quizStage, quiz, item => Number(item.dataset.index) === question.correct, 'Temps écoulé ! ' + t('rightAnswer', { answer: question.answers[question.correct] }), () => {
+    startQuestionTimer(quizStage, () => { quiz.combo = 0; gameHistory.quiz.push({ correct: false, label: question.answers[question.correct] }); timeoutRound(quizStage, quiz, item => Number(item.dataset.index) === question.correct, 'Temps écoulé ! ' + t('rightAnswer', { answer: question.answers[question.correct] }), () => {
       quiz.index += 1;
-      if (quiz.index >= ROUNDS) result(quizStage, 'TechnoQuiz', quiz.score, startQuiz);
+      if (quiz.index >= ROUNDS) result(quizStage, 'TechnoQuiz', quiz.score, startQuiz, 'quiz');
       else showQuizRound();
-    }));
+    }); });
   }
   function answerQuiz(button, question) {
     if (quiz.locked) return;
@@ -876,6 +947,8 @@
     quiz.locked = true;
     const chosen = Number(button.dataset.index);
     const correct = chosen === question.correct;
+    quiz.combo = correct ? quiz.combo + 1 : 0;
+    gameHistory.quiz.push({ correct, label: question.answers[question.correct] });
     if (correct) quiz.score += 75;
     $('#quiz-score').textContent = `${quiz.score} pts`;
     quizStage.querySelectorAll('.answer-btn').forEach(item => {
@@ -889,7 +962,7 @@
     setJayaReaction(quizStage, correct);
     addNextButton(quizStage.querySelector('.question-wrap'), () => {
       quiz.index += 1;
-      if (quiz.index >= ROUNDS) result(quizStage, 'TechnoQuiz', quiz.score, startQuiz);
+      if (quiz.index >= ROUNDS) result(quizStage, 'TechnoQuiz', quiz.score, startQuiz, 'quiz');
       else showQuizRound();
     });
   }
@@ -911,6 +984,23 @@
       window.location.reload();
     });
   }
+  const themeToggle = $('#games-theme-toggle');
+  const renderThemeToggle = () => {
+    const bose = document.documentElement.dataset.gamesTheme === 'bose';
+    if (themeToggle) { themeToggle.textContent = bose ? 'Bose' : 'Premium'; themeToggle.setAttribute('aria-pressed', String(bose)); }
+  };
+  themeToggle?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.gamesTheme === 'bose' ? 'premium' : 'bose';
+    document.documentElement.dataset.gamesTheme = next;
+    try { localStorage.setItem('technorizon-games-theme', next); } catch {}
+    renderThemeToggle();
+  });
+  renderThemeToggle();
+  $('#play-now')?.addEventListener('click', () => {
+    document.querySelector('.game-tab[data-game="blind"]')?.click();
+    $('#game-blind')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    startBlind(5);
+  });
   applyLanguage();
   $('#blind-start').addEventListener('click', () => startBlind(5));
   $('#blind-party').addEventListener('click', () => startBlind(25));

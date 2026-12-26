@@ -90,3 +90,63 @@ button{touch-action:manipulation}
 
 /* Game Zone share/listen actions — isolated from game engine */
 .game-share-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin:28px auto 0}.game-share-actions a,.game-share-actions button{min-height:54px;padding:15px 24px;font-size:17px;border-radius:999px;font-weight:900;text-decoration:none;cursor:pointer}.game-listen-btn{color:#00131b!important;border:1px solid #20efff;background:linear-gradient(90deg,#16e9f5,#68bcff);box-shadow:0 0 26px rgba(0,240,255,.42);text-decoration:none!important}.game-share-btn{color:#fff;border:1px solid rgba(255,47,189,.78);background:rgba(255,47,189,.12);box-shadow:0 0 22px rgba(255,47,189,.30),inset 0 0 16px rgba(255,47,189,.06)}.game-share-actions a:hover,.game-share-actions button:hover{filter:brightness(1.15);transform:translateY(-1px)}.share-game-status{min-height:18px;margin:9px 0 0!important;color:#aeb8d4!important;font-size:12px!important}@media(max-width:600px){.game-share-actions{display:grid;grid-template-columns:1fr;gap:26px;width:100%;margin-top:30px}.game-share-actions a,.game-share-actions button{text-align:center;width:100%}}
+
+/* ===== Chantier 1 (26/12/2026) — Game Zone Premium / Bose, accès immédiat =====
+   Couche réversible : aucun jaune criard, graphite/platine par défaut,
+   Bose noir mat via html[data-games-theme="bose"]. */
+:root{--cyan:#a3d8df;--pink:#e58bb1;--yellow:#c9d4dc;--ink:#080a0e;--line:rgba(180,200,212,.28);--muted:#a7b4be;--good:#4fd6a5;--bad:#ff7d95}
+html[data-games-theme="bose"]{--cyan:#d7d7da;--pink:#b9b9be;--ink:#020203;--line:rgba(220,220,225,.22);--muted:#9a9aa0}
+body{background:#080a0e}
+html[data-games-theme="bose"] body{background:#020203}
+.games-bg{background:linear-gradient(180deg,rgba(8,10,14,.55),rgba(8,10,14,.97)),url('/Fond-Technorizon-V2.png.png') center top/cover no-repeat;filter:saturate(.45)}
+.games-bg::before,.games-bg::after{opacity:.25}
+.glass{border:1px solid var(--line);background:linear-gradient(160deg,#1b1f26,#101217 55%,#0a0c11);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+html[data-games-theme="bose"] .glass{background:linear-gradient(160deg,#151516,#080809 55%,#040405)}
+.games-topbar{position:sticky;top:0;z-index:20;background:rgba(8,10,14,.92);backdrop-filter:blur(10px)}
+.theme-toggle{min-height:48px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;color:#edf1f5;background:#14181f;font-weight:850;cursor:pointer}
+.games-shell{padding-top:16px}
+.games-hero{margin-bottom:16px;padding:6px 0 4px}
+.games-hero::before,.games-hero::after{display:none}
+.games-logo{display:block;width:min(340px,78%);margin:0 auto 8px}
+.hero-jaya{display:flex;align-items:center;gap:16px;text-align:left;max-width:760px;margin:0 auto}
+.hero-jaya img{width:92px;height:92px;flex:0 0 92px;object-fit:cover;border-radius:50%;border:2px solid var(--line)}
+.games-hero h1{margin:4px 0 6px;font-size:clamp(28px,5vw,44px)}
+.games-hero h1 span{background:none;color:var(--cyan);-webkit-text-fill-color:var(--cyan)}
+.game-share-actions{gap:12px;margin-top:16px}
+.game-share-actions .game-play-btn{min-height:54px;padding:14px 26px;border:0;border-radius:999px;background:linear-gradient(90deg,#a3d8df,#d9e6ec);color:#0a1418;font-size:17px;font-weight:950;cursor:pointer}
+.game-share-actions .game-listen-btn,.game-share-actions .game-share-btn{border:1px solid var(--line);background:#14181f;color:#edf1f5;box-shadow:none}
+.game-tabs{position:sticky;top:64px;z-index:15;margin:10px 0 12px;padding:6px;border:1px solid var(--line);border-radius:18px;background:rgba(10,12,17,.94);backdrop-filter:blur(10px)}
+.game-tab{min-height:52px;border:1px solid transparent;background:transparent;color:#c7d2da;box-shadow:none}
+.game-tab::after{display:none}
+.game-tab.active{border-color:var(--cyan);background:linear-gradient(160deg,#232a33,#12161d);color:#fff;box-shadow:none}
+.game-panel{border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.game-panel::before{background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:none}
+.decade-btn{min-height:48px;padding:10px 16px;border-color:var(--line);background:#11151c;box-shadow:none}
+.decade-btn.active{border-color:var(--cyan);background:#1d242e;box-shadow:inset 0 -3px 0 var(--cyan)}
+.mode-card{border-color:var(--line);background:linear-gradient(160deg,#1b1f26,#0d1015);box-shadow:none}
+.answer-btn{min-height:56px;background:#10141b}
+.answer-btn:disabled{opacity:.85}
+.answer-btn.locked-wait{opacity:.55}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.game-progress{margin:0 0 14px}
+.game-progress-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;font-weight:800;margin-bottom:7px}
+.game-progress-track{height:8px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden}
+.game-progress-fill{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--cyan),#eef4f7);transition:width .3s ease}
+.result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.result-actions .secondary-action{color:#edf1f5;background:#171c24;border:1px solid var(--line);text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
+.result-recap{width:min(620px,100%);margin:18px auto 0;padding:0;list-style:none;text-align:left;display:grid;gap:8px}
+.result-recap li{padding:10px 13px;border-radius:12px;background:rgba(255,255,255,.05);border-left:4px solid var(--bad)}
+.result-recap li.ok{border-left-color:var(--good)}
+.result-name-form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.result-name-form input{min-height:48px;border:1px solid var(--line);border-radius:999px;padding:11px 16px;color:#fff;background:#0b0e13}
+.online-rankings{grid-template-columns:repeat(2,minmax(0,1fr))}
+.full-ranking-tabs{grid-template-columns:repeat(3,1fr)}
+@media(max-width:600px){
+  .hero-jaya{gap:12px}.hero-jaya img{width:68px;height:68px;flex-basis:68px}
+  .game-tabs{top:60px;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px}
+  .game-tab{padding:10px 6px;font-size:13px;text-align:center}
+  .game-tab span{display:none}
+  .online-rankings{grid-template-columns:1fr}
+  .full-ranking-tabs{grid-template-columns:1fr 1fr}
+  .games-logo{width:min(260px,72%)}
+}
