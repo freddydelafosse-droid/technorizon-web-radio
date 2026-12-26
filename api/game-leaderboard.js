@@ -112,6 +112,56 @@ async function handleDailyLeagueEra(req, res, url, headers) {
   return null;
 }
 
+
+// Chantier 5 : duels asynchrones par lien. Sans la migration chantier 5,
+// les RPC sont absentes : 503 { available:false }, le lien de duel reste
+// autonome côté client et l'enregistrement part en file locale.
+const DUEL_TOKEN = /^[A-Za-z0-9_-]{8,32}$/;
+function validDuelScore(score, correct) {
+  return Number.isInteger(score) && score >= 0 && score <= 650 &&
+    Number.isInteger(correct) && correct >= 0 && correct <= 5;
+}
+async function handleDuel(req, res, url, headers) {
+  if (req.method === 'GET') {
+    const token = String(req.query?.token || '');
+    if (!DUEL_TOKEN.test(token)) return send(res, 400, { error: 'Duel invalide.' });
+    const result = await rpc(url, headers, 'get_duel', { p_token: token });
+    if (!result.ok) return send(res, 503, { available: false, error: 'Duels en attente d’activation.' });
+    const duel = Array.isArray(result.data) ? result.data[0] || null : result.data;
+    return send(res, 200, { available: true, duel });
+  }
+  if (req.method === 'POST') {
+    const action = String(req.body?.action || '');
+    const token = String(req.body?.token || '');
+    const name = cleanName(req.body?.name);
+    const score = Number(req.body?.score);
+    const correct = Number(req.body?.correct);
+    if (!DUEL_TOKEN.test(token) || name.length < 2 || !/^[\p{L}\p{N} ._'-]+$/u.test(name) || !validDuelScore(score, correct)) {
+      return send(res, 400, { error: 'Duel invalide.' });
+    }
+    if (action === 'create') {
+      const seed = String(req.body?.seed || '');
+      const parent = String(req.body?.parent || '');
+      if (!DUEL_TOKEN.test(seed) || (parent && !DUEL_TOKEN.test(parent))) return send(res, 400, { error: 'Duel invalide.' });
+      const result = await rpc(url, headers, 'create_duel', {
+        p_token: token, p_seed: seed, p_creator_name: name, p_score: score, p_correct: correct,
+        p_parent: parent || null
+      });
+      if (!result.ok) return send(res, 503, { available: false, error: 'Duels en attente d’activation.' });
+      return send(res, 200, { ok: true, available: true, created: result.data === true });
+    }
+    if (action === 'result') {
+      const result = await rpc(url, headers, 'submit_duel_result', {
+        p_token: token, p_opponent_name: name, p_score: score, p_correct: correct
+      });
+      if (!result.ok) return send(res, 503, { available: false, error: 'Duels en attente d’activation.' });
+      return send(res, 200, { ok: true, available: true, recorded: result.data === true });
+    }
+    return send(res, 400, { error: 'Action de duel invalide.' });
+  }
+  return send(res, 405, { error: 'Méthode non autorisée.' });
+}
+
 export default async function handler(req, res) {
   const { url, key } = config();
   if (!url || !key) return send(res, 503, { error: 'Classement momentanément indisponible.' });
@@ -125,6 +175,7 @@ export default async function handler(req, res) {
   try {
     const requestMode = String(req.query?.mode || req.body?.mode || '');
     if (['daily', 'league', 'era'].includes(requestMode)) return await handleDailyLeagueEra(req, res, url, headers);
+    if (requestMode === 'duel') return await handleDuel(req, res, url, headers);
     if (String(req.query?.mode||'') === 'progress') return await handleProgress(req,res,url,key,headers);
     if (String(req.query?.mode||'') === 'groups') return await handleGroups(req,res,url,headers);
     if (req.method === 'GET') {
