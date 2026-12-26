@@ -1,1 +1,97 @@
-<!doctype html><html lang="fr"><head><script>(()=>{let s='premium';try{const base=localStorage.getItem('technorizon-player-skin-desktop');const appearance=localStorage.getItem('technorizon-classic-appearance');s=['cassette90','vinyl','bose'].includes(base)?base:appearance==='classic'?'classic':'premium'}catch(e){}document.documentElement.dataset.tzTheme=s;document.documentElement.dataset.tzSurface='interior'})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#020812"><link rel="icon" href="/ImageLogoFinal.png"><title>Arcade | Technorizon.fr</title><style>*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif;background:#020812;color:#fff}body{background:linear-gradient(180deg,#020812dd,#020812f5),url('/Fond-Technorizon-V2.png.png') center/cover fixed}.wrap{width:min(1050px,calc(100% - 28px));margin:auto;padding:20px 0 55px}.top{display:flex;justify-content:space-between;align-items:center}.top a{color:#16e9f5;text-decoration:none;font-weight:900}.logo{width:64px}.hero{text-align:center;padding:30px 0}.hero small{letter-spacing:5px;color:#16e9f5;font-weight:950}.hero h1{font-size:clamp(42px,9vw,82px);margin:6px;background:linear-gradient(90deg,#16e9f5,#fff,#ff2fbd);color:transparent;background-clip:text;font-style:italic}.hero p{color:#b9c8d8}.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.card{min-height:300px;padding:24px;border:1px solid #16e9f566;border-radius:24px;background:linear-gradient(145deg,#071a2ddd,#160a25e8);text-decoration:none;color:#fff;box-shadow:0 0 30px #00efff18}.badge{display:inline-block;padding:7px 11px;border:1px solid #ff2fbd88;border-radius:999px;color:#ff71d2;font-size:11px;font-weight:950}.card h2{font-size:28px;margin:22px 0 8px}.card p{color:#b8c8d7;line-height:1.5}.stats{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.stats span{padding:6px 9px;border-radius:999px;background:#ffffff0c;border:1px solid #ffffff18;font-size:11px}.play{display:inline-flex;padding:12px 19px;border-radius:999px;background:linear-gradient(90deg,#16e9f5,#67bdff);color:#00131b;font-weight:950}.footer{text-align:center;color:#72849b;font-size:12px;margin-top:34px}.overlay{position:fixed;inset:0;z-index:99;display:none;background:#020812}.overlay.show{display:block}.overlay iframe{width:100%;height:100%;border:0}.close{position:absolute;z-index:2;left:10px;top:max(10px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;border:1px solid #42eaff88;background:#03152ddd;color:#fff;font-size:22px}</style><link id="tz-era-shared-css" rel="stylesheet" href="/era-theme.css?v=13"></head><body><main class="wrap"><nav class="top"><a href="/jeux.html">← Retour à la Game Zone</a><img class="logo" src="/ImageLogoFinal.png"></nav><header class="hero"><small>TECHNORIZON.FR</small><h1>ARCADE</h1><p>World Tours · records · défis · jeux 100 % Technorizon</p></header><section class="games"><a class="card" href="/techno-brick-preview.html"><span class="badge">🌍 WORLD TOUR</span><h2>TECHNO-BRICK</h2><p>Détruis les briques et traverse les villes du World Tour.</p><div class="stats"><span>24 villes</span><span>Classement</span><span>Pass VIP</span></div><strong class="play">JOUER →</strong></a><a class="card" href="/techno-blast-next.html"><span class="badge">🌍 WORLD TOUR</span><h2>NEON BLOCKS</h2><p>Élimine les blocs et progresse à travers des niveaux tactiques.</p><div class="stats"><span>Boosters</span><span>Niveaux</span><span>Groupes</span></div><strong class="play">JOUER →</strong></a><a class="card" href="/techno-spheres.html"><span class="badge">✨ NOUVEAU • 500 NIVEAUX</span><h2>TECHNO SPHERES</h2><p>Vise, rebondis et décroche les sphères dans un World Tour Technorizon.</p><div class="stats"><span>500 niveaux</span><span>Missions</span><span>Boosters</span><span>World Tour</span></div><strong class="play">JOUER →</strong></a></section><p class="footer">© 2026 Technorizon.fr · La musique sans frontières</p></main><div id="ov" class="overlay"><button id="x" class="close">×</button><iframe id="fr" allow="autoplay; fullscreen"></iframe></div><script>const o=document.querySelector('#ov'),f=document.querySelector('#fr');document.querySelectorAll('.card').forEach(a=>a.onclick=e=>{e.preventDefault();f.src=a.getAttribute('href');o.classList.add('show');document.body.style.overflow='hidden'});document.querySelector('#x').onclick=()=>{o.classList.remove('show');f.src='about:blank';document.body.style.overflow=''};addEventListener('message',e=>{if(e.data==='technorizon-close-game')document.querySelector('#x').click()});</script></body></html>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114"><link rel="icon" href="/ImageLogoFinal.png">
+<title>Arcade | Technorizon.fr</title>
+<meta name="description" content="Rythme de Jaya, Pluie de notes, Mémo Jaya et Techno-Brick : les jeux d'arcade de Technorizon.fr, la musique sans frontières.">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100dvh;font-family:Inter,system-ui,-apple-system,sans-serif;color:#ececf0;background:linear-gradient(180deg,#1b1c20,#101114 55%,#0c0d0f)}
+html[data-theme=bose] body{background:#050505}
+.wrap{width:min(560px,calc(100% - 28px));margin:0 auto;padding:18px 0 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top a{color:#d7d7da;text-decoration:none;font-weight:800}
+.logo{width:52px;height:52px;object-fit:contain}
+.pill{min-height:38px;padding:8px 12px;border-radius:999px;border:1px solid rgba(215,215,218,.3);background:#1d1e22;color:#ececf0;font:700 13px Inter,system-ui,sans-serif;cursor:pointer}
+.jaya{display:flex;gap:12px;align-items:center;margin:20px 0 6px;text-align:left}
+.jaya img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:1px solid rgba(215,215,218,.4)}
+.jaya h1{margin:0;font-size:28px;color:#f2f2f4}
+.jaya p{margin:4px 0 0;color:#a7a7ae}
+.play{display:block;width:100%;padding:17px;margin:18px 0 14px;border:0;border-radius:999px;background:linear-gradient(180deg,#f4f4f6,#c9c9cf);color:#141518;font:900 18px Inter,system-ui,sans-serif;text-align:center;text-decoration:none}
+.card{display:flex;gap:12px;align-items:center;text-align:left;padding:16px;margin:10px 0;border:1px solid rgba(215,215,218,.18);border-radius:18px;background:linear-gradient(160deg,#222328,#141518);color:#ececf0;text-decoration:none}
+html[data-theme=bose] .card{background:linear-gradient(160deg,#151516,#080809)}
+.card .ic{font-size:30px;width:46px;text-align:center}
+.card h2{margin:0;font-size:18px;color:#f2f2f4}
+.card p{margin:3px 0 0;color:#a7a7ae;font-size:14px}
+.card .meta{margin-top:6px;font-size:12px;color:#d7d7da;font-weight:700}
+.card .arr{margin-left:auto;font-size:20px;color:#a7a7ae}
+details{margin-top:16px;border:1px solid rgba(215,215,218,.16);border-radius:18px;padding:6px 14px}
+summary{padding:12px 2px;font-weight:800;cursor:pointer;color:#d7d7da}
+details p{color:#a7a7ae;font-size:14px;line-height:1.55;text-align:left}
+.foot{text-align:center;color:#7c7c84;font-size:12px;margin-top:28px}
+</style></head><body><main class="wrap">
+<nav class="top"><a href="/jeux.html">← Game Zone</a>
+<span><button class="pill" id="theme" type="button">Premium</button>
+<img class="logo" src="/ImageLogoFinal.png" alt="Technorizon.fr" style="vertical-align:middle"></span></nav>
+
+<header class="jaya"><img src="/JayaV2.jpg" alt="Jaya">
+<div><h1>Arcade</h1><p>Quatre jeux, on joue tout de suite. Jaya t'encourage, sans pseudo obligatoire.</p></div></header>
+
+<a class="play" id="playNow" href="/rythme-de-jaya.html">▶ Jouer</a>
+
+<a class="card" href="/rythme-de-jaya.html"><span class="ic">🥁</span>
+<span><h2>Rythme de Jaya</h2><p>Tape exactement sur le temps, le tempo monte doucement.</p>
+<span class="meta" id="m-rythme"></span></span><span class="arr">›</span></a>
+
+<a class="card" href="/pluie-de-notes.html"><span class="ic">♪</span>
+<span><h2>Pluie de notes</h2><p>Attrape les notes, évite les fausses notes.</p>
+<span class="meta" id="m-pluie"></span></span><span class="arr">›</span></a>
+
+<a class="card" href="/memo-jaya.html"><span class="ic">♫</span>
+<span><h2>Mémo Jaya</h2><p>Écoute sa mélodie et répète-la, une note de plus à chaque niveau.</p>
+<span class="meta" id="m-memo"></span></span><span class="arr">›</span></a>
+
+<a class="card" href="/techno-brick-preview.html"><span class="ic">🧱</span>
+<span><h2>Techno-Brick</h2><p>Le casse-briques World Tour, 24 villes à traverser.</p>
+<span class="meta" id="m-brick"></span></span><span class="arr">›</span></a>
+
+<details><summary>Plus de jeux et pourquoi ce choix</summary>
+<a class="card" href="/techno-blast-next.html"><span class="ic">▦</span>
+<span><h2>Neon Blocks</h2><p>Groupes de blocs, niveaux tactiques et boosters.</p>
+<span class="meta" id="m-neon"></span></span><span class="arr">›</span></a>
+<a class="card" href="/techno-spheres.html"><span class="ic">●</span>
+<span><h2>Techno Spheres</h2><p>Vise, rebondis, 500 niveaux de missions.</p>
+<span class="meta" id="m-spheres"></span></span><span class="arr">›</span></a>
+<p>Choix du chantier 11 : trois jeux musicaux courts et rejouables passent devant
+(rythme, réflexe, mémoire), Techno-Brick reste pour son World Tour et ses classements.
+Neon Blocks et Techno Spheres, plus longs et moins musicaux, sont gardés et améliorés
+ici dans « Plus », sans rien perdre de ta progression.</p>
+</details>
+
+<p class="foot">© 2026 Technorizon.fr · La musique sans frontières</p>
+</main><script>
+function ls(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var theme=ls('technorizon-arcade-theme',ls('technorizon-player-skin-desktop','')==='bose'?'bose':'premium');
+function paintTheme(){document.documentElement.dataset.theme=theme==='bose'?'bose':'premium';
+ document.getElementById('theme').textContent=theme==='bose'?'Bose':'Premium'}
+document.getElementById('theme').onclick=function(){theme=theme==='bose'?'premium':'bose';
+ set('technorizon-arcade-theme',theme);paintTheme()};
+paintTheme();
+var FILES={rythme:'/rythme-de-jaya.html',pluie:'/pluie-de-notes.html',memo:'/memo-jaya.html',
+ brick:'/techno-brick-preview.html',neon:'/techno-blast-next.html',spheres:'/techno-spheres.html'};
+var last=ls('technorizon-arcade-last','rythme');
+if(FILES[last])document.getElementById('playNow').href=FILES[last];
+var best={};try{best=JSON.parse(ls('technorizon-arcade-best','{}'))||{}}catch(e){}
+function meta(id,score,level){var el=document.getElementById('m-'+id);if(!el)return;
+ var parts=[];if(score>0)parts.push('Record : '+score);if(level>0)parts.push('Niveau atteint : '+level);
+ el.textContent=parts.length?parts.join(' · '):'Pas encore joué'}
+['rythme','pluie','memo'].forEach(function(id){var b=best[id]||{};meta(id,b.score||0,b.level||0)});
+var brickBest=Math.max(+(ls('technoBrickBest','0')||0),(best.brick||{}).score||0);
+meta('brick',brickBest,(best.brick||{}).level||0);
+var neon={};try{neon=JSON.parse(ls('technorizon-neon-blocks','{}'))||{}}catch(e){}
+meta('neon',(best.neon||{}).score||0,Math.max(neon.bestLevel||0,neon.level||0,(best.neon||{}).level||0));
+var sph={};try{sph=JSON.parse(ls('technorizon-spheres-v2','{}'))||{}}catch(e){}
+meta('spheres',Math.max(+(ls('tsBank','0')||0),sph.bank||0),
+ Math.max(+(ls('tsLevel','0')||0),sph.bestLevel||0,(best.spheres||{}).level||0));
+</script></body></html>

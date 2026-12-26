@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114"><link rel="icon" href="/ImageLogoFinal.png">
+<title>Rythme de Jaya | Technorizon.fr</title>
+<meta name="description" content="Tape exactement sur le temps de Jaya. Un jeu Technorizon.fr, la musique sans frontières.">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{overscroll-behavior:none}
+body{margin:0;min-height:100dvh;font-family:Inter,system-ui,-apple-system,sans-serif;color:#ececf0;background:linear-gradient(180deg,#1b1c20,#101114 55%,#0c0d0f)}
+html[data-theme=bose] body{background:#050505}
+.wrap{width:min(520px,calc(100% - 24px));margin:0 auto;padding:14px 0 34px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bar .logo{width:34px;height:34px;object-fit:contain}
+.bar .t{margin-right:auto;text-align:left;line-height:1.15}
+.bar .t b{display:block;font-size:16px;color:#f2f2f4}.bar .t small{color:#a7a7ae;font-size:11px}
+.pill{min-height:38px;padding:8px 12px;border-radius:999px;border:1px solid rgba(215,215,218,.3);background:#1d1e22;color:#ececf0;font:700 13px Inter,system-ui,sans-serif;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.pill[aria-pressed=true]{background:#ececf0;color:#141518}
+.jaya{display:flex;gap:9px;align-items:center;margin:14px 0;padding:10px 12px;border:1px solid rgba(215,215,218,.18);border-radius:16px;background:linear-gradient(160deg,#222328,#141518);text-align:left;font-size:14px;color:#d7d7da}
+html[data-theme=bose] .jaya{background:linear-gradient(160deg,#151516,#080809)}
+.jaya img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid rgba(215,215,218,.4)}
+.jaya b{color:#fff}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.hud div{padding:10px;border:1px solid rgba(215,215,218,.18);border-radius:14px;background:linear-gradient(160deg,#222328,#141518);text-align:center}
+.hud small{display:block;color:#a7a7ae;font-size:11px;letter-spacing:1px}
+.hud strong{font-size:22px;color:#f2f2f4}
+.big{display:block;width:100%;padding:16px;border:0;border-radius:999px;background:linear-gradient(180deg,#f4f4f6,#c9c9cf);color:#141518;font:900 17px Inter,system-ui,sans-serif;cursor:pointer;margin-top:14px}
+.ghost{display:block;width:100%;padding:13px;border-radius:999px;background:transparent;color:#ececf0;border:1px solid rgba(215,215,218,.35);font:800 14px Inter,system-ui,sans-serif;cursor:pointer;margin-top:10px;text-align:center;text-decoration:none}
+.panel{display:none;margin-top:16px;padding:20px;border:1px solid rgba(215,215,218,.22);border-radius:20px;background:linear-gradient(160deg,#222328,#141518);text-align:center}
+.panel.show{display:block}.panel h2{margin:0 0 6px}.panel p{color:#a7a7ae}
+.panel input{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(215,215,218,.35);background:#101114;color:#f2f2f4;font-size:16px;text-align:center}
+.foot{text-align:center;color:#7c7c84;font-size:12px;margin-top:26px}
+.stage{touch-action:none;user-select:none;-webkit-user-select:none}
+</style></head><body><main class="wrap">
+<div class="bar"><img class="logo" src="/ImageLogoFinal.png" alt="Technorizon.fr">
+<span class="t"><b>Rythme de Jaya</b><small>La musique sans frontières</small></span>
+<a class="pill" href="/techno-arcade.html">← Arcade</a>
+<button class="pill" id="btnPause" type="button">⏸ Pause</button>
+<button class="pill" id="btnSound" type="button" aria-pressed="false">Son : coupé</button>
+<button class="pill" id="btnVib" type="button" aria-pressed="false">Vibrations</button>
+<button class="pill" id="btnTheme" type="button">Premium</button></div>
+<div class="jaya"><img src="/JayaV2.jpg" alt="Jaya"><span><b>Jaya :</b> <span id="jayaMsg">Tape quand l'anneau touche le cercle. Sur le temps, c'est parfait !</span></span></div>
+<div class="hud"><div><small>SCORE</small><strong id="score">0</strong></div><div><small>RECORD</small><strong id="best">0</strong></div><div><small>TEMPS</small><strong id="time">45</strong></div></div>
+
+<style>
+.ringstage{position:relative;height:340px;border:1px solid rgba(215,215,218,.18);border-radius:22px;background:radial-gradient(circle at 50% 50%,#26272d,#121317 70%);overflow:hidden;cursor:pointer}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
+.ring.target{width:150px;height:150px;border:3px solid #ececf0}
+.ring.shrink{border:3px solid #9fb4c7}
+.ring.core{width:64px;height:64px;background:linear-gradient(160deg,#f4f4f6,#b9b9c0);display:flex;align-items:center;justify-content:center;font-size:30px;color:#141518}
+.judge{position:absolute;left:0;right:0;top:16px;text-align:center;font:900 24px Inter,system-ui,sans-serif;color:#f2f2f4;min-height:30px}
+.combo{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#a7a7ae;font-weight:800}
+</style>
+<div class="stage ringstage" id="stage" role="button" aria-label="Taper sur le temps">
+<div class="judge" id="judge">Prêt ?</div>
+<div class="ring target"></div><div class="ring shrink" id="shrink"></div>
+<div class="ring core">♪</div><div class="combo" id="combo"></div></div>
+<button class="big" id="play" type="button">Jouer</button>
+<p style="color:#a7a7ae;text-align:center">Touche l'écran, clique, ou appuie sur Espace, exactement sur le temps. Le tempo monte doucement.</p>
+
+<div class="panel" id="end"><h2 id="endTitle">Partie terminée</h2><p id="endText"></p>
+<input id="pseudo" maxlength="18" placeholder="Ton pseudo (optionnel, pour ton record)">
+<p style="font-size:12px">Pseudo facultatif, gardé sur cet appareil. Aucun compte nécessaire pour jouer.</p>
+<button class="big" id="again" type="button">Rejouer</button>
+<a class="ghost" href="/techno-arcade.html">Retour à l'arcade</a></div>
+<p class="foot">© 2026 Technorizon.fr · La musique sans frontières</p>
+</main><script>
+function ls(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var theme=ls('technorizon-arcade-theme',ls('technorizon-player-skin-desktop','')==='bose'?'bose':'premium');
+document.documentElement.dataset.theme=theme==='bose'?'bose':'premium';
+var soundOn=ls('technorizon-arcade-sound','off')==='on';
+var vibOn=ls('technorizon-arcade-vibration','off')==='on';
+var ac=null;
+function tone(f,dur,type){if(!soundOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.07,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+(dur||.2));o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+(dur||.2)+.02)}catch(e){}}
+function buzz(ms){if(vibOn&&navigator.vibrate)navigator.vibrate(ms||12)}
+function say(t){document.getElementById('jayaMsg').textContent=t}
+function best(id){try{return (JSON.parse(ls('technorizon-arcade-best','{}'))[id])||{score:0,level:0}}catch(e){return{score:0,level:0}}}
+function saveBest(id,score,level){var all={};try{all=JSON.parse(ls('technorizon-arcade-best','{}'))||{}}catch(e){}var c=all[id]||{score:0,level:0};c.score=Math.max(c.score,score||0);c.level=Math.max(c.level,level||0);all[id]=c;set('technorizon-arcade-best',JSON.stringify(all));return c}
+function wireBar(id,onPause){set('technorizon-arcade-last',id);
+ var s=document.getElementById('btnSound'),v=document.getElementById('btnVib'),th=document.getElementById('btnTheme'),p=document.getElementById('btnPause');
+ function paint(){s.setAttribute('aria-pressed',soundOn);s.textContent='Son : '+(soundOn?'activé':'coupé');v.setAttribute('aria-pressed',vibOn);th.textContent=theme==='bose'?'Bose':'Premium'}
+ s.onclick=function(){soundOn=!soundOn;set('technorizon-arcade-sound',soundOn?'on':'off');paint();if(soundOn)tone(880,.15);say(soundOn?'Sons du jeu activés, le direct continue.':'Sons du jeu coupés.')};
+ v.onclick=function(){vibOn=!vibOn;set('technorizon-arcade-vibration',vibOn?'on':'off');paint();buzz(15)};
+ th.onclick=function(){theme=theme==='bose'?'premium':'bose';document.documentElement.dataset.theme=theme;set('technorizon-arcade-theme',theme);paint()};
+ p.onclick=function(){onPause()};
+ addEventListener('keydown',function(e){var t=(e.target&&e.target.tagName)||'';if(t==='INPUT')return;if(e.key==='Escape'||e.key==='p'||e.key==='P')onPause()});
+ document.addEventListener('visibilitychange',function(){if(document.hidden)onPause(true)});
+ paint();return p}
+function endPanel(id,score,level,title){var c=saveBest(id,score,level);
+ document.getElementById('endTitle').textContent=title;
+ document.getElementById('endText').textContent='Score '+score+' · niveau '+level+' · ton record : '+c.score;
+ var inp=document.getElementById('pseudo');inp.value=ls('technorizon-arcade-pseudo','');
+ document.getElementById('end').classList.add('show');
+ inp.onchange=function(){set('technorizon-arcade-pseudo',inp.value.trim())};}
+
+
+var ID='rythme',playing=false,paused=false,score=0,combo=0,bestCombo=0,startAt=0,pauseAt=0,beat=0,raf=0,lastTapBeat=-1;
+var DUR=45000;
+document.getElementById('best').textContent=best(ID).score;
+function intervalAt(t){return 920-Math.min(300,t/DUR*300)} /* 920 -> 620 ms, doux */
+function beatTime(n){var t=0;for(var i=0;i<n;i++)t+=intervalAt(t);return t}
+var beatTimes=[];for(var i=0;i<90;i++)beatTimes.push(beatTime(i));
+function now(){return performance.now()-startAt}
+function hud(){document.getElementById('score').textContent=score;
+ document.getElementById('combo').textContent=combo>1?('Combo ×'+combo):''}
+function frame(){if(!playing||paused)return;var t=now();
+ document.getElementById('time').textContent=Math.max(0,Math.ceil((DUR-t)/1000));
+ if(t>=DUR)return finish();
+ while(beatTimes[beat+1]!==undefined&&t>beatTimes[beat+1]){beat++;
+   if(lastTapBeat<beat-0&&t-beatTimes[beat]>160&&lastTapBeat!==beat){/* temps manqué, sans punir fort */}}
+ var next=beatTimes[beat+1]||beatTimes[beat]+intervalAt(t);
+ var prev=beatTimes[beat],phase=(t-prev)/Math.max(1,next-prev);
+ var size=300-phase*150;var el=document.getElementById('shrink');
+ el.style.width=size+'px';el.style.height=size+'px';
+ el.style.opacity=phase<.92?1:.35;
+ raf=requestAnimationFrame(frame)}
+function tap(){if(!playing){start();return}if(paused)return;var t=now();
+ var cand=[beat,beat+1],err=1e9,which=beat;
+ cand.forEach(function(b){var e=Math.abs(t-beatTimes[b]);if(e<err){err=e;which=b}});
+ var j=document.getElementById('judge');
+ if(which===lastTapBeat){return}
+ if(err<=75){lastTapBeat=which;combo++;bestCombo=Math.max(bestCombo,combo);score+=100+combo*10;j.textContent='Parfait !';tone(880,.14);buzz(10)}
+ else if(err<=160){lastTapBeat=which;combo++;score+=50+combo*5;j.textContent='Bien !';tone(660,.12);buzz(8)}
+ else{combo=0;j.textContent=err<300?'Presque…':'Raté';tone(220,.15,'triangle')}
+ if(combo===10)say('Combo de 10, tu es dans le rythme !');
+ if(combo===25)say('Incroyable, garde le tempo !');
+ hud()}
+function start(){score=0;combo=0;bestCombo=0;beat=0;lastTapBeat=-1;playing=true;paused=false;
+ document.getElementById('end').classList.remove('show');
+ document.getElementById('judge').textContent='Sur le temps…';
+ document.getElementById('play').textContent='Tape sur le temps !';
+ startAt=performance.now();hud();say('C\'est parti, écoute le tempo monter doucement.');
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
+function finish(){playing=false;cancelAnimationFrame(raf);
+ document.getElementById('play').textContent='Rejouer';
+ document.getElementById('judge').textContent='Terminé !';
+ say(bestCombo>=15?'Quel rythme ! Ton meilleur combo : '+bestCombo+'.':'Bien joué ! Encore une partie pour battre ton record ?');
+ endPanel(ID,score,Math.max(1,Math.round(bestCombo/5)),'Partie terminée');
+ document.getElementById('best').textContent=best(ID).score}
+var pauseBtn=wireBar(ID,function(auto){if(!playing)return;
+ if(auto&&paused)return;paused=!paused;pauseBtn.textContent=paused?'▶ Reprendre':'⏸ Pause';
+ if(paused){pauseAt=performance.now();cancelAnimationFrame(raf);say('Pause, je garde ton tempo.')}
+ else{startAt+=performance.now()-pauseAt;say('On reprend sur le temps !');raf=requestAnimationFrame(frame)}});
+document.getElementById('stage').addEventListener('pointerdown',function(e){e.preventDefault();tap()});
+document.getElementById('play').onclick=function(){playing?tap():start()};
+document.getElementById('again').onclick=start;
+addEventListener('keydown',function(e){if(e.key===' '){var t=(e.target&&e.target.tagName)||'';if(t!=='INPUT'&&t!=='BUTTON'){e.preventDefault();tap()}}});
+hud();
+
+</script></body></html>

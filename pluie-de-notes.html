@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114"><link rel="icon" href="/ImageLogoFinal.png">
+<title>Pluie de notes | Technorizon.fr</title>
+<meta name="description" content="Attrape les notes, évite les fausses notes. Un jeu Technorizon.fr, la musique sans frontières.">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{overscroll-behavior:none}
+body{margin:0;min-height:100dvh;font-family:Inter,system-ui,-apple-system,sans-serif;color:#ececf0;background:linear-gradient(180deg,#1b1c20,#101114 55%,#0c0d0f)}
+html[data-theme=bose] body{background:#050505}
+.wrap{width:min(520px,calc(100% - 24px));margin:0 auto;padding:14px 0 34px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bar .logo{width:34px;height:34px;object-fit:contain}
+.bar .t{margin-right:auto;text-align:left;line-height:1.15}
+.bar .t b{display:block;font-size:16px;color:#f2f2f4}.bar .t small{color:#a7a7ae;font-size:11px}
+.pill{min-height:38px;padding:8px 12px;border-radius:999px;border:1px solid rgba(215,215,218,.3);background:#1d1e22;color:#ececf0;font:700 13px Inter,system-ui,sans-serif;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.pill[aria-pressed=true]{background:#ececf0;color:#141518}
+.jaya{display:flex;gap:9px;align-items:center;margin:14px 0;padding:10px 12px;border:1px solid rgba(215,215,218,.18);border-radius:16px;background:linear-gradient(160deg,#222328,#141518);text-align:left;font-size:14px;color:#d7d7da}
+html[data-theme=bose] .jaya{background:linear-gradient(160deg,#151516,#080809)}
+.jaya img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid rgba(215,215,218,.4)}
+.jaya b{color:#fff}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.hud div{padding:10px;border:1px solid rgba(215,215,218,.18);border-radius:14px;background:linear-gradient(160deg,#222328,#141518);text-align:center}
+.hud small{display:block;color:#a7a7ae;font-size:11px;letter-spacing:1px}
+.hud strong{font-size:22px;color:#f2f2f4}
+.big{display:block;width:100%;padding:16px;border:0;border-radius:999px;background:linear-gradient(180deg,#f4f4f6,#c9c9cf);color:#141518;font:900 17px Inter,system-ui,sans-serif;cursor:pointer;margin-top:14px}
+.ghost{display:block;width:100%;padding:13px;border-radius:999px;background:transparent;color:#ececf0;border:1px solid rgba(215,215,218,.35);font:800 14px Inter,system-ui,sans-serif;cursor:pointer;margin-top:10px;text-align:center;text-decoration:none}
+.panel{display:none;margin-top:16px;padding:20px;border:1px solid rgba(215,215,218,.22);border-radius:20px;background:linear-gradient(160deg,#222328,#141518);text-align:center}
+.panel.show{display:block}.panel h2{margin:0 0 6px}.panel p{color:#a7a7ae}
+.panel input{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(215,215,218,.35);background:#101114;color:#f2f2f4;font-size:16px;text-align:center}
+.foot{text-align:center;color:#7c7c84;font-size:12px;margin-top:26px}
+.stage{touch-action:none;user-select:none;-webkit-user-select:none}
+</style></head><body><main class="wrap">
+<div class="bar"><img class="logo" src="/ImageLogoFinal.png" alt="Technorizon.fr">
+<span class="t"><b>Pluie de notes</b><small>La musique sans frontières</small></span>
+<a class="pill" href="/techno-arcade.html">← Arcade</a>
+<button class="pill" id="btnPause" type="button">⏸ Pause</button>
+<button class="pill" id="btnSound" type="button" aria-pressed="false">Son : coupé</button>
+<button class="pill" id="btnVib" type="button" aria-pressed="false">Vibrations</button>
+<button class="pill" id="btnTheme" type="button">Premium</button></div>
+<div class="jaya"><img src="/JayaV2.jpg" alt="Jaya"><span><b>Jaya :</b> <span id="jayaMsg">Glisse le panier, attrape les notes et évite les fausses notes ✕ !</span></span></div>
+<div class="hud"><div><small>SCORE</small><strong id="score">0</strong></div><div><small>RECORD</small><strong id="best">0</strong></div><div><small>VIES</small><strong id="lives">●●●</strong></div></div>
+
+<style>
+#cv{display:block;width:100%;height:auto;border:1px solid rgba(215,215,218,.18);border-radius:22px;background:linear-gradient(180deg,#1e1f24,#111216)}
+</style>
+<canvas class="stage" id="cv" width="420" height="520" aria-label="Attraper les notes"></canvas>
+<button class="big" id="play" type="button">Jouer</button>
+<p style="color:#a7a7ae;text-align:center">Glisse ton doigt ou la souris, ou flèches ← →. Note attrapée : points et combo. Fausse note ✕ : une vie en moins.</p>
+
+<div class="panel" id="end"><h2 id="endTitle">Partie terminée</h2><p id="endText"></p>
+<input id="pseudo" maxlength="18" placeholder="Ton pseudo (optionnel, pour ton record)">
+<p style="font-size:12px">Pseudo facultatif, gardé sur cet appareil. Aucun compte nécessaire pour jouer.</p>
+<button class="big" id="again" type="button">Rejouer</button>
+<a class="ghost" href="/techno-arcade.html">Retour à l'arcade</a></div>
+<p class="foot">© 2026 Technorizon.fr · La musique sans frontières</p>
+</main><script>
+function ls(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var theme=ls('technorizon-arcade-theme',ls('technorizon-player-skin-desktop','')==='bose'?'bose':'premium');
+document.documentElement.dataset.theme=theme==='bose'?'bose':'premium';
+var soundOn=ls('technorizon-arcade-sound','off')==='on';
+var vibOn=ls('technorizon-arcade-vibration','off')==='on';
+var ac=null;
+function tone(f,dur,type){if(!soundOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.07,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+(dur||.2));o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+(dur||.2)+.02)}catch(e){}}
+function buzz(ms){if(vibOn&&navigator.vibrate)navigator.vibrate(ms||12)}
+function say(t){document.getElementById('jayaMsg').textContent=t}
+function best(id){try{return (JSON.parse(ls('technorizon-arcade-best','{}'))[id])||{score:0,level:0}}catch(e){return{score:0,level:0}}}
+function saveBest(id,score,level){var all={};try{all=JSON.parse(ls('technorizon-arcade-best','{}'))||{}}catch(e){}var c=all[id]||{score:0,level:0};c.score=Math.max(c.score,score||0);c.level=Math.max(c.level,level||0);all[id]=c;set('technorizon-arcade-best',JSON.stringify(all));return c}
+function wireBar(id,onPause){set('technorizon-arcade-last',id);
+ var s=document.getElementById('btnSound'),v=document.getElementById('btnVib'),th=document.getElementById('btnTheme'),p=document.getElementById('btnPause');
+ function paint(){s.setAttribute('aria-pressed',soundOn);s.textContent='Son : '+(soundOn?'activé':'coupé');v.setAttribute('aria-pressed',vibOn);th.textContent=theme==='bose'?'Bose':'Premium'}
+ s.onclick=function(){soundOn=!soundOn;set('technorizon-arcade-sound',soundOn?'on':'off');paint();if(soundOn)tone(880,.15);say(soundOn?'Sons du jeu activés, le direct continue.':'Sons du jeu coupés.')};
+ v.onclick=function(){vibOn=!vibOn;set('technorizon-arcade-vibration',vibOn?'on':'off');paint();buzz(15)};
+ th.onclick=function(){theme=theme==='bose'?'premium':'bose';document.documentElement.dataset.theme=theme;set('technorizon-arcade-theme',theme);paint()};
+ p.onclick=function(){onPause()};
+ addEventListener('keydown',function(e){var t=(e.target&&e.target.tagName)||'';if(t==='INPUT')return;if(e.key==='Escape'||e.key==='p'||e.key==='P')onPause()});
+ document.addEventListener('visibilitychange',function(){if(document.hidden)onPause(true)});
+ paint();return p}
+function endPanel(id,score,level,title){var c=saveBest(id,score,level);
+ document.getElementById('endTitle').textContent=title;
+ document.getElementById('endText').textContent='Score '+score+' · niveau '+level+' · ton record : '+c.score;
+ var inp=document.getElementById('pseudo');inp.value=ls('technorizon-arcade-pseudo','');
+ document.getElementById('end').classList.add('show');
+ inp.onchange=function(){set('technorizon-arcade-pseudo',inp.value.trim())};}
+
+
+var ID='pluie',cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var W=420,H=520,playing=false,paused=false,score=0,combo=0,lives=3,level=1,items=[],basket=W/2,last=0,spawn=0,raf=0,keys={};
+document.getElementById('best').textContent=best(ID).score;
+function hud(){document.getElementById('score').textContent=score;
+ document.getElementById('lives').textContent='●'.repeat(Math.max(0,lives))+'○'.repeat(Math.max(0,3-lives))}
+function draw(){ctx.clearRect(0,0,W,H);
+ ctx.fillStyle='rgba(236,236,240,.06)';for(var i=0;i<5;i++)ctx.fillRect(0,70+i*90,W,1);
+ items.forEach(function(it){ctx.font='34px serif';ctx.textAlign='center';
+  ctx.fillStyle=it.bad?'#c98a8a':'#ececf0';ctx.fillText(it.bad?'✕':'♪',it.x,it.y)});
+ ctx.fillStyle='#ececf0';ctx.beginPath();
+ ctx.moveTo(basket-46,H-42);ctx.lineTo(basket+46,H-42);ctx.lineTo(basket+34,H-8);ctx.lineTo(basket-34,H-8);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#141518';ctx.font='900 13px Inter,system-ui,sans-serif';ctx.textAlign='center';
+ ctx.fillText('TECHNORIZON',basket,H-20);
+ if(combo>1){ctx.fillStyle='#d7d7da';ctx.font='800 16px Inter,system-ui,sans-serif';ctx.fillText('Combo ×'+combo,W/2,30)}}
+function step(ts){if(!playing||paused)return;var dt=Math.min(40,ts-last||16);last=ts;
+ if(keys.ArrowLeft)basket-=6;if(keys.ArrowRight)basket+=6;
+ basket=Math.max(48,Math.min(W-48,basket));
+ spawn-=dt;var every=Math.max(420,820-level*45);
+ if(spawn<=0){spawn=every;items.push({x:30+Math.random()*(W-60),y:-20,bad:Math.random()<.22,vy:2+level*.22+Math.random()})}
+ items=items.filter(function(it){it.y+=it.vy*dt/16;
+  if(it.y>H-52&&it.y<H-6&&Math.abs(it.x-basket)<52){
+   if(it.bad){lives--;combo=0;tone(180,.25,'triangle');buzz(40);say(lives>0?'Aïe, fausse note ! Il te reste '+lives+' vie(s).':'Dernière fausse note…')}
+   else{combo++;score+=10+Math.min(40,combo*2);tone(620+combo*18,.1);buzz(8);
+     if(score>0&&score%200<12){level++;say('Niveau '+level+', la pluie s\'accélère un peu !')}}
+   hud();if(lives<=0){finish();return false}return false}
+  if(it.y>H+24){if(!it.bad)combo=0;return false}return true});
+ draw();if(playing)raf=requestAnimationFrame(step)}
+function start(){score=0;combo=0;lives=3;level=1;items=[];basket=W/2;playing=true;paused=false;last=0;spawn=0;
+ document.getElementById('end').classList.remove('show');
+ document.getElementById('play').textContent='Partie en cours…';
+ say('Attrape les notes, évite les ✕ !');hud();draw();
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(step)}
+function finish(){playing=false;cancelAnimationFrame(raf);
+ document.getElementById('play').textContent='Rejouer';
+ say('Partie terminée au niveau '+level+'. On réessaie ?');
+ endPanel(ID,score,level,'Pluie terminée');
+ document.getElementById('best').textContent=best(ID).score;draw()}
+var pauseBtn=wireBar(ID,function(auto){if(!playing)return;if(auto&&paused)return;
+ paused=!paused;pauseBtn.textContent=paused?'▶ Reprendre':'⏸ Pause';
+ if(paused){cancelAnimationFrame(raf);say('Pause, la pluie t\'attend.')}
+ else{last=0;say('La pluie reprend !');raf=requestAnimationFrame(step)}});
+function moveTo(e){var r=cv.getBoundingClientRect();basket=(e.clientX-r.left)/r.width*W;basket=Math.max(48,Math.min(W-48,basket));if(!playing)draw()}
+cv.addEventListener('pointerdown',function(e){e.preventDefault();cv.setPointerCapture(e.pointerId);moveTo(e)});
+cv.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||e.buttons)moveTo(e)});
+addEventListener('keydown',function(e){keys[e.key]=true;if(e.key.indexOf('Arrow')===0)e.preventDefault()});
+addEventListener('keyup',function(e){keys[e.key]=false});
+document.getElementById('play').onclick=function(){if(!playing)start()};
+document.getElementById('again').onclick=start;
+hud();draw();
+
+</script></body></html>
