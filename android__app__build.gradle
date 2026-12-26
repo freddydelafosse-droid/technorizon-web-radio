@@ -1,0 +1,27 @@
+plugins {
+    id 'com.android.application'
+}
+android {
+    namespace 'fr.technorizon.radio'
+    compileSdk 36
+    androidResources { generateLocaleConfig = true }
+
+    defaultConfig {
+        applicationId 'fr.technorizon.radio'
+        minSdk 26
+        targetSdk 36
+        versionCode 13
+        versionName '0.11.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies {
+    // Java-compatible @OptIn recognized by Android lint for Media3 @UnstableApi.
+    implementation 'androidx.annotation:annotation-experimental:1.4.1'
+    implementation 'androidx.media3:media3-exoplayer:1.8.0'
+    implementation 'androidx.media3:media3-session:1.8.0'
+    testImplementation 'junit:junit:4.13.2'
+}
