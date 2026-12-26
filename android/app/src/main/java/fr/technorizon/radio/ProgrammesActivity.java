@@ -27,15 +27,18 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Programmes (0.3.0) : émission en cours avec progression, à suivre,
- * sélecteur de jour sur 7 jours, descriptions et rappel par émission.
+ * Programmes (0.9.0, un seul écran) : en-tête, émission en cours, à suivre
+ * et sélecteur de jour fixes ; seule la liste du jour défile dans sa zone.
  */
 public final class ProgrammesActivity extends Activity {
     private static final int WINDOW_DAYS = 7;
     private static final DateTimeFormatter CLOCK = DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT);
+    private LinearLayout top;
     private LinearLayout agenda;
     private int selectedDay;
     private String uiSignature;
+    private static List<ProgrammeSchedule.Entry> cachedEntries;
+    private static LocalDate cachedDay;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -44,14 +47,18 @@ public final class ProgrammesActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Ui.BACK);
-        Ui.applyInsets(root, 19, 12, 0);
+        Ui.applyInsets(root, 16, 8, 8);
+        top = new LinearLayout(this);
+        top.setOrientation(LinearLayout.VERTICAL);
+        root.addView(top, new LinearLayout.LayoutParams(-1, -2));
+        // Zone interne défilante : uniquement les émissions du jour choisi.
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         agenda = new LinearLayout(this);
         agenda.setOrientation(LinearLayout.VERTICAL);
         scroll.addView(agenda, new ScrollView.LayoutParams(-1, -2));
         LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(-1, 0, 1f);
-        scrollParams.topMargin = Ui.dp(this, 5);
+        scrollParams.topMargin = Ui.dp(this, 6);
         root.addView(scroll, scrollParams);
         root.addView(Ui.bottomNav(this, Ui.TAB_PROGRAMMES));
         setContentView(root);
@@ -68,19 +75,24 @@ public final class ProgrammesActivity extends Activity {
     }
 
     private void render() {
+        top.removeAllViews();
         agenda.removeAllViews();
-        TextView title = Ui.text(this, getString(R.string.tab_programmes), 28, Ui.WHITE, true);
-        if (Build.VERSION.SDK_INT >= 28) title.setAccessibilityHeading(true);
-        Ui.add(agenda, title, 13);
-        Ui.add(agenda, Ui.text(this, getString(R.string.programmes_window), 14, Ui.SOFT, false), 3);
+        LinearLayout head = Ui.compactHeader(this, getString(R.string.tab_programmes),
+                getString(R.string.programmes_window));
+        if (Build.VERSION.SDK_INT >= 28) head.getChildAt(0).setAccessibilityHeading(true);
+        Ui.add(top, head, 0);
 
         LocalDate first = LocalDate.now(ProgrammeSchedule.PARIS);
-        List<ProgrammeSchedule.Entry> entries;
-        try (Reader source = new InputStreamReader(getAssets().open("programmes.txt"), StandardCharsets.UTF_8)) {
-            entries = ProgrammeSchedule.from(source).between(first.minusDays(1), WINDOW_DAYS + 1);
-        } catch (IOException e) {
-            Ui.add(agenda, Ui.text(this, getString(R.string.programmes_unavailable), 15, Ui.SOFT, false), 18);
-            return;
+        List<ProgrammeSchedule.Entry> entries = cachedEntries;
+        if (entries == null || !first.equals(cachedDay)) {
+            try (Reader source = new InputStreamReader(getAssets().open("programmes.txt"), StandardCharsets.UTF_8)) {
+                entries = ProgrammeSchedule.from(source).between(first.minusDays(1), WINDOW_DAYS + 1);
+                cachedEntries = entries;
+                cachedDay = first;
+            } catch (IOException e) {
+                Ui.add(agenda, Ui.text(this, getString(R.string.programmes_unavailable), 15, Ui.SOFT, false), 12);
+                return;
+            }
         }
 
         ZonedDateTime now = ZonedDateTime.now(ProgrammeSchedule.PARIS);
@@ -90,12 +102,12 @@ public final class ProgrammesActivity extends Activity {
             if (!now.isBefore(e.startsAt) && now.isBefore(e.endsAt)) current = e;
             else if (e.startsAt.isAfter(now) && upcoming == null) upcoming = e;
         }
-        if (current != null) Ui.add(agenda, currentCard(current, now), 14);
+        if (current != null) Ui.add(top, currentCard(current, now), 10);
         if (upcoming != null) {
-            Ui.add(agenda, Ui.card(this,
+            Ui.add(top, Ui.card(this,
                     getString(R.string.programmes_next_show) + " · " + CLOCK.format(upcoming.startsAt)
                             + " · " + upcoming.title,
-                    description(upcoming.title), null), 10);
+                    description(upcoming.title), null), 7);
         }
 
         // Sélecteur de jour
@@ -110,7 +122,9 @@ public final class ProgrammesActivity extends Activity {
             Button b = Ui.button(this, R.string.day_today, false);
             b.setText(label);
             b.setTextSize(12 * Prefs.textScale(this));
-            if (i == selectedDay) Ui.decorate(b, Ui.ACTIVE, Ui.GOLD, Ui.GOLD);
+            b.setMinHeight(Ui.dp(this, 48));
+            b.setPadding(Ui.dp(this, 2), Ui.dp(this, 4), Ui.dp(this, 2), Ui.dp(this, 4));
+            if (i == selectedDay) Ui.decorate(b, Ui.ACTIVE, Ui.ACCENT, Ui.ACCENT);
             final int index = i;
             b.setOnClickListener(v -> {
                 selectedDay = index;
@@ -120,38 +134,40 @@ public final class ProgrammesActivity extends Activity {
             if (i > 0) lp.setMarginStart(Ui.dp(this, 4));
             days.addView(b, lp);
         }
-        Ui.add(agenda, days, 18);
+        Ui.add(top, days, 10);
 
         LocalDate day = first.plusDays(selectedDay);
         DateTimeFormatter date = DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale);
         String heading = selectedDay == 0
                 ? getString(R.string.programmes_today, day.format(date)) : day.format(date);
-        TextView dayView = Ui.text(this, heading, 16, Ui.PINK, true);
+        TextView dayView = Ui.text(this, heading, 15, Ui.ACCENT_LIGHT, true);
         if (Build.VERSION.SDK_INT >= 28) dayView.setAccessibilityHeading(true);
-        Ui.add(agenda, dayView, 14);
+        Ui.add(top, dayView, 9);
         boolean filled = false;
         for (ProgrammeSchedule.Entry entry : entries) {
             if (!entry.startsAt.toLocalDate().equals(day)) continue;
-            Ui.add(agenda, row(entry, now), 8);
+            Ui.add(agenda, row(entry, now), 6);
             filled = true;
         }
         if (!filled) {
             Ui.add(agenda, Ui.text(this, getString(R.string.programmes_no_slot), 14, Ui.SOFT, false), 8);
         }
-        Ui.add(agenda, Ui.text(this, getString(R.string.programmes_notice), 13, Ui.SOFT, false), 17);
-        Ui.add(agenda, Ui.text(this, getString(R.string.live_badge), 12, Ui.CYAN, true), 6);
+        TextView notice = Ui.text(this, getString(R.string.programmes_notice)
+                + " · " + getString(R.string.live_badge), 11, Ui.CYAN, true);
+        notice.setMaxLines(2);
+        Ui.add(agenda, notice, 10);
     }
 
     private View currentCard(ProgrammeSchedule.Entry entry, ZonedDateTime now) {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        int h = Ui.dp(this, 15), v = Ui.dp(this, 12);
+        int h = Ui.dp(this, 14), v = Ui.dp(this, 9);
         card.setPadding(h, v, h, v);
-        card.setBackground(Ui.bg(this, Ui.PANEL_HIGH, 16, Ui.GOLD));
+        card.setBackground(Ui.bg(this, Ui.PANEL_HIGH, 16, Ui.ACCENT));
         Ui.add(card, Ui.text(this, getString(R.string.programmes_current) + " · "
                 + CLOCK.format(entry.startsAt) + " – " + CLOCK.format(entry.endsAt),
-                13, Ui.GOLD, true), 0);
-        Ui.add(card, Ui.text(this, entry.title, 20, Ui.WHITE, true), 4);
+                13, Ui.ACCENT, true), 0);
+        Ui.add(card, Ui.text(this, entry.title, 18, Ui.WHITE, true), 3);
         String desc = description(entry.title);
         if (desc != null) Ui.add(card, Ui.text(this, desc, 13, Ui.SOFT, false), 3);
         long total = entry.endsAt.toEpochSecond() - entry.startsAt.toEpochSecond();
@@ -160,7 +176,7 @@ public final class ProgrammesActivity extends Activity {
         bar.setMax(100);
         bar.setProgress(total > 0 ? (int) (100 * done / total) : 0);
         bar.setContentDescription(getString(R.string.programmes_remaining, CLOCK.format(entry.endsAt)));
-        Ui.add(card, bar, 10);
+        Ui.add(card, bar, 7);
         Ui.add(card, Ui.text(this,
                 getString(R.string.programmes_remaining, CLOCK.format(entry.endsAt)),
                 12, Ui.SOFT, false), 4);
@@ -173,16 +189,16 @@ public final class ProgrammesActivity extends Activity {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
-        int h = Ui.dp(this, 13), v = Ui.dp(this, 10);
+        int h = Ui.dp(this, 12), v = Ui.dp(this, 8);
         card.setPadding(h, v, h, v);
         card.setBackground(Ui.bg(this, current ? Ui.PANEL_HIGH : Ui.PANEL, 15,
-                current ? Ui.GOLD : Ui.STROKE));
+                current ? Ui.ACCENT : Ui.STROKE));
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
         String times = getString(R.string.programmes_range,
                 CLOCK.format(entry.startsAt), CLOCK.format(entry.endsAt));
         if (current) times = getString(R.string.now_on_air) + " · " + times;
-        Ui.add(texts, Ui.text(this, times, 13, current ? Ui.GOLD : Ui.CYAN, true), 0);
+        Ui.add(texts, Ui.text(this, times, 13, current ? Ui.ACCENT : Ui.CYAN, true), 0);
         Ui.add(texts, Ui.text(this, entry.title, 16, past ? Ui.SOFT : Ui.WHITE, true), 3);
         String desc = description(entry.title);
         if (desc != null) Ui.add(texts, Ui.text(this, desc, 12, Ui.SOFT, false), 2);
@@ -193,7 +209,7 @@ public final class ProgrammesActivity extends Activity {
             Button bell = Ui.button(this, on ? R.string.reminder_on : R.string.reminder_off, false);
             bell.setText(on ? "🔔" : "🔕");
             bell.setContentDescription(getString(on ? R.string.reminder_on : R.string.reminder_off));
-            if (on) Ui.decorate(bell, Ui.ACTIVE, Ui.GOLD, Ui.GOLD);
+            if (on) Ui.decorate(bell, Ui.ACTIVE, Ui.ACCENT, Ui.ACCENT);
             bell.setOnClickListener(view -> {
                 boolean nowOn = !Prefs.entryReminder(this, key);
                 Prefs.setEntryReminder(this, key, nowOn);
@@ -206,9 +222,14 @@ public final class ProgrammesActivity extends Activity {
                 Toast.makeText(this, nowOn
                         ? getString(R.string.reminder_set_toast, entry.title)
                         : getString(R.string.reminder_cancelled_toast), Toast.LENGTH_SHORT).show();
-                render();
+                // Mise à jour sur place, sans reconstruire toute la page.
+                bell.setText(nowOn ? "🔔" : "🔕");
+                bell.setContentDescription(getString(
+                        nowOn ? R.string.reminder_on : R.string.reminder_off));
+                if (nowOn) Ui.decorate(bell, Ui.ACTIVE, Ui.ACCENT, Ui.ACCENT);
+                else Ui.decorate(bell, Ui.PANEL, Ui.WHITE, Ui.STROKE);
             });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.dp(this, 52), Ui.dp(this, 48));
             lp.setMarginStart(Ui.dp(this, 8));
             card.addView(bell, lp);
         }

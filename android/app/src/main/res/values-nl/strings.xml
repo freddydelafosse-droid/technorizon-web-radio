@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Technorizon.fr</string>
     <string name="slogan">Muziek zonder grenzen</string>
-    <string name="live_badge">LIVE RADIO · 24/7</string>
+    <string name="live_badge">LIVE RADIO · 24h/7</string>
     <string name="live_title">Technorizon live</string>
     <string name="genres">Techno · Eurodance · House</string>
     <string name="play">Luister live</string>
@@ -37,7 +37,7 @@
     <string name="programmes_window">Komende 7 dagen · Parijse tijd</string>
     <string name="programmes_today">Vandaag · %1$s</string>
     <string name="programmes_no_slot">Geen uitzending aangekondigd.</string>
-    <string name="programmes_notice">De radio gaat dag en nacht door. Uitzendtijden kunnen wijzigen.</string>
+    <string name="programmes_notice">De radio gaat 24h/7 door. Uitzendtijden kunnen wijzigen.</string>
     <string name="programmes_unavailable">Het programma is tijdelijk niet beschikbaar.</string>
     <string name="tab_games">Spellen</string>
     <string name="tab_more">Meer</string>
@@ -67,7 +67,7 @@
     <string name="share_text">Luister live naar Technorizon.fr — Muziek zonder grenzen: https://www.technorizon.fr/</string>
     <string name="quick_games">Spellen</string>
     <string name="programme_next">Hierna · %1$s</string>
-    <string name="programme_none">Live radio 24/7</string>
+    <string name="programme_none">Live radio 24h/7</string>
     <string name="weather_yerville">Weer · Yerville</string>
     <string name="weather_loading">Laden…</string>
     <string name="news_headline">Nieuws</string>
@@ -100,7 +100,7 @@
     <string name="more_weather_title">Weer in Yerville · 3 dagen</string>
     <string name="more_news_title">Laatste nieuwskoppen</string>
     <string name="about_title">Over Technorizon.fr</string>
-    <string name="about_detail">Dance-webradio 24/7 — techno, eurodance, house en dance van de jaren 90 tot nu, met Jaya, je autonome AI-radiopresentatrice, en verzoeknummers.</string>
+    <string name="about_detail">Dance-webradio 24h/7 — techno, eurodance, house en dance van de jaren 90 tot nu, met Jaya, je autonome AI-radiopresentatrice, en verzoeknummers.</string>
     <string name="contact_email">Schrijf naar het station</string>
     <string name="section_news_detail">Regionaal en nationaal nieuws.</string>
     <string name="section_weather_detail">Gedetailleerde voorspelling voor Yerville en omgeving.</string>
@@ -135,4 +135,31 @@
     <string name="notif_wake_text">Goedemorgen! Je wekkerradio staat aan.</string>
     <string name="settings_note">De instellingen gelden in de hele app. Er wordt niets naar een server gestuurd.</string>
     <string name="splash_slogan">La musique sans frontières</string>
+    <string name="daily_title">Nieuws · Weer · Horoscoop</string>
+    <string name="daily_note">De koppen van vandaag, het weer in Yerville en je Technoroscope op één plek.</string>
+    <string name="daily_open_detail">Nieuwskoppen, weer in Yerville en je dagelijkse horoscoop.</string>
+    <string name="daily_refresh">Vernieuwen</string>
+    <string name="daily_error">Nu niet beschikbaar. Controleer je verbinding en probeer opnieuw.</string>
+    <string name="daily_open_news">Al het Nieuws openen</string>
+    <string name="daily_open_weather">Volledig Weer openen</string>
+    <string name="daily_open_horoscope">Mijn Technoroscope openen</string>
+    <string name="weather_wind">Wind %1$s km/h</string>
+    <string name="weather_feels">Gevoelstemperatuur %1$s °C</string>
+    <string name="weather_humidity">Luchtvochtigheid %1$s %%</string>
+    <string name="weather_range">%1$s: %2$s° / %3$s°</string>
+    <string name="weather_clear">Heldere lucht</string>
+    <string name="weather_partly">Half bewolkt</string>
+    <string name="weather_cloudy">Bewolkt</string>
+    <string name="weather_fog">Mist</string>
+    <string name="weather_rain">Regen</string>
+    <string name="weather_snow">Sneeuw</string>
+    <string name="weather_storm">Onweer</string>
+    <string name="tab_daily">Info</string>
+    <string name="daily_tab_news">Nieuws</string>
+    <string name="daily_tab_weather">Weer</string>
+    <string name="daily_tab_horoscope">Horoscoop</string>
+    <string name="skin_title">Uiterlijk van de speler</string>
+    <string name="skin_detail">Dezelfde premium- en Bose-uiterlijken als de website Technorizon.fr.</string>
+    <string name="skin_premium">Premium</string>
+    <string name="skin_bose">Bose</string>
 </resources>

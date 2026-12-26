@@ -1,6 +1,7 @@
 package fr.technorizon.radio;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -28,16 +29,18 @@ public final class SplashActivity extends Activity {
         logo.setImageResource(R.drawable.logo_officiel);
         logo.setAdjustViewBounds(true);
         logo.setContentDescription(getString(R.string.app_name));
-        root.addView(logo, new LinearLayout.LayoutParams(Ui.dp(this, 300), -2));
+        root.addView(logo, new LinearLayout.LayoutParams(Ui.dp(this, 270), -2));
         // Slogan intégré au logo officiel actuel.
-        Ui.add(root, Ui.text(this, getString(R.string.live_badge), 12, Ui.GOLD, true), 8);
+        Ui.add(root, Ui.text(this, getString(R.string.live_badge), 12, Ui.ACCENT, true), 8);
         root.setOnClickListener(v -> {
             handler.removeCallbacks(go);
             go.run();
         });
         setContentView(root);
-        Reminders.rescheduleAll(this);
-        handler.postDelayed(go, 1100L);
+        // Rappels recalculés en arrière-plan : le démarrage n'attend jamais.
+        Context app = getApplicationContext();
+        new Thread(() -> Reminders.rescheduleAll(app), "reminders").start();
+        handler.postDelayed(go, 600L);
     }
 
     @Override protected void onDestroy() {

@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Technorizon.fr</string>
     <string name="slogan">音楽に国境はない</string>
-    <string name="live_badge">24時間ライブ放送</string>
+    <string name="live_badge">24h/7ライブ放送</string>
     <string name="live_title">Technorizon ライブ</string>
     <string name="genres">Techno · Eurodance · House</string>
     <string name="play">ライブを聴く</string>
@@ -37,7 +37,7 @@
     <string name="programmes_window">今後7日間 · パリ時間</string>
     <string name="programmes_today">今日 · %1$s</string>
     <string name="programmes_no_slot">告知された番組はありません。</string>
-    <string name="programmes_notice">ラジオは24時間放送です。番組時間は変更される場合があります。</string>
+    <string name="programmes_notice">ラジオは24h/7放送です。番組時間は変更される場合があります。</string>
     <string name="programmes_unavailable">番組表は一時的にご利用いただけません。</string>
     <string name="tab_games">ゲーム</string>
     <string name="tab_more">その他</string>
@@ -67,7 +67,7 @@
     <string name="share_text">Technorizon.frをライブで聴いてね — 国境のない音楽：https://www.technorizon.fr/</string>
     <string name="quick_games">ゲーム</string>
     <string name="programme_next">次は · %1$s</string>
-    <string name="programme_none">ライブラジオ 24/7</string>
+    <string name="programme_none">ライブラジオ 24h/7</string>
     <string name="weather_yerville">天気 · Yerville</string>
     <string name="weather_loading">読み込み中…</string>
     <string name="news_headline">ニュース</string>
@@ -100,7 +100,7 @@
     <string name="more_weather_title">Yervilleの天気 · 3日間</string>
     <string name="more_news_title">最新の見出し</string>
     <string name="about_title">Technorizon.frについて</string>
-    <string name="about_detail">24/7のダンスウェブラジオ — 1990年代から今日までのテクノ、ユーロダンス、ハウス、ダンス。君の自律型AIラジオパーソナリティJayaとリクエスト曲付き。</string>
+    <string name="about_detail">24h/7のダンスウェブラジオ — 1990年代から今日までのテクノ、ユーロダンス、ハウス、ダンス。君の自律型AIラジオパーソナリティJayaとリクエスト曲付き。</string>
     <string name="contact_email">局にメールする</string>
     <string name="section_news_detail">地域と全国の見出し。</string>
     <string name="section_weather_detail">Yervilleとその周辺の詳しい予報。</string>
@@ -135,4 +135,31 @@
     <string name="notif_wake_text">おはよう！君の目覚ましラジオがオンだよ。</string>
     <string name="settings_note">設定はアプリ全体に適用されるよ。サーバーには何も送られないよ。</string>
     <string name="splash_slogan">La musique sans frontières</string>
+    <string name="daily_title">ニュース · 天気 · 星占い</string>
+    <string name="daily_note">今日の見出し、Yervilleの天気、君のTechnoroscopeをひとつの場所に。</string>
+    <string name="daily_open_detail">見出し、Yervilleの天気、今日の星占い。</string>
+    <string name="daily_refresh">更新</string>
+    <string name="daily_error">現在利用できません。接続を確認して再試行してください。</string>
+    <string name="daily_open_news">ニュースをすべて開く</string>
+    <string name="daily_open_weather">天気の詳細を開く</string>
+    <string name="daily_open_horoscope">私のTechnoroscopeを開く</string>
+    <string name="weather_wind">風 %1$s km/h</string>
+    <string name="weather_feels">体感 %1$s °C</string>
+    <string name="weather_humidity">湿度 %1$s %%</string>
+    <string name="weather_range">%1$s：%2$s° / %3$s°</string>
+    <string name="weather_clear">快晴</string>
+    <string name="weather_partly">晴れ時々曇り</string>
+    <string name="weather_cloudy">曇り</string>
+    <string name="weather_fog">霧</string>
+    <string name="weather_rain">雨</string>
+    <string name="weather_snow">雪</string>
+    <string name="weather_storm">雷雨</string>
+    <string name="tab_daily">情報</string>
+    <string name="daily_tab_news">ニュース</string>
+    <string name="daily_tab_weather">天気</string>
+    <string name="daily_tab_horoscope">星占い</string>
+    <string name="skin_title">プレーヤーの見た目</string>
+    <string name="skin_detail">Technorizon.fr サイトと同じプレミアムと Bose の見た目です。</string>
+    <string name="skin_premium">Premium</string>
+    <string name="skin_bose">Bose</string>
 </resources>

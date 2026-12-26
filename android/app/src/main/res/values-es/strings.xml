@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Technorizon.fr</string>
     <string name="slogan">Música sin fronteras</string>
-    <string name="live_badge">RADIO EN DIRECTO · 24 H</string>
+    <string name="live_badge">RADIO EN DIRECTO · 24h/7</string>
     <string name="live_title">Technorizon en directo</string>
     <string name="genres">Techno · Eurodance · House</string>
     <string name="play">Escuchar en directo</string>
@@ -37,7 +37,7 @@
     <string name="programmes_window">Próximos 7 días · Hora de París</string>
     <string name="programmes_today">Hoy · %1$s</string>
     <string name="programmes_no_slot">No hay ningún programa anunciado.</string>
-    <string name="programmes_notice">La radio sigue emitiendo las 24 horas. Los horarios pueden cambiar.</string>
+    <string name="programmes_notice">La radio sigue emitiendo 24h/7. Los horarios pueden cambiar.</string>
     <string name="programmes_unavailable">La programación no está disponible temporalmente.</string>
     <string name="tab_games">Juegos</string>
     <string name="tab_more">Más</string>
@@ -67,7 +67,7 @@
     <string name="share_text">Escucha Technorizon.fr en directo — La música sin fronteras: https://www.technorizon.fr/</string>
     <string name="quick_games">Juegos</string>
     <string name="programme_next">A continuación · %1$s</string>
-    <string name="programme_none">Radio en directo 24 h/24</string>
+    <string name="programme_none">Radio en directo 24h/7</string>
     <string name="weather_yerville">Tiempo · Yerville</string>
     <string name="weather_loading">Cargando…</string>
     <string name="news_headline">Noticias</string>
@@ -100,7 +100,7 @@
     <string name="more_weather_title">Tiempo en Yerville · 3 días</string>
     <string name="more_news_title">Últimos titulares</string>
     <string name="about_title">Acerca de Technorizon.fr</string>
-    <string name="about_detail">Webradio dance 24 h/24 — techno, eurodance, house y dance desde los años 1990 hasta hoy, con Jaya, tu locutora de radio IA autónoma, y canciones a la carta.</string>
+    <string name="about_detail">Webradio dance 24h/7 — techno, eurodance, house y dance desde los años 1990 hasta hoy, con Jaya, tu locutora de radio IA autónoma, y canciones a la carta.</string>
     <string name="contact_email">Escribir a la emisora</string>
     <string name="section_news_detail">Titulares regionales y nacionales.</string>
     <string name="section_weather_detail">Previsión detallada para Yerville y alrededores.</string>
@@ -135,4 +135,31 @@
     <string name="notif_wake_text">¡Buenos días! Tu radio despertador está en marcha.</string>
     <string name="settings_note">Los ajustes se aplican en toda la aplicación. No se envía nada a un servidor.</string>
     <string name="splash_slogan">La musique sans frontières</string>
+    <string name="daily_title">Noticias · Tiempo · Horóscopo</string>
+    <string name="daily_note">Los titulares del día, el tiempo en Yerville y tu Technoroscope, en un solo lugar.</string>
+    <string name="daily_open_detail">Titulares, tiempo en Yerville y tu horóscopo diario.</string>
+    <string name="daily_refresh">Actualizar</string>
+    <string name="daily_error">No disponible por ahora. Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="daily_open_news">Abrir todas las Noticias</string>
+    <string name="daily_open_weather">Abrir el Tiempo completo</string>
+    <string name="daily_open_horoscope">Abrir mi Technoroscope</string>
+    <string name="weather_wind">Viento %1$s km/h</string>
+    <string name="weather_feels">Sensación %1$s °C</string>
+    <string name="weather_humidity">Humedad %1$s %%</string>
+    <string name="weather_range">%1$s: %2$s° / %3$s°</string>
+    <string name="weather_clear">Cielo despejado</string>
+    <string name="weather_partly">Intervalos nubosos</string>
+    <string name="weather_cloudy">Cubierto</string>
+    <string name="weather_fog">Niebla</string>
+    <string name="weather_rain">Lluvia</string>
+    <string name="weather_snow">Nieve</string>
+    <string name="weather_storm">Tormenta</string>
+    <string name="tab_daily">Info</string>
+    <string name="daily_tab_news">Noticias</string>
+    <string name="daily_tab_weather">Tiempo</string>
+    <string name="daily_tab_horoscope">Horóscopo</string>
+    <string name="skin_title">Aspecto del reproductor</string>
+    <string name="skin_detail">Los mismos aspectos premium y Bose que el sitio Technorizon.fr.</string>
+    <string name="skin_premium">Premium</string>
+    <string name="skin_bose">Bose</string>
 </resources>

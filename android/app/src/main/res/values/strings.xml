@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Technorizon.fr</string>
     <string name="slogan">Music without borders</string>
-    <string name="live_badge">LIVE RADIO · 24/7</string>
+    <string name="live_badge">LIVE RADIO · 24h/7</string>
     <string name="live_title">Technorizon live</string>
     <string name="genres">Techno · Eurodance · House</string>
     <string name="play">Play live radio</string>
@@ -37,7 +37,7 @@
     <string name="programmes_window">Next 7 days · Paris time</string>
     <string name="programmes_today">Today · %1$s</string>
     <string name="programmes_no_slot">No show announced.</string>
-    <string name="programmes_notice">The radio continues around the clock. Show times may change.</string>
+    <string name="programmes_notice">The radio continues 24h/7. Show times may change.</string>
     <string name="programmes_unavailable">The schedule is temporarily unavailable.</string>
     <string name="programmes_range" translatable="false">%1$s – %2$s</string>
     <string name="tab_games">Games</string>
@@ -68,7 +68,7 @@
     <string name="share_text">Listen to Technorizon.fr live — Music without borders: https://www.technorizon.fr/</string>
     <string name="quick_games">Games</string>
     <string name="programme_next">Up next · %1$s</string>
-    <string name="programme_none">Live radio 24/7</string>
+    <string name="programme_none">Live radio 24h/7</string>
     <string name="weather_yerville">Weather · Yerville</string>
     <string name="weather_loading">Loading…</string>
     <string name="news_headline">News</string>
@@ -101,7 +101,7 @@
     <string name="more_weather_title">Weather in Yerville · 3 days</string>
     <string name="more_news_title">Latest headlines</string>
     <string name="about_title">About Technorizon.fr</string>
-    <string name="about_detail">Dance web radio 24/7 — techno, eurodance, house and dance from the 1990s to today, with Jaya, your autonomous AI radio host, and song requests.</string>
+    <string name="about_detail">Dance web radio 24h/7 — techno, eurodance, house and dance from the 1990s to today, with Jaya, your autonomous AI radio host, and song requests.</string>
     <string name="contact_email">Write to the station</string>
     <string name="section_news_detail">Regional and national headlines.</string>
     <string name="section_weather_detail">Detailed forecast for Yerville and around.</string>
@@ -136,4 +136,31 @@
     <string name="notif_wake_text">Good morning! Your wake-up radio is on.</string>
     <string name="settings_note">Settings apply across the app. Nothing is sent to a server.</string>
     <string name="splash_slogan">La musique sans frontières</string>
+    <string name="daily_title">News · Weather · Horoscope</string>
+    <string name="daily_note">The day’s headlines, the weather in Yerville and your Technoroscope, in one place.</string>
+    <string name="daily_open_detail">Headlines, Yerville weather and your daily horoscope.</string>
+    <string name="daily_refresh">Refresh</string>
+    <string name="daily_error">Unavailable for now. Check your connection and try again.</string>
+    <string name="daily_open_news">Open full News</string>
+    <string name="daily_open_weather">Open full Weather</string>
+    <string name="daily_open_horoscope">Open my Technoroscope</string>
+    <string name="weather_wind">Wind %1$s km/h</string>
+    <string name="weather_feels">Feels like %1$s °C</string>
+    <string name="weather_humidity">Humidity %1$s %%</string>
+    <string name="weather_range">%1$s: %2$s° / %3$s°</string>
+    <string name="weather_clear">Clear sky</string>
+    <string name="weather_partly">Partly cloudy</string>
+    <string name="weather_cloudy">Overcast</string>
+    <string name="weather_fog">Fog</string>
+    <string name="weather_rain">Rain</string>
+    <string name="weather_snow">Snow</string>
+    <string name="weather_storm">Thunderstorm</string>
+    <string name="tab_daily">Infos</string>
+    <string name="daily_tab_news">News</string>
+    <string name="daily_tab_weather">Weather</string>
+    <string name="daily_tab_horoscope">Horoscope</string>
+    <string name="skin_title">Player look</string>
+    <string name="skin_detail">Same premium and Bose looks as the Technorizon.fr website.</string>
+    <string name="skin_premium">Premium</string>
+    <string name="skin_bose">Bose</string>
 </resources>

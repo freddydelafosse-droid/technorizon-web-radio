@@ -13,6 +13,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -20,6 +21,7 @@ public final class SectionActivity extends Activity {
     static final String KEY_SECTION = "section";
     private WebView web;
     private View problem;
+    private ProgressBar progress;
     private String address;
 
     @Override public void onCreate(Bundle state) {
@@ -30,12 +32,25 @@ public final class SectionActivity extends Activity {
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setBackgroundColor(Ui.BACK);
-        Ui.applyInsets(body, 12, 6, 8);
+        Ui.applyInsets(body, 12, 6, 6);
 
+        // En-tête fixe compact : la page intégrée remplit le reste de l'écran.
+        LinearLayout head = new LinearLayout(this);
+        head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(android.view.Gravity.CENTER_VERTICAL);
         Button back = Ui.button(this, R.string.back, false);
+        back.setText("‹");
+        back.setTextSize(22 * Prefs.textScale(this));
+        back.setContentDescription(getString(R.string.back));
         back.setOnClickListener(v -> finish());
-        Ui.add(body, back, 0);
-        Ui.add(body, Ui.text(this, getString(section.label), 23, Ui.WHITE, true), 6);
+        head.addView(back, new LinearLayout.LayoutParams(Ui.dp(this, 52), Ui.dp(this, 52)));
+        TextView title = Ui.text(this, getString(section.label), 22, Ui.WHITE, true);
+        title.setMaxLines(1);
+        title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(0, -2, 1f);
+        titleLp.setMarginStart(Ui.dp(this, 10));
+        head.addView(title, titleLp);
+        Ui.add(body, head, 0);
         LinearLayout errorBox = new LinearLayout(this);
         errorBox.setOrientation(LinearLayout.VERTICAL);
         TextView detail = Ui.text(this, getString(R.string.page_error), 16, Ui.SOFT, false);
@@ -47,6 +62,9 @@ public final class SectionActivity extends Activity {
         problem = errorBox;
         problem.setVisibility(View.GONE);
 
+        progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        progress.setIndeterminate(true);
+        Ui.add(body, progress, 4);
         web = new WebView(this);
         web.setBackgroundColor(Ui.BACK);
         configure(web);
@@ -78,6 +96,9 @@ public final class SectionActivity extends Activity {
                 }
                 return false;
             }
+            @Override public void onPageFinished(WebView w, String url) {
+                progress.setVisibility(View.GONE);
+            }
             @Override public void onReceivedError(WebView w, WebResourceRequest request, WebResourceError error) {
                 if (request.isForMainFrame()) showError();
             }
@@ -88,12 +109,14 @@ public final class SectionActivity extends Activity {
     }
 
     private void load() {
+        progress.setVisibility(View.VISIBLE);
         problem.setVisibility(View.GONE);
         web.setVisibility(View.VISIBLE);
         web.loadUrl(address);
     }
 
     private void showError() {
+        progress.setVisibility(View.GONE);
         problem.setVisibility(View.VISIBLE);
         web.setVisibility(View.GONE);
     }

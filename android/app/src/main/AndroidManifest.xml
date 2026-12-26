@@ -14,6 +14,7 @@
         <activity android:name=".ProgrammesActivity" android:exported="false" />
         <activity android:name=".GamesActivity" android:exported="false" />
         <activity android:name=".MoreActivity" android:exported="false" />
+        <activity android:name=".DailyActivity" android:exported="false" />
         <activity android:name=".SectionActivity" android:exported="false" />
         <activity android:name=".SettingsActivity" android:exported="false" />
         <activity android:name=".HistoryActivity" android:exported="false" />

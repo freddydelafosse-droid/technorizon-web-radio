@@ -1,7 +1,6 @@
 package fr.technorizon.radio;
 
 import android.app.Activity;
-import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -20,9 +19,11 @@ import java.util.concurrent.Executors;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** Historique réel (API AzuraCast song_history) + favoris locaux. */
+/** Historique (0.9.0, un seul écran) : en-tête fixe, favoris et titres récents
+ *  dans deux zones internes défilantes, aucun défilement de page entière. */
 public final class HistoryActivity extends Activity {
-    private LinearLayout body;
+    private LinearLayout favouritesBox;
+    private LinearLayout recentBox;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private boolean alive = true;
@@ -33,39 +34,72 @@ public final class HistoryActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Ui.BACK);
-        ScrollView scroll = new ScrollView(this);
-        scroll.setFillViewport(true);
-        body = new LinearLayout(this);
+        LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
-        Ui.applyInsets(body, 19, 14, 24);
-        scroll.addView(body, new ScrollView.LayoutParams(-1, -2));
-        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1f));
+        Ui.applyInsets(body, 16, 8, 8);
+        root.addView(body, new LinearLayout.LayoutParams(-1, 0, 1f));
+
+        LinearLayout head = new LinearLayout(this);
+        head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        Button back = Ui.button(this, R.string.back, false);
+        back.setText("‹");
+        back.setTextSize(22 * Prefs.textScale(this));
+        back.setContentDescription(getString(R.string.back));
+        back.setOnClickListener(v -> finish());
+        head.addView(back, new LinearLayout.LayoutParams(Ui.dp(this, 52), Ui.dp(this, 52)));
+        TextView title = Ui.text(this, getString(R.string.history_title), 24, Ui.WHITE, true);
+        title.setMaxLines(1);
+        title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(0, -2, 1f);
+        titleLp.setMarginStart(Ui.dp(this, 10));
+        head.addView(title, titleLp);
+        Ui.add(body, head, 0);
+
+        Ui.add(body, Ui.text(this, getString(R.string.favourites), 16, Ui.ACCENT, true), 10);
+        favouritesBox = new LinearLayout(this);
+        favouritesBox.setOrientation(LinearLayout.VERTICAL);
+        ScrollView favouritesScroll = new ScrollView(this);
+        favouritesScroll.setFillViewport(true);
+        favouritesScroll.addView(favouritesBox, new ScrollView.LayoutParams(-1, -2));
+        Ui.addWeighted(body, favouritesScroll, 5, 1f);
+
+        Ui.add(body, Ui.text(this, getString(R.string.recent_tracks), 16, Ui.ACCENT, true), 10);
+        recentBox = new LinearLayout(this);
+        recentBox.setOrientation(LinearLayout.VERTICAL);
+        ScrollView recentScroll = new ScrollView(this);
+        recentScroll.setFillViewport(true);
+        recentScroll.addView(recentBox, new ScrollView.LayoutParams(-1, -2));
+        Ui.addWeighted(body, recentScroll, 5, 2.2f);
+
         root.addView(Ui.bottomNav(this, Ui.TAB_MORE));
         setContentView(root);
-        render(null, true);
-        fetch();
+        if (cachedHistory != null) {
+            lastHistory = cachedHistory;
+            loadingHistory = false;
+            render(cachedHistory, false);
+        } else {
+            render(null, true);
+        }
+        if (System.currentTimeMillis() - cachedAt > 120_000L) fetch();
     }
 
     private void render(JSONArray history, boolean loading) {
-        body.removeAllViews();
-        Button back = Ui.button(this, R.string.back, false);
-        back.setOnClickListener(v -> finish());
-        Ui.add(body, back, 0);
-        Ui.add(body, Ui.text(this, getString(R.string.history_title), 28, Ui.WHITE, true), 10);
-
-        Ui.add(body, Ui.text(this, getString(R.string.favourites), 18, Ui.GOLD, true), 18);
+        favouritesBox.removeAllViews();
+        recentBox.removeAllViews();
         List<String> favourites = Prefs.favourites(this);
         if (favourites.isEmpty()) {
-            Ui.add(body, Ui.text(this, getString(R.string.no_favourites), 14, Ui.SOFT, false), 6);
+            Ui.add(favouritesBox, Ui.text(this, getString(R.string.no_favourites),
+                    13, Ui.SOFT, false), 4);
         } else {
-            for (String track : favourites) Ui.add(body, trackCard(track, true), 8);
+            for (String track : favourites) Ui.add(favouritesBox, trackCard(track, true), 6);
         }
-
-        Ui.add(body, Ui.text(this, getString(R.string.recent_tracks), 18, Ui.GOLD, true), 22);
         if (loading) {
-            Ui.add(body, Ui.text(this, getString(R.string.history_loading), 14, Ui.SOFT, false), 6);
+            Ui.add(recentBox, Ui.text(this, getString(R.string.history_loading),
+                    13, Ui.SOFT, false), 4);
         } else if (history == null || history.length() == 0) {
-            Ui.add(body, Ui.text(this, getString(R.string.history_error), 14, Ui.SOFT, false), 6);
+            Ui.add(recentBox, Ui.text(this, getString(R.string.history_error),
+                    13, Ui.SOFT, false), 4);
         } else {
             for (int i = 0; i < history.length(); i++) {
                 JSONObject song = history.optJSONObject(i);
@@ -76,7 +110,7 @@ public final class HistoryActivity extends Activity {
                 String title = s.optString("title").trim();
                 if (title.isEmpty()) continue;
                 String label = artist.isEmpty() ? title : artist + " — " + title;
-                Ui.add(body, trackCard(label, Prefs.isFavourite(this, label)), 8);
+                Ui.add(recentBox, trackCard(label, Prefs.isFavourite(this, label)), 6);
             }
         }
     }
@@ -85,10 +119,12 @@ public final class HistoryActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        int p = Ui.dp(this, 12);
-        row.setPadding(p, p, p, p);
-        row.setBackground(Ui.gradient(this, Ui.PANEL_HIGH, Ui.PANEL, 20, favourite ? Ui.GOLD : Ui.STROKE));
-        TextView label = Ui.text(this, track, 15, Ui.WHITE, false);
+        int p = Ui.dp(this, 10);
+        row.setPadding(p, Ui.dp(this, 7), p, Ui.dp(this, 7));
+        row.setBackground(Ui.gradient(this, Ui.PANEL_HIGH, Ui.PANEL, 20, favourite ? Ui.ACCENT : Ui.STROKE));
+        TextView label = Ui.text(this, track, 14, Ui.WHITE, false);
+        label.setMaxLines(2);
+        label.setEllipsize(android.text.TextUtils.TruncateAt.END);
         row.addView(label, new LinearLayout.LayoutParams(0, -2, 1f));
         Button heart = Ui.button(this, favourite ? R.string.favourite_remove : R.string.favourite_add, false);
         heart.setText(favourite ? "♥" : "♡");
@@ -98,18 +134,19 @@ public final class HistoryActivity extends Activity {
             Prefs.toggleFavourite(this, track);
             render(lastHistory, lastHistory == null && loadingHistory);
         });
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
+        heart.setMinHeight(Ui.dp(this, 48));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.dp(this, 52), Ui.dp(this, 48));
         lp.setMarginStart(Ui.dp(this, 8));
         row.addView(heart, lp);
-        row.setClickable(true);
-        row.setFocusable(true);
-        row.setOnClickListener(v -> startActivity(new Intent(this, SectionActivity.class)
-                .putExtra(SectionActivity.KEY_SECTION, Station.Section.DEDICATIONS.name())));
+        // Le cœur est la seule action de la ligne : les titres à la demande
+        // vivent uniquement sur le Direct, pas de doublon ici.
         return row;
     }
 
     private JSONArray lastHistory;
     private boolean loadingHistory = true;
+    private static JSONArray cachedHistory;
+    private static long cachedAt;
 
     private void fetch() {
         io.execute(() -> {
@@ -131,9 +168,10 @@ public final class HistoryActivity extends Activity {
             JSONArray result = history;
             handler.post(() -> {
                 if (!alive) return;
-                lastHistory = result;
+                if (result != null) { cachedHistory = result; cachedAt = System.currentTimeMillis(); }
+                lastHistory = result != null ? result : cachedHistory;
                 loadingHistory = false;
-                render(result, false);
+                render(lastHistory, false);
             });
         });
     }

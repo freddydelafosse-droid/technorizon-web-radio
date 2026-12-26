@@ -31,24 +31,23 @@ final class Prefs {
         get(c).edit().putBoolean("contrast", on).apply();
     }
 
-    /** Signature visuelle : si elle change, les écrans se reconstruisent. */
-    static String uiSignature(Context c) {
-        return textScale(c) + "|" + highContrast(c);
+    // --- Habillage du site : premium (défaut) ou Bose ---
+    static boolean boseSkin(Context c) {
+        return "bose".equals(get(c).getString("skin", "premium"));
     }
 
-    /** Applique contraste renforcé aux couleurs partagées de Ui. */
+    static void setBoseSkin(Context c, boolean bose) {
+        get(c).edit().putString("skin", bose ? "bose" : "premium").apply();
+    }
+
+    /** Signature visuelle : si elle change, les écrans se reconstruisent. */
+    static String uiSignature(Context c) {
+        return textScale(c) + "|" + highContrast(c) + "|" + boseSkin(c);
+    }
+
+    /** Applique l'habillage du site (premium/Bose) et le contraste à Ui. */
     static void applyUi(Context c) {
-        if (highContrast(c)) {
-            Ui.BACK = 0xff000000;
-            Ui.PANEL = 0xff0d1017;
-            Ui.STROKE = 0xfff0d9a8;
-            Ui.SOFT = 0xfff2ead8;
-        } else {
-            Ui.BACK = 0xff05070d;
-            Ui.PANEL = 0xff10141f;
-            Ui.STROKE = 0xff3a3325;
-            Ui.SOFT = 0xffb3b8c4;
-        }
+        Ui.applySkin(boseSkin(c), highContrast(c));
     }
 
     // --- Minuteur de sommeil ---

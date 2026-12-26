@@ -14,23 +14,60 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 final class Ui {
-    // Palette premium 0.4.0 : noir bleuté profond, doré champagne du logo,
-    // bleu saphir du globe, ivoire. Mutables : le contraste renforcé (Prefs)
-    // ajuste BACK/PANEL/STROKE/SOFT avant construction des écrans.
-    static int BACK = 0xff05070d;
-    static int PANEL = 0xff10141f;
-    static int STROKE = 0xff3a3325;
-    static final int WHITE = 0xfff7f1e3;
-    static int SOFT = 0xffb3b8c4;
-    static final int CYAN = 0xff7fb2e5;
-    static final int PINK = 0xfff0d9a8;
-    static final int GOLD = 0xffd4af6a;
-    static final int GOLD_LIGHT = 0xfff0d9a8;
-    static final int GOLD_DEEP = 0xff9a7b3f;
-    static final int INK = 0xff1a1408;
-    static final int ACTIVE = 0xff2a2113;
-    static final int PANEL_HIGH = 0xff1a1f2c;
-    static final int NAV_BACK = 0xff0a0d14;
+    // Habillages 0.9.0 (pages un seul écran) : skins « premium » et « Bose » du site
+    // Technorizon.fr, repris fidèlement depuis son code en ligne
+    // (era-theme.css + index.html, lecture seule, site non touché).
+    // Premium (défaut) : graphite/platine discret, fond #080a0e,
+    // cartes dégradé 155deg #1b1f26 -> #101217 -> #0a0c11, rayon 18,
+    // bordure argent #a6b0bd48, texte #edf1f5, secondaire #b8c2ce,
+    // accent cyan pâle #a3d8df / #b6dce1, filet #9aaab9 -> #b6dce1
+    // -> #95899c. Plus aucun doré cassette de la 0.7.0.
+    // Bose « Black Edition » : même mise en page, couleurs vives et
+    // panneaux bleus éliminés ; fond #020203, cartes #151516 ->
+    // #080809 -> #040405, bordure #b5b5b544, texte #e7e7e9,
+    // secondaire #d0d0d3, accent argent #dedfe0 / #8c8d90, châssis
+    // enceinte noir mat #383a3c -> #111315, grille perforée, écran
+    // #050607 bordure #5b5e60, molette à anneau argent.
+    // Mutables : Prefs.applyUi applique skin + contraste avant
+    // construction des écrans.
+    static boolean BOSE = false;
+    static int BACK = 0xff080a0e;
+    static int PANEL = 0xff0a0c11;
+    static int STROKE = 0x48a6b0bd;
+    static int WHITE = 0xffedf1f5;
+    static int SOFT = 0xffb8c2ce;
+    static int CYAN = 0xffa3d8df;
+    static int ACCENT = 0xffa3d8df;
+    static int ACCENT_LIGHT = 0xffb6dce1;
+    static int ACCENT_DEEP = 0xff9aaab9;
+    static int MAGENTA = 0xff95899c;
+    static int INK = 0xff080a0e;
+    static int ACTIVE = 0xff101217;
+    static int PANEL_HIGH = 0xff1b1f26;
+    static int NAV_BACK = 0xff101217;
+
+    /** Applique le skin du site (premium ou Bose) + contraste renforcé. */
+    static void applySkin(boolean bose, boolean contrast) {
+        BOSE = bose;
+        if (bose) {
+            BACK = 0xff020203; PANEL = 0xff040405; PANEL_HIGH = 0xff151516;
+            ACTIVE = 0xff141415; NAV_BACK = 0xff080809;
+            STROKE = 0x44b5b5b5; WHITE = 0xffe7e7e9; SOFT = 0xffd0d0d3;
+            CYAN = 0xffd0d0d3; ACCENT = 0xffdedfe0; ACCENT_LIGHT = 0xffe7e7e9;
+            ACCENT_DEEP = 0xff8c8d90; MAGENTA = 0xffafafb2; INK = 0xff020203;
+        } else {
+            BACK = 0xff080a0e; PANEL = 0xff0a0c11; PANEL_HIGH = 0xff1b1f26;
+            ACTIVE = 0xff101217; NAV_BACK = 0xff101217;
+            STROKE = 0x48a6b0bd; WHITE = 0xffedf1f5; SOFT = 0xffb8c2ce;
+            CYAN = 0xffa3d8df; ACCENT = 0xffa3d8df; ACCENT_LIGHT = 0xffb6dce1;
+            ACCENT_DEEP = 0xff9aaab9; MAGENTA = 0xff95899c; INK = 0xff080a0e;
+        }
+        if (contrast) {
+            BACK = 0xff000000;
+            STROKE = ACCENT;
+            SOFT = WHITE;
+        }
+    }
 
     static int dp(Context c, float n) {
         return Math.round(n * c.getResources().getDisplayMetrics().density);
@@ -44,7 +81,7 @@ final class Ui {
         return out;
     }
 
-    /** Dégradé vertical premium (cartes, boutons dorés). */
+    /** Dégradé vertical du skin (cartes, boutons principaux). */
     static GradientDrawable gradient(Context c, int top, int bottom, int radius, int stroke) {
         GradientDrawable out = new GradientDrawable(
                 GradientDrawable.Orientation.TOP_BOTTOM, new int[]{top, bottom});
@@ -53,14 +90,14 @@ final class Ui {
         return out;
     }
 
-    /** Fond de carte premium : graphite bleuté en dégradé, liseré doré mat. */
+    /** Fond de carte du skin du site : dégradé graphite premium ou noir Bose, liseré argent. */
     static GradientDrawable cardBg(Context c, int radius) {
         return gradient(c, PANEL_HIGH, PANEL, radius, STROKE);
     }
 
-    /** Bouton principal doré champagne en dégradé. */
-    static GradientDrawable goldBg(Context c, int radius) {
-        return gradient(c, GOLD_LIGHT, GOLD, radius, GOLD_DEEP);
+    /** Bouton principal du skin du site : cyan pâle premium ou argent Bose, en dégradé. */
+    static GradientDrawable accentBg(Context c, int radius) {
+        return gradient(c, ACCENT_LIGHT, CYAN, radius, ACCENT_DEEP);
     }
 
     static TextView text(Context c, CharSequence content, float size, int color, boolean bold) {
@@ -68,6 +105,7 @@ final class Ui {
         t.setText(content);
         t.setTextSize(size * Prefs.textScale(c));
         t.setTextColor(color);
+        t.setIncludeFontPadding(false);
         if (bold) t.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         return t;
     }
@@ -78,9 +116,9 @@ final class Ui {
         b.setAllCaps(false);
         b.setTextSize(15 * Prefs.textScale(b.getContext()));
         b.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        b.setMinHeight(dp(c, 50));
-        b.setPadding(dp(c, 12), dp(c, 8), dp(c, 12), dp(c, 8));
-        if (primary) decorateGold(b);
+        b.setMinHeight(dp(c, 48));
+        b.setPadding(dp(c, 10), dp(c, 6), dp(c, 10), dp(c, 6));
+        if (primary) decorateAccent(b);
         else decorate(b, PANEL, WHITE, STROKE);
         return b;
     }
@@ -91,16 +129,41 @@ final class Ui {
         b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33ffffff), base, null));
     }
 
-    static void decorateGold(Button b) {
+    static void decorateAccent(Button b) {
         b.setTextColor(INK);
         b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33000000),
-                goldBg(b.getContext(), 15), null));
+                accentBg(b.getContext(), 15), null));
     }
 
     static void add(LinearLayout parent, View child, int marginTop) {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.topMargin = dp(parent.getContext(), marginTop);
         parent.addView(child, lp);
+    }
+
+    /** Ajoute un bloc qui prend une part fixe de la hauteur restante :
+     *  la page entière tient ainsi dans un seul écran, sans défilement. */
+    static void addWeighted(LinearLayout parent, View child, int marginTop, float weight) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, 0, weight);
+        lp.topMargin = dp(parent.getContext(), marginTop);
+        parent.addView(child, lp);
+    }
+
+    /** En-tête compact d'une page un seul écran : titre + sous-titre sur une zone courte. */
+    static LinearLayout compactHeader(Context c, CharSequence title, CharSequence subtitle) {
+        LinearLayout head = new LinearLayout(c);
+        head.setOrientation(LinearLayout.VERTICAL);
+        TextView t = text(c, title, 24, WHITE, true);
+        t.setMaxLines(1);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        add(head, t, 0);
+        if (subtitle != null) {
+            TextView sub = text(c, subtitle, 12, ACCENT, false);
+            sub.setMaxLines(1);
+            sub.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            add(head, sub, 2);
+        }
+        return head;
     }
 
     @SuppressWarnings("deprecation")
@@ -123,69 +186,73 @@ final class Ui {
         root.requestApplyInsets();
     }
 
-    static LinearLayout primaryTabs(Context c, boolean showProgrammes, Runnable openOther) {
-        LinearLayout row = new LinearLayout(c);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        int[] labels = {R.string.tab_live, R.string.tab_programmes};
-        for (int i = 0; i < labels.length; i++) {
-            boolean active = (i == 1) == showProgrammes;
-            Button b = button(c, labels[i], false);
-            b.setSelected(active);
-            if (active) decorate(b, ACTIVE, GOLD, GOLD);
-            else b.setOnClickListener(v -> openOther.run());
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
-            if (i == 1) lp.setMarginStart(dp(c, 7));
-            row.addView(b, lp);
-        }
-        return row;
+    /** Transition légère et unique entre écrans : fondu court, aucun à-coup. */
+    static void go(android.app.Activity a, android.content.Intent intent) {
+        a.startActivity(intent);
+        a.overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
     }
 
-    static final int TAB_LIVE = 0, TAB_PROGRAMMES = 1, TAB_GAMES = 2, TAB_MORE = 3;
+    static final int TAB_LIVE = 0, TAB_DAILY = 1, TAB_PROGRAMMES = 2, TAB_GAMES = 3, TAB_MORE = 4;
 
-    /** Navigation basse permanente : Direct, Programmes, Jeux, Plus. */
+    /** Navigation basse : Direct, Infos, Programmes, Jeux, Plus (page dédiée Infos/Météo/Horoscope en page 2, juste après le Direct). */
     static LinearLayout bottomNav(android.app.Activity a, int active) {
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setBackgroundColor(NAV_BACK);
-        int pad = dp(a, 6);
+        int pad = dp(a, 5);
         row.setPadding(pad, pad, pad, pad);
-        int[] labels = {R.string.tab_live, R.string.tab_programmes, R.string.tab_games, R.string.tab_more};
-        Class<?>[] targets = {MainActivity.class, ProgrammesActivity.class, GamesActivity.class, MoreActivity.class};
+        row.setMinimumHeight(dp(a, 62));
+        int[] labels = {R.string.tab_live, R.string.tab_daily, R.string.tab_programmes, R.string.tab_games, R.string.tab_more};
+        Class<?>[] targets = {MainActivity.class, DailyActivity.class, ProgrammesActivity.class, GamesActivity.class, MoreActivity.class};
         for (int i = 0; i < labels.length; i++) {
             Button b = button(a, labels[i], false);
-            b.setTextSize(13 * Prefs.textScale(a));
+            b.setTextSize(11 * Prefs.textScale(a));
+            b.setMinHeight(dp(a, 52));
+            b.setPadding(dp(a, 1), dp(a, 5), dp(a, 1), dp(a, 5));
             if (i == active) {
                 b.setSelected(true);
-                decorateGold(b);
+                decorateAccent(b);
             } else {
                 final Class<?> target = targets[i];
                 b.setOnClickListener(v -> {
                     android.content.Intent intent = new android.content.Intent(a, target);
                     intent.addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
                             | android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                    a.startActivity(intent);
+                    go(a, intent);
                     if (!(a instanceof MainActivity)) a.finish();
                 });
             }
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(a, 52), 1f);
             if (i > 0) lp.setMarginStart(dp(a, 5));
             row.addView(b, lp);
         }
         return row;
     }
 
-    /** Carte cliquable titre + description, accent doré. */
+    /** Carte cliquable titre + description, accent du skin premium/Bose du site. */
     static LinearLayout card(Context c, CharSequence title, CharSequence detail, Runnable onClick) {
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
-        int h = dp(c, 15), v = dp(c, 12);
+        int h = dp(c, 13), v = dp(c, 8);
         card.setPadding(h, v, h, v);
-        card.setBackground(cardBg(c, 20));
-        card.setClickable(true);
-        card.setFocusable(true);
-        if (onClick != null) card.setOnClickListener(view -> onClick.run());
-        add(card, text(c, title, 17, WHITE, true), 0);
-        if (detail != null) add(card, text(c, detail, 13, SOFT, false), 3);
+        card.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        card.setBackground(cardBg(c, 18));
+        // Sans action, une carte est une information, jamais un faux bouton.
+        if (onClick != null) {
+            card.setClickable(true);
+            card.setFocusable(true);
+            card.setOnClickListener(view -> onClick.run());
+        }
+        TextView titleView = text(c, title, 16, WHITE, true);
+        titleView.setMaxLines(1);
+        titleView.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        add(card, titleView, 0);
+        if (detail != null) {
+            TextView detailView = text(c, detail, 12, SOFT, false);
+            detailView.setMaxLines(2);
+            detailView.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            add(card, detailView, 2);
+        }
         return card;
     }
 
