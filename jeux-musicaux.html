@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="/ImageLogoFinal.png">
   <link rel="apple-touch-icon" href="/ImageLogoFinal.png">
   <link rel="stylesheet" href="/style-v2.css?v=13">
-  <link rel="stylesheet" href="/jeux.css?v=17">
+  <link rel="stylesheet" href="/jeux.css?v=18">
 <title>Jeux musicaux avec Jaya | Technorizon.fr</title><meta name="description" content="Jouez gratuitement au Blind Test, à Hit ou Intox, au TechnoQuiz et à Techno-Brick World Tour dans la Game Zone de Technorizon.fr."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="author" content="Technorizon.fr"><link rel="canonical" href="https://www.technorizon.fr/jeux-musicaux.html"><meta property="og:locale" content="fr_FR"><meta property="og:type" content="website"><meta property="og:site_name" content="Technorizon.fr"><meta property="og:title" content="Jeux musicaux avec Jaya | Technorizon.fr"><meta property="og:description" content="Jouez gratuitement au Blind Test, à Hit ou Intox et au TechnoQuiz avec Jaya dans la Game Zone de Technorizon.fr."><meta property="og:url" content="https://www.technorizon.fr/jeux.html"><meta property="og:image" content="https://www.technorizon.fr/game-zone-share.jpg?v=2"><meta property="og:image:secure_url" content="https://www.technorizon.fr/game-zone-share.jpg?v=2"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Technorizon.fr — La musique sans frontières"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Jeux musicaux avec Jaya | Technorizon.fr"><meta name="twitter:description" content="Jouez gratuitement au Blind Test, à Hit ou Intox et au TechnoQuiz avec Jaya dans la Game Zone de Technorizon.fr."><meta name="twitter:image" content="https://www.technorizon.fr/game-zone-share.jpg?v=2"><link id="tz-era-shared-css" rel="stylesheet" href="/era-theme.css?v=6"></head>
 <body data-content-page="games">
   <div class="games-page">
@@ -93,11 +93,36 @@
           <div><h2 id="blind-title">Blind Test Technorizon</h2></div>
           <div class="round-score"><span id="blind-round">0 / 5</span><strong id="blind-score">0 pts</strong></div>
         </div>
-        <p class="game-lead">Écoute l’extrait et retrouve le titre. Cinq morceaux, quatre réponses, une seule bonne.</p>
+        <p class="game-lead">Écoute l’extrait, choisis ta difficulté, ton pack et retrouve le titre ou l’artiste.</p>
         <div class="decade-picker" data-decade-game="blind" aria-label="Choisir une époque"><span>Choisis ton époque</span><div class="decade-buttons decade-tabs"><button type="button" class="decade-btn active" data-decade="all" aria-pressed="true">Toutes époques</button><button type="button" class="decade-btn" data-decade="80s" aria-pressed="false">80’s</button><button type="button" class="decade-btn" data-decade="90s" aria-pressed="false">90’s</button><button type="button" class="decade-btn" data-decade="2000s" aria-pressed="false">2000’s</button><button type="button" class="decade-btn" data-decade="2010s" aria-pressed="false">2010’s</button><button type="button" class="decade-btn" data-decade="2020s" aria-pressed="false">2020’s</button></div></div>
+        <div class="blind-setup" id="blind-setup">
+          <div class="blind-setup-group"><span data-bt="difficulty">Difficulté</span><div class="blind-chips" role="group" aria-label="Difficulté">
+            <button type="button" class="blind-chip" data-blind-diff="facile">Facile · 15 s</button>
+            <button type="button" class="blind-chip" data-blind-diff="club">Club · 7 s</button>
+            <button type="button" class="blind-chip" data-blind-diff="expert">Expert · 3 s</button>
+            <button type="button" class="blind-chip" data-blind-diff="jaya">Jaya Challenge · intro</button>
+          </div></div>
+          <div class="blind-setup-group"><span data-bt="questionType">Question</span><div class="blind-chips" role="group" aria-label="Type de question">
+            <button type="button" class="blind-chip" data-blind-qtype="title">Titre</button>
+            <button type="button" class="blind-chip" data-blind-qtype="artist">Artiste</button>
+            <button type="button" class="blind-chip" data-blind-qtype="both">Titre + artiste</button>
+            <button type="button" class="blind-chip" data-blind-qtype="mix">Mix surprise</button>
+          </div></div>
+          <div class="blind-setup-group"><span data-bt="pack">Pack</span><div class="blind-chips blind-packs" role="group" aria-label="Pack">
+            <button type="button" class="blind-chip" data-blind-pack="all">Tous les titres</button>
+            <button type="button" class="blind-chip" data-blind-pack="eurodance90">Eurodance 90’s</button>
+            <button type="button" class="blind-chip" data-blind-pack="trance">Trance &amp; Club</button>
+            <button type="button" class="blind-chip" data-blind-pack="french">French Touch</button>
+            <button type="button" class="blind-chip" data-blind-pack="edm2010">EDM 2010</button>
+            <button type="button" class="blind-chip" data-blind-pack="backintime">Back In Time</button>
+            <button type="button" class="blind-chip" data-blind-pack="club">Technorizon Club</button>
+            <button type="button" class="blind-chip" data-blind-pack="furax">Technorizon Furax</button>
+          </div></div>
+          <p class="blind-setup-note" id="blind-setup-note" aria-live="polite"></p>
+        </div>
         <div id="blind-stage" class="game-stage">
           <div class="game-intro-icon">♫</div>
-          <p>Choisis ton mode. Les extraits durent jusqu’à 15 secondes.</p>
+          <p>Choisis ta difficulté, ton pack, puis ton mode. Bonus de rapidité, combos et jokers à la clé !</p>
           <div class="mode-grid">
             <button id="blind-start" class="mode-card cyan" type="button"><span>⚡</span><strong>Partie express</strong><small>5 extraits · partie rapide</small></button>
             <button id="blind-party" class="mode-card pink" type="button"><span>🎉</span><strong>Soirée entre amis</strong><small>25 extraits · chacun son tour !</small></button>
@@ -199,5 +224,5 @@
   </div>
   <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').then(registration=>registration.update()).catch(()=>{})}</script>
   <script src="/jeux-data.js?v=1" defer></script>
-  <script src="/jeux.js?v=19" defer></script>
+  <script src="/jeux.js?v=20" defer></script>
 </html>

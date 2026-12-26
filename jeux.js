@@ -318,6 +318,41 @@
     en: { homeEyebrow:'TECHNORIZON GAME ZONE', homeTitle:'Pick your challenge', blindCard:'Listen to the clip, name the track. Express 5 or party 25, from 1980 to today.', intoxCard:'Real hit or clever myth? Five statements to test your dance knowledge.', quizCard:'Artists, tracks and electro classics: five questions, 75 points per correct answer.', soon:'COMING SOON', defiTitle:'Daily Challenge', defiCard:'The same challenge for everyone, every day, with Jaya announcing the podium. Coming very soon!', soonCta:'Jaya will announce it soon', play:'Play →', levelEyebrow:'YOUR LEVEL', badgesEyebrow:'YOUR BADGES', nextLevel:'{points} pts to go before {level}', maxLevel:'Maximum level reached 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image for Facebook', imageSaved:'Result image downloaded ✓ Share it on Facebook!', imageShared:'Result image shared ✓', levelUp:'🎉 New level: {level}!', newBadge:'🏅 New badge: {badge}', rankLabel:'Rank', levelLabel:'Level' }
   };
   const gz = (key, vars = {}) => ((GZ_COPY[lang] || GZ_COPY.en)[key] || key).replace(/\{(\w+)\}/g, (_, n) => vars[n] ?? '');
+
+  // Chantier 3 : Blind Test niveau supérieur (textes FR/EN, repli EN comme chantier 2)
+  const BT_COPY = {
+    fr: { difficulty:'Difficulté', questionType:'Question', pack:'Pack',
+      diffFacile:'Facile · 15 s', diffClub:'Club · 7 s', diffExpert:'Expert · 3 s', diffJaya:'Jaya Challenge · intro',
+      qTitle:'Titre', qArtist:'Artiste', qBoth:'Titre + artiste', qMix:'Mix surprise',
+      packAll:'Tous les titres', packEurodance90:'Eurodance 90’s', packTrance:'Trance & Club', packFrench:'French Touch',
+      packEdm2010:'EDM 2010', packBackintime:'Back In Time', packClub:'Technorizon Club', packFurax:'Technorizon Furax',
+      setupNote:'{count} titres dans ce pack · {diff} · bonus de rapidité et combos, jokers inclus',
+      askTitle:'Quel est ce titre ?', askArtist:'Qui interprète ce titre ?', askBoth:'Quel titre, et par qui ?',
+      jokers:'Jokers', jokerReplay:'🔁 Réécoute', jokerFifty:'✂️ 50/50', jokerArtist:'🎤 Indice artiste', jokerDecade:'📅 Indice décennie',
+      hintArtist:'Indice : l’artiste commence par « {letter} »', hintDecade:'Indice : un classique des années {decade}',
+      pointsDetail:'+{total} pts · base {base} · rapidité +{speed} · combo +{combo} · difficulté +{diff} · question +{qtype}',
+      decadeLine:'Classique {decade} de la banque Technorizon', requestTrack:'🎧 Demander ce titre sur Technorizon',
+      requestCopied:'Titre copié ! Colle-le dans ta dédicace pour le demander à l’antenne ✓',
+      requestOpen:'Écris ce titre dans ta dédicace pour le demander à l’antenne',
+      timeUp:'Temps écoulé !', replayUsed:'Réécoute utilisée, à toi de jouer !', noJoker:'Joker épuisé pour cette partie',
+      clipIntro:'Intro seulement… Jaya ne te laisse que le début !' },
+    en: { difficulty:'Difficulty', questionType:'Question', pack:'Pack',
+      diffFacile:'Easy · 15 s', diffClub:'Club · 7 s', diffExpert:'Expert · 3 s', diffJaya:'Jaya Challenge · intro',
+      qTitle:'Title', qArtist:'Artist', qBoth:'Title + artist', qMix:'Surprise mix',
+      packAll:'All tracks', packEurodance90:'Eurodance 90s', packTrance:'Trance & Club', packFrench:'French Touch',
+      packEdm2010:'EDM 2010', packBackintime:'Back In Time', packClub:'Technorizon Club', packFurax:'Technorizon Furax',
+      setupNote:'{count} tracks in this pack · {diff} · speed bonus and combos, jokers included',
+      askTitle:'What is this track?', askArtist:'Who performs this track?', askBoth:'Which title, and by whom?',
+      jokers:'Jokers', jokerReplay:'🔁 Replay', jokerFifty:'✂️ 50/50', jokerArtist:'🎤 Artist hint', jokerDecade:'📅 Decade hint',
+      hintArtist:'Hint: the artist starts with “{letter}”', hintDecade:'Hint: a {decade} classic',
+      pointsDetail:'+{total} pts · base {base} · speed +{speed} · combo +{combo} · difficulty +{diff} · question +{qtype}',
+      decadeLine:'A {decade} classic from the Technorizon bank', requestTrack:'🎧 Request this track on Technorizon',
+      requestCopied:'Track copied! Paste it into your dedication to request it on air ✓',
+      requestOpen:'Write this track in your dedication to request it on air',
+      timeUp:'Time up!', replayUsed:'Replay used, your move!', noJoker:'Joker used up for this game',
+      clipIntro:'Intro only… Jaya only lets you hear the start!' }
+  };
+  const bt = (key, vars = {}) => ((BT_COPY[lang] || BT_COPY.en)[key] || key).replace(/\{(\w+)\}/g, (_, n) => vars[n] ?? '');
   const jayaCopy = key => (JAYA_HOST[lang] || JAYA_HOST.fr)[key];
   const jayaHost = (message, mood = 'ask') => `<div class="jaya-game-host ${mood}"><img class="jaya-game-avatar" src="/JayaV2.jpg" alt="Jaya"><div class="jaya-game-bubble"><span class="jaya-game-name">${escapeHtml(jayaCopy('label'))}</span><p class="jaya-game-text">${escapeHtml(message)}</p></div></div>`;
   function setJayaReaction(stage, correct, combo = 0) {
@@ -340,7 +375,7 @@
     return jayaVaried('finalEncourage');
   }
 
-  const t = (key, vars = {}) => (I18N[lang][key] || I18N.fr[key] || key).replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? '');
+  const t = (key, vars = {}) => (I18N[lang][key] ?? I18N.fr[key] ?? key).replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? '');
   const setText = (selector, key) => { const node = document.querySelector(selector); if (node) node.textContent = t(key); };
   const setHtml = (selector, key) => { const node = document.querySelector(selector); if (node) node.innerHTML = t(key); };
   function applyLanguage() {
@@ -385,6 +420,7 @@
     const loadMore = document.querySelector('#load-more-ranking'); if (loadMore) loadMore.textContent = rc[4];
     const closeRanking = document.querySelector('#close-full-ranking'); if (closeRanking) closeRanking.setAttribute('aria-label', rc[5]);
     document.querySelectorAll('[data-gz]').forEach(node => { node.textContent = gz(node.dataset.gz); });
+    if (typeof renderBlindSetup === 'function') renderBlindSetup();
     if (typeof renderProfile === 'function' && typeof player !== 'undefined') renderProfile();
   }
 
@@ -498,6 +534,9 @@
   }
   document.querySelectorAll('.decade-picker').forEach(picker => picker.addEventListener('click', event => {
     const button = event.target.closest('.decade-btn');
+    if (button && picker.dataset.decadeGame === 'blind' && button.dataset.decade !== 'all' && typeof blindSettings !== 'undefined' && blindSettings.pack !== 'all') {
+      blindSettings.pack = 'all'; saveBlindSettings(); renderBlindSetup();
+    }
     if (button) setDecade(picker.dataset.decadeGame, button.dataset.decade);
   }));
   const hitIntoxBank = createHitIntoxBank();
@@ -942,30 +981,30 @@
 
   // Chronomètre anti-triche : 10 secondes par question
   let questionTimer = null;
+  let questionDeadline = 0;
   function stopQuestionTimer() {
     if (questionTimer) clearInterval(questionTimer);
     questionTimer = null;
   }
-  function startQuestionTimer(stage, onTimeout) {
+  function startQuestionTimer(stage, onTimeout, seconds = 10) {
     stopQuestionTimer();
     const wrap = stage.querySelector('.question-wrap');
     if (!wrap) return;
+    const total = Math.max(1, Math.round(seconds));
     const timer = document.createElement('div');
     timer.className = 'question-timer';
-    timer.innerHTML = '<span class="timer-label">⏱ <strong>10</strong>s</span><span class="timer-track"><span class="timer-fill"></span></span>';
+    timer.innerHTML = `<span class="timer-label">⏱ <strong>${total}</strong>s</span><span class="timer-track"><span class="timer-fill"></span></span>`;
     wrap.insertBefore(timer, wrap.firstChild);
     const value = timer.querySelector('strong');
     const fill = timer.querySelector('.timer-fill');
-    let remaining = 10;
-    questionTimer = setInterval(() => {
-      remaining -= 1;
-      if (value) value.textContent = String(Math.max(0, remaining));
-      if (fill) fill.style.width = Math.max(0, remaining * 10) + '%';
-      if (remaining <= 0) {
-        stopQuestionTimer();
-        onTimeout();
-      }
-    }, 1000);
+    questionDeadline = Date.now() + total * 1000;
+    const tick = () => {
+      const remainingMs = questionDeadline - Date.now();
+      if (value) value.textContent = String(Math.max(0, Math.ceil(remainingMs / 1000)));
+      if (fill) fill.style.width = Math.max(0, Math.min(100, (remainingMs / (total * 1000)) * 100)) + '%';
+      if (remainingMs <= 0) { stopQuestionTimer(); onTimeout(); }
+    };
+    questionTimer = setInterval(tick, 200);
   }
   function timeoutRound(stage, state, correctSelector, feedbackText, nextAction) {
     if (state.locked) return;
@@ -983,8 +1022,84 @@
     addNextButton(stage.querySelector('.question-wrap'), nextAction);
   }
 
-  // Blind Test
-  const blind = { questions: [], index: 0, score: 0, locked: false, total: ROUNDS, combo: 0 };
+  // Blind Test — chantier 3 : difficultés, packs, jokers, bonus, pochette
+  const BLIND_DIFFS = {
+    facile: { clip: 15, bonus: 0, labelKey: 'diffFacile' },
+    club: { clip: 7, bonus: 15, labelKey: 'diffClub' },
+    expert: { clip: 3, bonus: 30, labelKey: 'diffExpert' },
+    jaya: { clip: 4, bonus: 40, labelKey: 'diffJaya' }
+  };
+  const normKey = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const primaryArtist = artist => String(artist || '').split(/\s+(?:feat\.|&|vs|x|,)\s*/i)[0].trim();
+  // Doublons ambigus neutralisés : même titre + même artiste principal = une seule entrée jouable
+  const blindBank = (() => {
+    const seen = new Set(); const bank = [];
+    blindTracks.forEach(track => {
+      const key = normKey(track.title) + '|' + normKey(primaryArtist(track.artist));
+      if (seen.has(key)) return;
+      seen.add(key); bank.push(track);
+    });
+    return bank;
+  })();
+  const packArtists = list => new Set(list.split('|'));
+  const BLIND_PACKS = {
+    all: { labelKey: 'packAll', test: () => true },
+    eurodance90: { labelKey: 'packEurodance90', artists: packArtists("SNAP!|2 Unlimited|Haddaway|Culture Beat|Corona|Gala|La Bouche|Real McCoy|Dr. Alban|Ice MC|Whigfield|Captain Hollywood Project|Maxx|Masterboy|Twenty 4 Seven|Cappella|Ace of Base|Scatman John|E-Type|DJ BoBo|Fun Factory|Le Click|Rozalla|Crystal Waters|Robin S|CeCe Peniston|Black Box|C+C Music Factory|M People|Livin' Joy|Alex Party|Nightcrawlers|Ultra Naté|Vengaboys|Aqua|DJ Dado|Technotronic|Cher|Moloko"), test: t => decadeOf(t) === '90s' },
+    trance: { labelKey: 'packTrance', artists: packArtists("Robert Miles|Sash!|Faithless|Darude|ATB|Alice Deejay|Paul van Dyk|Binary Finary|Energy 52|Delerium|Chicane|Tiësto|Armin van Buuren|Ian Van Dahl|Lasgo|Sylver|Milk Inc.|Special D.|Groove Coverage|Cascada|Kate Ryan|September|Basshunter|DJ Dado|Gigi D'Agostino|Eiffel 65") },
+    french: { labelKey: 'packFrench', artists: packArtists('Daft Punk|Stardust|Modjo|Bob Sinclar|David Guetta|Martin Solveig|Laurent Wolf|Pakito|Justice|Ofenbach|Kungs|Feder|Klingande|DJ Snake') },
+    edm2010: { labelKey: 'packEdm2010', test: t => decadeOf(t) === '2010s' },
+    backintime: { labelKey: 'packBackintime', test: t => ['80s', '90s'].includes(decadeOf(t)) },
+    club: { labelKey: 'packClub', test: t => ['2000s', '2010s'].includes(decadeOf(t)) },
+    furax: { labelKey: 'packFurax', artists: packArtists("Darude|Faithless|Tiësto|Armin van Buuren|Scooter|Special D.|Groove Coverage|Cascada|Basshunter|Pakito|Benny Benassi|Fedde Le Grand|Tomcraft|Mason|deadmau5|Fisher|CamelPhat|John Summit|James Hype|Acraze|Eliza Rose|Showtek|DVBBS|Hardwell|Dimitri Vegas & Like Mike|The Prodigy|The Chemical Brothers|808 State|Energy 52|Binary Finary|Paul van Dyk|Sash!|Robert Miles|Alice Deejay|ATB") }
+  };
+  function blindPool() {
+    const pack = BLIND_PACKS[blindSettings.pack] || BLIND_PACKS.all;
+    let pool = blindBank.filter(track => (!pack.artists || pack.artists.has(primaryArtist(track.artist))) && (!pack.test || pack.test(track)));
+    if (decadeState.blind !== 'all') pool = pool.filter(track => decadeOf(track) === decadeState.blind);
+    return pool;
+  }
+  const blindSettings = (() => {
+    const fallback = { diff: 'facile', qtype: 'title', pack: 'all' };
+    try {
+      const saved = JSON.parse(localStorage.getItem('technorizon-blind-settings-v1') || '{}');
+      return {
+        diff: BLIND_DIFFS[saved.diff] ? saved.diff : fallback.diff,
+        qtype: ['title', 'artist', 'both', 'mix'].includes(saved.qtype) ? saved.qtype : fallback.qtype,
+        pack: BLIND_PACKS[saved.pack] ? saved.pack : fallback.pack
+      };
+    } catch { return fallback; }
+  })();
+  function saveBlindSettings() { try { localStorage.setItem('technorizon-blind-settings-v1', JSON.stringify(blindSettings)); } catch {} }
+  function renderBlindSetup() {
+    document.querySelectorAll('[data-bt]').forEach(node => { node.textContent = bt(node.dataset.bt); });
+    document.querySelectorAll('[data-blind-diff]').forEach(btn => {
+      btn.textContent = bt(BLIND_DIFFS[btn.dataset.blindDiff].labelKey);
+      const active = btn.dataset.blindDiff === blindSettings.diff;
+      btn.classList.toggle('active', active); btn.setAttribute('aria-pressed', String(active));
+    });
+    const qLabels = { title: 'qTitle', artist: 'qArtist', both: 'qBoth', mix: 'qMix' };
+    document.querySelectorAll('[data-blind-qtype]').forEach(btn => {
+      btn.textContent = bt(qLabels[btn.dataset.blindQtype]);
+      const active = btn.dataset.blindQtype === blindSettings.qtype;
+      btn.classList.toggle('active', active); btn.setAttribute('aria-pressed', String(active));
+    });
+    document.querySelectorAll('[data-blind-pack]').forEach(btn => {
+      btn.textContent = bt(BLIND_PACKS[btn.dataset.blindPack].labelKey);
+      const active = btn.dataset.blindPack === blindSettings.pack;
+      btn.classList.toggle('active', active); btn.setAttribute('aria-pressed', String(active));
+    });
+    const note = $('#blind-setup-note');
+    if (note) note.textContent = bt('setupNote', { count: blindPool().length, diff: bt(BLIND_DIFFS[blindSettings.diff].labelKey) });
+  }
+  document.querySelectorAll('[data-blind-diff]').forEach(btn => btn.addEventListener('click', () => { blindSettings.diff = btn.dataset.blindDiff; saveBlindSettings(); renderBlindSetup(); }));
+  document.querySelectorAll('[data-blind-qtype]').forEach(btn => btn.addEventListener('click', () => { blindSettings.qtype = btn.dataset.blindQtype; saveBlindSettings(); renderBlindSetup(); }));
+  document.querySelectorAll('[data-blind-pack]').forEach(btn => btn.addEventListener('click', () => {
+    blindSettings.pack = btn.dataset.blindPack; saveBlindSettings();
+    if (blindSettings.pack !== 'all' && decadeState.blind !== 'all') setDecade('blind', 'all');
+    renderBlindSetup();
+  }));
+
+  const blind = { questions: [], index: 0, score: 0, locked: false, total: ROUNDS, combo: 0, diff: 'facile', qtype: 'title', pack: 'all', jokers: {}, roundJokerUsed: false, firstPlayAt: 0, preview: null };
   const blindStage = $('#blind-stage');
   const blindAudio = $('#blind-audio');
   function stopBlindAudio() {
@@ -996,12 +1111,15 @@
     if (!ensureProfile()) return;
     stopBlindAudio();
     blind.total = Number(rounds) === 25 ? 25 : ROUNDS;
-    const pool = tracksForDecade(decadeState.blind);
-    if (pool.length < blind.total) return;
-    blind.questions = drawUnseen(pool, blind.total, `blind-${decadeState.blind}`);
+    blind.diff = blindSettings.diff; blind.qtype = blindSettings.qtype; blind.pack = blindSettings.pack;
+    let pool = blindPool();
+    if (pool.length < blind.total) pool = blindBank; // repli sûr, jamais de partie impossible
+    blind.questions = drawUnseen(pool, blind.total, `blind-${blind.pack}-${decadeState.blind}`);
     blind.index = 0;
     blind.score = 0;
     blind.combo = 0;
+    const jokerUses = blind.total === 25 ? 2 : 1;
+    blind.jokers = { replay: jokerUses, fifty: jokerUses, artist: jokerUses, decade: jokerUses };
     gameHistory.blind = [];
     $('#blind-score').textContent = '0 pts';
     await loadBlindRound();
@@ -1016,97 +1134,215 @@
         const response = await fetch(`/api/game-preview?${params}`, { cache: 'no-store' });
         if (!response.ok) throw new Error('preview');
         const data = await response.json();
-        if (!data.previewUrl) throw new Error('preview');
+        if (!data.previewUrl || !/^https:\/\//.test(data.previewUrl)) throw new Error('preview');
+        // Validation de l'extrait : le morceau renvoyé doit correspondre au titre ou à l'artiste demandé
+        const gotTitle = normKey(data.title); const gotArtist = normKey(data.artist);
+        const wantTitle = normKey(track.title); const wantArtist = normKey(primaryArtist(track.artist));
+        const titleOk = gotTitle && (gotTitle.includes(wantTitle) || wantTitle.includes(gotTitle));
+        const artistOk = gotArtist && (gotArtist.includes(wantArtist) || wantArtist.includes(gotArtist));
+        if (data.title && data.artist && !titleOk && !artistOk) throw new Error('preview-mismatch');
+        const artwork = /^https:\/\//.test(data.artwork || '') ? data.artwork.replace('100x100', '300x300') : '';
         const pre = new Audio(); pre.preload = 'auto'; pre.src = data.previewUrl;
-        return data.previewUrl;
+        if (artwork) { const img = new Image(); img.src = artwork; }
+        return { url: data.previewUrl, artwork, artist: data.artist || track.artist, title: data.title || track.title };
       })().catch(error => { previewCache.delete(key); throw error; }));
     }
     return previewCache.get(key);
   }
-  async function loadBlindRound() {
+  function blindAnswerLabel(track, qtype) {
+    if (qtype === 'artist') return primaryArtist(track.artist);
+    if (qtype === 'both') return `${primaryArtist(track.artist)} — ${track.title}`;
+    return track.title;
+  }
+  function blindAnswers(track, qtype) {
+    const correct = blindAnswerLabel(track, qtype);
+    const seen = new Set([normKey(correct), normKey(track.title), normKey(primaryArtist(track.artist))]);
+    const pool = shuffle(blindPool().length >= 8 ? blindPool() : blindBank);
+    const alternatives = [];
+    for (const item of pool) {
+      if (alternatives.length >= 3) break;
+      if (item.id === track.id) continue;
+      const label = blindAnswerLabel(item, qtype);
+      const key = normKey(label);
+      if (seen.has(key)) continue;
+      if (qtype !== 'title' && normKey(primaryArtist(item.artist)) === normKey(primaryArtist(track.artist))) continue;
+      seen.add(key); alternatives.push(label);
+    }
+    return shuffle([correct, ...alternatives]);
+  }
+  function revealBlind(track, points) {
+    const wrap = blindStage.querySelector('.question-wrap');
+    if (!wrap || wrap.querySelector('.blind-reveal')) return;
+    const decade = decadeLabel(decadeOf(track));
+    const artwork = (blind.preview && blind.preview.artwork) || '/ImageLogoFinal.png';
+    const card = document.createElement('div');
+    card.className = 'blind-reveal';
+    card.innerHTML = `<img src="${escapeHtml(artwork)}" alt="" loading="lazy" onerror="this.src='/ImageLogoFinal.png'"><div><strong>${escapeHtml(primaryArtist(track.artist))} — ${escapeHtml(track.title)}</strong><div class="reveal-meta">${escapeHtml(bt('decadeLine', { decade }))}${blind.pack !== 'all' ? ' · ' + escapeHtml(bt(BLIND_PACKS[blind.pack].labelKey)) : ''}</div>${points ? `<div class="reveal-points">${escapeHtml(bt('pointsDetail', points))}</div>` : ''}</div><div class="reveal-actions"><a class="request-track-btn" href="/dedicaces.html" target="_blank" rel="noopener">${escapeHtml(bt('requestTrack'))}</a><span class="request-track-status" aria-live="polite"></span></div>`;
+    wrap.appendChild(card);
+    card.querySelector('.request-track-btn').addEventListener('click', async () => {
+      const status = card.querySelector('.request-track-status');
+      try {
+        await navigator.clipboard.writeText(`${primaryArtist(track.artist)} — ${track.title}`);
+        if (status) status.textContent = bt('requestCopied');
+      } catch { if (status) status.textContent = bt('requestOpen'); }
+    });
+  }
+  function nextBlind() {
+    blind.index += 1;
+    if (blind.index >= blind.total) result(blindStage, blind.total === 25 ? t('blindPartyName') : 'Blind Test', blind.score, () => startBlind(blind.total), 'blind');
+    else loadBlindRound();
+  }
+  async function loadBlindRound(attempt = 0) {
     stopBlindAudio();
     blind.locked = false;
+    blind.roundJokerUsed = false;
+    blind.firstPlayAt = 0;
     const track = blind.questions[blind.index];
     $('#blind-round').textContent = `${blind.index + 1} / ${blind.total}`;
     loading(blindStage, t('preparing'));
     try {
-      blindAudio.src = await fetchPreview(track);
-      const nextTrack = blind.questions[blind.index + 1];
-      if (nextTrack) fetchPreview(nextTrack).catch(() => {});
+      blind.preview = await fetchPreview(track);
+      blindAudio.src = blind.preview.url;
+      // Préchargement des deux extraits suivants (cache mémoire + navigateur)
+      [1, 2].forEach(offset => { const next = blind.questions[blind.index + offset]; if (next) fetchPreview(next).catch(() => {}); });
       blindAudio.load();
-      const alternatives = sample(tracksForDecade(decadeState.blind).filter(item => item.title !== track.title), 3).map(item => item.title);
-      const answers = shuffle([track.title, ...alternatives]);
-      blindStage.innerHTML = `<div class="question-wrap">${progressHtml(blind.index + 1, blind.total, blind.score, blind.combo)}<span class="question-label">${escapeHtml(t('clip', { number: blind.index + 1 }))}</span>${jayaHost(jayaCopy('blindAsk'))}<button class="audio-action" type="button">${escapeHtml(t('listen'))}</button><div class="answers">${answers.map(answer => `<button class="answer-btn locked-wait" type="button" disabled data-answer="${escapeHtml(answer)}">${escapeHtml(answer)}</button>`).join('')}</div><p class="feedback" aria-live="polite"></p></div>`;
+      const diff = BLIND_DIFFS[blind.diff];
+      const qtype = blind.qtype === 'mix' ? sample(['title', 'artist', 'both'], 1)[0] : blind.qtype;
+      blind.currentQtype = qtype;
+      const answers = blindAnswers(track, qtype);
+      const correctLabel = blindAnswerLabel(track, qtype);
+      const ask = qtype === 'artist' ? bt('askArtist') : qtype === 'both' ? bt('askBoth') : bt('askTitle');
+      const jokerBtn = (id, key) => `<button class="joker-btn" type="button" data-joker="${id}" ${blind.jokers[id] > 0 ? '' : 'disabled'}>${escapeHtml(bt(key))} <span class="joker-count">×${blind.jokers[id]}</span></button>`;
+      blindStage.innerHTML = `<div class="question-wrap">${progressHtml(blind.index + 1, blind.total, blind.score, blind.combo)}<span class="question-label">${escapeHtml(t('clip', { number: blind.index + 1 }))} · ${escapeHtml(bt(diff.labelKey))}${blind.pack !== 'all' ? ' · ' + escapeHtml(bt(BLIND_PACKS[blind.pack].labelKey)) : ''}</span>${jayaHost(blind.diff === 'jaya' ? bt('clipIntro') : ask)}<button class="audio-action" type="button">${escapeHtml(t('listen'))}</button><div class="blind-jokers" role="group" aria-label="${escapeHtml(bt('jokers'))}">${jokerBtn('replay', 'jokerReplay')}${jokerBtn('fifty', 'jokerFifty')}${jokerBtn('artist', 'jokerArtist')}${jokerBtn('decade', 'jokerDecade')}</div><p class="blind-hint" aria-live="polite"></p><div class="answers">${answers.map(answer => `<button class="answer-btn locked-wait" type="button" disabled data-answer="${escapeHtml(answer)}">${escapeHtml(answer)}</button>`).join('')}</div><p class="feedback" aria-live="polite"></p></div>`;
       const play = blindStage.querySelector('.audio-action');
+      const hint = blindStage.querySelector('.blind-hint');
       let timerStarted = false;
+      let clipEnded = false;
+      const answerWindow = diff.clip + 7;
       const startBlindTimer = () => {
         if (timerStarted) return;
         timerStarted = true;
         startQuestionTimer(blindStage, () => {
           stopBlindAudio();
           blind.combo = 0; gameHistory.blind.push({ correct: false, label: `${track.artist} — ${track.title}` });
-          timeoutRound(blindStage, blind, item => item.dataset.answer === track.title, 'Temps écoulé !', () => {
-            blind.index += 1;
-            if (blind.index >= blind.total) result(blindStage, blind.total === 25 ? t('blindPartyName') : 'Blind Test', blind.score, () => startBlind(blind.total), 'blind');
-            else loadBlindRound();
-          });
-        });
+          timeoutRound(blindStage, blind, item => item.dataset.answer === correctLabel, bt('timeUp') + ' ' + t('wasTrack', { artist: track.artist, title: track.title }), nextBlind);
+          revealBlind(track, null);
+        }, answerWindow);
+      };
+      const playClip = async (fromStart) => {
+        if (fromStart) blindAudio.currentTime = 0;
+        await blindAudio.play();
+        if (!blind.firstPlayAt) blind.firstPlayAt = Date.now();
+        blindStage.querySelectorAll('.answer-btn:not(.eliminated)').forEach(b => { b.disabled = false; b.classList.remove('locked-wait'); });
+        startBlindTimer();
+        play.textContent = t('pause');
+        play.classList.add('playing');
       };
       play.addEventListener('click', async () => {
         try {
-          if (blindAudio.paused) {
-            if (blindAudio.ended || blindAudio.currentTime >= 15) blindAudio.currentTime = 0;
-            await blindAudio.play();
-            blindStage.querySelectorAll('.answer-btn').forEach(b => { b.disabled = false; b.classList.remove('locked-wait'); });
-            startBlindTimer();
-            play.textContent = t('pause');
-            play.classList.add('playing');
-          } else {
+          if (!blindAudio.paused) {
             blindAudio.pause();
             play.textContent = t('listenAgain');
             play.classList.remove('playing');
+          } else if (clipEnded) {
+            useJoker('replay');
+          } else {
+            await playClip(blindAudio.ended || blindAudio.currentTime >= diff.clip);
           }
         } catch { blindStage.querySelector('.feedback').textContent = t('audioError'); }
       });
-      blindAudio.onended = () => { play.textContent = t('listenAgain'); play.classList.remove('playing'); };
-      blindAudio.ontimeupdate = () => {
-        if (blindAudio.currentTime >= 15) { blindAudio.pause(); play.textContent = t('listenAgain'); play.classList.remove('playing'); }
+      const markClipEnded = () => {
+        clipEnded = true;
+        play.textContent = bt('jokerReplay');
+        play.classList.remove('playing');
       };
-      blindStage.querySelectorAll('.answer-btn').forEach(button => button.addEventListener('click', () => answerBlind(button, track)));
-
+      blindAudio.onended = markClipEnded;
+      blindAudio.ontimeupdate = () => {
+        if (blindAudio.currentTime >= diff.clip) { blindAudio.pause(); markClipEnded(); }
+      };
+      function refreshJokers() {
+        blindStage.querySelectorAll('[data-joker]').forEach(btn => {
+          const id = btn.dataset.joker;
+          btn.disabled = blind.jokers[id] <= 0 || blind.locked;
+          const count = btn.querySelector('.joker-count');
+          if (count) count.textContent = '×' + blind.jokers[id];
+        });
+      }
+      async function useJoker(id) {
+        if (blind.locked) return;
+        if (blind.jokers[id] <= 0) { hint.textContent = bt('noJoker'); return; }
+        if (id === 'replay' && !clipEnded && !blind.firstPlayAt) return;
+        blind.jokers[id] -= 1;
+        blind.roundJokerUsed = true;
+        refreshJokers();
+        if (id === 'replay') {
+          clipEnded = false;
+          try { await playClip(true); hint.textContent = bt('replayUsed'); } catch { hint.textContent = t('audioError'); }
+        } else if (id === 'fifty') {
+          const wrong = shuffle([...blindStage.querySelectorAll('.answer-btn')].filter(b => b.dataset.answer !== correctLabel && !b.classList.contains('eliminated')));
+          wrong.slice(0, 2).forEach(b => { b.classList.add('eliminated'); b.disabled = true; });
+        } else if (id === 'artist') {
+          hint.textContent = bt('hintArtist', { letter: primaryArtist(track.artist).charAt(0).toUpperCase() });
+        } else if (id === 'decade') {
+          hint.textContent = bt('hintDecade', { decade: decadeLabel(decadeOf(track)) });
+        }
+      }
+      blindStage.querySelectorAll('[data-joker]').forEach(btn => btn.addEventListener('click', () => useJoker(btn.dataset.joker)));
+      blindStage.querySelectorAll('.answer-btn').forEach(button => button.addEventListener('click', () => answerBlind(button, track, correctLabel)));
     } catch {
+      // Extrait invalide ou indisponible : remplacement automatique (3 essais), puis choix manuel
+      const replacement = sample(blindBank.filter(item => !blind.questions.includes(item)), 1)[0];
+      if (attempt < 3 && replacement) {
+        blind.questions[blind.index] = replacement;
+        loadBlindRound(attempt + 1);
+        return;
+      }
       blindStage.innerHTML = `<div class="question-wrap"><h3 class="question-title">${escapeHtml(t('unavailable'))}</h3><p class="result-text">${escapeHtml(t('replaced'))}</p><button class="primary-action" type="button">${escapeHtml(t('tryAnother'))}</button></div>`;
       blindStage.querySelector('button').addEventListener('click', () => {
-        blind.questions[blind.index] = sample(blindTracks.filter(item => !blind.questions.includes(item)), 1)[0] || sample(blindTracks, 1)[0];
+        blind.questions[blind.index] = replacement || sample(blindBank, 1)[0];
         loadBlindRound();
       });
     }
   }
 
-  function answerBlind(button, track) {
+  function answerBlind(button, track, correctLabel) {
     if (blind.locked) return;
     stopQuestionTimer();
     blind.locked = true;
     stopBlindAudio();
-    const correct = button.dataset.answer === track.title;
+    const correct = button.dataset.answer === correctLabel;
     blind.combo = correct ? blind.combo + 1 : 0;
     gameHistory.blind.push({ correct, label: `${track.artist} — ${track.title}` });
-    if (correct) blind.score += 100;
+    let points = null;
+    if (correct) {
+      const diff = BLIND_DIFFS[blind.diff];
+      const answerWindow = diff.clip + 7;
+      const elapsed = blind.firstPlayAt ? (Date.now() - blind.firstPlayAt) / 1000 : answerWindow;
+      let speed = Math.round(50 * Math.max(0, Math.min(1, 1 - elapsed / answerWindow)));
+      if (blind.roundJokerUsed) speed = Math.round(speed / 2);
+      points = {
+        base: 100,
+        speed,
+        combo: Math.min(50, Math.max(0, (blind.combo - 1) * 10)),
+        diff: diff.bonus,
+        qtype: blind.currentQtype === 'both' ? 25 : blind.currentQtype === 'artist' ? 10 : 0
+      };
+      points.total = points.base + points.speed + points.combo + points.diff + points.qtype;
+      blind.score += points.total;
+    }
     $('#blind-score').textContent = `${blind.score} pts`;
     blindStage.querySelectorAll('.answer-btn').forEach(item => {
       item.disabled = true;
-      if (item.dataset.answer === track.title) item.classList.add('correct');
+      if (item.dataset.answer === correctLabel) item.classList.add('correct');
     });
+    blindStage.querySelectorAll('[data-joker]').forEach(btn => { btn.disabled = true; });
     if (!correct) button.classList.add('wrong');
     const feedback = blindStage.querySelector('.feedback');
     feedback.className = `feedback ${correct ? 'good' : 'bad'}`;
     feedback.textContent = correct ? t('correctTrack', { artist: track.artist, title: track.title }) : t('wasTrack', { artist: track.artist, title: track.title });
     setJayaReaction(blindStage, correct, blind.combo);
-    addNextButton(blindStage.querySelector('.question-wrap'), () => {
-      blind.index += 1;
-      if (blind.index >= blind.total) result(blindStage, blind.total === 25 ? t('blindPartyName') : 'Blind Test', blind.score, () => startBlind(blind.total), 'blind');
-      else loadBlindRound();
-    });
+    revealBlind(track, points);
+    addNextButton(blindStage.querySelector('.question-wrap'), nextBlind);
   }
 
   // Hit ou Intox
