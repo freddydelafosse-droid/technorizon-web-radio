@@ -782,7 +782,7 @@
   const today = () => parisDate();
   const yesterday = () => addDaysStr(today(), -1);
 
-  const defaultState = () => ({ name: '', points: 0, streak: 0, lastPlayed: '', gamesPlayed: 0, ranking: [], seen: {}, badges: [], stats: { correct: 0, bestCombo: 0, perfect: 0, weekend: false, byGame: {} }, daily: { lastDate: '', lastScore: 0, count: 0, best: 0 }, best: {}, goals: { date: '', games: {}, record: false, top10: false }, streakFreeze: 1, freezeWeek: '', duel: { created: 0, played: 0, wins: 0 }, party: { played: 0 } });
+  const defaultState = () => ({ name: '', points: 0, streak: 0, lastPlayed: '', gamesPlayed: 0, ranking: [], seen: {}, badges: [], stats: { correct: 0, bestCombo: 0, perfect: 0, weekend: false, byGame: {} }, daily: { lastDate: '', lastScore: 0, count: 0, best: 0 }, best: {}, goals: { date: '', games: {}, record: false, top10: false }, streakFreeze: 1, freezeWeek: '', duel: { created: 0, played: 0, wins: 0 }, party: { played: 0 }, radio: { played: 0, correct: 0, best: 0, showPlayed: 0, showWins: 0 } });
   // Chantier 2 : niveaux et badges, calculés depuis le profil existant
   // (aucun point ni score déjà acquis n'est perdu, badges rétroactifs).
   const LEVELS = [
@@ -814,7 +814,10 @@
     { id: 'daily-regular', icon: '📅', name: 'Habitué du défi : 7 défis', nameEn: 'Daily regular: 7 challenges', test: p => Boolean(p.daily && p.daily.count >= 7) },
     { id: 'duel-first', icon: '⚔️', name: 'Premier duel', nameEn: 'First duel', test: p => Boolean(p.duel && ((p.duel.created || 0) + (p.duel.played || 0)) >= 1) },
     { id: 'duel-win', icon: '🏆', name: 'Vainqueur en duel', nameEn: 'Duel winner', test: p => Boolean(p.duel && (p.duel.wins || 0) >= 1) },
-    { id: 'party-host', icon: '🎉', name: 'Ambianceur de soirée', nameEn: 'Party host', test: p => Boolean(p.party && (p.party.played || 0) >= 1) }
+    { id: 'party-host', icon: '🎉', name: 'Ambianceur de soirée', nameEn: 'Party host', test: p => Boolean(p.party && (p.party.played || 0) >= 1) },
+    { id: 'radio-first', icon: '📻', name: 'Premier titre en direct', nameEn: 'First live track', test: p => Boolean(p.radio && (p.radio.played || 0) >= 1) },
+    { id: 'radio-ear', icon: '🎧', name: 'Oreille du direct : 5 titres', nameEn: 'Live ear: 5 tracks', test: p => Boolean(p.radio && (p.radio.correct || 0) >= 5) },
+    { id: 'show-champion', icon: '🏆', name: 'Champion d’émission', nameEn: 'Show champion', test: p => Boolean(p.radio && (p.radio.showWins || 0) >= 1) }
   ];
   const badgeName = badge => (lang === 'fr' ? badge.name : badge.nameEn);
   function earnedBadges() { return BADGES.filter(badge => { try { return badge.test(player); } catch { return false; } }); }
@@ -833,6 +836,7 @@
       state.freezeWeek = saved.freezeWeek || '';
       state.duel = { ...defaultState().duel, ...(saved.duel || {}) };
       state.party = { ...defaultState().party, ...(saved.party || {}) };
+      state.radio = { ...defaultState().radio, ...(saved.radio || {}) };
       return state;
     } catch { return defaultState(); }
   }
@@ -2959,6 +2963,542 @@
     const next = parseDuelPayload(window.location.hash || '');
     if (next) renderDuelChallenge(next);
   });
+
+
+  // ===== Chantier 7 : lien direct avec la radio et les émissions =====
+  // Lecture seule de l'API publique existante, lecture du flux existant
+  // uniquement dans le mini-lecteur de cette page. Aucun changement du flux,
+  // d'AzuraCast, du DNS ni du lecteur principal de la page d'accueil.
+  const RADIO_STREAM = 'https://radio.technorizon.fr/listen/technorizon/radio.mp3';
+  const RADIO_COPY = {
+    fr: { live:'EN DIRECT', loading:'Chargement du titre en cours…', slogan:'La musique sans frontières',
+      unavailable:'Titre en cours momentanément indisponible', unavailableHelp:'Le direct reste écoutable avec le bouton lecture. Réessaie dans un instant pour le jeu du titre.',
+      mystery:'Titre mystère…', mysteryArtist:'Écoute bien, Jaya garde le secret 🤫',
+      play:'Écouter le direct Technorizon', pause:'Mettre le direct en pause', guessBtn:'🎧 Reconnaître ce titre',
+      nowShow:'Émission / playlist en cours', nextShow:'Prochaine émission défi', listeners:'Auditeurs connectés',
+      jayaIntro:'On est en direct sur Technorizon.fr ! Écoute le titre qui passe, reconnais-le, puis relève le défi de l’émission 📻',
+      jayaGuess:'Chut… le titre qui passe maintenant, c’est lequel ? Tu as 20 secondes, je masque la réponse dans le mini-lecteur 🤫',
+      jayaShow:'Défi {show} : 5 questions dans l’univers de l’émission. 300 pts ou plus et tu pourras demander un titre via les dédicaces 🏆',
+      jayaShowNext:'{show} arrive {when}. En attendant, je te lance le défi de préparation dans son univers 🏆',
+      startGuess:'🎧 Reconnaître le titre qui passe', startShow:'🏆 Défi {show}', already:'Tu as déjà joué pour ce titre. Le prochain titre arrive bientôt, reste à l’écoute !',
+      correct:'Bravo, oreille du direct !', wrong:'Raté, mais beau réflexe !', timeUp:'Temps écoulé !', was:'C’était {artist} — {title}',
+      points:'+{points} pts ajoutés à ton profil', noPoints:'Aucun point cette fois, le prochain titre est pour toi.',
+      listen:'▶ Écouter le direct', request:'🎧 Demander ce titre', nextTrack:'Attendre le prochain titre',
+      changed:'Le titre vient de changer pendant ta réponse : manche annulée sans perte de points. Nouveau titre, nouvelle chance !',
+      questionArtist:'Qui interprète « {title} » ?', questionTitle:'Quel titre de {artist} figure dans l’univers {show} ?',
+      showDone:'Défi {show} terminé : {score} pts', podium:'Ton podium radio (sur cet appareil)',
+      podiumEmpty:'Aucun score radio pour le moment : sois le premier sur ton podium !',
+      winner:'🏆 Gagnant du défi ! Choisis le titre que tu veux demander, je le copie et j’ouvre les dédicaces. La diffusion suit les règles habituelles de la radio.',
+      notWinner:'300 pts ou plus pour débloquer la demande de titre du gagnant. Rejoue, tu y es presque !',
+      requestLabel:'Titre à demander', requestBtn:'Copier et ouvrir les dédicaces', replayShow:'Rejouer le défi',
+      today:'aujourd’hui à {time}', tomorrow:'demain à {time}', inDays:'{day} à {time}',
+      scheduleNote:'Grille Europe/Paris : Back In Time lun.–ven. 18 h–20 h, Technorizon Club jeu.–ven. 20 h–minuit, Technorizon Furax sam. 20 h–minuit.',
+      directScore:'Direct' },
+    en: { live:'LIVE', loading:'Loading the current track…', slogan:'Music without borders',
+      unavailable:'Current track temporarily unavailable', unavailableHelp:'The live stream still plays with the play button. Try again in a moment for the track game.',
+      mystery:'Mystery track…', mysteryArtist:'Listen closely, Jaya keeps the secret 🤫',
+      play:'Listen to Technorizon live', pause:'Pause the live stream', guessBtn:'🎧 Name this track',
+      nowShow:'Current show / playlist', nextShow:'Next challenge show', listeners:'Listeners connected',
+      jayaIntro:'We are live on Technorizon.fr! Listen to the track playing now, name it, then take the show challenge 📻',
+      jayaGuess:'Shh… which track is playing right now? You have 20 seconds, I am hiding the answer in the mini-player 🤫',
+      jayaShow:'{show} challenge: 5 questions from the show universe. 300 pts or more and you can request a track through dedications 🏆',
+      jayaShowNext:'{show} starts {when}. Meanwhile, here is the warm-up challenge from its universe 🏆',
+      startGuess:'🎧 Name the track playing now', startShow:'🏆 {show} challenge', already:'You already played for this track. The next track is coming soon, stay tuned!',
+      correct:'Well done, live ear!', wrong:'Missed it, but great reflex!', timeUp:'Time up!', was:'It was {artist} — {title}',
+      points:'+{points} pts added to your profile', noPoints:'No points this time, the next track is yours.',
+      listen:'▶ Listen live', request:'🎧 Request this track', nextTrack:'Wait for the next track',
+      changed:'The track changed while you were answering: round cancelled with no points lost. New track, new chance!',
+      questionArtist:'Who performs “{title}”?', questionTitle:'Which {artist} track belongs to the {show} universe?',
+      showDone:'{show} challenge finished: {score} pts', podium:'Your radio podium (on this device)',
+      podiumEmpty:'No radio score yet: be the first on your podium!',
+      winner:'🏆 Challenge winner! Choose the track you want to request, I will copy it and open dedications. Airplay follows the usual radio rules.',
+      notWinner:'300 pts or more unlocks the winner track request. Play again, you are almost there!',
+      requestLabel:'Track to request', requestBtn:'Copy and open dedications', replayShow:'Play the challenge again',
+      today:'today at {time}', tomorrow:'tomorrow at {time}', inDays:'{day} at {time}',
+      scheduleNote:'Europe/Paris schedule: Back In Time Mon–Fri 18:00–20:00, Technorizon Club Thu–Fri 20:00–midnight, Technorizon Furax Sat 20:00–midnight.',
+      directScore:'Live' }
+  };
+  const rc7 = (key, vars = {}) => ((RADIO_COPY[lang] || RADIO_COPY.en)[key] || key).replace(/\{(\w+)\}/g, (_, n) => vars[n] ?? '');
+  const radioStage = $('#radio-stage');
+  const radioAudio = $('#radio-mini-audio');
+  const radioState = { now: null, history: [], playlist: '', listeners: null, live: false, streamer: '',
+    guessing: false, guessKey: '', guessTimer: null, show: null, showIndex: 0, showScore: 0,
+    showQuestions: [], showCorrect: 0, showTimer: null, showStartedAt: 0, lastKey: '' };
+  const cleanRadioText = value => String(value || '').replace(/\s+/g, ' ').trim();
+  const radioTrackLabel = track => track ? `${cleanRadioText(track.artist)} — ${cleanRadioText(track.title)}` : '';
+  const radioTrackKey = now => now ? String(now.sh_id || '') + '|' + normKey(now.song && now.song.artist) + '|' + normKey(now.song && now.song.title) : '';
+
+  function parisParts(date = new Date()) {
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', weekday: 'short',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(date);
+    const get = type => (parts.find(part => part.type === type) || {}).value || '';
+    const days = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 0 };
+    return { day: days[get('weekday')] ?? 1, hour: Number(get('hour')) || 0, minute: Number(get('minute')) || 0 };
+  }
+  // Émissions défi connues de la grille Technorizon (affiches du site).
+  function showAt(day, minutes) {
+    const backDecades = { 1: '80s', 2: '90s', 3: '2000s', 4: '2010s', 5: '2020s' };
+    if (day >= 1 && day <= 5 && minutes >= 18 * 60 && minutes < 20 * 60)
+      return { id: 'backintime', name: `Back In Time ${decadeLabel(backDecades[day])}`, pack: 'backintime', decade: backDecades[day], start: 18 * 60, end: 20 * 60 };
+    if ((day === 4 || day === 5) && minutes >= 20 * 60)
+      return { id: 'club', name: 'Technorizon Club', pack: 'club', decade: 'all', start: 20 * 60, end: 24 * 60 };
+    if (day === 6 && minutes >= 20 * 60)
+      return { id: 'furax', name: 'Technorizon Furax', pack: 'furax', decade: 'all', start: 20 * 60, end: 24 * 60 };
+    return null;
+  }
+  function currentAndNextShow(date = new Date()) {
+    const { day, hour, minute } = parisParts(date);
+    const minutes = hour * 60 + minute;
+    const current = showAt(day, minutes);
+    for (let offset = 0; offset <= 7; offset++) {
+      const d = (day + offset) % 7;
+      const starts = [];
+      if (d >= 1 && d <= 5) starts.push(18 * 60);
+      if (d === 4 || d === 5 || d === 6) starts.push(20 * 60);
+      for (const start of starts.sort((a, b) => a - b)) {
+        if (offset === 0 && start <= minutes) continue;
+        const show = showAt(d, start);
+        if (show) return { current, next: { ...show, dayOffset: offset, startMinutes: start } };
+      }
+    }
+    return { current, next: null };
+  }
+  function showWhenLabel(next) {
+    if (!next) return '';
+    const time = `${String(Math.floor(next.startMinutes / 60)).padStart(2, '0')} h ${String(next.startMinutes % 60).padStart(2, '0')}`;
+    if (next.dayOffset === 0) return rc7('today', { time });
+    if (next.dayOffset === 1) return rc7('tomorrow', { time });
+    const dayName = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB',
+      { timeZone: 'Europe/Paris', weekday: 'long' }).format(new Date(Date.now() + next.dayOffset * 86400000));
+    return rc7('inDays', { day: dayName, time });
+  }
+  function radioPodium() {
+    try { const list = JSON.parse(localStorage.getItem('technorizon-radio-podium-v1') || '[]'); return Array.isArray(list) ? list : []; }
+    catch { return []; }
+  }
+  function saveRadioPodium(entry) {
+    const list = [...radioPodium(), entry].sort((a, b) => b.score - a.score).slice(0, 5);
+    try { localStorage.setItem('technorizon-radio-podium-v1', JSON.stringify(list)); } catch {}
+    return list;
+  }
+  function radioPodiumHtml() {
+    const list = radioPodium();
+    const rows = list.length ? list.map((row, index) => {
+      const medals = ['🥇', '🥈', '🥉'];
+      return `<li><span class="ranking-rank">${medals[index] || index + 1}</span><span class="ranking-name">${escapeHtml(row.name || 'Joueur')} · ${escapeHtml(row.show || '')}</span><strong class="ranking-points">${Number(row.score) || 0} pts</strong></li>`;
+    }).join('') : `<li><span class="ranking-name">${escapeHtml(rc7('podiumEmpty'))}</span></li>`;
+    return `<div class="radio-podium"><h3>🏆 ${escapeHtml(rc7('podium'))}</h3><ol class="ranking-list">${rows}</ol></div>`;
+  }
+  function renderRadioShowInfo() {
+    const node = $('#radio-show-info');
+    if (!node) return;
+    const { current, next } = currentAndNextShow();
+    const playlist = cleanRadioText(radioState.playlist);
+    const nowName = radioState.live && radioState.streamer ? radioState.streamer
+      : (current ? current.name : (playlist || 'Technorizon.fr'));
+    const nextText = next ? `${next.name} · ${showWhenLabel(next)}` : 'Technorizon.fr · 24h/7';
+    node.innerHTML = `
+      <div class="radio-show-card"><span class="eyebrow">📻 ${escapeHtml(rc7('nowShow'))}</span><strong>${escapeHtml(nowName)}</strong><span>${escapeHtml(rc7('scheduleNote'))}</span></div>
+      <div class="radio-show-card"><span class="eyebrow">🏆 ${escapeHtml(rc7('nextShow'))}</span><strong>${escapeHtml(nextText)}</strong><span>${escapeHtml(current ? rc7('jayaShow', { show: current.name }) : (next ? rc7('jayaShowNext', { show: next.name, when: showWhenLabel(next) }) : ''))}</span></div>
+      <div class="radio-show-card"><span class="eyebrow">🎧 ${escapeHtml(rc7('listeners'))}</span><strong>${radioState.listeners == null ? '—' : escapeHtml(String(radioState.listeners))}</strong><span>Technorizon.fr · ${escapeHtml(rc7('slogan'))}</span></div>`;
+  }
+  function renderMiniPlayer() {
+    const titleNode = $('#radio-mini-title'); const artistNode = $('#radio-mini-artist');
+    const showNode = $('#radio-mini-show'); const artNode = $('#radio-mini-art');
+    const fill = $('#radio-mini-progress-fill');
+    if (!titleNode) return;
+    const song = radioState.now && radioState.now.song;
+    const { current } = currentAndNextShow();
+    const showName = radioState.live && radioState.streamer ? radioState.streamer
+      : (current ? current.name : (cleanRadioText(radioState.playlist) || 'Technorizon.fr'));
+    if (showNode) showNode.innerHTML = `<span class="radio-live-dot" aria-hidden="true"></span> ${escapeHtml(rc7('live'))} · ${escapeHtml(showName)}`;
+    if (radioState.guessing) {
+      titleNode.textContent = rc7('mystery'); artistNode.textContent = rc7('mysteryArtist');
+      if (artNode) { artNode.src = '/ImageLogoFinal.png'; artNode.classList.add('is-mystery'); }
+    } else if (song && (song.title || song.artist)) {
+      titleNode.textContent = cleanRadioText(song.title) || 'Technorizon.fr';
+      artistNode.textContent = cleanRadioText(song.artist) || rc7('slogan');
+      if (artNode) {
+        artNode.classList.remove('is-mystery');
+        const art = /^https:\/\//.test(song.art || '') ? song.art : '/ImageLogoFinal.png';
+        if (artNode.src !== art) artNode.src = art;
+        artNode.onerror = () => { artNode.src = '/ImageLogoFinal.png'; };
+      }
+    } else {
+      titleNode.textContent = rc7('unavailable'); artistNode.textContent = rc7('slogan');
+      if (artNode) { artNode.src = '/ImageLogoFinal.png'; artNode.classList.remove('is-mystery'); }
+    }
+    if (fill) {
+      const duration = Number(radioState.now && radioState.now.duration) || 0;
+      const elapsed = Number(radioState.now && radioState.now.elapsed) || 0;
+      fill.style.width = duration > 0 ? Math.min(100, Math.round(elapsed / duration * 100)) + '%' : '0%';
+    }
+    renderRadioShowInfo();
+  }
+  async function fetchNowPlaying() {
+    const urls = ['/api/nowplaying/technorizon', 'https://radio.technorizon.fr/api/nowplaying/technorizon'];
+    for (const url of urls) {
+      try {
+        const response = await fetch(url, { cache: 'no-store' });
+        if (!response.ok) continue;
+        const data = await response.json();
+        if (data && data.now_playing && data.now_playing.song) return data;
+      } catch {}
+    }
+    return null;
+  }
+  async function refreshNowPlaying() {
+    const data = await fetchNowPlaying();
+    if (!data) { renderMiniPlayer(); return; }
+    const previousKey = radioState.lastKey;
+    radioState.now = data.now_playing;
+    radioState.history = Array.isArray(data.song_history) ? data.song_history : [];
+    radioState.playlist = data.now_playing.playlist || '';
+    radioState.listeners = data.listeners && typeof data.listeners.current === 'number' ? data.listeners.current : null;
+    radioState.live = Boolean(data.live && data.live.is_live);
+    radioState.streamer = cleanRadioText(data.live && data.live.streamer_name);
+    radioState.lastKey = radioTrackKey(radioState.now);
+    if (radioState.guessing && previousKey && radioState.lastKey !== radioState.guessKey) {
+      cancelRadioGuess(true);
+      return;
+    }
+    renderMiniPlayer();
+    updateRadioMediaSession();
+  }
+  function updateRadioMediaSession() {
+    if (!('mediaSession' in navigator) || !radioAudio || radioAudio.paused) return;
+    const song = radioState.now && radioState.now.song;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata(radioState.guessing
+        ? { title: rc7('mystery'), artist: 'Technorizon.fr · ' + rc7('slogan'), artwork: [{ src: '/ImageLogoFinal.png', sizes: '512x512', type: 'image/png' }] }
+        : { title: song ? radioTrackLabel(song) : 'Technorizon.fr', artist: 'Technorizon.fr · ' + rc7('slogan'),
+            artwork: [{ src: (song && /^https:\/\//.test(song.art || '')) ? song.art : '/ImageLogoFinal.png', sizes: '512x512', type: 'image/png' }] });
+    } catch {}
+  }
+  function renderRadioPlayButton() {
+    const button = $('#radio-mini-play');
+    if (!button || !radioAudio) return;
+    const playing = !radioAudio.paused;
+    button.textContent = playing ? '❚❚' : '▶';
+    button.setAttribute('aria-pressed', String(playing));
+    button.setAttribute('aria-label', playing ? rc7('pause') : rc7('play'));
+  }
+  async function playRadio() {
+    if (!radioAudio) return;
+    // Reconnexion fraîche au direct à chaque reprise, comme le lecteur du site.
+    radioAudio.src = RADIO_STREAM + '?t=' + Date.now();
+    try { await radioAudio.play(); } catch {}
+    renderRadioPlayButton(); updateRadioMediaSession();
+  }
+  function pauseRadio() {
+    if (!radioAudio) return;
+    radioAudio.pause(); renderRadioPlayButton();
+  }
+  function openRadioPanel() {
+    document.querySelector('.game-tab[data-game="radio"]')?.click();
+    $('#game-radio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function radioIntroHtml() {
+    const { current, next } = currentAndNextShow();
+    const show = current || next;
+    return `${jayaHost(rc7('jayaIntro'))}
+      <div class="radio-actions">
+        <button class="primary-action" type="button" data-radio-action="guess">${escapeHtml(rc7('startGuess'))}</button>
+        ${show ? `<button class="secondary-action" type="button" data-radio-action="show">${escapeHtml(rc7('startShow', { show: show.name }))}</button>` : ''}
+        <button class="secondary-action" type="button" data-radio-action="listen">${escapeHtml(rc7('listen'))}</button>
+      </div>
+      ${radioPodiumHtml()}`;
+  }
+  function renderRadioIntro() {
+    if (!radioStage || radioState.guessing || radioState.showQuestions.length) return;
+    radioStage.innerHTML = radioIntroHtml();
+    bindRadioActions(radioStage);
+    renderRadioShowInfo();
+  }
+  function bindRadioActions(stage) {
+    stage.querySelectorAll('[data-radio-action]').forEach(button => button.addEventListener('click', () => {
+      const action = button.dataset.radioAction;
+      if (action === 'guess') startRadioGuess();
+      else if (action === 'show') startShowChallenge();
+      else if (action === 'listen') playRadio();
+      else if (action === 'intro') { radioState.showQuestions = []; renderRadioIntro(); }
+    }));
+  }
+  function guessAlreadyPlayed(key) {
+    try {
+      const saved = JSON.parse(localStorage.getItem('technorizon-radio-guess-v1') || '{}');
+      return saved.key === key;
+    } catch { return false; }
+  }
+  function markGuessPlayed(key, correct) {
+    try { localStorage.setItem('technorizon-radio-guess-v1', JSON.stringify({ key, correct, at: Date.now() })); } catch {}
+  }
+  function radioGuessAnswers(song) {
+    const correct = radioTrackLabel(song);
+    const seen = new Set([normKey(correct), normKey(song.title), normKey(song.artist)]);
+    const alternatives = [];
+    const historyTracks = radioState.history.map(item => item && item.song).filter(Boolean);
+    for (const item of shuffle(historyTracks)) {
+      if (alternatives.length >= 3) break;
+      const label = radioTrackLabel(item); const key = normKey(label);
+      if (!label || seen.has(key)) continue;
+      seen.add(key); alternatives.push(label);
+    }
+    for (const item of shuffle(blindBank)) {
+      if (alternatives.length >= 3) break;
+      const label = `${primaryArtist(item.artist)} — ${item.title}`; const key = normKey(label);
+      if (seen.has(key)) continue;
+      seen.add(key); alternatives.push(label);
+    }
+    return shuffle([correct, ...alternatives]);
+  }
+  async function startRadioGuess() {
+    openRadioPanel();
+    await refreshNowPlaying();
+    const song = radioState.now && radioState.now.song;
+    if (!song || (!song.title && !song.artist)) {
+      radioStage.innerHTML = `${jayaHost(rc7('unavailableHelp'), 'wrong')}
+        <div class="radio-actions"><button class="primary-action" type="button" data-radio-action="listen">${escapeHtml(rc7('listen'))}</button>
+        <button class="secondary-action" type="button" data-radio-action="intro">← Game Zone</button></div>`;
+      bindRadioActions(radioStage); return;
+    }
+    const key = radioTrackKey(radioState.now);
+    if (guessAlreadyPlayed(key)) {
+      radioStage.innerHTML = `${jayaHost(rc7('already'))}
+        <div class="radio-actions"><button class="primary-action" type="button" data-radio-action="listen">${escapeHtml(rc7('listen'))}</button>
+        <button class="secondary-action" type="button" data-radio-action="show">${escapeHtml(rc7('startShow', { show: (currentAndNextShow().current || currentAndNextShow().next || {}).name || 'Technorizon' }))}</button></div>
+        ${radioPodiumHtml()}`;
+      bindRadioActions(radioStage); return;
+    }
+    playRadio();
+    radioState.guessing = true; radioState.guessKey = key;
+    radioState.showQuestions = [];
+    const answers = radioGuessAnswers(song);
+    const startedAt = Date.now();
+    $('#radio-round').textContent = rc7('live'); $('#radio-score').textContent = '0 pts';
+    radioStage.innerHTML = `<div class="question-wrap">${jayaHost(rc7('jayaGuess'))}
+      <div class="question-timer"><span class="timer-label">⏱ 20 s</span><span class="timer-track"><span class="timer-fill"></span></span></div>
+      <div class="answers">${answers.map(answer => `<button class="answer-btn" type="button" data-answer="${escapeHtml(answer)}">${escapeHtml(answer)}</button>`).join('')}</div>
+      <p class="feedback" aria-live="polite"></p></div>`;
+    renderMiniPlayer(); updateRadioMediaSession();
+    const fill = radioStage.querySelector('.timer-fill'); const label = radioStage.querySelector('.timer-label');
+    clearInterval(radioState.guessTimer);
+    radioState.guessTimer = setInterval(() => {
+      const left = Math.max(0, 20 - (Date.now() - startedAt) / 1000);
+      if (fill) fill.style.width = (left / 20 * 100) + '%';
+      if (label) label.textContent = '⏱ ' + Math.ceil(left) + ' s';
+      if (left <= 0) finishRadioGuess(null, startedAt);
+    }, 200);
+    radioStage.querySelectorAll('.answer-btn').forEach(button => button.addEventListener('click', () =>
+      finishRadioGuess(button.dataset.answer, startedAt)));
+  }
+  function cancelRadioGuess(changed) {
+    clearInterval(radioState.guessTimer);
+    radioState.guessing = false; radioState.guessKey = '';
+    renderMiniPlayer(); updateRadioMediaSession();
+    if (changed && radioStage) {
+      radioStage.innerHTML = `${jayaHost(rc7('changed'))}
+        <div class="radio-actions"><button class="primary-action" type="button" data-radio-action="guess">${escapeHtml(rc7('startGuess'))}</button>
+        <button class="secondary-action" type="button" data-radio-action="listen">${escapeHtml(rc7('listen'))}</button></div>`;
+      bindRadioActions(radioStage);
+    }
+  }
+  function finishRadioGuess(answer, startedAt) {
+    if (!radioState.guessing) return;
+    clearInterval(radioState.guessTimer);
+    const song = radioState.now && radioState.now.song;
+    const correctLabel = song ? radioTrackLabel(song) : '';
+    const correct = Boolean(answer && normKey(answer) === normKey(correctLabel));
+    const seconds = Math.max(0, (Date.now() - startedAt) / 1000);
+    const points = correct ? 150 + Math.max(0, Math.round((20 - seconds) / 20 * 50)) : 0;
+    radioState.guessing = false;
+    markGuessPlayed(radioState.guessKey, correct);
+    player.radio = { ...defaultState().radio, ...(player.radio || {}) };
+    player.radio.played += 1;
+    if (correct) { player.radio.correct += 1; player.radio.best = Math.max(player.radio.best || 0, points); }
+    let outcome = null;
+    if (correct && points) outcome = completeGame('Radio en direct', points,
+      { correct: 1, total: 0, bestCombo: 1, historyKey: 'radio', era: 'all' });
+    else saveState();
+    $('#radio-score').textContent = points + ' pts';
+    const art = song && /^https:\/\//.test(song.art || '') ? song.art : '/ImageLogoFinal.png';
+    radioStage.innerHTML = `${jayaHost(answer === null ? rc7('timeUp') : (correct ? rc7('correct') : rc7('wrong')), correct ? 'correct' : 'wrong')}
+      <img class="radio-now-art" src="${escapeHtml(art)}" alt="" onerror="this.src='/ImageLogoFinal.png'">
+      <h3 class="result-title">${escapeHtml(rc7('was', { artist: cleanRadioText(song && song.artist), title: cleanRadioText(song && song.title) }))}</h3>
+      <p class="result-text">${escapeHtml(correct ? rc7('points', { points }) : rc7('noPoints'))}</p>
+      <div class="result-unlocks">${unlocksHtml(outcome)}</div>
+      <div class="radio-actions">
+        <button class="secondary-action" type="button" data-radio-action="listen">${escapeHtml(rc7('listen'))}</button>
+        <a class="request-track-btn" href="/dedicaces.html" target="_blank" rel="noopener" data-radio-request="${escapeHtml(correctLabel)}">${escapeHtml(rc7('request'))}</a>
+        <button class="secondary-action" type="button" data-radio-action="intro">${escapeHtml(rc7('nextTrack'))}</button>
+      </div>
+      <p class="share-game-status" aria-live="polite"></p>${radioPodiumHtml()}`;
+    bindRadioActions(radioStage); bindRadioRequestLinks(radioStage);
+    renderMiniPlayer(); updateRadioMediaSession();
+  }
+  function bindRadioRequestLinks(stage) {
+    stage.querySelectorAll('[data-radio-request]').forEach(link => link.addEventListener('click', async () => {
+      const status = stage.querySelector('.share-game-status');
+      try { await navigator.clipboard.writeText(link.dataset.radioRequest); if (status) status.textContent = bt('requestCopied'); }
+      catch { if (status) status.textContent = bt('requestOpen'); }
+    }));
+  }
+  function showPool(show) {
+    const pack = BLIND_PACKS[show.pack] || BLIND_PACKS.all;
+    let pool = blindBank.filter(track => (!pack.artists || pack.artists.has(primaryArtist(track.artist))) && (!pack.test || pack.test(track)));
+    if (show.decade && show.decade !== 'all') {
+      const decadePool = pool.filter(track => decadeOf(track) === show.decade);
+      if (decadePool.length >= 12) pool = decadePool;
+    }
+    return pool.length >= 12 ? pool : blindBank;
+  }
+  function startShowChallenge() {
+    openRadioPanel();
+    const { current, next } = currentAndNextShow();
+    const show = current || next;
+    if (!show) { renderRadioIntro(); return; }
+    radioState.guessing = false; clearInterval(radioState.guessTimer);
+    const pool = showPool(show);
+    const tracks = sample(pool, 5);
+    radioState.show = show; radioState.showIndex = 0; radioState.showScore = 0; radioState.showCorrect = 0;
+    radioState.showQuestions = tracks.map((track, index) => {
+      const askArtist = index % 2 === 0;
+      const correct = askArtist ? primaryArtist(track.artist) : track.title;
+      const seen = new Set([normKey(correct)]);
+      const alternatives = [];
+      for (const item of shuffle(pool)) {
+        if (alternatives.length >= 3) break;
+        if (item.id === track.id) continue;
+        const label = askArtist ? primaryArtist(item.artist) : item.title;
+        if (seen.has(normKey(label))) continue;
+        seen.add(normKey(label)); alternatives.push(label);
+      }
+      return { track, askArtist, correct, answers: shuffle([correct, ...alternatives]) };
+    });
+    renderMiniPlayer();
+    showShowQuestion();
+  }
+  function showShowQuestion() {
+    const show = radioState.show; const index = radioState.showIndex;
+    const question = radioState.showQuestions[index];
+    if (!show || !question) { finishShowChallenge(); return; }
+    const { current, next } = currentAndNextShow();
+    const intro = index === 0
+      ? (current && current.id === show.id ? rc7('jayaShow', { show: show.name })
+        : rc7('jayaShowNext', { show: show.name, when: next ? showWhenLabel(next) : '' })) : '';
+    $('#radio-round').textContent = `${index + 1} / 5`;
+    $('#radio-score').textContent = radioState.showScore + ' pts';
+    radioState.showStartedAt = Date.now();
+    const text = question.askArtist
+      ? rc7('questionArtist', { title: question.track.title })
+      : rc7('questionTitle', { artist: primaryArtist(question.track.artist), show: show.name });
+    radioStage.innerHTML = `<div class="question-wrap">${jayaHost(intro || text)}
+      ${intro ? `<p class="question-title">${escapeHtml(text)}</p>` : ''}
+      <div class="question-timer"><span class="timer-label">⏱ 15 s</span><span class="timer-track"><span class="timer-fill"></span></span></div>
+      <div class="answers">${question.answers.map(answer => `<button class="answer-btn" type="button" data-answer="${escapeHtml(answer)}">${escapeHtml(answer)}</button>`).join('')}</div>
+      <p class="feedback" aria-live="polite"></p></div>`;
+    const fill = radioStage.querySelector('.timer-fill'); const label = radioStage.querySelector('.timer-label');
+    clearInterval(radioState.showTimer);
+    radioState.showTimer = setInterval(() => {
+      const left = Math.max(0, 15 - (Date.now() - radioState.showStartedAt) / 1000);
+      if (fill) fill.style.width = (left / 15 * 100) + '%';
+      if (label) label.textContent = '⏱ ' + Math.ceil(left) + ' s';
+      if (left <= 0) answerShowQuestion(null);
+    }, 200);
+    radioStage.querySelectorAll('.answer-btn').forEach(button => button.addEventListener('click', () =>
+      answerShowQuestion(button.dataset.answer)));
+  }
+  function answerShowQuestion(answer) {
+    clearInterval(radioState.showTimer);
+    const question = radioState.showQuestions[radioState.showIndex];
+    if (!question) return;
+    const correct = Boolean(answer && normKey(answer) === normKey(question.correct));
+    const seconds = Math.max(0, (Date.now() - radioState.showStartedAt) / 1000);
+    const points = correct ? 100 + Math.max(0, Math.round((15 - seconds) / 15 * 50)) : 0;
+    radioState.showScore += points; if (correct) radioState.showCorrect += 1;
+    radioStage.querySelectorAll('.answer-btn').forEach(button => {
+      button.disabled = true;
+      if (normKey(button.dataset.answer) === normKey(question.correct)) button.classList.add('correct');
+      else if (answer && button.dataset.answer === answer) button.classList.add('wrong');
+    });
+    const feedback = radioStage.querySelector('.feedback');
+    if (feedback) {
+      feedback.className = 'feedback ' + (correct ? 'good' : 'bad');
+      feedback.textContent = (answer === null ? rc7('timeUp') + ' ' : '') +
+        rc7('was', { artist: primaryArtist(question.track.artist), title: question.track.title }) +
+        (points ? ' · +' + points + ' pts' : '');
+    }
+    setJayaReaction(radioStage, correct, 0);
+    $('#radio-score').textContent = radioState.showScore + ' pts';
+    setTimeout(() => { radioState.showIndex += 1; showShowQuestion(); }, 1600);
+  }
+  function finishShowChallenge() {
+    const show = radioState.show; const score = radioState.showScore;
+    const correctCount = radioState.showCorrect || 0;
+    player.radio = { ...defaultState().radio, ...(player.radio || {}) };
+    player.radio.showPlayed += 1;
+    const winner = score >= 300;
+    if (winner) player.radio.showWins += 1;
+    player.radio.best = Math.max(player.radio.best || 0, score);
+    const outcome = score ? completeGame('Défi émission ' + (show ? show.name : 'Technorizon'), score,
+      { correct: correctCount, total: 5, bestCombo: 0, historyKey: 'radio-show', era: 'all' }) : (saveState(), null);
+    if (player.name && score) saveRadioPodium({ name: player.name, score, show: show ? show.name : 'Technorizon', at: Date.now() });
+    const discovered = radioState.showQuestions.map(q => `${primaryArtist(q.track.artist)} — ${q.track.title}`);
+    const requestValue = discovered[0] || radioTrackLabel(radioState.now && radioState.now.song);
+    radioStage.innerHTML = `${jayaHost(rc7('showDone', { show: show ? show.name : 'Technorizon', score }), winner ? 'finish' : 'ask')}
+      <div class="result-score">${score}</div>
+      <p class="result-text">${escapeHtml(winner ? rc7('winner') : rc7('notWinner'))}</p>
+      <div class="result-unlocks">${unlocksHtml(outcome)}</div>
+      ${winner ? `<form class="radio-request" id="radio-request-form">
+        <label for="radio-request-title">${escapeHtml(rc7('requestLabel'))}</label>
+        <input id="radio-request-title" maxlength="120" value="${escapeHtml(requestValue)}">
+        <button class="primary-action" type="submit">${escapeHtml(rc7('requestBtn'))}</button>
+      </form>` : ''}
+      <div class="radio-actions">
+        <button class="primary-action" type="button" data-radio-action="show">${escapeHtml(rc7('replayShow'))}</button>
+        <button class="secondary-action" type="button" data-radio-action="guess">${escapeHtml(rc7('startGuess'))}</button>
+        <button class="secondary-action" type="button" data-radio-action="listen">${escapeHtml(rc7('listen'))}</button>
+      </div>
+      <p class="share-game-status" aria-live="polite"></p>${radioPodiumHtml()}`;
+    radioState.showQuestions = [];
+    bindRadioActions(radioStage);
+    const form = radioStage.querySelector('#radio-request-form');
+    if (form) form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const value = cleanRadioText(form.querySelector('input').value);
+      const status = radioStage.querySelector('.share-game-status');
+      try { await navigator.clipboard.writeText(value); if (status) status.textContent = bt('requestCopied'); }
+      catch { if (status) status.textContent = bt('requestOpen'); }
+      window.open('/dedicaces.html', '_blank', 'noopener');
+    });
+  }
+  // Mini-lecteur : un seul son à la fois sur la page jeux.
+  document.addEventListener('play', event => {
+    if (event.target && event.target.tagName === 'AUDIO' && event.target !== radioAudio && radioAudio && !radioAudio.paused) pauseRadio();
+  }, true);
+  $('#radio-mini-play')?.addEventListener('click', () => { if (radioAudio.paused) playRadio(); else pauseRadio(); });
+  $('#radio-mini-guess')?.addEventListener('click', startRadioGuess);
+  const volumeNode = $('#radio-mini-volume');
+  if (volumeNode && radioAudio) {
+    radioAudio.volume = Number(volumeNode.value) / 100;
+    volumeNode.addEventListener('input', () => { radioAudio.volume = Number(volumeNode.value) / 100; });
+  }
+  if (radioAudio) {
+    radioAudio.addEventListener('playing', renderRadioPlayButton);
+    radioAudio.addEventListener('pause', renderRadioPlayButton);
+    radioAudio.addEventListener('error', renderRadioPlayButton);
+  }
+  document.querySelectorAll('[data-home-game="radio"]').forEach(card =>
+    card.addEventListener('click', () => { openRadioPanel(); renderRadioIntro(); }));
+  document.querySelector('.game-tab[data-game="radio"]')?.addEventListener('click', renderRadioIntro);
+  if (typeof drawQr === 'function') {
+    drawQr($('#qr-games'), 'https://www.technorizon.fr/jeux-musicaux.html');
+    drawQr($('#qr-radio'), 'https://www.technorizon.fr/');
+  }
+  renderRadioIntro(); renderMiniPlayer(); renderRadioPlayButton();
+  refreshNowPlaying();
+  setInterval(() => { if (!document.hidden) refreshNowPlaying(); }, 20000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshNowPlaying(); });
 
 
   applyLanguage();
