@@ -1828,26 +1828,26 @@
     fr: { title:'Défi du jour', lead:'5 questions, les mêmes pour tous aujourd’hui : 3 Blind Test, 1 TechnoQuiz, 1 Hit ou Intox. Un seul essai compté par jour, score comparable pour le podium et la ligue de la semaine.',
       start:'🏆 Jouer le défi du jour', replayFun:'Rejouer pour le plaisir (non compté)', already:'Tu as déjà relevé le défi aujourd’hui : {score} pts. Reviens demain pour le nouveau défi !',
       jayaAnnounce:'Voici le défi du {date} ! 5 questions, les mêmes pour tout le monde. À toi de monter sur le podium 🏆',
-      podium:'Podium du jour', podiumEmpty:'Aucun score au podium pour le moment : sois le premier !', podiumPending:'Podium en attente d’activation du classement du jour. Ton score est conservé sur ton appareil et sera envoyé automatiquement.',
+      podium:'Podium du jour', podiumEmpty:'Aucun score au podium pour le moment : sois le premier !', podiumPending:'Podium bientôt disponible. Ton score est conservé sur ton appareil et sera envoyé automatiquement.',
       league:'Ligue de la semaine', leagueNote:'Somme des défis du jour, du lundi au dimanche. Remise à zéro chaque lundi.',
       dailyBoard:'🏆 Défi du jour', leagueBoard:'📅 Ligue de la semaine',
       objectives:'Objectifs du jour', objThree:'Terminer les trois jeux (Blind Test, Hit ou Intox, TechnoQuiz)', objRecord:'Battre un de tes records', objTop10:'Entrer dans le Top 10 du défi du jour',
       freezeReady:'🛡️ Protection de série disponible : un jour manqué cette semaine ne cassera pas ta série.', freezeUsed:'🛡️ Protection de série utilisée cette semaine.', freezeSaved:'Ta protection de série a sauvé ta série ! 🛡️',
       eraTitle:'Classements par époque', eraNote:'Meilleur score par joueur, pour le jeu et l’époque choisis. Les anciens classements généraux sont conservés.',
-      eraPending:'Classement par époque en attente d’activation. Tes scores généraux continuent d’être enregistrés.',
-      savedPending:'Score conservé sur ton appareil : il sera envoyé au classement dès son activation, rien n’est perdu.',
+      eraPending:'Classement par époque bientôt disponible. Tes scores généraux continuent d’être enregistrés.',
+      savedPending:'Score conservé sur ton appareil : il sera envoyé au classement dès que possible, rien n’est perdu.',
       rankLine:'🏁 Ta position du jour : {rank}e · {score} pts', questionBlind:'Blind Test du défi', questionQuiz:'TechnoQuiz du défi', questionIntox:'Hit ou Intox du défi' },
     en: { title:'Daily Challenge', lead:'5 questions, the same for everyone today: 3 Blind Test, 1 TechnoQuiz, 1 Hit or Myth. One counted attempt per day, comparable score for the podium and weekly league.',
       start:'🏆 Play today’s challenge', replayFun:'Play again for fun (not counted)', already:'You already played today’s challenge: {score} pts. Come back tomorrow!',
       jayaAnnounce:'Here is the {date} challenge! 5 questions, the same for everyone. Climb onto the podium 🏆',
-      podium:'Today’s podium', podiumEmpty:'No podium score yet: be the first!', podiumPending:'Podium waiting for the daily leaderboard activation. Your score is kept on your device and will be sent automatically.',
+      podium:'Today’s podium', podiumEmpty:'No podium score yet: be the first!', podiumPending:'Podium coming soon. Your score is kept on your device and will be sent automatically.',
       league:'Weekly league', leagueNote:'Sum of daily challenges, Monday to Sunday. Reset every Monday.',
       dailyBoard:'🏆 Daily Challenge', leagueBoard:'📅 Weekly league',
       objectives:'Today’s goals', objThree:'Finish all three games (Blind Test, Hit or Myth, TechnoQuiz)', objRecord:'Beat one of your records', objTop10:'Reach the Daily Challenge Top 10',
       freezeReady:'🛡️ Streak protection available: one missed day this week will not break your streak.', freezeUsed:'🛡️ Streak protection used this week.', freezeSaved:'Your streak protection saved your streak! 🛡️',
       eraTitle:'Era leaderboards', eraNote:'Best score per player for the chosen game and era. Existing overall leaderboards are kept.',
-      eraPending:'Era leaderboard waiting for activation. Your overall scores keep being saved.',
-      savedPending:'Score kept on your device: it will be sent to the leaderboard once activated, nothing is lost.',
+      eraPending:'Era leaderboard coming soon. Your overall scores keep being saved.',
+      savedPending:'Score kept on your device: it will be sent to the leaderboard as soon as possible, nothing is lost.',
       rankLine:'🏁 Your rank today: #{rank} · {score} pts', questionBlind:'Challenge Blind Test', questionQuiz:'Challenge TechnoQuiz', questionIntox:'Challenge Hit or Myth' }
   };
   const dc = (key, vars = {}) => ((DAILY_COPY[lang] || DAILY_COPY.en)[key] || key).replace(/\{(\w+)\}/g, (_, n) => vars[n] ?? '');
@@ -2228,7 +2228,7 @@
       challengeJaya:'{name} a marqué {score} pts. Même défi, mêmes questions : à toi de faire mieux, je compte les points ⚔️',
       playDuel:'⚔️ Relever le duel', alreadyPlayed:'Tu as déjà relevé ce duel sur cet appareil. Tu peux rejouer pour le plaisir, le résultat compté ne changera pas.',
       alreadyDone:'Ce duel est déjà terminé : {opponent} a marqué {score} pts contre {creator} ({creatorScore} pts).',
-      serverOk:'Duel confirmé par le serveur Technorizon ✓', serverPending:'Lien autonome : le score du créateur est celui du lien, l’enregistrement serveur se fera automatiquement dès son activation.',
+      serverOk:'Duel confirmé par le serveur Technorizon ✓', serverPending:'Ton lien de duel est prêt : ton ami jouera exactement les mêmes questions.',
       yourTurn:'À toi de jouer, mêmes questions que {name} !',
       creatorDone:'Ton duel est prêt !', creatorJaya:'{score} pts, beau défi ! Envoie ton lien : ton ami jouera exactement les mêmes questions ⚔️',
       linkLabel:'Ton lien de duel (valable 30 jours)', copy:'📋 Copier le lien', copied:'Lien de duel copié ✓', shareNative:'↗ Partager', facebook:'Facebook', messenger:'Messenger', whatsapp:'WhatsApp',
@@ -2257,7 +2257,7 @@
       challengeJaya:'{name} scored {score} pts. Same challenge, same questions: beat it, I am counting ⚔️',
       playDuel:'⚔️ Accept the duel', alreadyPlayed:'You already played this duel on this device. You can replay for fun, the counted result will not change.',
       alreadyDone:'This duel is already finished: {opponent} scored {score} pts against {creator} ({creatorScore} pts).',
-      serverOk:'Duel confirmed by the Technorizon server ✓', serverPending:'Self-contained link: the creator score is the one in the link, server registration will happen automatically once activated.',
+      serverOk:'Duel confirmed by the Technorizon server ✓', serverPending:'Your duel link is ready: your friend will play exactly the same questions.',
       yourTurn:'Your turn, same questions as {name}!',
       creatorDone:'Your duel is ready!', creatorJaya:'{score} pts, nice challenge! Send your link: your friend will play exactly the same questions ⚔️',
       linkLabel:'Your duel link (valid 30 days)', copy:'📋 Copy the link', copied:'Duel link copied ✓', shareNative:'↗ Share', facebook:'Facebook', messenger:'Messenger', whatsapp:'WhatsApp',
@@ -3554,9 +3554,9 @@
   // concours n'est actif), règlement type à compléter et modèle d'annonce
   // partenaire à n'activer qu'après confirmation écrite du partenaire.
   const PRIZE_COPY = {
-    fr: { jaya:'On prépare les futurs lots partenaires 🎁 Pour le moment, aucun concours n’est lancé et aucun lot n’est promis. Protège ton pseudo dès maintenant : le jour où un partenaire confirmera un lot par écrit, tes scores vérifiés seront prêts.',
-      statusTitle:'État de la préparation', statusNone:'Aucun concours en cours. Aucun lot à gagner pour le moment.',
-      statusReady:'Prêt côté joueur : pseudo protégé, scores vérifiés côté serveur, règlement type rédigé. Il ne manque qu’un partenaire confirmé par écrit.',
+    fr: { jaya:'Les lots partenaires arrivent bientôt 🎁 Pour le moment, aucun concours n’est lancé et aucun lot n’est promis. Protège ton pseudo dès maintenant pour être prêt le jour où un lot sera annoncé.',
+      statusTitle:'Pour le moment', statusNone:'Aucun concours en cours. Aucun lot à gagner pour le moment.',
+      statusReady:'Quand un lot sera annoncé, le règlement complet sera publié ici avant l’ouverture du concours.',
       identityTitle:'Ton pseudo protégé', identityText:'Ton code personnel lie ton pseudo à toi. Garde-le privé, ne le partage jamais publiquement. Il reste sur ton appareil ; le serveur ne conserve qu’une empreinte, jamais le code en clair.',
       yourCode:'Ton code personnel', show:'Afficher', hide:'Masquer', copy:'📋 Copier mon code', copied:'Code copié ✓ Garde-le en lieu sûr.',
       noName:'Choisis d’abord ton pseudo dans ton profil ci-dessous, puis reviens ici : ton code le protégera.',
@@ -3567,12 +3567,10 @@
       consentSave:'Enregistrer mon choix', consentSaved:'Choix enregistré sur ton appareil ✓ Rien n’a été envoyé.',
       consentOff:'Consentement retiré sur ton appareil ✓',
       emailBad:'Vérifie ton adresse e-mail, ou laisse le champ vide.',
-      rulesTitle:'Règlement type (modèle, non actif)', rulesNote:'Modèle prêt à compléter le jour où un partenaire confirme un lot par écrit. Tant que les champs entre crochets ne sont pas remplis et publiés, aucun concours n’existe.',
-      announceTitle:'Modèle d’annonce partenaire (inactif)', announceNote:'À n’utiliser qu’après confirmation écrite du partenaire, avec le règlement complété publié en même temps.',
       fairnessTitle:'Scores vérifiés', fairnessText:'Bornes de score par jeu, nombre de bonnes réponses cohérent, doublons refusés, envois trop rapides limités, pseudos modérés. Un score envoyé avec un autre code que celui du pseudo ne remplace pas le meilleur score du propriétaire.' },
-    en: { jaya:'We are preparing future partner prizes 🎁 For now, no contest is running and no prize is promised. Protect your nickname now: when a partner confirms a prize in writing, your verified scores will be ready.',
-      statusTitle:'Preparation status', statusNone:'No contest running. No prize to win for now.',
-      statusReady:'Player side ready: protected nickname, server-verified scores, draft rules written. Only a partner confirmed in writing is missing.',
+    en: { jaya:'Partner prizes are coming soon 🎁 For now, no contest is running and no prize is promised. Protect your nickname now so you are ready when a prize is announced.',
+      statusTitle:'For now', statusNone:'No contest running. No prize to win for now.',
+      statusReady:'When a prize is announced, the full rules will be published here before the contest opens.',
       identityTitle:'Your protected nickname', identityText:'Your personal code links your nickname to you. Keep it private, never share it publicly. It stays on your device; the server only keeps a fingerprint, never the plain code.',
       yourCode:'Your personal code', show:'Show', hide:'Hide', copy:'📋 Copy my code', copied:'Code copied ✓ Keep it safe.',
       noName:'Choose your nickname in your profile below first, then come back here: your code will protect it.',
@@ -3583,31 +3581,9 @@
       consentSave:'Save my choice', consentSaved:'Choice saved on your device ✓ Nothing was sent.',
       consentOff:'Consent withdrawn on your device ✓',
       emailBad:'Check your email address, or leave the field empty.',
-      rulesTitle:'Draft rules (template, not active)', rulesNote:'Template ready to complete the day a partner confirms a prize in writing. Until the bracketed fields are filled in and published, no contest exists.',
-      announceTitle:'Partner announcement template (inactive)', announceNote:'Only use after written partner confirmation, with the completed rules published at the same time.',
       fairnessTitle:'Verified scores', fairnessText:'Score bounds per game, consistent correct-answer counts, duplicates refused, overly fast submissions limited, moderated nicknames. A score sent with a different code than the nickname owner’s does not replace the owner’s best score.' }
   };
   const pz = key => (PRIZE_COPY[lang] || PRIZE_COPY.en)[key] || key;
-  const PRIZE_RULES_TEMPLATE = [
-    'RÈGLEMENT TYPE — CONCOURS GAME ZONE TECHNORIZON (MODÈLE NON ACTIF)',
-    '1. Organisateur : Technorizon.fr, contact@technorizon.fr. Partenaire du lot : [NOM DU PARTENAIRE, confirmé par écrit le DATE].',
-    '2. Lot : [DESCRIPTION EXACTE DU LOT, valeur indicative si le partenaire la fournit]. Aucun lot n’est promis tant que ce règlement complété n’est pas publié.',
-    '3. Période : du [DATE ET HEURE DE DÉBUT, Europe/Paris] au [DATE ET HEURE DE FIN, Europe/Paris].',
-    '4. Participation gratuite, sans obligation d’achat. Jeu concerné : [JEU / DÉFI]. Score vérifié côté serveur, pseudo protégé par code personnel.',
-    '5. Désignation du gagnant : [MEILLEUR SCORE VÉRIFIÉ / TIRAGE PARMI LES X PREMIERS], en cas d’égalité [RÈGLE D’ÉGALITÉ]. Scores incohérents, doublons et pseudos modérés écartés après vérification.',
-    '6. Contact du gagnant : uniquement les joueurs ayant donné leur consentement explicite pour ce concours. Délai de réponse : [NOMBRE] jours, sinon [RÈGLE DE REMPLACEMENT].',
-    '7. Remise du lot : [MODE DE REMISE CONVENU AVEC LE PARTENAIRE]. Le partenaire reste responsable de la fourniture du lot annoncé.',
-    '8. Données personnelles : pseudo, score et, avec consentement, adresse de contact, utilisés uniquement pour ce concours, puis supprimés sous [DURÉE]. Droits : contact@technorizon.fr.',
-    '9. Âge minimum : [À FIXER AVANT LANCEMENT]. Technorizon peut annuler ou reporter le concours en cas de problème technique ou de fraude manifeste, en l’annonçant sur cette page.',
-    '10. Ce règlement complété doit être publié avant l’ouverture des participations. Le modèle seul ne crée aucun concours.'
-  ].join('\n');
-  const PRIZE_ANNOUNCE_TEMPLATE = [
-    '🎁 [À N’ACTIVER QU’APRÈS CONFIRMATION ÉCRITE DU PARTENAIRE]',
-    'La Game Zone Technorizon s’associe à [PARTENAIRE] !',
-    'À gagner : [LOT EXACT]. Pour participer gratuitement : joue à [JEU / DÉFI] entre le [DÉBUT] et le [FIN], avec ton pseudo protégé.',
-    'Règlement complet publié sur la page jeux avant l’ouverture. Aucune participation n’est ouverte tant que cette annonce complétée n’est pas publiée par Technorizon.fr.',
-    'Technorizon.fr · La musique sans frontières'
-  ].join('\n');
   function renderPrizes() {
     const stage = $('#lots-stage');
     if (!stage) return;
@@ -3637,10 +3613,7 @@
           <p class="share-game-status" id="lots-consent-status" aria-live="polite"></p></section>
         <section class="lots-card"><h3>🛡️ ${escapeHtml(pz('fairnessTitle'))}</h3><p>${escapeHtml(pz('fairnessText'))}</p></section>
       </div>
-      <details class="lots-details"><summary>📜 ${escapeHtml(pz('rulesTitle'))}</summary>
-        <p>${escapeHtml(pz('rulesNote'))}</p><pre>${escapeHtml(PRIZE_RULES_TEMPLATE)}</pre></details>
-      <details class="lots-details"><summary>📣 ${escapeHtml(pz('announceTitle'))}</summary>
-        <p>${escapeHtml(pz('announceNote'))}</p><pre>${escapeHtml(PRIZE_ANNOUNCE_TEMPLATE)}</pre></details>`;
+`;
     let shown = false;
     $('#lots-code-toggle')?.addEventListener('click', event => {
       shown = !shown;
