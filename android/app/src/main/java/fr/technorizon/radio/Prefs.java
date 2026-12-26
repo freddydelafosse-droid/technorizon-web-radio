@@ -132,5 +132,48 @@ final class Prefs {
         return now;
     }
 
+   // --- Game Zone (chantier 9) : code joueur du chantier 8 ---
+   // Le code reste sur l'appareil, jamais envoyé ailleurs que joint
+   // aux scores comme sur le site. Aucun compte obligatoire.
+   static String playerName(Context c) {
+       return get(c).getString("game_player_name", "");
+   }
+
+   static String playerCode(Context c) {
+       return get(c).getString("game_player_code", "");
+   }
+
+   static void setPlayerProfile(Context c, String name, String code) {
+       get(c).edit().putString("game_player_name", name == null ? "" : name)
+               .putString("game_player_code", code == null ? "" : code).apply();
+   }
+
+   /** Code collé dans l'écran Jeux, à fusionner à la prochaine ouverture. */
+   static String pendingPlayerName(Context c) {
+       return get(c).getString("game_pending_name", "");
+   }
+
+   static String pendingPlayerCode(Context c) {
+       return get(c).getString("game_pending_code", "");
+   }
+
+   static void setPendingPlayer(Context c, String name, String code) {
+       get(c).edit().putString("game_pending_name", name == null ? "" : name)
+               .putString("game_pending_code", code == null ? "" : code).apply();
+   }
+
+   static void clearPendingPlayer(Context c) {
+       get(c).edit().remove("game_pending_name").remove("game_pending_code").apply();
+   }
+
+   // --- Rappel du défi du jour : désactivé par défaut, opt-in explicite ---
+   static boolean gameDailyReminder(Context c) {
+       return get(c).getBoolean("game_daily_reminder", false);
+   }
+
+   static void setGameDailyReminder(Context c, boolean on) {
+       get(c).edit().putBoolean("game_daily_reminder", on).apply();
+   }
+
     private Prefs() {}
 }

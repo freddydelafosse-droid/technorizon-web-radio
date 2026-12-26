@@ -45,6 +45,16 @@ final class Station {
     }
 
     @OptIn(markerClass = UnstableApi.class)
+   /** Page Game Zone, seule page acceptée en lien profond https. */
+   static boolean isGamesPage(Uri uri) {
+       String host = uri.getHost();
+       return "https".equalsIgnoreCase(uri.getScheme()) && uri.getUserInfo() == null
+               && (uri.getPort() == -1 || uri.getPort() == 443)
+               && ("technorizon.fr".equalsIgnoreCase(host)
+                       || "www.technorizon.fr".equalsIgnoreCase(host))
+               && "/jeux-musicaux.html".equals(uri.getEncodedPath());
+   }
+
     static MediaItem liveItem(String labels) {
         return new MediaItem.Builder().setMediaId("technorizon-live")
                 .setUri(STREAM).setMimeType(MimeTypes.AUDIO_MPEG)

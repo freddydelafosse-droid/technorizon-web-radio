@@ -25,6 +25,7 @@ public final class ReminderReceiver extends BroadcastReceiver {
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         String title;
         String text;
+        String channel = Reminders.CHANNEL;
         if (Reminders.ACTION_WAKE.equals(action)) {
             title = c.getString(R.string.notif_wake_title);
             text = c.getString(R.string.notif_wake_text);
@@ -37,13 +38,26 @@ public final class ReminderReceiver extends BroadcastReceiver {
                 // Démarrage refusé en arrière-plan : la notification reste le réveil.
             }
             Reminders.rescheduleWake(c);
+       } else if (Reminders.ACTION_GAME_DAILY.equals(action)) {
+           if (!Prefs.gameDailyReminder(c)) return;
+           Reminders.ensureGamesChannel(c);
+           Intent openGame = new Intent(c, GameZoneActivity.class)
+                   .putExtra(GameZoneActivity.KEY_TARGET, GameZoneActivity.TARGET_DAILY)
+                   .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP
+                           | Intent.FLAG_ACTIVITY_NEW_TASK);
+           tap = PendingIntent.getActivity(c, 43, openGame,
+                   PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+           title = c.getString(R.string.games_reminder_title);
+           text = c.getString(R.string.games_reminder_text);
+           channel = Reminders.CHANNEL_GAMES;
+           Reminders.rescheduleGameDaily(c);
         } else {
             String show = intent.getStringExtra(Reminders.EXTRA_TITLE);
             title = c.getString(R.string.notif_show_title, show == null ? "" : show);
             text = c.getString(R.string.notif_show_text);
             Reminders.rescheduleShows(c);
         }
-        Notification notification = new Notification.Builder(c, Reminders.CHANNEL)
+        Notification notification = new Notification.Builder(c, channel)
                 .setSmallIcon(R.drawable.ic_station)
                 .setContentTitle(title)
                 .setContentText(text)
