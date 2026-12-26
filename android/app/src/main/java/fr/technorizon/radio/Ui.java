@@ -151,6 +151,25 @@ final class Ui {
         return b;
     }
 
+    /**
+     * Libellé toujours sur une ligne (0.13.0, capture de Freddy : « Horosco pe »
+     * et « Program mes » coupés en deux) : taille adaptative qui rétrécit
+     * juste assez pour tenir dans la largeur du bouton, jamais de coupure
+     * de mot. maxLines vaut 1, ou 2 pour les grands onglets icône + libellé.
+     */
+    static void fitLabel(Button b, float maxSp, float minSp, int maxLines) {
+        float scale = SCALE * Prefs.textScale(b.getContext());
+        b.setSingleLine(maxLines == 1);
+        b.setMaxLines(maxLines);
+        b.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        b.setMinWidth(0);
+        b.setMinimumWidth(0);
+        b.setAutoSizeTextTypeUniformWithConfiguration(
+                Math.max(1, Math.round(minSp * scale)),
+                Math.max(2, Math.round(maxSp * scale)), 1,
+                android.util.TypedValue.COMPLEX_UNIT_SP);
+    }
+
     static void decorate(Button b, int background, int text, int stroke) {
         b.setTextColor(text);
         GradientDrawable base = bg(b.getContext(), background, 15, stroke);
@@ -263,7 +282,8 @@ final class Ui {
         Class<?>[] targets = {MainActivity.class, DailyActivity.class, ProgrammesActivity.class, GamesActivity.class, MoreActivity.class};
         for (int i = 0; i < labels.length; i++) {
             Button b = button(a, labels[i], false);
-            b.setTextSize(11 * SCALE * Prefs.textScale(a));
+            // « Programmes » sur une seule ligne, taille adaptative si besoin.
+            fitLabel(b, 11, 8, 1);
             b.setMinHeight(dp(a, 52));
             b.setPadding(dp(a, 1), dp(a, 5), dp(a, 1), dp(a, 5));
             if (i == active) {

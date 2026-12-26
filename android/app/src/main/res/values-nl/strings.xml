@@ -142,7 +142,7 @@
     <string name="daily_error">Nu niet beschikbaar. Controleer je verbinding en probeer opnieuw.</string>
     <string name="daily_open_news">Al het Nieuws openen</string>
     <string name="daily_open_weather">Volledig Weer openen</string>
-    <string name="daily_open_horoscope">Mijn Technoroscope openen</string>
+    <string name="horoscope_loading">Je Technoroscope wordt geladen…</string>
     <string name="weather_wind">Wind %1$s km/h</string>
     <string name="weather_feels">Gevoelstemperatuur %1$s °C</string>
     <string name="weather_humidity">Luchtvochtigheid %1$s %%</string>

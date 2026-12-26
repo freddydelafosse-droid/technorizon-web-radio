@@ -142,7 +142,7 @@
     <string name="daily_error">Chwilowo niedostępne. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="daily_open_news">Otwórz wszystkie Wiadomości</string>
     <string name="daily_open_weather">Otwórz pełną Pogodę</string>
-    <string name="daily_open_horoscope">Otwórz mój Technoroscope</string>
+    <string name="horoscope_loading">Ładowanie Twojego Technoroscope…</string>
     <string name="weather_wind">Wiatr %1$s km/h</string>
     <string name="weather_feels">Odczuwalna %1$s °C</string>
     <string name="weather_humidity">Wilgotność %1$s %%</string>

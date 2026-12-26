@@ -40,6 +40,15 @@ final class Prefs {
         get(c).edit().putString("skin", bose ? "bose" : "premium").apply();
     }
 
+    // --- Signe du Technoroscope (onglet Horoscope, page 2) ---
+    static String horoscopeSign(Context c) {
+        return get(c).getString("horoscope_sign", "");
+    }
+
+    static void setHoroscopeSign(Context c, String sign) {
+        get(c).edit().putString("horoscope_sign", sign).apply();
+    }
+
     /** Signature visuelle : si elle change, les écrans se reconstruisent. */
     static String uiSignature(Context c) {
         return textScale(c) + "|" + highContrast(c) + "|" + boseSkin(c);

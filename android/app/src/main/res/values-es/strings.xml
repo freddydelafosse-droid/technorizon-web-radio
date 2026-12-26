@@ -142,7 +142,7 @@
     <string name="daily_error">No disponible por ahora. Comprueba tu conexión e inténtalo de nuevo.</string>
     <string name="daily_open_news">Abrir todas las Noticias</string>
     <string name="daily_open_weather">Abrir el Tiempo completo</string>
-    <string name="daily_open_horoscope">Abrir mi Technoroscope</string>
+    <string name="horoscope_loading">Cargando tu Technoroscope…</string>
     <string name="weather_wind">Viento %1$s km/h</string>
     <string name="weather_feels">Sensación %1$s °C</string>
     <string name="weather_humidity">Humedad %1$s %%</string>

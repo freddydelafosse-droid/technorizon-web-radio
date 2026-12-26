@@ -143,7 +143,7 @@
     <string name="daily_error">Unavailable for now. Check your connection and try again.</string>
     <string name="daily_open_news">Open full News</string>
     <string name="daily_open_weather">Open full Weather</string>
-    <string name="daily_open_horoscope">Open my Technoroscope</string>
+    <string name="horoscope_loading">Loading your Technoroscope…</string>
     <string name="weather_wind">Wind %1$s km/h</string>
     <string name="weather_feels">Feels like %1$s °C</string>
     <string name="weather_humidity">Humidity %1$s %%</string>

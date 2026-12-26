@@ -15,6 +15,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.time.format.TextStyle;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
@@ -28,22 +29,33 @@ import org.json.JSONObject;
  * Uniquement trois GRANDS onglets internes en haut de cette page —
  * Infos, Météo, Horoscope, pleine largeur — chacun avec ses données réelles : titres via l'API news
  * de technorizon.fr, météo de Yerville via Open-Meteo, Technoroscope
- * intégré (page de la station ouverte dans l'application). Rien d'autre :
+ * natif affiché directement dans l'onglet Horoscope (signes cliquables,
+ * horoscope du jour calculé comme sur le site depuis son fichier
+ * technoroscope-i18n.js, sans redirection ni lien externe). Rien d'autre :
  * les 3 grands onglets restent fixes en haut, le panneau choisi remplit le
  * reste de l'écran, seule la liste des titres défile dans sa propre zone.
  */
 public final class DailyActivity extends Activity {
     private LinearLayout newsBox;
     private TextView weatherLine;
+    private TextView horoscopeIntro;
+    private LinearLayout horoscopeBox;
+    private Button[] signButtons;
+    private Technoroscope technoroscope;
+    private String selectedSign = "";
     private String uiSignature;
     private boolean alive = true;
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final ExecutorService io = Executors.newFixedThreadPool(2);
+    private final ExecutorService io = Executors.newFixedThreadPool(3);
     // Cache mémoire 10 min : revenir sur l'onglet Infos est instantané,
     // les données se rafraîchissent en arrière-plan sans écran d'attente.
     private static String[][] cachedNews;
     private static String cachedWeather;
     private static long cachedAt;
+    // Technoroscope du site analysé une fois par jour et par langue.
+    private static Technoroscope cachedHoroscope;
+    private static LocalDate cachedHoroscopeDate;
+    private static String cachedHoroscopeLang;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -92,17 +104,49 @@ public final class DailyActivity extends Activity {
         Ui.add(weatherCard, openWeather, 10);
         panels[1] = weatherCard;
 
-        // Onglet Horoscope : Technoroscope intégré de la station
+        // Onglet Horoscope : Technoroscope natif, directement dans l'onglet.
+        // Grille des 12 signes fixe en haut du panneau, horoscope du jour
+        // affiché dessous dans sa propre zone défilante. Aucune redirection,
+        // aucun bouton qui ouvre un lien : le signe choisi est mémorisé et
+        // réaffiché directement à la prochaine ouverture.
         LinearLayout horoscopeCard = sectionCard("");
         horoscopeCard.setBackground(Ui.gradient(this, Ui.PANEL_HIGH, Ui.PANEL, 20, Ui.ACCENT_DEEP));
-        TextView horoscopeDetail = Ui.text(this,
-                getString(R.string.section_horoscope_detail), 17, Ui.SOFT, false);
-        horoscopeDetail.setLineSpacing(0, 1.35f);
-        horoscopeDetail.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        Ui.addWeighted(horoscopeCard, horoscopeDetail, 6, 1f);
-        Button openHoroscope = Ui.button(this, R.string.daily_open_horoscope, true);
-        openHoroscope.setOnClickListener(v -> open(Station.Section.HOROSCOPE));
-        Ui.add(horoscopeCard, openHoroscope, 10);
+        horoscopeIntro = Ui.text(this,
+                getString(R.string.section_horoscope_detail), 13, Ui.ACCENT, true);
+        horoscopeIntro.setMaxLines(1);
+        horoscopeIntro.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        Ui.add(horoscopeCard, horoscopeIntro, 0);
+        selectedSign = Prefs.horoscopeSign(this);
+        signButtons = new Button[Technoroscope.KEYS.length];
+        for (int row = 0; row < 4; row++) {
+            LinearLayout signRow = new LinearLayout(this);
+            signRow.setOrientation(LinearLayout.HORIZONTAL);
+            for (int col = 0; col < 3; col++) {
+                int index = row * 3 + col;
+                Button sign = Ui.button(this, R.string.horoscope, false);
+                sign.setText(Technoroscope.SYMBOLS[index]);
+                Ui.fitLabel(sign, 14, 10, 2);
+                sign.setMinHeight(Ui.dp(this, 50));
+                sign.setPadding(Ui.dp(this, 2), Ui.dp(this, 4), Ui.dp(this, 2), Ui.dp(this, 4));
+                final String key = Technoroscope.KEYS[index];
+                sign.setOnClickListener(v -> selectSign(key));
+                signButtons[index] = sign;
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                        0, Ui.dp(this, 50), 1f);
+                if (col > 0) lp.setMarginStart(Ui.dp(this, 6));
+                signRow.addView(sign, lp);
+            }
+            Ui.add(horoscopeCard, signRow, row == 0 ? 8 : 6);
+        }
+        horoscopeBox = new LinearLayout(this);
+        horoscopeBox.setOrientation(LinearLayout.VERTICAL);
+        Ui.add(horoscopeBox, Ui.text(this, getString(R.string.horoscope_loading),
+                14, Ui.SOFT, false), 4);
+        // Seule la zone horoscope défile ; la page reste un seul écran.
+        ScrollView horoscopeScroll = new ScrollView(this);
+        horoscopeScroll.setFillViewport(true);
+        horoscopeScroll.addView(horoscopeBox, new ScrollView.LayoutParams(-1, -2));
+        Ui.addWeighted(horoscopeCard, horoscopeScroll, 10, 1f);
         panels[2] = horoscopeCard;
 
         for (int i = 0; i < 3; i++) {
@@ -110,9 +154,10 @@ public final class DailyActivity extends Activity {
             Button tab = Ui.button(this, tabLabels[i], false);
             // GRAND onglet pleine largeur : icône au-dessus, libellé en gros.
             tab.setText(tabIcons[i] + "\n" + getString(tabLabels[i]));
-            tab.setTextSize(18 * Prefs.textScale(this) * Ui.scale());
+            // « Horoscope » sur une ligne, jamais « Horosco pe » : taille adaptative.
+            Ui.fitLabel(tab, 18, 12, 2);
             tab.setMinHeight(Ui.dp(this, 104));
-            tab.setPadding(Ui.dp(this, 4), Ui.dp(this, 10), Ui.dp(this, 4), Ui.dp(this, 10));
+            tab.setPadding(Ui.dp(this, 2), Ui.dp(this, 10), Ui.dp(this, 2), Ui.dp(this, 10));
             tab.setOnClickListener(v -> selectTab(tabButtons, panels, index));
             tabButtons[i] = tab;
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, Ui.dp(this, 104), 1f);
@@ -127,6 +172,14 @@ public final class DailyActivity extends Activity {
         setContentView(root);
         if (cachedNews != null) showNews(cachedNews);
         if (cachedWeather != null) weatherLine.setText(cachedWeather);
+        String lang = Locale.getDefault().getLanguage();
+        if (cachedHoroscope != null && LocalDate.now().equals(cachedHoroscopeDate)
+                && lang.equals(cachedHoroscopeLang)) {
+            technoroscope = cachedHoroscope;
+            showHoroscope();
+        } else {
+            fetchHoroscope();
+        }
         if (System.currentTimeMillis() - cachedAt > 600_000L) fetchAll();
     }
 
@@ -165,6 +218,127 @@ public final class DailyActivity extends Activity {
     private void open(Station.Section section) {
         Ui.go(this, new Intent(this, SectionActivity.class)
                 .putExtra(SectionActivity.KEY_SECTION, section.name()));
+    }
+
+
+    /** Choix du signe dans l'onglet : mémorisé, affiché sans quitter la page. */
+    private void selectSign(String key) {
+        selectedSign = key;
+        Prefs.setHoroscopeSign(this, key);
+        showHoroscope();
+    }
+
+    /** Charge le Technoroscope depuis le même fichier que le site. */
+    private void fetchHoroscope() {
+        io.execute(() -> {
+            Technoroscope loaded = null;
+            try {
+                loaded = Technoroscope.parse(httpGet(Technoroscope.SOURCE),
+                        Locale.getDefault().getLanguage());
+            } catch (Exception ignored) {
+                loaded = null;
+            }
+            final Technoroscope result = loaded;
+            handler.post(() -> {
+                if (!alive) return;
+                technoroscope = result;
+                if (result != null) {
+                    cachedHoroscope = result;
+                    cachedHoroscopeDate = LocalDate.now();
+                    cachedHoroscopeLang = Locale.getDefault().getLanguage();
+                }
+                showHoroscope();
+            });
+        });
+    }
+
+    /** Affiche signes et horoscope du jour directement dans l'onglet. */
+    private void showHoroscope() {
+        for (int i = 0; i < signButtons.length; i++) {
+            String key = Technoroscope.KEYS[i];
+            if (technoroscope != null) {
+                signButtons[i].setText(Technoroscope.SYMBOLS[i] + "\n"
+                        + technoroscope.signName(key));
+            }
+            boolean active = key.equals(selectedSign);
+            signButtons[i].setSelected(active);
+            if (active) Ui.decorateAccent(signButtons[i]);
+            else Ui.decorate(signButtons[i], Ui.ACTIVE, Ui.WHITE, Ui.ACCENT_DEEP);
+        }
+        horoscopeBox.removeAllViews();
+        if (technoroscope == null) {
+            Ui.add(horoscopeBox, Ui.text(this, getString(R.string.daily_error),
+                    14, Ui.SOFT, false), 4);
+            Button retry = Ui.button(this, R.string.daily_refresh, true);
+            retry.setOnClickListener(v -> {
+                horoscopeBox.removeAllViews();
+                Ui.add(horoscopeBox, Ui.text(this, getString(R.string.horoscope_loading),
+                        14, Ui.SOFT, false), 4);
+                fetchHoroscope();
+            });
+            Ui.add(horoscopeBox, retry, 10);
+            return;
+        }
+        horoscopeIntro.setText(technoroscope.intro());
+        if (selectedSign == null || selectedSign.isEmpty()) {
+            TextView choose = Ui.text(this, technoroscope.choose(), 15, Ui.SOFT, false);
+            choose.setLineSpacing(0, 1.35f);
+            Ui.add(horoscopeBox, choose, 6);
+            return;
+        }
+        Technoroscope.Result result = technoroscope.result(selectedSign, LocalDate.now());
+        TextView head = Ui.text(this, result.symbol + "  " + result.signName,
+                22, Ui.WHITE, true);
+        head.setGravity(android.view.Gravity.CENTER);
+        Ui.add(horoscopeBox, head, 2);
+        String date = LocalDate.now().format(DateTimeFormatter.ofPattern(
+                "EEEE d MMMM", Locale.getDefault()));
+        TextView trend = Ui.text(this, result.trend + " · " + date, 12, Ui.ACCENT, true);
+        trend.setGravity(android.view.Gravity.CENTER);
+        Ui.add(horoscopeBox, trend, 4);
+        TextView summary = Ui.text(this, result.summary, 15, Ui.WHITE, false);
+        summary.setLineSpacing(0, 1.4f);
+        Ui.add(horoscopeBox, summary, 10);
+        for (Technoroscope.Category category : result.categories) {
+            Ui.add(horoscopeBox, categoryCard(category), 10);
+        }
+        TextView note = Ui.text(this, result.note, 11, Ui.SOFT, false);
+        note.setGravity(android.view.Gravity.CENTER);
+        Ui.add(horoscopeBox, note, 10);
+    }
+
+    /** Carte Travail / Amour / Santé du site : indice sur 5 et texte du jour. */
+    private LinearLayout categoryCard(Technoroscope.Category category) {
+        int color = Ui.BOSE ? Ui.ACCENT
+                : "love".equals(category.key) ? 0xfff044cd
+                : "health".equals(category.key) ? 0xff64dcb4 : Ui.ACCENT;
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        int h = Ui.dp(this, 13), v = Ui.dp(this, 10);
+        card.setPadding(h, v, h, v);
+        card.setBackground(Ui.gradient(this, Ui.PANEL_HIGH, Ui.PANEL, 16, Ui.ACCENT_DEEP));
+        LinearLayout top = new LinearLayout(this);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        TextView label = Ui.text(this, category.icon + "  " + category.label,
+                15, Ui.WHITE, true);
+        top.addView(label, new LinearLayout.LayoutParams(0, -2, 1f));
+        top.addView(Ui.text(this, category.ratingLabel, 12, color, true));
+        Ui.add(card, top, 0);
+        LinearLayout meter = new LinearLayout(this);
+        meter.setOrientation(LinearLayout.HORIZONTAL);
+        for (int i = 1; i <= 5; i++) {
+            android.view.View segment = new android.view.View(this);
+            segment.setBackground(Ui.bg(this, i <= category.level ? color : 0x22ffffff, 2, 0));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    0, Ui.dp(this, 4), 1f);
+            if (i > 1) lp.setMarginStart(Ui.dp(this, 4));
+            meter.addView(segment, lp);
+        }
+        Ui.add(card, meter, 8);
+        TextView text = Ui.text(this, category.text, 14, Ui.SOFT, false);
+        text.setLineSpacing(0, 1.4f);
+        Ui.add(card, text, 8);
+        return card;
     }
 
     private void fetchAll() {
@@ -302,7 +476,7 @@ public final class DailyActivity extends Activity {
         HttpURLConnection conn = (HttpURLConnection) new URL(address).openConnection();
         conn.setConnectTimeout(6000);
         conn.setReadTimeout(6000);
-        conn.setRequestProperty("Accept", "application/json");
+        conn.setRequestProperty("Accept", "application/json, text/javascript, */*");
         StringBuilder out = new StringBuilder();
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {

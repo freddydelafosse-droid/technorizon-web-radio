@@ -142,7 +142,7 @@
     <string name="daily_error">Сейчас недоступно. Проверь соединение и попробуй снова.</string>
     <string name="daily_open_news">Открыть все Новости</string>
     <string name="daily_open_weather">Открыть полную Погоду</string>
-    <string name="daily_open_horoscope">Открыть мой Technoroscope</string>
+    <string name="horoscope_loading">Загрузка твоего Technoroscope…</string>
     <string name="weather_wind">Ветер %1$s км/ч</string>
     <string name="weather_feels">Ощущается как %1$s °C</string>
     <string name="weather_humidity">Влажность %1$s %%</string>
