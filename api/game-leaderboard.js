@@ -1,5 +1,7 @@
 const GAME_RULES = {
-  blind: { step: 100, max: 2500 },
+  blind: { step: 100, max: 2500 }, // historique combiné, conservé
+  'blind-express': { step: 100, max: 500 },
+  'blind-party': { step: 100, max: 2500 },
   intox: { step: 75, max: 375 },
   quiz: { step: 75, max: 375 },
   brick: { step: 1, max: 10000000 },
