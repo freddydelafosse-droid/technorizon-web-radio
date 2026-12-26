@@ -140,8 +140,6 @@
     <string name="daily_open_detail">Titres d’actualité, météo de Yerville et ton horoscope du jour.</string>
     <string name="daily_refresh">Actualiser</string>
     <string name="daily_error">Indisponible pour le moment. Vérifie ta connexion et réessaie.</string>
-    <string name="daily_open_news">Ouvrir les Infos complètes</string>
-    <string name="daily_open_weather">Ouvrir la Météo complète</string>
     <string name="horoscope_loading">Chargement de ton Technoroscope…</string>
     <string name="weather_wind">Vent %1$s km/h</string>
     <string name="weather_feels">Ressenti %1$s °C</string>
@@ -154,6 +152,12 @@
     <string name="weather_rain">Pluie</string>
     <string name="weather_snow">Neige</string>
     <string name="weather_storm">Orage</string>
+    <string name="weather_today">Aujourd’hui</string>
+    <string name="weather_hourly">Prochaines heures</string>
+    <string name="weather_next_days">7 prochains jours</string>
+    <string name="weather_rain_chance">Pluie %1$s %%</string>
+    <string name="weather_pressure">Pression %1$s hPa</string>
+    <string name="weather_sunrise_sunset">Lever %1$s · Coucher %2$s</string>
     <string name="tab_daily">Infos</string>
     <string name="daily_tab_news">Infos</string>
     <string name="daily_tab_weather">Météo</string>

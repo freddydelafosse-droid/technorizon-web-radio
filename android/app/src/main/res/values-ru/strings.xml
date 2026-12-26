@@ -140,8 +140,6 @@
     <string name="daily_open_detail">Заголовки, погода в Yerville и твой гороскоп на день.</string>
     <string name="daily_refresh">Обновить</string>
     <string name="daily_error">Сейчас недоступно. Проверь соединение и попробуй снова.</string>
-    <string name="daily_open_news">Открыть все Новости</string>
-    <string name="daily_open_weather">Открыть полную Погоду</string>
     <string name="horoscope_loading">Загрузка твоего Technoroscope…</string>
     <string name="weather_wind">Ветер %1$s км/ч</string>
     <string name="weather_feels">Ощущается как %1$s °C</string>
@@ -154,6 +152,12 @@
     <string name="weather_rain">Дождь</string>
     <string name="weather_snow">Снег</string>
     <string name="weather_storm">Гроза</string>
+    <string name="weather_today">Сегодня</string>
+    <string name="weather_hourly">Ближайшие часы</string>
+    <string name="weather_next_days">Ближайшие 7 дней</string>
+    <string name="weather_rain_chance">Дождь %1$s %%</string>
+    <string name="weather_pressure">Давление %1$s гПа</string>
+    <string name="weather_sunrise_sunset">Восход %1$s · Закат %2$s</string>
     <string name="tab_daily">Инфо</string>
     <string name="daily_tab_news">Новости</string>
     <string name="daily_tab_weather">Погода</string>

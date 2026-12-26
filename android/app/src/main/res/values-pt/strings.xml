@@ -140,8 +140,6 @@
     <string name="daily_open_detail">Manchetes, tempo em Yerville e o teu horóscopo diário.</string>
     <string name="daily_refresh">Atualizar</string>
     <string name="daily_error">Indisponível de momento. Verifica a tua ligação e tenta novamente.</string>
-    <string name="daily_open_news">Abrir todas as Notícias</string>
-    <string name="daily_open_weather">Abrir o Tempo completo</string>
     <string name="horoscope_loading">A carregar o teu Technoroscope…</string>
     <string name="weather_wind">Vento %1$s km/h</string>
     <string name="weather_feels">Sensação %1$s °C</string>
@@ -154,6 +152,12 @@
     <string name="weather_rain">Chuva</string>
     <string name="weather_snow">Neve</string>
     <string name="weather_storm">Trovoada</string>
+    <string name="weather_today">Hoje</string>
+    <string name="weather_hourly">Próximas horas</string>
+    <string name="weather_next_days">Próximos 7 dias</string>
+    <string name="weather_rain_chance">Chuva %1$s %%</string>
+    <string name="weather_pressure">Pressão %1$s hPa</string>
+    <string name="weather_sunrise_sunset">Nascer do sol %1$s · Pôr do sol %2$s</string>
     <string name="tab_daily">Info</string>
     <string name="daily_tab_news">Notícias</string>
     <string name="daily_tab_weather">Tempo</string>

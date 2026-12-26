@@ -140,8 +140,6 @@
     <string name="daily_open_detail">見出し、Yervilleの天気、今日の星占い。</string>
     <string name="daily_refresh">更新</string>
     <string name="daily_error">現在利用できません。接続を確認して再試行してください。</string>
-    <string name="daily_open_news">ニュースをすべて開く</string>
-    <string name="daily_open_weather">天気の詳細を開く</string>
     <string name="horoscope_loading">Technoroscopeを読み込み中…</string>
     <string name="weather_wind">風 %1$s km/h</string>
     <string name="weather_feels">体感 %1$s °C</string>
@@ -154,6 +152,12 @@
     <string name="weather_rain">雨</string>
     <string name="weather_snow">雪</string>
     <string name="weather_storm">雷雨</string>
+    <string name="weather_today">今日</string>
+    <string name="weather_hourly">今後数時間</string>
+    <string name="weather_next_days">今後7日間</string>
+    <string name="weather_rain_chance">降水確率 %1$s %%</string>
+    <string name="weather_pressure">気圧 %1$s hPa</string>
+    <string name="weather_sunrise_sunset">日の出 %1$s · 日の入り %2$s</string>
     <string name="tab_daily">情報</string>
     <string name="daily_tab_news">ニュース</string>
     <string name="daily_tab_weather">天気</string>

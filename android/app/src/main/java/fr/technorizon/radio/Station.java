@@ -12,9 +12,9 @@ final class Station {
     static final String STREAM = "https://radio.technorizon.fr/listen/technorizon/radio.mp3";
 
     enum Section {
-        // Pas de section Technoroscope : l'horoscope est natif dans
-        // l'onglet Horoscope de la page 2, sans redirection (0.13.0).
-        NEWS("infos.html", R.string.news), WEATHER("meteo.html", R.string.weather),
+        // Pas de sections Infos, Météo ni Technoroscope : les trois sont
+        // natifs dans les onglets de la page 2, sans redirection
+        // (horoscope 0.13.0, météo et infos 0.14.0).
         SPORTS("sports.html", R.string.sports),
         GAMES("jeux.html", R.string.games), MUSIC_GAMES("jeux-musicaux.html", R.string.tab_games),
         DEDICATIONS("dedicaces.html", R.string.dedications),

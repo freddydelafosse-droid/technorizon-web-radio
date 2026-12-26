@@ -1,7 +1,6 @@
 package fr.technorizon.radio;
 
 import android.app.Activity;
-import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -15,8 +14,11 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.TextStyle;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -31,13 +33,16 @@ import org.json.JSONObject;
  * de technorizon.fr, météo de Yerville via Open-Meteo, Technoroscope
  * natif affiché directement dans l'onglet Horoscope (signes cliquables,
  * horoscope du jour calculé comme sur le site depuis son fichier
- * technoroscope-i18n.js, sans redirection ni lien externe). Rien d'autre :
- * les 3 grands onglets restent fixes en haut, le panneau choisi remplit le
- * reste de l'écran, seule la liste des titres défile dans sa propre zone.
+ * technoroscope-i18n.js, sans redirection ni lien externe). Météo complète
+ * native dans l'onglet Météo (actuel, heures, 7 jours, Open-Meteo) et
+ * titres complets dans l'onglet Infos, eux aussi sans bouton de redirection
+ * (0.14.0, retour de Freddy). Rien d'autre : les 3 grands onglets restent
+ * fixes en haut, le panneau choisi remplit le reste de l'écran, seules les
+ * zones de contenu défilent dans leur propre zone.
  */
 public final class DailyActivity extends Activity {
     private LinearLayout newsBox;
-    private TextView weatherLine;
+    private LinearLayout weatherBox;
     private TextView horoscopeIntro;
     private LinearLayout horoscopeBox;
     private Button[] signButtons;
@@ -50,7 +55,7 @@ public final class DailyActivity extends Activity {
     // Cache mémoire 10 min : revenir sur l'onglet Infos est instantané,
     // les données se rafraîchissent en arrière-plan sans écran d'attente.
     private static String[][] cachedNews;
-    private static String cachedWeather;
+    private static WeatherData cachedWeather;
     private static long cachedAt;
     // Technoroscope du site analysé une fois par jour et par langue.
     private static Technoroscope cachedHoroscope;
@@ -88,20 +93,20 @@ public final class DailyActivity extends Activity {
         newsScroll.setFillViewport(true);
         newsScroll.addView(newsBox, new ScrollView.LayoutParams(-1, -2));
         Ui.addWeighted(newsCard, newsScroll, 0, 1f);
-        Button openNews = Ui.button(this, R.string.daily_open_news, true);
-        openNews.setOnClickListener(v -> open(Station.Section.NEWS));
-        Ui.add(newsCard, openNews, 10);
         panels[0] = newsCard;
 
-        // Onglet Météo : Yerville, données réelles Open-Meteo, 3 jours
+        // Onglet Météo : météo complète native, directement dans l'onglet
+        // (0.14.0) : actuel, prochaines heures et 7 jours en cartes, sans
+        // bouton « Ouvrir la Météo complète » ni redirection.
         LinearLayout weatherCard = sectionCard("");
-        weatherLine = Ui.text(this, getString(R.string.weather_loading), 17, Ui.WHITE, false);
-        weatherLine.setLineSpacing(0, 1.35f);
-        weatherLine.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        Ui.addWeighted(weatherCard, weatherLine, 6, 1f);
-        Button openWeather = Ui.button(this, R.string.daily_open_weather, false);
-        openWeather.setOnClickListener(v -> open(Station.Section.WEATHER));
-        Ui.add(weatherCard, openWeather, 10);
+        weatherBox = new LinearLayout(this);
+        weatherBox.setOrientation(LinearLayout.VERTICAL);
+        Ui.add(weatherBox, Ui.text(this, getString(R.string.weather_loading),
+                14, Ui.SOFT, false), 6);
+        ScrollView weatherScroll = new ScrollView(this);
+        weatherScroll.setFillViewport(true);
+        weatherScroll.addView(weatherBox, new ScrollView.LayoutParams(-1, -2));
+        Ui.addWeighted(weatherCard, weatherScroll, 0, 1f);
         panels[1] = weatherCard;
 
         // Onglet Horoscope : Technoroscope natif, directement dans l'onglet.
@@ -171,7 +176,7 @@ public final class DailyActivity extends Activity {
         root.addView(Ui.bottomNav(this, Ui.TAB_DAILY));
         setContentView(root);
         if (cachedNews != null) showNews(cachedNews);
-        if (cachedWeather != null) weatherLine.setText(cachedWeather);
+        if (cachedWeather != null) showWeather(cachedWeather);
         String lang = Locale.getDefault().getLanguage();
         if (cachedHoroscope != null && LocalDate.now().equals(cachedHoroscopeDate)
                 && lang.equals(cachedHoroscopeLang)) {
@@ -215,10 +220,6 @@ public final class DailyActivity extends Activity {
         return card;
     }
 
-    private void open(Station.Section section) {
-        Ui.go(this, new Intent(this, SectionActivity.class)
-                .putExtra(SectionActivity.KEY_SECTION, section.name()));
-    }
 
 
     /** Choix du signe dans l'onglet : mémorisé, affiché sans quitter la page. */
@@ -353,14 +354,11 @@ public final class DailyActivity extends Activity {
             });
         });
         io.execute(() -> {
-            String weather = fetchWeather();
+            WeatherData weather = fetchWeather();
             handler.post(() -> {
                 if (!alive) return;
                 if (weather != null) { cachedWeather = weather; cachedAt = System.currentTimeMillis(); }
-                if (weather != null || cachedWeather == null) {
-                    weatherLine.setText(weather == null
-                            ? getString(R.string.daily_error) : weather);
-                }
+                if (weather != null || cachedWeather == null) showWeather(weather);
             });
         });
     }
@@ -372,12 +370,13 @@ public final class DailyActivity extends Activity {
                     "https://www.technorizon.fr/api/news?country=" + newsCountry()));
             JSONArray items = d.optJSONArray("items");
             if (items == null || items.length() == 0) return null;
-            int count = Math.min(6, items.length());
-            String[][] out = new String[count][2];
+            int count = Math.min(12, items.length());
+            String[][] out = new String[count][3];
             for (int i = 0; i < count; i++) {
                 JSONObject item = items.getJSONObject(i);
                 out[i][0] = item.optString("title").trim();
                 out[i][1] = item.optString("source").trim();
+                out[i][2] = newsTime(item.optString("publishedAt").trim());
             }
             return out;
         } catch (Exception ignored) {
@@ -401,64 +400,291 @@ public final class DailyActivity extends Activity {
         }
     }
 
+    /** Titres complets directement dans l'onglet Infos, en cartes natives,
+     *  sans bouton de redirection (0.14.0, même esprit que Météo/Horoscope). */
     private void showNews(String[][] news) {
         newsBox.removeAllViews();
         if (news == null) {
             Ui.add(newsBox, Ui.text(this, getString(R.string.daily_error),
                     14, Ui.SOFT, false), 6);
+            Button retry = Ui.button(this, R.string.daily_refresh, true);
+            retry.setOnClickListener(v -> {
+                newsBox.removeAllViews();
+                Ui.add(newsBox, Ui.text(this, getString(R.string.news_loading),
+                        14, Ui.SOFT, false), 6);
+                fetchAll();
+            });
+            Ui.add(newsBox, retry, 10);
             return;
         }
+        boolean first = true;
         for (String[] item : news) {
             if (item[0].isEmpty()) continue;
-            TextView headline = Ui.text(this, "•  " + item[0], 15, Ui.WHITE, false);
-            headline.setMaxLines(3);
-            headline.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            Ui.add(newsBox, headline, 8);
+            LinearLayout card = innerCard();
+            String meta = item.length > 2 ? item[2] : "";
             if (!item[1].isEmpty()) {
-                Ui.add(newsBox, Ui.text(this, item[1], 12, Ui.ACCENT, false), 1);
+                meta = meta.isEmpty() ? item[1] : meta + " · " + item[1];
             }
+            if (!meta.isEmpty()) {
+                Ui.add(card, Ui.text(this, meta, 12, Ui.ACCENT, true), 0);
+            }
+            TextView headline = Ui.text(this, item[0], 15, Ui.WHITE, false);
+            headline.setLineSpacing(0, 1.35f);
+            Ui.add(card, headline, meta.isEmpty() ? 0 : 5);
+            Ui.add(newsBox, card, first ? 0 : 8);
+            first = false;
         }
     }
 
-    /** Météo réelle de Yerville (Open-Meteo, même source que le site et le Direct). */
-    private String fetchWeather() {
+    /** Heure de publication lisible depuis le champ publishedAt de l'API. */
+    private String newsTime(String publishedAt) {
+        if (publishedAt == null || publishedAt.isEmpty()) return "";
+        try {
+            ZonedDateTime when = ZonedDateTime.parse(publishedAt,
+                    DateTimeFormatter.RFC_1123_DATE_TIME);
+            return when.format(DateTimeFormatter.ofPattern("HH:mm", Locale.getDefault()));
+        } catch (Exception ignored) {
+            return "";
+        }
+    }
+
+    /** Petite carte native dans un panneau (Infos, Météo, Horoscope). */
+    private LinearLayout innerCard() {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        int h = Ui.dp(this, 13), v = Ui.dp(this, 10);
+        card.setPadding(h, v, h, v);
+        card.setBackground(Ui.gradient(this, Ui.PANEL_HIGH, Ui.PANEL, 16, Ui.ACCENT_DEEP));
+        return card;
+    }
+
+    /** Données météo complètes de Yerville (Open-Meteo). */
+    private static final class WeatherData {
+        int temp, feels, humidity, wind, pressure, code;
+        final List<String[]> hours = new ArrayList<>(); // heure, temp, code, pluie %, vent
+        final List<String[]> days = new ArrayList<>();  // date ISO, min, max, code, pluie %, lever, coucher, vent max
+    }
+
+    /** Météo complète réelle de Yerville (Open-Meteo, même source que le
+     *  site et le Direct) : actuel, 12 prochaines heures, 7 jours. */
+    private WeatherData fetchWeather() {
         try {
             JSONObject d = new JSONObject(httpGet(
                     "https://api.open-meteo.com/v1/forecast?latitude=49.6684&longitude=0.8955"
                     + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,"
-                    + "weather_code,wind_speed_10m"
-                    + "&daily=weather_code,temperature_2m_max,temperature_2m_min"
-                    + "&timezone=Europe%2FParis&forecast_days=3"));
+                    + "weather_code,wind_speed_10m,pressure_msl"
+                    + "&hourly=temperature_2m,weather_code,precipitation_probability,wind_speed_10m"
+                    + "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,"
+                    + "precipitation_probability_max,wind_speed_10m_max"
+                    + "&timezone=Europe%2FParis&forecast_days=7"));
             JSONObject cur = d.getJSONObject("current");
+            WeatherData w = new WeatherData();
+            w.temp = (int) Math.round(cur.getDouble("temperature_2m"));
+            w.feels = (int) Math.round(cur.optDouble("apparent_temperature"));
+            w.humidity = (int) Math.round(cur.optDouble("relative_humidity_2m"));
+            w.wind = (int) Math.round(cur.optDouble("wind_speed_10m"));
+            w.pressure = (int) Math.round(cur.optDouble("pressure_msl"));
+            w.code = cur.optInt("weather_code");
+            JSONObject hourly = d.optJSONObject("hourly");
+            if (hourly != null) {
+                JSONArray times = hourly.getJSONArray("time");
+                JSONArray temps = hourly.getJSONArray("temperature_2m");
+                JSONArray codes = hourly.getJSONArray("weather_code");
+                JSONArray rain = hourly.optJSONArray("precipitation_probability");
+                JSONArray winds = hourly.optJSONArray("wind_speed_10m");
+                String now = cur.optString("time");
+                int start = 0;
+                while (start < times.length() && times.getString(start).compareTo(now) < 0) {
+                    start++;
+                }
+                for (int i = start; i < Math.min(start + 12, times.length()); i++) {
+                    String time = times.getString(i);
+                    String hour = time.length() >= 16 ? time.substring(11, 16) : time;
+                    w.hours.add(new String[]{hour,
+                            String.valueOf(Math.round(temps.getDouble(i))),
+                            String.valueOf(codes.optInt(i)),
+                            rain == null || rain.isNull(i) ? "" : String.valueOf(rain.optInt(i)),
+                            winds == null || winds.isNull(i) ? ""
+                                    : String.valueOf(Math.round(winds.optDouble(i)))});
+                }
+            }
             JSONObject daily = d.getJSONObject("daily");
-            StringBuilder sb = new StringBuilder();
-            sb.append(Math.round(cur.getDouble("temperature_2m"))).append(" °C · ")
-                    .append(getString(conditionLabel(cur.optInt("weather_code"))));
-            sb.append("\n").append(getString(R.string.weather_feels,
-                    String.valueOf(Math.round(cur.optDouble("apparent_temperature")))));
-            sb.append(" · ").append(getString(R.string.weather_wind,
-                    String.valueOf(Math.round(cur.optDouble("wind_speed_10m")))));
-            sb.append("\n").append(getString(R.string.weather_humidity,
-                    String.valueOf(Math.round(cur.optDouble("relative_humidity_2m")))));
             JSONArray times = daily.getJSONArray("time");
             JSONArray mins = daily.getJSONArray("temperature_2m_min");
             JSONArray maxs = daily.getJSONArray("temperature_2m_max");
             JSONArray codes = daily.getJSONArray("weather_code");
-            for (int i = 0; i < Math.min(3, times.length()); i++) {
-                String day = LocalDate.parse(times.getString(i)).getDayOfWeek()
-                        .getDisplayName(TextStyle.FULL, Locale.getDefault());
-                if (!day.isEmpty()) {
-                    day = day.substring(0, 1).toUpperCase(Locale.getDefault()) + day.substring(1);
-                }
-                sb.append("\n").append(getString(R.string.weather_range, day,
+            JSONArray rain = daily.optJSONArray("precipitation_probability_max");
+            JSONArray sunrise = daily.optJSONArray("sunrise");
+            JSONArray sunset = daily.optJSONArray("sunset");
+            JSONArray windMax = daily.optJSONArray("wind_speed_10m_max");
+            for (int i = 0; i < times.length(); i++) {
+                w.days.add(new String[]{times.getString(i),
                         String.valueOf(Math.round(mins.getDouble(i))),
-                        String.valueOf(Math.round(maxs.getDouble(i)))))
-                        .append(" · ").append(getString(conditionLabel(codes.optInt(i))));
+                        String.valueOf(Math.round(maxs.getDouble(i))),
+                        String.valueOf(codes.optInt(i)),
+                        rain == null || rain.isNull(i) ? "" : String.valueOf(rain.optInt(i)),
+                        sunrise == null ? "" : shortTime(sunrise.optString(i)),
+                        sunset == null ? "" : shortTime(sunset.optString(i)),
+                        windMax == null || windMax.isNull(i) ? ""
+                                : String.valueOf(Math.round(windMax.optDouble(i)))});
             }
-            return sb.toString();
+            return w;
         } catch (Exception ignored) {
             return null;
         }
+    }
+
+    private String shortTime(String iso) {
+        return iso != null && iso.length() >= 16 ? iso.substring(11, 16) : "";
+    }
+
+    /** Météo complète en cartes natives, directement dans l'onglet. */
+    private void showWeather(WeatherData w) {
+        weatherBox.removeAllViews();
+        if (w == null) {
+            Ui.add(weatherBox, Ui.text(this, getString(R.string.daily_error),
+                    14, Ui.SOFT, false), 6);
+            Button retry = Ui.button(this, R.string.daily_refresh, true);
+            retry.setOnClickListener(v -> {
+                weatherBox.removeAllViews();
+                Ui.add(weatherBox, Ui.text(this, getString(R.string.weather_loading),
+                        14, Ui.SOFT, false), 6);
+                fetchAll();
+            });
+            Ui.add(weatherBox, retry, 10);
+            return;
+        }
+        // Actuel
+        LinearLayout now = innerCard();
+        LinearLayout nowTop = new LinearLayout(this);
+        nowTop.setOrientation(LinearLayout.HORIZONTAL);
+        nowTop.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        TextView icon = Ui.text(this, weatherIcon(w.code), 44, Ui.ACCENT, false);
+        nowTop.addView(icon);
+        LinearLayout nowText = new LinearLayout(this);
+        nowText.setOrientation(LinearLayout.VERTICAL);
+        Ui.add(nowText, Ui.text(this, w.temp + " °C", 40, Ui.WHITE, true), 0);
+        Ui.add(nowText, Ui.text(this,
+                getString(conditionLabel(w.code)) + " · Yerville", 15, Ui.ACCENT, true), 3);
+        LinearLayout.LayoutParams nowLp = new LinearLayout.LayoutParams(0, -2, 1f);
+        nowLp.setMarginStart(Ui.dp(this, 14));
+        nowTop.addView(nowText, nowLp);
+        Ui.add(now, nowTop, 0);
+        String[][] details = {
+                {getString(R.string.weather_feels, String.valueOf(w.feels)),
+                 getString(R.string.weather_wind, String.valueOf(w.wind))},
+                {getString(R.string.weather_humidity, String.valueOf(w.humidity)),
+                 getString(R.string.weather_pressure, String.valueOf(w.pressure))}};
+        for (String[] row : details) {
+            LinearLayout line = new LinearLayout(this);
+            line.setOrientation(LinearLayout.HORIZONTAL);
+            for (int i = 0; i < 2; i++) {
+                TextView cell = Ui.text(this, row[i], 14, Ui.SOFT, false);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
+                if (i > 0) lp.setMarginStart(Ui.dp(this, 10));
+                line.addView(cell, lp);
+            }
+            Ui.add(now, line, 8);
+        }
+        Ui.add(weatherBox, now, 0);
+        // Prochaines heures
+        if (!w.hours.isEmpty()) {
+            Ui.add(weatherBox, Ui.text(this, getString(R.string.weather_hourly),
+                    17, Ui.ACCENT_LIGHT, true), 14);
+            for (String[] hour : w.hours) {
+                LinearLayout card = innerCard();
+                LinearLayout line = new LinearLayout(this);
+                line.setOrientation(LinearLayout.HORIZONTAL);
+                line.setGravity(android.view.Gravity.CENTER_VERTICAL);
+                line.addView(Ui.text(this, hour[0], 15, Ui.WHITE, true),
+                        new LinearLayout.LayoutParams(Ui.dp(this, 62), -2));
+                line.addView(Ui.text(this, weatherIcon(Integer.parseInt(hour[2])),
+                        20, Ui.ACCENT, false),
+                        new LinearLayout.LayoutParams(Ui.dp(this, 42), -2));
+                TextView main = Ui.text(this, hour[1] + "° · "
+                        + getString(conditionLabel(Integer.parseInt(hour[2]))),
+                        14, Ui.WHITE, false);
+                line.addView(main, new LinearLayout.LayoutParams(0, -2, 1f));
+                String extra = "";
+                if (!hour[3].isEmpty()) {
+                    extra = getString(R.string.weather_rain_chance, hour[3]);
+                }
+                if (!hour[4].isEmpty()) {
+                    extra = extra.isEmpty() ? getString(R.string.weather_wind, hour[4])
+                            : extra + "\n" + getString(R.string.weather_wind, hour[4]);
+                }
+                if (!extra.isEmpty()) {
+                    TextView side = Ui.text(this, extra, 12, Ui.SOFT, false);
+                    side.setGravity(android.view.Gravity.END);
+                    line.addView(side);
+                }
+                Ui.add(card, line, 0);
+                Ui.add(weatherBox, card, 7);
+            }
+        }
+        // 7 jours
+        if (!w.days.isEmpty()) {
+            Ui.add(weatherBox, Ui.text(this, getString(R.string.weather_next_days),
+                    17, Ui.ACCENT_LIGHT, true), 14);
+            for (int i = 0; i < w.days.size(); i++) {
+                String[] day = w.days.get(i);
+                LinearLayout card = innerCard();
+                String label = i == 0 ? getString(R.string.weather_today)
+                        : dayLabel(day[0]);
+                LinearLayout line = new LinearLayout(this);
+                line.setOrientation(LinearLayout.HORIZONTAL);
+                line.setGravity(android.view.Gravity.CENTER_VERTICAL);
+                TextView name = Ui.text(this, label, 15, Ui.WHITE, true);
+                name.setMaxLines(1);
+                name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                line.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
+                line.addView(Ui.text(this, weatherIcon(Integer.parseInt(day[3])),
+                        20, Ui.ACCENT, false));
+                TextView range = Ui.text(this, day[1] + "° / " + day[2] + "°",
+                        16, Ui.WHITE, true);
+                LinearLayout.LayoutParams rangeLp = new LinearLayout.LayoutParams(-2, -2);
+                rangeLp.setMarginStart(Ui.dp(this, 10));
+                line.addView(range, rangeLp);
+                Ui.add(card, line, 0);
+                StringBuilder sub = new StringBuilder(
+                        getString(conditionLabel(Integer.parseInt(day[3]))));
+                if (!day[4].isEmpty()) {
+                    sub.append(" · ").append(getString(R.string.weather_rain_chance, day[4]));
+                }
+                if (!day[7].isEmpty()) {
+                    sub.append(" · ").append(getString(R.string.weather_wind, day[7]));
+                }
+                Ui.add(card, Ui.text(this, sub.toString(), 13, Ui.SOFT, false), 5);
+                if (!day[5].isEmpty() && !day[6].isEmpty()) {
+                    Ui.add(card, Ui.text(this,
+                            getString(R.string.weather_sunrise_sunset, day[5], day[6]),
+                            12, Ui.ACCENT, false), 3);
+                }
+                Ui.add(weatherBox, card, 7);
+            }
+        }
+    }
+
+    /** Jour de la semaine localisé, première lettre en majuscule. */
+    private String dayLabel(String isoDate) {
+        try {
+            String day = LocalDate.parse(isoDate).getDayOfWeek()
+                    .getDisplayName(TextStyle.FULL, Locale.getDefault());
+            return day.isEmpty() ? isoDate
+                    : day.substring(0, 1).toUpperCase(Locale.getDefault()) + day.substring(1);
+        } catch (Exception ignored) {
+            return isoDate;
+        }
+    }
+
+    /** Icône du code météo Open-Meteo (WMO), comme le condensé du Direct. */
+    private String weatherIcon(int code) {
+        if (code == 0) return "\u2600";
+        if (code <= 2) return "\u26c5";
+        if (code == 3 || code == 45 || code == 48) return "\u2601";
+        if ((code >= 71 && code <= 77) || code == 85 || code == 86) return "\u2744";
+        if (code >= 95) return "\u26c8";
+        return "\ud83c\udf27";
     }
 
     /** Libellé localisé du code météo Open-Meteo (WMO). */

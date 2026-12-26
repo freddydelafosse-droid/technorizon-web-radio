@@ -140,8 +140,6 @@
     <string name="daily_open_detail">Nieuwskoppen, weer in Yerville en je dagelijkse horoscoop.</string>
     <string name="daily_refresh">Vernieuwen</string>
     <string name="daily_error">Nu niet beschikbaar. Controleer je verbinding en probeer opnieuw.</string>
-    <string name="daily_open_news">Al het Nieuws openen</string>
-    <string name="daily_open_weather">Volledig Weer openen</string>
     <string name="horoscope_loading">Je Technoroscope wordt geladen…</string>
     <string name="weather_wind">Wind %1$s km/h</string>
     <string name="weather_feels">Gevoelstemperatuur %1$s °C</string>
@@ -154,6 +152,12 @@
     <string name="weather_rain">Regen</string>
     <string name="weather_snow">Sneeuw</string>
     <string name="weather_storm">Onweer</string>
+    <string name="weather_today">Vandaag</string>
+    <string name="weather_hourly">Komende uren</string>
+    <string name="weather_next_days">Komende 7 dagen</string>
+    <string name="weather_rain_chance">Regen %1$s %%</string>
+    <string name="weather_pressure">Luchtdruk %1$s hPa</string>
+    <string name="weather_sunrise_sunset">Zonsopgang %1$s · Zonsondergang %2$s</string>
     <string name="tab_daily">Info</string>
     <string name="daily_tab_news">Nieuws</string>
     <string name="daily_tab_weather">Weer</string>
