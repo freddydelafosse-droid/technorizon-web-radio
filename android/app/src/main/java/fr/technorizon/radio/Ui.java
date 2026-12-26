@@ -166,24 +166,53 @@ final class Ui {
         return head;
     }
 
+    // 0.11.1 (retour de test réel) : Android récent affiche l'application
+    // en plein écran (edge-to-edge, targetSdk 36). Sans les marges système
+    // en bas, la navigation basse passait sous la barre du téléphone et
+    // était coupée ; sans la marge du clavier (IME), le champ de recherche
+    // des titres à la demande restait masqué derrière le clavier.
+    // applyInsets prend donc en compte barres système, encoche ET clavier.
     @SuppressWarnings("deprecation")
     static void applyInsets(View root, int h, int top, int bottom) {
         Context c = root.getContext();
         root.setPadding(dp(c, h), dp(c, top), dp(c, h), dp(c, bottom));
         root.setOnApplyWindowInsetsListener((v, insets) -> {
-            int l, t, r, b;
-            if (Build.VERSION.SDK_INT >= 30) {
-                android.graphics.Insets s = insets.getInsets(
-                        WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
-                l = s.left; t = s.top; r = s.right; b = s.bottom;
-            } else {
-                l = insets.getSystemWindowInsetLeft(); t = insets.getSystemWindowInsetTop();
-                r = insets.getSystemWindowInsetRight(); b = insets.getSystemWindowInsetBottom();
-            }
-            v.setPadding(dp(c, h) + l, dp(c, top) + t, dp(c, h) + r, dp(c, bottom) + b);
+            int[] m = insetValues(insets);
+            v.setPadding(dp(c, h) + m[0], dp(c, top) + m[1],
+                    dp(c, h) + m[2], dp(c, bottom) + m[3]);
             return insets;
         });
         root.requestApplyInsets();
+    }
+
+    /** Page avec navigation basse : les marges système et clavier vont sur
+     *  la racine, pour que navigation, bandeau et Jaya restent entièrement
+     *  visibles au-dessus de la barre du téléphone et du clavier, pendant
+     *  que le corps pondéré se réduit dans la hauteur restante. */
+    static void applyRootInsets(View root, View body, int h, int top, int bottom) {
+        Context c = root.getContext();
+        body.setPadding(dp(c, h), dp(c, top), dp(c, h), dp(c, bottom));
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            int[] m = insetValues(insets);
+            v.setPadding(m[0], 0, m[2], m[3]);
+            body.setPadding(dp(c, h), dp(c, top) + m[1], dp(c, h), dp(c, bottom));
+            return insets;
+        });
+        root.requestApplyInsets();
+    }
+
+    @SuppressWarnings("deprecation")
+    private static int[] insetValues(WindowInsets insets) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            android.graphics.Insets s = insets.getInsets(
+                    WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+            int ime = insets.getInsets(WindowInsets.Type.ime()).bottom;
+            return new int[]{s.left, s.top, s.right, Math.max(s.bottom, ime)};
+        }
+        return new int[]{insets.getSystemWindowInsetLeft(),
+                insets.getSystemWindowInsetTop(),
+                insets.getSystemWindowInsetRight(),
+                insets.getSystemWindowInsetBottom()};
     }
 
     /** Transition légère et unique entre écrans : fondu court, aucun à-coup. */

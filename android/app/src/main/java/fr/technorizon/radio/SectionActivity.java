@@ -98,6 +98,16 @@ public final class SectionActivity extends Activity {
             }
             @Override public void onPageFinished(WebView w, String url) {
                 progress.setVisibility(View.GONE);
+                // 0.11.1 : quand un champ (recherche des titres à la
+                // demande) reçoit le focus, le faire défiler au centre de
+                // la zone visible, au-dessus du clavier, pour pouvoir écrire.
+                w.evaluateJavascript(
+                        "document.addEventListener('focusin',function(e){"
+                        + "var t=e.target;"
+                        + "if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')){"
+                        + "setTimeout(function(){t.scrollIntoView("
+                        + "{block:'center',behavior:'smooth'});},350);}});",
+                        null);
             }
             @Override public void onReceivedError(WebView w, WebResourceRequest request, WebResourceError error) {
                 if (request.isForMainFrame()) showError();

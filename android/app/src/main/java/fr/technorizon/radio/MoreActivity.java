@@ -28,7 +28,7 @@ public final class MoreActivity extends Activity {
         root.setBackgroundColor(Ui.BACK);
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
-        Ui.applyInsets(body, 16, 8, 8);
+        Ui.applyRootInsets(root, body, 16, 8, 8);
         root.addView(body, new LinearLayout.LayoutParams(-1, 0, 1f));
 
         Ui.add(body, Ui.compactHeader(this, getString(R.string.more_title),

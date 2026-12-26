@@ -55,7 +55,7 @@ public final class DailyActivity extends Activity {
         // Page fixe d'un seul écran : onglets fixes + panneau pondéré.
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
-        Ui.applyInsets(body, 16, 8, 8);
+        Ui.applyRootInsets(root, body, 16, 8, 8);
         root.addView(body, new LinearLayout.LayoutParams(-1, 0, 1f));
 
         // --- Uniquement 3 onglets internes : Infos, Météo, Technoroscope ---

@@ -106,14 +106,14 @@ public final class MainActivity extends Activity {
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setGravity(Gravity.CENTER_HORIZONTAL);
-        Ui.applyInsets(body, 16, 4, 6);
+        Ui.applyRootInsets(root, body, 16, 2, 6);
         root.addView(body, new LinearLayout.LayoutParams(-1, 0, 1f));
 
         ImageView logo = new ImageView(this);
         logo.setImageResource(R.drawable.logo_officiel);
         logo.setAdjustViewBounds(true);
         logo.setContentDescription(getString(R.string.app_name));
-        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(Ui.dp(this, 154), -2);
+        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(Ui.dp(this, 128), -2);
         logoLp.topMargin = Ui.dp(this, 0);
         body.addView(logo, logoLp);
         // Le slogan « La musique sans frontières » est intégré au logo officiel.
@@ -125,10 +125,10 @@ public final class MainActivity extends Activity {
 
         // --- Lecteur condensé dans la carte titre en cours (lecture/pause à droite) ---
         // Parts pondérées : la somme remplit exactement la hauteur restante.
-        Ui.addWeighted(body, nowPlayingCard(), 8, 2.6f);
-        Ui.addWeighted(body, requestsCard(), 8, 1f);
-        Ui.addWeighted(body, dailyCard(), 8, 1.7f);
-        Ui.addWeighted(body, shareButton(), 8, 0.75f);
+        Ui.addWeighted(body, nowPlayingCard(), 6, 2.6f);
+        Ui.addWeighted(body, requestsCard(), 6, 1f);
+        Ui.addWeighted(body, dailyCard(), 6, 1.7f);
+        Ui.addWeighted(body, shareButton(), 6, 0.75f);
 
         root.addView(showsBanner());
         root.addView(jayaBar());
@@ -192,7 +192,7 @@ public final class MainActivity extends Activity {
                 android.content.res.ColorStateList.valueOf(0x33000000),
                 Ui.gradient(this, Ui.ACCENT_LIGHT, Ui.ACCENT, 999, Ui.ACCENT_DEEP), null));
         play.setOnClickListener(v -> toggle());
-        controls.addView(play, new LinearLayout.LayoutParams(Ui.dp(this, 58), Ui.dp(this, 58)));
+        controls.addView(play, new LinearLayout.LayoutParams(Ui.dp(this, 54), Ui.dp(this, 54)));
         favourite = Ui.button(this, R.string.favourite_add, false);
         favourite.setText("♡");
         favourite.setTextSize(17 * Prefs.textScale(this));
@@ -203,7 +203,7 @@ public final class MainActivity extends Activity {
             Prefs.toggleFavourite(this, currentTrack);
             refreshFavourite();
         });
-        LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(Ui.dp(this, 58), Ui.dp(this, 44));
+        LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(Ui.dp(this, 54), Ui.dp(this, 42));
         fp.topMargin = Ui.dp(this, 4);
         controls.addView(favourite, fp);
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-2, -2);
@@ -365,7 +365,7 @@ public final class MainActivity extends Activity {
         banner.setOrientation(LinearLayout.HORIZONTAL);
         banner.setGravity(Gravity.CENTER_VERTICAL);
         banner.setBackground(Ui.gradient(this, Ui.ACCENT_LIGHT, Ui.CYAN, 0, Ui.ACCENT_DEEP));
-        int hp = Ui.dp(this, 14), vp = Ui.dp(this, 7);
+        int hp = Ui.dp(this, 14), vp = Ui.dp(this, 5);
         banner.setPadding(hp, vp, hp, vp);
         banner.setContentDescription(getString(R.string.tab_programmes));
         banner.addView(Ui.text(this, "●", 13, Ui.INK, true));
@@ -392,7 +392,7 @@ public final class MainActivity extends Activity {
         jaya.setImageResource(R.drawable.jaya);
         jaya.setScaleType(ImageView.ScaleType.CENTER_CROP);
         jaya.setContentDescription(getString(R.string.jaya_name));
-        jayaRow.addView(jaya, new LinearLayout.LayoutParams(Ui.dp(this, 38), Ui.dp(this, 38)));
+        jayaRow.addView(jaya, new LinearLayout.LayoutParams(Ui.dp(this, 34), Ui.dp(this, 34)));
         LinearLayout jayaText = new LinearLayout(this);
         jayaText.setOrientation(LinearLayout.VERTICAL);
         Ui.add(jayaText, Ui.text(this, getString(R.string.jaya_name), 14, Ui.MAGENTA, true), 0);
