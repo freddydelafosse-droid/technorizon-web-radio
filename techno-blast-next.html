@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#020812"><title>Neon Blocks | Technorizon</title><style>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#020812"><title>Neon Blocks | Technorizon</title><style>
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,sans-serif;background:#020812;color:#fff}body{background:radial-gradient(circle at 50% -10%,#123a66,transparent 38%),linear-gradient(#030816,#071126 70%,#020812);overflow-x:hidden}.wrap{width:min(620px,calc(100% - 22px));margin:auto;padding:14px 0 36px}.top{display:flex;align-items:center;justify-content:space-between}.logo{width:56px}.pill{padding:9px 13px;border:1px solid #27e9ff55;border-radius:999px;background:#06162a;font-weight:900;font-size:13px}.hero{text-align:center;margin:12px 0}.hero h1{margin:4px;font-size:clamp(30px,8vw,48px);font-style:italic;background:linear-gradient(90deg,#28ecff,#fff,#ff35bf);color:transparent;background-clip:text}.hero p{margin:4px;color:#9fb3c8}.hud{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:8px;margin:12px 0;align-items:stretch}.hud>div{min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center}.hud #goal{min-height:64px;align-content:center}.hud div{text-align:center;padding:10px 5px;border:1px solid #ffffff18;border-radius:14px;background:#07162bcc}.hud small{display:block;color:#8197ac;font-weight:800;font-size:10px}.hud strong{font-size:19px}.objectives{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;width:100%;padding:3px 0}.objectives .obj{white-space:nowrap}.obj{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;background:#020a16;border:1px solid #ffffff1b;font-size:15px}.obj.done{border-color:#57f58d;color:#75ff9e;animation:goalPulse .45s ease}.brick.fall{animation:fallIn .3s cubic-bezier(.2,.9,.25,1)}.locked.breaking{animation:lockBreak .38s ease-out forwards}@keyframes fallIn{from{transform:translateY(-18px);opacity:.2}to{transform:none;opacity:1}}@keyframes lockBreak{35%{transform:scale(1.2) rotate(-5deg);filter:brightness(2)}100%{transform:scale(.1) rotate(14deg);opacity:0}}@keyframes goalPulse{50%{transform:scale(1.08);filter:brightness(1.5)}}.mission{padding:13px;border-radius:16px;background:#071a31;border:1px solid #27e9ff44;text-align:center;font-weight:900}.mission b{color:#2beaff}.board{position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:5px;aspect-ratio:1;margin:12px 0;padding:7px;border-radius:20px;background:#020916;border:1px solid #ffffff20;box-shadow:0 12px 45px #0009}.laserFx{position:absolute;left:1%;right:1%;height:12px;z-index:20;border-radius:999px;background:linear-gradient(90deg,transparent,#fff 12%,#28ecff 38%,#fff 50%,#ff36be 72%,#fff 88%,transparent);box-shadow:0 0 12px #fff,0 0 28px #28ecff,0 0 46px #ff36be;transform:scaleX(.03);transform-origin:center;animation:laserSweep .7s ease-out forwards}.laserFx:after{content:"➤";position:absolute;right:-8px;top:-18px;font-size:38px;filter:drop-shadow(0 0 8px #fff);animation:arrowFly .7s ease-out forwards}@keyframes laserSweep{0%{transform:scaleX(.03);opacity:.3}35%{transform:scaleX(1);opacity:1}75%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}@keyframes arrowFly{0%{right:48%;opacity:.4}100%{right:-8px;opacity:1}}.bombFx{position:absolute;z-index:25;width:28px;height:28px;border-radius:50%;pointer-events:none;background:#fff;box-shadow:0 0 15px #fff,0 0 35px #ffd53d,0 0 65px #ff4b23,0 0 100px #ff2fa8;transform:translate(-50%,-50%) scale(.2);animation:bombBoom .72s ease-out forwards}.bombFx:after{content:"💥";position:absolute;inset:50% auto auto 50%;font-size:46px;transform:translate(-50%,-50%);animation:bombEmoji .72s ease-out forwards}@keyframes bombBoom{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}35%{transform:translate(-50%,-50%) scale(2.5);opacity:1}70%{transform:translate(-50%,-50%) scale(7);opacity:.75}100%{transform:translate(-50%,-50%) scale(11);opacity:0}}@keyframes bombEmoji{0%{transform:translate(-50%,-50%) scale(.2) rotate(-20deg)}45%{transform:translate(-50%,-50%) scale(1.6) rotate(8deg)}100%{transform:translate(-50%,-50%) scale(2.4);opacity:0}}.board.boom{animation:boomShake .5s ease}@keyframes boomShake{20%{transform:translate(-7px,2px)}40%{transform:translate(7px,-3px)}60%{transform:translate(-5px,3px)}80%{transform:translate(4px,-2px)}}.laserFx.vertical{left:auto;right:auto;top:1%!important;bottom:1%;width:12px;height:auto;transform:scaleY(.03);transform-origin:center;animation:laserSweepV .7s ease-out forwards}.laserFx.vertical:after{content:"➤";right:-14px;top:-8px;transform:rotate(90deg);animation:none}@keyframes laserSweepV{0%{transform:scaleY(.03);opacity:.3}35%{transform:scaleY(1);opacity:1}75%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}.brick.power:after{position:absolute;inset:0;display:grid;place-items:center;font-size:25px;filter:drop-shadow(0 0 6px #fff)}.brick.arrow:after{content:"↔️"}.brick.bombp:after{content:"💣"}.brick.rainbow:after{content:"🌈";font-size:28px}.brick.power{outline:2px solid #fff8;box-shadow:0 0 16px #fff5,inset 0 -5px 0 #0003}.brick{position:relative;border:0;border-radius:8px;box-shadow:inset 0 -5px 0 #0003,0 2px 7px #0008;transition:.15s;min-width:0}.brick:active{transform:scale(.9)}.c0{background:linear-gradient(#28e7ff,#087cbd)}.c1{background:linear-gradient(#ff4fc8,#b21685)}.c2{background:linear-gradient(#ffe25b,#d99008)}.c3{background:linear-gradient(#7aff72,#199d49)}.c4{background:linear-gradient(#aa7bff,#6135cf)}.empty{background:#07111e;box-shadow:inset 0 0 0 1px #ffffff08}.locked{background:#273141;box-shadow:inset 0 0 0 2px #617083}.locked:after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:16px}.hit{animation:pop .28s ease-out forwards}@keyframes pop{50%{transform:scale(1.25);filter:brightness(2.5)}100%{transform:scale(.05);opacity:0}}.msg{min-height:46px;padding:11px 14px;border-radius:14px;background:#ffffff09;text-align:center;color:#c8d5e2;font-weight:750}.boosters{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}.boost{border:1px solid #ffffff20;border-radius:14px;background:#07172c;color:#fff;padding:10px 4px;font-weight:900;font-size:12px}.boost i{display:block;font-style:normal;font-size:24px;margin-bottom:3px}.boost.on{outline:2px solid #27e9ff;box-shadow:0 0 20px #27e9ff55}.boost:disabled{opacity:.35}.help{margin-top:12px;padding:14px;border-radius:16px;background:#061326;border:1px solid #ffffff12}.help strong{display:block;margin-bottom:6px;color:#fff}.help span{color:#91a6ba;font-size:13px;line-height:1.45}.gate,.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#020812ee;backdrop-filter:blur(10px)}.card{width:min(430px,100%);padding:25px;border-radius:24px;background:#07172c;border:1px solid #28eaff55;text-align:center;box-shadow:0 25px 80px #000}.card input{width:100%;margin:14px 0;padding:15px;border-radius:12px;border:1px solid #ffffff25;background:#020a16;color:#fff;font-size:17px;text-align:center}.btn{width:100%;padding:15px;border:0;border-radius:999px;background:linear-gradient(90deg,#1ce7fa,#8c78ff,#ff36be);color:#fff;font-weight:1000;font-size:16px}.hidden{display:none}.stars{font-size:28px;letter-spacing:5px}.fx{position:absolute;inset:0;pointer-events:none}.wave{position:absolute;border:3px solid #fff;border-radius:50%;width:30px;height:30px;animation:wave .55s ease-out forwards}@keyframes wave{to{transform:scale(9);opacity:0}}@media(max-width:480px){.wrap{width:calc(100% - 12px)}.board{gap:4px;padding:5px}.locked:after{font-size:12px}}
 </style><style>
 /* ===== Chantier 11 arcade : Premium graphite/platine, Bose noir mat ===== */
@@ -40,7 +40,15 @@ button,a,[role="button"],summary,label,input,select,textarea,.card,.play,.big,.p
 button,a,[role="button"],summary,.card,.play,.big,.pill,.ghost,.pad,.brick,.boost,.btn,.next,.back,.stage,.ringstage,.pads,.board,.game,.map,.boosts,.boosters,.game-stage,.answers,.mode-grid,.gz-entries,.gz-entry,.gz-nav,.radio-miniplayer{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .stage,.ringstage,.pads,canvas,.board{touch-action:none!important}
 input,select,textarea{font-size:16px!important;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
-</style></head><body><main class="wrap"><div class="top"><span class="pill" id="player">JOUEUR</span><img class="logo" src="/ImageLogoFinal.png" alt="Technorizon"></div><header class="hero"><h1>NEON BLOCKS</h1><p>Un objectif. Une règle. Des niveaux de plus en plus tactiques.</p></header><section class="hud"><div><small>NIVEAU</small><strong id="level">1</strong></div><div><small>OBJECTIF</small><strong id="goal" class="objectives"><span class="obj" id="brickGoal">🧱 0/0</span><span class="obj hidden" id="lockGoal">🔒 0/0</span></strong></div><div><small>COUPS</small><strong id="moves">0</strong></div></section><div class="mission" id="mission"></div><section class="board" id="board"></section><div class="boosters"><button class="boost" id="shuffle"><i>🔀</i>MÉLANGE <span id="shuffleN">×2</span></button><button class="boost" id="bomb"><i>💣</i>BOMBE <span id="bombN">×1</span></button><button class="boost" id="laser"><i>🚀</i>LASER <span id="laserN">×1</span></button><button class="boost" id="share"><i>↗️</i>PARTAGER</button></div><div class="msg" id="msg">Touche un groupe de 2 briques ou plus de la même couleur.</div><div class="help"><strong>RÈGLE DU NIVEAU</strong><span id="rule"></span></div></main>
+</style>
+<style>
+/* Anti-zoom renforce (iOS/webview) : zones de partie verrouillees, zoom pince conserve hors partie. */
+html,body{overscroll-behavior:none!important}
+.stage,.ringstage,.pads,.board,canvas,.game,.big,.play,.pad,.brick,.boost,.answers button,.mode-grid button{touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.tz-zoom-lock,html.tz-zoom-lock body{overflow:hidden!important;height:100dvh!important}
+html.tz-zoom-lock body{position:fixed!important;left:0;right:0;width:100%}
+</style>
+</head><body><main class="wrap"><div class="top"><span class="pill" id="player">JOUEUR</span><img class="logo" src="/ImageLogoFinal.png" alt="Technorizon"></div><header class="hero"><h1>NEON BLOCKS</h1><p>Un objectif. Une règle. Des niveaux de plus en plus tactiques.</p></header><section class="hud"><div><small>NIVEAU</small><strong id="level">1</strong></div><div><small>OBJECTIF</small><strong id="goal" class="objectives"><span class="obj" id="brickGoal">🧱 0/0</span><span class="obj hidden" id="lockGoal">🔒 0/0</span></strong></div><div><small>COUPS</small><strong id="moves">0</strong></div></section><div class="mission" id="mission"></div><section class="board" id="board"></section><div class="boosters"><button class="boost" id="shuffle"><i>🔀</i>MÉLANGE <span id="shuffleN">×2</span></button><button class="boost" id="bomb"><i>💣</i>BOMBE <span id="bombN">×1</span></button><button class="boost" id="laser"><i>🚀</i>LASER <span id="laserN">×1</span></button><button class="boost" id="share"><i>↗️</i>PARTAGER</button></div><div class="msg" id="msg">Touche un groupe de 2 briques ou plus de la même couleur.</div><div class="help"><strong>RÈGLE DU NIVEAU</strong><span id="rule"></span></div></main>
 <div class="gate" id="gate"><div class="card"><img class="logo" src="/ImageLogoFinal.png"><h2>NEON BLOCKS</h2><p>Joue tout de suite. Pseudo optionnel, seulement pour le classement.</p><input id="name" maxlength="16" placeholder="Ton pseudo"><button class="btn" id="start">JOUER</button></div></div>
 <div class="modal hidden" id="modal"><div class="card"><div class="stars" id="stars">★★★</div><h2 id="result">NIVEAU RÉUSSI !</h2><p id="summary"></p><button class="btn" id="next">NIVEAU SUIVANT</button></div></div>
 <script>
@@ -98,7 +106,7 @@ var vib=ls('technorizon-arcade-vibration','off')==='on';
 var bar=document.createElement('div');bar.className='tz-bar';
 bar.innerHTML='<img class="tz-logo" src="/ImageLogoFinal.png" alt="Technorizon.fr">'
  +'<span class="tz-title"><b>'+CFG.title+'</b><small>La musique sans frontières</small></span>'
- +'<a class="tz-back" href="/techno-arcade.html">← Arcade</a>'
+ +'<a class="tz-back" href="/techno-arcade.html?v=14">← Arcade</a>'
  +'<button type="button" id="tzPause">⏸ Pause</button>'
  +'<button type="button" id="tzSound" aria-pressed="'+sound+'">Son : '+(sound?'activé':'coupé')+'</button>'
  +'<button type="button" id="tzVib" aria-pressed="'+vib+'">Vibrations</button>'
@@ -110,7 +118,7 @@ bar.after(jaya);
 var ov=document.createElement('div');ov.className='tz-pause';ov.id='tzPauseOv';
 ov.innerHTML='<div class="tz-card"><h2>Pause</h2><p>Ta partie t\'attend, rien n\'est perdu.</p>'
  +'<button type="button" class="tz-resume" id="tzResume">▶ Reprendre</button>'
- +'<a class="tz-quit" href="/techno-arcade.html">Retour à l\'arcade</a></div>';
+ +'<a class="tz-quit" href="/techno-arcade.html?v=14">Retour à l\'arcade</a></div>';
 document.body.appendChild(ov);
 var msg=document.getElementById('tzJayaMsg'),paused=false,ac=null;
 function say(t){msg.textContent=t}
@@ -143,6 +151,60 @@ function tick(){var score=num(CFG.scoreSel),level=num(CFG.levelSel);
  lastScore=score;lastLevel=level;}
 setInterval(tick,700);tick();
 window.__tzArcade={say:say,beep:beep,buzz:buzz,isPaused:function(){return paused}};
+})();
+</script>
+
+<script>
+/* Garde anti-zoom iOS : touch-action seul ne suffit pas dans certains navigateurs/webviews. */
+(function(){
+"use strict";
+var SEL=".stage,.ringstage,.pads,.board,canvas,.game,.big,.play,.pad,.brick,.boost,.answers,.mode-grid,.gz-entry,.card,button,a.back,a.ghost";
+var GAME=".stage,.ringstage,.pads,.board,canvas,.game,.big,.play,.pad,.brick,.boost,.answers,.mode-grid";
+var start=null,lastEnd=0,lockTimer=0,savedY=0,locked=false;
+function closest(el,s){return el&&el.closest?el.closest(s):null}
+function lock(){
+ if(!locked){locked=true;savedY=window.scrollY||0;document.documentElement.classList.add("tz-zoom-lock");document.body.style.top=(-savedY)+"px";}
+ clearTimeout(lockTimer);lockTimer=setTimeout(unlock,1800);
+}
+function unlock(){
+ if(!locked)return;locked=false;document.documentElement.classList.remove("tz-zoom-lock");document.body.style.top="";window.scrollTo(0,savedY);
+}
+document.addEventListener("touchstart",function(e){
+ var t=e.target;
+ if(closest(t,"input,select,textarea"))return;
+ var zone=closest(t,SEL);
+ if(!zone)return;
+ var c=e.changedTouches&&e.changedTouches[0];
+ start={x:c?c.clientX:0,y:c?c.clientY:0,t:Date.now(),zone:zone,game:!!closest(t,GAME)};
+ if(start.game)lock();
+},{passive:true,capture:true});
+document.addEventListener("touchend",function(e){
+ var t=e.target;
+ if(closest(t,"input,select,textarea"))return;
+ var zone=closest(t,SEL);
+ if(!zone)return;
+ var c=e.changedTouches&&e.changedTouches[0];
+ var moved=start?Math.hypot((c?c.clientX:0)-start.x,(c?c.clientY:0)-start.y):0;
+ var dur=start?Date.now()-start.t:0;
+ var rapid=Date.now()-lastEnd<500;
+ var game=!!closest(t,GAME);
+ if(moved<14&&dur<700&&(game||rapid)){
+   e.preventDefault();
+   var btn=closest(t,"button,a");
+   if(btn&&btn!==zone||btn&&game){try{btn.click()}catch(err){}}
+   else if(btn&&rapid){try{btn.click()}catch(err){}}
+ }
+ lastEnd=Date.now();start=null;
+ if(game)lock();
+},{passive:false,capture:true});
+document.addEventListener("touchmove",function(e){
+ if(locked&&e.touches&&e.touches.length>1)e.preventDefault();
+},{passive:false,capture:true});
+["gesturestart","gesturechange","gestureend"].forEach(function(n){
+ document.addEventListener(n,function(e){if(locked||Date.now()-lastEnd<2000)e.preventDefault();},{passive:false});
+});
+document.addEventListener("dblclick",function(e){if(closest(e.target,SEL))e.preventDefault();},{capture:true});
+document.addEventListener("contextmenu",function(e){if(closest(e.target,GAME))e.preventDefault();},{capture:true});
 })();
 </script>
 </body></html>

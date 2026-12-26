@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#101114"><link rel="icon" href="/ImageLogoFinal.png">
 <title>Arcade | Technorizon.fr</title>
 <meta name="description" content="Rythme de Jaya, Pluie de notes, Mémo Jaya et Techno-Brick : les jeux d'arcade de Technorizon.fr, la musique sans frontières.">
@@ -37,37 +37,45 @@ button,a,[role="button"],summary,label,input,select,textarea,.card,.play,.big,.p
 button,a,[role="button"],summary,.card,.play,.big,.pill,.ghost,.pad,.brick,.boost,.btn,.next,.back,.stage,.ringstage,.pads,.board,.game,.map,.boosts,.boosters,.game-stage,.answers,.mode-grid,.gz-entries,.gz-entry,.gz-nav,.radio-miniplayer{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .stage,.ringstage,.pads,canvas,.board{touch-action:none!important}
 input,select,textarea{font-size:16px!important;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
-</style></head><body><main class="wrap">
-<nav class="top"><a href="/jeux.html">← Game Zone</a>
+</style>
+<style>
+/* Anti-zoom renforce (iOS/webview) : zones de partie verrouillees, zoom pince conserve hors partie. */
+html,body{overscroll-behavior:none!important}
+.stage,.ringstage,.pads,.board,canvas,.game,.big,.play,.pad,.brick,.boost,.answers button,.mode-grid button{touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.tz-zoom-lock,html.tz-zoom-lock body{overflow:hidden!important;height:100dvh!important}
+html.tz-zoom-lock body{position:fixed!important;left:0;right:0;width:100%}
+</style>
+</head><body><main class="wrap">
+<nav class="top"><a href="/jeux.html?v=14">← Game Zone</a>
 <span><button class="pill" id="theme" type="button">Premium</button>
 <img class="logo" src="/ImageLogoFinal.png" alt="Technorizon.fr" style="vertical-align:middle"></span></nav>
 
 <header class="jaya"><img src="/JayaV2.jpg" alt="Jaya">
 <div><h1>Arcade</h1><p>Quatre jeux, on joue tout de suite. Jaya t'encourage, sans pseudo obligatoire.</p></div></header>
 
-<a class="play" id="playNow" href="/rythme-de-jaya.html">▶ Jouer</a>
+<a class="play" id="playNow" href="/rythme-de-jaya.html?v=14">▶ Jouer</a>
 
-<a class="card" href="/rythme-de-jaya.html"><span class="ic">🥁</span>
+<a class="card" href="/rythme-de-jaya.html?v=14"><span class="ic">🥁</span>
 <span><h2>Rythme de Jaya</h2><p>Tape exactement sur le temps, le tempo monte doucement.</p>
 <span class="meta" id="m-rythme"></span></span><span class="arr">›</span></a>
 
-<a class="card" href="/pluie-de-notes.html"><span class="ic">♪</span>
+<a class="card" href="/pluie-de-notes.html?v=14"><span class="ic">♪</span>
 <span><h2>Pluie de notes</h2><p>Attrape les notes, évite les fausses notes.</p>
 <span class="meta" id="m-pluie"></span></span><span class="arr">›</span></a>
 
-<a class="card" href="/memo-jaya.html"><span class="ic">♫</span>
+<a class="card" href="/memo-jaya.html?v=14"><span class="ic">♫</span>
 <span><h2>Mémo Jaya</h2><p>Écoute sa mélodie et répète-la, une note de plus à chaque niveau.</p>
 <span class="meta" id="m-memo"></span></span><span class="arr">›</span></a>
 
-<a class="card" href="/techno-brick-preview.html"><span class="ic">🧱</span>
+<a class="card" href="/techno-brick-preview.html?v=14"><span class="ic">🧱</span>
 <span><h2>Techno-Brick</h2><p>Le casse-briques World Tour, 24 villes à traverser.</p>
 <span class="meta" id="m-brick"></span></span><span class="arr">›</span></a>
 
 <details><summary>Plus de jeux</summary>
-<a class="card" href="/techno-blast-next.html"><span class="ic">▦</span>
+<a class="card" href="/techno-blast-next.html?v=14"><span class="ic">▦</span>
 <span><h2>Neon Blocks</h2><p>Groupes de blocs, niveaux tactiques et boosters.</p>
 <span class="meta" id="m-neon"></span></span><span class="arr">›</span></a>
-<a class="card" href="/techno-spheres.html"><span class="ic">●</span>
+<a class="card" href="/techno-spheres.html?v=14"><span class="ic">●</span>
 <span><h2>Techno Spheres</h2><p>Vise, rebondis, 500 niveaux de missions.</p>
 <span class="meta" id="m-spheres"></span></span><span class="arr">›</span></a>
 <p>Deux jeux à savourer à ton rythme, avec ta progression conservée.</p>
@@ -99,4 +107,58 @@ meta('neon',(best.neon||{}).score||0,Math.max(neon.bestLevel||0,neon.level||0,(b
 var sph={};try{sph=JSON.parse(ls('technorizon-spheres-v2','{}'))||{}}catch(e){}
 meta('spheres',Math.max(+(ls('tsBank','0')||0),sph.bank||0),
  Math.max(+(ls('tsLevel','0')||0),sph.bestLevel||0,(best.spheres||{}).level||0));
-</script></body></html>
+</script>
+<script>
+/* Garde anti-zoom iOS : touch-action seul ne suffit pas dans certains navigateurs/webviews. */
+(function(){
+"use strict";
+var SEL=".stage,.ringstage,.pads,.board,canvas,.game,.big,.play,.pad,.brick,.boost,.answers,.mode-grid,.gz-entry,.card,button,a.back,a.ghost";
+var GAME=".stage,.ringstage,.pads,.board,canvas,.game,.big,.play,.pad,.brick,.boost,.answers,.mode-grid";
+var start=null,lastEnd=0,lockTimer=0,savedY=0,locked=false;
+function closest(el,s){return el&&el.closest?el.closest(s):null}
+function lock(){
+ if(!locked){locked=true;savedY=window.scrollY||0;document.documentElement.classList.add("tz-zoom-lock");document.body.style.top=(-savedY)+"px";}
+ clearTimeout(lockTimer);lockTimer=setTimeout(unlock,1800);
+}
+function unlock(){
+ if(!locked)return;locked=false;document.documentElement.classList.remove("tz-zoom-lock");document.body.style.top="";window.scrollTo(0,savedY);
+}
+document.addEventListener("touchstart",function(e){
+ var t=e.target;
+ if(closest(t,"input,select,textarea"))return;
+ var zone=closest(t,SEL);
+ if(!zone)return;
+ var c=e.changedTouches&&e.changedTouches[0];
+ start={x:c?c.clientX:0,y:c?c.clientY:0,t:Date.now(),zone:zone,game:!!closest(t,GAME)};
+ if(start.game)lock();
+},{passive:true,capture:true});
+document.addEventListener("touchend",function(e){
+ var t=e.target;
+ if(closest(t,"input,select,textarea"))return;
+ var zone=closest(t,SEL);
+ if(!zone)return;
+ var c=e.changedTouches&&e.changedTouches[0];
+ var moved=start?Math.hypot((c?c.clientX:0)-start.x,(c?c.clientY:0)-start.y):0;
+ var dur=start?Date.now()-start.t:0;
+ var rapid=Date.now()-lastEnd<500;
+ var game=!!closest(t,GAME);
+ if(moved<14&&dur<700&&(game||rapid)){
+   e.preventDefault();
+   var btn=closest(t,"button,a");
+   if(btn&&btn!==zone||btn&&game){try{btn.click()}catch(err){}}
+   else if(btn&&rapid){try{btn.click()}catch(err){}}
+ }
+ lastEnd=Date.now();start=null;
+ if(game)lock();
+},{passive:false,capture:true});
+document.addEventListener("touchmove",function(e){
+ if(locked&&e.touches&&e.touches.length>1)e.preventDefault();
+},{passive:false,capture:true});
+["gesturestart","gesturechange","gestureend"].forEach(function(n){
+ document.addEventListener(n,function(e){if(locked||Date.now()-lastEnd<2000)e.preventDefault();},{passive:false});
+});
+document.addEventListener("dblclick",function(e){if(closest(e.target,SEL))e.preventDefault();},{capture:true});
+document.addEventListener("contextmenu",function(e){if(closest(e.target,GAME))e.preventDefault();},{capture:true});
+})();
+</script>
+</body></html>
