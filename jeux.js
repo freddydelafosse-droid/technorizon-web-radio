@@ -782,7 +782,7 @@
   const today = () => parisDate();
   const yesterday = () => addDaysStr(today(), -1);
 
-  const defaultState = () => ({ name: '', points: 0, streak: 0, lastPlayed: '', gamesPlayed: 0, ranking: [], seen: {}, badges: [], stats: { correct: 0, bestCombo: 0, perfect: 0, weekend: false, byGame: {} }, daily: { lastDate: '', lastScore: 0, count: 0, best: 0 }, best: {}, goals: { date: '', games: {}, record: false, top10: false }, streakFreeze: 1, freezeWeek: '', duel: { created: 0, played: 0, wins: 0 }, party: { played: 0 }, radio: { played: 0, correct: 0, best: 0, showPlayed: 0, showWins: 0 } });
+  const defaultState = () => ({ name: '', points: 0, streak: 0, lastPlayed: '', gamesPlayed: 0, ranking: [], seen: {}, badges: [], stats: { correct: 0, bestCombo: 0, perfect: 0, weekend: false, byGame: {} }, daily: { lastDate: '', lastScore: 0, count: 0, best: 0 }, best: {}, goals: { date: '', games: {}, record: false, top10: false }, streakFreeze: 1, freezeWeek: '', duel: { created: 0, played: 0, wins: 0 }, party: { played: 0 }, radio: { played: 0, correct: 0, best: 0, showPlayed: 0, showWins: 0 }, identity: { code: '', createdAt: '', consentContact: false, consentAt: '', contactEmail: '' } });
   // Chantier 2 : niveaux et badges, calculés depuis le profil existant
   // (aucun point ni score déjà acquis n'est perdu, badges rétroactifs).
   const LEVELS = [
@@ -837,6 +837,7 @@
       state.duel = { ...defaultState().duel, ...(saved.duel || {}) };
       state.party = { ...defaultState().party, ...(saved.party || {}) };
       state.radio = { ...defaultState().radio, ...(saved.radio || {}) };
+      state.identity = { ...defaultState().identity, ...(saved.identity || {}) };
       return state;
     } catch { return defaultState(); }
   }
@@ -862,7 +863,44 @@
   }
 
   function cleanName(value) {
-    return value.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 18);
+    return String(value || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 18);
+  }
+  // Chantier 8 : modération simple des pseudos + identité protégée.
+  // Le code personnel reste sur l'appareil ; seul son envoi aux scores
+  // permet au serveur de lier le pseudo à son propriétaire (empreinte
+  // côté serveur, jamais le code en clair en base). Aucun lot promis.
+  const BLOCKED_NAME_PARTS = ['merde','putain','connard','connasse','salope','encule','nique','bite','couille','porn','nazi','hitler','fuck','shit','bitch','asshole'];
+  const RESERVED_NAMES = ['technorizon','jaya','admin','administrateur','moderateur','moderation','officiel','official','freddy','gaby'];
+  const normalizeNameKey = value => cleanName(value).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[@4]/g, 'a').replace(/[0]/g, 'o').replace(/[1!|]/g, 'i').replace(/[3]/g, 'e').replace(/[5$]/g, 's').replace(/[^a-z0-9]/g, '');
+  function validatePlayerName(value) {
+    const name = cleanName(value);
+    if (name.length < 2) return { ok: false, name, error: lang === 'fr' ? 'Choisis un pseudo d’au moins 2 caractères.' : 'Choose a nickname of at least 2 characters.' };
+    if (!/^[\p{L}\p{N} ._'-]+$/u.test(name)) return { ok: false, name, error: lang === 'fr' ? 'Pseudo : lettres, chiffres, espaces, point, tiret et apostrophe seulement.' : 'Nickname: letters, numbers, spaces, dot, hyphen and apostrophe only.' };
+    const key = normalizeNameKey(name);
+    if (RESERVED_NAMES.some(word => key === word || key.startsWith(word))) return { ok: false, name, error: lang === 'fr' ? 'Ce pseudo est réservé à l’équipe Technorizon. Choisis-en un autre.' : 'This nickname is reserved for the Technorizon team. Please choose another.' };
+    if (BLOCKED_NAME_PARTS.some(word => key.includes(word))) return { ok: false, name, error: lang === 'fr' ? 'Ce pseudo n’est pas accepté dans la Game Zone. Choisis-en un autre.' : 'This nickname is not accepted in the Game Zone. Please choose another.' };
+    return { ok: true, name, error: '' };
+  }
+  function generatePlayerCode() {
+    const alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    const bytes = new Uint8Array(12);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+    else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    const chars = [...bytes].map(byte => alphabet[byte % alphabet.length]).join('');
+    return `TZ-${chars.slice(0, 4)}-${chars.slice(4, 8)}-${chars.slice(8, 12)}`;
+  }
+  function ensurePlayerCode() {
+    player.identity = player.identity || { code: '', createdAt: '', consentContact: false, consentAt: '', contactEmail: '' };
+    if (!/^TZ-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(player.identity.code || '')) {
+      player.identity.code = generatePlayerCode();
+      player.identity.createdAt = new Date().toISOString();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(player)); } catch {}
+    }
+    return player.identity.code;
+  }
+  function newScoreEventId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'evt-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
   }
 
   // Chantier 1 : on joue d'abord, le pseudo n'est demandé qu'à la fin
@@ -1000,7 +1038,7 @@
   });
   $('#load-more-ranking')?.addEventListener('click', () => fetchFullRanking());
 
-  async function submitOnlineScore(gameName, score, era = 'all') {
+  async function submitOnlineScore(gameName, score, era = 'all', meta = {}) {
     const game = GAME_KEYS[gameName] || (String(gameName).toLowerCase().includes('blind') ? 'blind-express' : null);
     if (!game || !player.name || !score) return;
     // Double écriture Blind Test : nouveau classement séparé + historique
@@ -1012,13 +1050,13 @@
         const response = await fetch('/api/game-leaderboard', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: player.name, game: target, score, era })
+          body: JSON.stringify({ name: player.name, game: target, score, era, playerCode: ensurePlayerCode(), eventId: newScoreEventId(), correct: Number.isInteger(meta.correct) ? meta.correct : undefined, total: Number.isInteger(meta.total) ? meta.total : undefined })
         });
         if (response.ok) ok = true;
       } catch {}
     }
     if (ok) await loadOnlineRankings();
-    else if (typeof queuePendingScore === 'function') queuePendingScore({ name: player.name, game, score, era });
+    else if (typeof queuePendingScore === 'function') queuePendingScore({ name: player.name, game, score, era, playerCode: ensurePlayerCode(), eventId: newScoreEventId(), correct: Number.isInteger(meta.correct) ? meta.correct : undefined, total: Number.isInteger(meta.total) ? meta.total : undefined });
   }
 
   function completeGame(game, score, meta = {}) {
@@ -1054,7 +1092,7 @@
     player.ranking.push({ name: player.name, score, game, at: Date.now() });
     player.ranking = player.ranking.sort((a, b) => b.score - a.score).slice(0, 20);
     saveState();
-    submitOnlineScore(game, score, meta.era || 'all');
+    submitOnlineScore(game, score, meta.era || 'all', meta);
     const levelAfter = playerLevel(player.points).current;
     return {
       levelUp: levelAfter.id !== levelBefore.id ? levelAfter : null,
@@ -1065,9 +1103,11 @@
 
   $('#profile-form').addEventListener('submit', event => {
     event.preventDefault();
-    const name = cleanName($('#player-name').value);
-    if (!name) return;
-    player.name = name;
+    const checked = validatePlayerName($('#player-name').value);
+    if (!checked.ok) { $('#player-name').setCustomValidity(checked.error); $('#player-name').reportValidity(); return; }
+    $('#player-name').setCustomValidity('');
+    player.name = checked.name;
+    ensurePlayerCode();
     $('#profile-form').classList.remove('needs-name');
     saveState();
   });
@@ -1148,9 +1188,12 @@
     const form = stage.querySelector('.result-name-form');
     if (form) form.addEventListener('submit', event => {
       event.preventDefault();
-      const name = cleanName(form.querySelector('input').value);
-      if (!name) return;
-      player.name = name;
+      const input = form.querySelector('input');
+      const checked = validatePlayerName(input.value);
+      if (!checked.ok) { input.setCustomValidity(checked.error); input.reportValidity(); return; }
+      input.setCustomValidity('');
+      player.name = checked.name;
+      ensurePlayerCode();
       saveState();
       finish();
       const unlocks = stage.querySelector('.result-unlocks');
@@ -1823,7 +1866,8 @@
     const remaining = [];
     for (const item of queue) {
       try {
-        const response = await fetch('/api/game-leaderboard', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(item) });
+        const enriched = item && item.name && !item.playerCode ? { ...item, playerCode: ensurePlayerCode(), eventId: item.eventId || newScoreEventId() } : item;
+        const response = await fetch('/api/game-leaderboard', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(enriched) });
         if (!response.ok) remaining.push(item);
       } catch { remaining.push(item); }
     }
@@ -1986,7 +2030,7 @@
   }
   async function submitDailyScore(score, correct) {
     if (!player.name) return false;
-    const payload = { mode: 'daily', name: player.name, score, correct, date: daily.date };
+    const payload = { mode: 'daily', name: player.name, score, correct, date: daily.date, playerCode: ensurePlayerCode(), eventId: newScoreEventId() };
     try {
       const response = await fetch('/api/game-leaderboard', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       if (!response.ok) throw new Error('daily');
@@ -2153,9 +2197,11 @@
     const form = dailyStage.querySelector('.result-name-form');
     if (form) form.addEventListener('submit', event => {
       event.preventDefault();
-      const name = cleanName(form.querySelector('input').value);
-      if (!name) return;
-      player.name = name; saveState(); form.remove(); finish();
+      const input = form.querySelector('input');
+      const checked = validatePlayerName(input.value);
+      if (!checked.ok) { input.setCustomValidity(checked.error); input.reportValidity(); return; }
+      input.setCustomValidity('');
+      player.name = checked.name; ensurePlayerCode(); saveState(); form.remove(); finish();
     });
     finish();
     loadDailyPodium();
@@ -2630,10 +2676,10 @@
   }
   async function duelServer(payload) {
     try {
-      const response = await fetch('/api/game-leaderboard', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'duel', ...payload }) });
+      const response = await fetch('/api/game-leaderboard', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'duel', playerCode: ensurePlayerCode(), eventId: newScoreEventId(), ...payload }) });
       if (!response.ok) throw new Error('duel');
       return await response.json().catch(() => ({ ok: true }));
-    } catch { queuePendingScore({ mode: 'duel', ...payload }); return null; }
+    } catch { queuePendingScore({ mode: 'duel', playerCode: ensurePlayerCode(), eventId: newScoreEventId(), ...payload }); return null; }
   }
   async function fetchServerDuel(token) {
     try {
@@ -3499,6 +3545,132 @@
   refreshNowPlaying();
   setInterval(() => { if (!document.hidden) refreshNowPlaying(); }, 20000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshNowPlaying(); });
+
+
+  // ===== Chantier 8 : lots partenaires (préparation seulement) =====
+  // Aucun concours lancé, aucun lot promis, aucune date ni gain inventé.
+  // On prépare : pseudo protégé par code personnel local, consentement de
+  // contact explicite et séparé (gardé sur l'appareil tant qu'aucun
+  // concours n'est actif), règlement type à compléter et modèle d'annonce
+  // partenaire à n'activer qu'après confirmation écrite du partenaire.
+  const PRIZE_COPY = {
+    fr: { jaya:'On prépare les futurs lots partenaires 🎁 Pour le moment, aucun concours n’est lancé et aucun lot n’est promis. Protège ton pseudo dès maintenant : le jour où un partenaire confirmera un lot par écrit, tes scores vérifiés seront prêts.',
+      statusTitle:'État de la préparation', statusNone:'Aucun concours en cours. Aucun lot à gagner pour le moment.',
+      statusReady:'Prêt côté joueur : pseudo protégé, scores vérifiés côté serveur, règlement type rédigé. Il ne manque qu’un partenaire confirmé par écrit.',
+      identityTitle:'Ton pseudo protégé', identityText:'Ton code personnel lie ton pseudo à toi. Garde-le privé, ne le partage jamais publiquement. Il reste sur ton appareil ; le serveur ne conserve qu’une empreinte, jamais le code en clair.',
+      yourCode:'Ton code personnel', show:'Afficher', hide:'Masquer', copy:'📋 Copier mon code', copied:'Code copié ✓ Garde-le en lieu sûr.',
+      noName:'Choisis d’abord ton pseudo dans ton profil ci-dessous, puis reviens ici : ton code le protégera.',
+      consentTitle:'Être contacté si un lot arrive (optionnel)',
+      consentText:'Consentement séparé et explicite : cocher cette case ne t’inscrit à aucun concours. Ton adresse reste sur ton appareil tant qu’aucun concours n’est actif ; elle ne sera transmise qu’après une nouvelle confirmation de ta part, pour le concours concerné uniquement.',
+      consentLabel:'Oui, je veux être prévenu si un concours avec lot partenaire est lancé.',
+      emailLabel:'Ton adresse e-mail (gardée sur ton appareil pour le moment)',
+      consentSave:'Enregistrer mon choix', consentSaved:'Choix enregistré sur ton appareil ✓ Rien n’a été envoyé.',
+      consentOff:'Consentement retiré sur ton appareil ✓',
+      emailBad:'Vérifie ton adresse e-mail, ou laisse le champ vide.',
+      rulesTitle:'Règlement type (modèle, non actif)', rulesNote:'Modèle prêt à compléter le jour où un partenaire confirme un lot par écrit. Tant que les champs entre crochets ne sont pas remplis et publiés, aucun concours n’existe.',
+      announceTitle:'Modèle d’annonce partenaire (inactif)', announceNote:'À n’utiliser qu’après confirmation écrite du partenaire, avec le règlement complété publié en même temps.',
+      fairnessTitle:'Scores vérifiés', fairnessText:'Bornes de score par jeu, nombre de bonnes réponses cohérent, doublons refusés, envois trop rapides limités, pseudos modérés. Un score envoyé avec un autre code que celui du pseudo ne remplace pas le meilleur score du propriétaire.' },
+    en: { jaya:'We are preparing future partner prizes 🎁 For now, no contest is running and no prize is promised. Protect your nickname now: when a partner confirms a prize in writing, your verified scores will be ready.',
+      statusTitle:'Preparation status', statusNone:'No contest running. No prize to win for now.',
+      statusReady:'Player side ready: protected nickname, server-verified scores, draft rules written. Only a partner confirmed in writing is missing.',
+      identityTitle:'Your protected nickname', identityText:'Your personal code links your nickname to you. Keep it private, never share it publicly. It stays on your device; the server only keeps a fingerprint, never the plain code.',
+      yourCode:'Your personal code', show:'Show', hide:'Hide', copy:'📋 Copy my code', copied:'Code copied ✓ Keep it safe.',
+      noName:'Choose your nickname in your profile below first, then come back here: your code will protect it.',
+      consentTitle:'Be contacted if a prize arrives (optional)',
+      consentText:'Separate, explicit consent: ticking this box does not enter you into any contest. Your address stays on your device while no contest is active; it will only be sent after a fresh confirmation from you, for that contest only.',
+      consentLabel:'Yes, tell me if a partner-prize contest is launched.',
+      emailLabel:'Your email address (kept on your device for now)',
+      consentSave:'Save my choice', consentSaved:'Choice saved on your device ✓ Nothing was sent.',
+      consentOff:'Consent withdrawn on your device ✓',
+      emailBad:'Check your email address, or leave the field empty.',
+      rulesTitle:'Draft rules (template, not active)', rulesNote:'Template ready to complete the day a partner confirms a prize in writing. Until the bracketed fields are filled in and published, no contest exists.',
+      announceTitle:'Partner announcement template (inactive)', announceNote:'Only use after written partner confirmation, with the completed rules published at the same time.',
+      fairnessTitle:'Verified scores', fairnessText:'Score bounds per game, consistent correct-answer counts, duplicates refused, overly fast submissions limited, moderated nicknames. A score sent with a different code than the nickname owner’s does not replace the owner’s best score.' }
+  };
+  const pz = key => (PRIZE_COPY[lang] || PRIZE_COPY.en)[key] || key;
+  const PRIZE_RULES_TEMPLATE = [
+    'RÈGLEMENT TYPE — CONCOURS GAME ZONE TECHNORIZON (MODÈLE NON ACTIF)',
+    '1. Organisateur : Technorizon.fr, contact@technorizon.fr. Partenaire du lot : [NOM DU PARTENAIRE, confirmé par écrit le DATE].',
+    '2. Lot : [DESCRIPTION EXACTE DU LOT, valeur indicative si le partenaire la fournit]. Aucun lot n’est promis tant que ce règlement complété n’est pas publié.',
+    '3. Période : du [DATE ET HEURE DE DÉBUT, Europe/Paris] au [DATE ET HEURE DE FIN, Europe/Paris].',
+    '4. Participation gratuite, sans obligation d’achat. Jeu concerné : [JEU / DÉFI]. Score vérifié côté serveur, pseudo protégé par code personnel.',
+    '5. Désignation du gagnant : [MEILLEUR SCORE VÉRIFIÉ / TIRAGE PARMI LES X PREMIERS], en cas d’égalité [RÈGLE D’ÉGALITÉ]. Scores incohérents, doublons et pseudos modérés écartés après vérification.',
+    '6. Contact du gagnant : uniquement les joueurs ayant donné leur consentement explicite pour ce concours. Délai de réponse : [NOMBRE] jours, sinon [RÈGLE DE REMPLACEMENT].',
+    '7. Remise du lot : [MODE DE REMISE CONVENU AVEC LE PARTENAIRE]. Le partenaire reste responsable de la fourniture du lot annoncé.',
+    '8. Données personnelles : pseudo, score et, avec consentement, adresse de contact, utilisés uniquement pour ce concours, puis supprimés sous [DURÉE]. Droits : contact@technorizon.fr.',
+    '9. Âge minimum : [À FIXER AVANT LANCEMENT]. Technorizon peut annuler ou reporter le concours en cas de problème technique ou de fraude manifeste, en l’annonçant sur cette page.',
+    '10. Ce règlement complété doit être publié avant l’ouverture des participations. Le modèle seul ne crée aucun concours.'
+  ].join('\n');
+  const PRIZE_ANNOUNCE_TEMPLATE = [
+    '🎁 [À N’ACTIVER QU’APRÈS CONFIRMATION ÉCRITE DU PARTENAIRE]',
+    'La Game Zone Technorizon s’associe à [PARTENAIRE] !',
+    'À gagner : [LOT EXACT]. Pour participer gratuitement : joue à [JEU / DÉFI] entre le [DÉBUT] et le [FIN], avec ton pseudo protégé.',
+    'Règlement complet publié sur la page jeux avant l’ouverture. Aucune participation n’est ouverte tant que cette annonce complétée n’est pas publiée par Technorizon.fr.',
+    'Technorizon.fr · La musique sans frontières'
+  ].join('\n');
+  function renderPrizes() {
+    const stage = $('#lots-stage');
+    if (!stage) return;
+    const identity = player.identity || { code: '', consentContact: false, contactEmail: '' };
+    const hasName = Boolean(player.name);
+    const code = hasName ? ensurePlayerCode() : '';
+    stage.innerHTML = `${jayaHost(pz('jaya'))}
+      <div class="lots-grid">
+        <section class="lots-card"><h3>🎁 ${escapeHtml(pz('statusTitle'))}</h3>
+          <p><strong>${escapeHtml(pz('statusNone'))}</strong></p><p>${escapeHtml(pz('statusReady'))}</p></section>
+        <section class="lots-card"><h3>🔐 ${escapeHtml(pz('identityTitle'))}</h3>
+          <p>${escapeHtml(pz('identityText'))}</p>
+          ${hasName ? `<p class="lots-code-label">${escapeHtml(pz('yourCode'))} · ${escapeHtml(player.name)}</p>
+          <p class="lots-code" id="lots-code" aria-live="polite">TZ-••••-••••-••••</p>
+          <div class="result-actions">
+            <button class="secondary-action" id="lots-code-toggle" type="button">${escapeHtml(pz('show'))}</button>
+            <button class="secondary-action" id="lots-code-copy" type="button">${escapeHtml(pz('copy'))}</button>
+          </div>` : `<p>${escapeHtml(pz('noName'))}</p>`}
+          <p class="share-game-status" id="lots-code-status" aria-live="polite"></p></section>
+        <section class="lots-card"><h3>✉️ ${escapeHtml(pz('consentTitle'))}</h3>
+          <p>${escapeHtml(pz('consentText'))}</p>
+          <form id="lots-consent-form" class="lots-consent">
+            <label class="lots-consent-check"><input type="checkbox" id="lots-consent" ${identity.consentContact ? 'checked' : ''}> <span>${escapeHtml(pz('consentLabel'))}</span></label>
+            <label>${escapeHtml(pz('emailLabel'))}<input type="email" id="lots-email" autocomplete="email" maxlength="120" value="${escapeHtml(identity.contactEmail || '')}" placeholder="prenom@exemple.fr"></label>
+            <button class="primary-action" type="submit">${escapeHtml(pz('consentSave'))}</button>
+          </form>
+          <p class="share-game-status" id="lots-consent-status" aria-live="polite"></p></section>
+        <section class="lots-card"><h3>🛡️ ${escapeHtml(pz('fairnessTitle'))}</h3><p>${escapeHtml(pz('fairnessText'))}</p></section>
+      </div>
+      <details class="lots-details"><summary>📜 ${escapeHtml(pz('rulesTitle'))}</summary>
+        <p>${escapeHtml(pz('rulesNote'))}</p><pre>${escapeHtml(PRIZE_RULES_TEMPLATE)}</pre></details>
+      <details class="lots-details"><summary>📣 ${escapeHtml(pz('announceTitle'))}</summary>
+        <p>${escapeHtml(pz('announceNote'))}</p><pre>${escapeHtml(PRIZE_ANNOUNCE_TEMPLATE)}</pre></details>`;
+    let shown = false;
+    $('#lots-code-toggle')?.addEventListener('click', event => {
+      shown = !shown;
+      const node = $('#lots-code');
+      if (node) node.textContent = shown ? code : 'TZ-••••-••••-••••';
+      event.currentTarget.textContent = shown ? pz('hide') : pz('show');
+    });
+    $('#lots-code-copy')?.addEventListener('click', async () => {
+      const status = $('#lots-code-status');
+      try { await navigator.clipboard.writeText(code); if (status) status.textContent = pz('copied'); }
+      catch { if (status) status.textContent = code; }
+    });
+    $('#lots-consent-form')?.addEventListener('submit', event => {
+      event.preventDefault();
+      const consent = Boolean($('#lots-consent')?.checked);
+      const email = String($('#lots-email')?.value || '').trim().slice(0, 120);
+      const status = $('#lots-consent-status');
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { if (status) status.textContent = pz('emailBad'); return; }
+      player.identity = player.identity || { code: '', createdAt: '', consentContact: false, consentAt: '', contactEmail: '' };
+      player.identity.consentContact = consent;
+      player.identity.consentAt = consent ? new Date().toISOString() : '';
+      player.identity.contactEmail = consent ? email : '';
+      saveState();
+      if (status) status.textContent = consent ? pz('consentSaved') : pz('consentOff');
+    });
+  }
+  document.querySelectorAll('[data-home-game="lots"]').forEach(card =>
+    card.addEventListener('click', () => { openGamePanel('lots'); renderPrizes(); }));
+  document.querySelector('.game-tab[data-game="lots"]')?.addEventListener('click', renderPrizes);
+  renderPrizes();
 
 
   applyLanguage();
