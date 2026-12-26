@@ -29,18 +29,18 @@
       title: 'Jeux Technorizon — Blind Test, Hit ou Intox et TechnoQuiz',
       description: 'Jouez au Blind Test, à Hit ou Intox et au TechnoQuiz de Technorizon.fr.',
       home: "← Retour à la Game Zone", info: 'ⓘ Infos', heroTitle: 'Choisis ton jeu.<br><span>Défie tes amis</span>',
-      heroText: 'Du son, des défis et des points dans une salle de jeux 100 % Technorizon',
+      heroText: 'La musique sans frontières',
       profileEyebrow: 'PROFIL JOUEUR', profileTitle: 'Ton pseudo', nickname: 'Entre ton pseudo', save: 'Enregistrer',
       points: 'points', streak: 'jours de série', games: 'parties',
       blindTab: '<span>🎧</span> Blind Test', intoxTab: '<span>⚡</span> Hit ou Intox ?', quizTab: '<span>🧠</span> TechnoQuiz',
-      blindTitle: 'Blind Test Technorizon', blindLead: 'Écoute l’extrait et retrouve le titre. Cinq morceaux, quatre réponses, une seule bonne.',
-      blindIntro: 'Choisis ton mode. Les extraits durent jusqu’à 15 secondes.',
+      blindTitle: 'Blind Test Technorizon', blindLead: 'Écoute l’extrait, retrouve le titre.',
+      blindIntro: 'Prêt ? Choisis ta partie.',
       express: '<span>⚡</span><strong>Partie express</strong><small>5 extraits · partie rapide</small>',
       party: '<span>🎉</span><strong>Soirée entre amis</strong><small>25 extraits · chacun son tour !</small>',
-      trueFalse: 'VRAI OU FAUX', intoxLead: 'Une affirmation musicale s’affiche. À toi de décider si c’est un hit… ou une intox.',
-      intoxIntro: 'Cinq affirmations éditoriales et classiques pour tester ta culture dance, explication après chaque réponse.', intoxStart: 'Jouer à Hit ou Intox',
-      electro: 'CULTURE ÉLECTRO', quizLead: 'Artistes, titres et classiques : cinq questions pour montrer ce que tu sais.',
-      quizIntro: 'Anecdotes, années, pochettes floutées et émissions Technorizon : explication après chaque réponse.', quizStart: 'Lancer le TechnoQuiz',
+      trueFalse: 'VRAI OU FAUX', intoxLead: 'Vrai hit ou belle intox ? À toi de trancher.',
+      intoxIntro: '5 affirmations. Prêt ?', intoxStart: 'Jouer à Hit ou Intox',
+      electro: 'CULTURE ÉLECTRO', quizLead: 'Cinq questions de culture électro.',
+      quizIntro: '5 questions. Prêt ?', quizStart: 'Lancer le TechnoQuiz',
       topPlayers: 'TOP JOUEURS', rankingTitle: 'Classements en ligne',
       rankingNote: '',
       footer: '© 2026 Technorizon.fr · La musique sans frontières',
@@ -63,18 +63,18 @@
       title: 'Technorizon Games — Blind Test, Hit or Myth and TechnoQuiz',
       description: 'Play Technorizon.fr’s Blind Test, Hit or Myth and TechnoQuiz.',
       home: '← Back to Game Zone', info: 'ⓘ Info', heroTitle: 'Choose your game.<br><span>Challenge your friends</span>',
-      heroText: 'Music, challenges and points in a 100% Technorizon game room',
+      heroText: 'Music without borders',
       profileEyebrow: 'PLAYER PROFILE', profileTitle: 'Your nickname', nickname: 'Enter your nickname', save: 'Save',
       points: 'points', streak: 'day streak', games: 'games',
       blindTab: '<span>🎧</span> Blind Test', intoxTab: '<span>⚡</span> Hit or Myth?', quizTab: '<span>🧠</span> TechnoQuiz',
-      blindTitle: 'Technorizon Blind Test', blindLead: 'Listen to the clip and find the title. Five tracks, four answers, only one is right.',
-      blindIntro: 'Choose your mode. Clips last up to 15 seconds.',
+      blindTitle: 'Technorizon Blind Test', blindLead: 'Listen to the clip, name the track.',
+      blindIntro: 'Ready? Pick your game.',
       express: '<span>⚡</span><strong>Quick game</strong><small>5 clips · fast round</small>',
       party: '<span>🎉</span><strong>Friends’ night</strong><small>25 clips · take turns!</small>',
-      trueFalse: 'TRUE OR FALSE', intoxLead: 'A music statement appears. Decide whether it is a hit… or a myth.',
-      intoxIntro: 'Five editorial and classic statements to test your dance knowledge, with an explanation after each answer.', intoxStart: 'Play Hit or Myth',
-      electro: 'ELECTRONIC MUSIC', quizLead: 'Artists, tracks and classics: five questions to show what you know.',
-      quizIntro: 'Anecdotes, years, blurred covers and Technorizon shows: an explanation after each answer.', quizStart: 'Start TechnoQuiz',
+      trueFalse: 'TRUE OR FALSE', intoxLead: 'Real hit or clever myth? You decide.',
+      intoxIntro: '5 statements. Ready?', intoxStart: 'Play Hit or Myth',
+      electro: 'ELECTRONIC MUSIC', quizLead: 'Five electro culture questions.',
+      quizIntro: '5 questions. Ready?', quizStart: 'Start TechnoQuiz',
       topPlayers: 'TOP PLAYERS', rankingTitle: 'Leaderboard on this device',
       rankingNote: 'The online global leaderboard will arrive after this first version is approved.',
       footer: '© 2026 Technorizon.fr · Music without borders',
@@ -314,8 +314,8 @@
   const jayaVaried = key => (JAYA_VARIED[lang] || JAYA_VARIED.en)[key];
   const pickVaried = list => list[Math.floor(Math.random() * list.length)];
   const GZ_COPY = {
-    fr: { homeEyebrow:'GAME ZONE TECHNORIZON', homeTitle:'Choisis ton défi', blindCard:'Écoute l’extrait, retrouve le titre. Express 5 ou soirée 25, de 1980 à aujourd’hui.', intoxCard:'Vrai hit ou belle intox ? Anecdotes relues, niveaux Facile, Club, Expert, explication à chaque réponse.', quizCard:'Anecdotes, années, ordre chronologique, pochettes floutées, Jaya et émissions Technorizon.', soon:'AUJOURD’HUI', defiTitle:'Défi du jour', defiCard:'5 questions, les mêmes pour tous aujourd’hui, podium annoncé par Jaya et ligue de la semaine.', soonCta:'Jouer le défi →', play:'Jouer →', levelEyebrow:'TON NIVEAU', badgesEyebrow:'TES BADGES', nextLevel:'Plus que {points} pts avant {level}', maxLevel:'Niveau maximum atteint 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image pour Facebook', imageSaved:'Image de résultat téléchargée ✓ Partage-la sur Facebook !', imageShared:'Image de résultat partagée ✓', levelUp:'🎉 Nouveau niveau : {level} !', newBadge:'🏅 Nouveau badge : {badge}', rankLabel:'Rang', levelLabel:'Niveau', duelCard:'Joue 5 questions, envoie ton lien, ton ami joue les mêmes.', partyCard:'2 à 6 joueurs, même téléphone, équipes et manche finale.' },
-    en: { homeEyebrow:'TECHNORIZON GAME ZONE', homeTitle:'Pick your challenge', blindCard:'Listen to the clip, name the track. Express 5 or party 25, from 1980 to today.', intoxCard:'Real hit or clever myth? Reviewed anecdotes, Easy, Club and Expert levels, explanation after each answer.', quizCard:'Anecdotes, years, chronology, blurred covers, Jaya and Technorizon shows.', soon:'TODAY', defiTitle:'Daily Challenge', defiCard:'5 questions, the same for everyone today, Jaya announcing the podium and the weekly league.', soonCta:'Play the challenge →', play:'Play →', levelEyebrow:'YOUR LEVEL', badgesEyebrow:'YOUR BADGES', nextLevel:'{points} pts to go before {level}', maxLevel:'Maximum level reached 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image for Facebook', imageSaved:'Result image downloaded ✓ Share it on Facebook!', imageShared:'Result image shared ✓', levelUp:'🎉 New level: {level}!', newBadge:'🏅 New badge: {badge}', rankLabel:'Rank', levelLabel:'Level', duelCard:'Play 5 questions, send your link, your friend plays the same ones.', partyCard:'2 to 6 players, same phone, teams and a final round.' }
+    fr: { homeEyebrow:'GAME ZONE TECHNORIZON', homeTitle:'Choisis ton défi', blindCard:'Écoute l’extrait, retrouve le titre.', intoxCard:'Vrai hit ou belle intox ?', quizCard:'Anecdotes et culture électro.', soon:'AUJOURD’HUI', defiTitle:'Défi du jour', defiCard:'5 questions, les mêmes pour tous aujourd’hui, podium annoncé par Jaya et ligue de la semaine.', soonCta:'Jouer le défi →', play:'Jouer →', levelEyebrow:'TON NIVEAU', badgesEyebrow:'TES BADGES', nextLevel:'Plus que {points} pts avant {level}', maxLevel:'Niveau maximum atteint 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image pour Facebook', imageSaved:'Image de résultat téléchargée ✓ Partage-la sur Facebook !', imageShared:'Image de résultat partagée ✓', levelUp:'🎉 Nouveau niveau : {level} !', newBadge:'🏅 Nouveau badge : {badge}', rankLabel:'Rang', levelLabel:'Niveau', duelCard:'5 questions, envoie ton lien.', partyCard:'2 à 6 joueurs, même téléphone, équipes et manche finale.' },
+    en: { homeEyebrow:'TECHNORIZON GAME ZONE', homeTitle:'Pick your challenge', blindCard:'Listen to the clip, name the track.', intoxCard:'Real hit or clever myth?', quizCard:'Anecdotes and electro culture.', soon:'TODAY', defiTitle:'Daily Challenge', defiCard:'5 questions, the same for everyone today, Jaya announcing the podium and the weekly league.', soonCta:'Play the challenge →', play:'Play →', levelEyebrow:'YOUR LEVEL', badgesEyebrow:'YOUR BADGES', nextLevel:'{points} pts to go before {level}', maxLevel:'Maximum level reached 👑', badgesCount:'{earned} / {total} badges', imageFacebook:'📸 Image for Facebook', imageSaved:'Result image downloaded ✓ Share it on Facebook!', imageShared:'Result image shared ✓', levelUp:'🎉 New level: {level}!', newBadge:'🏅 New badge: {badge}', rankLabel:'Rank', levelLabel:'Level', duelCard:'5 questions, send your link.', partyCard:'2 to 6 players, same phone, teams and a final round.' }
   };
   const gz = (key, vars = {}) => ((GZ_COPY[lang] || GZ_COPY.en)[key] || key).replace(/\{(\w+)\}/g, (_, n) => vars[n] ?? '');
 
@@ -3700,4 +3700,135 @@
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(shareUrl).then(()=>{if(status)status.textContent='Lien de la Game Zone copié ✓'}).catch(()=>{window.prompt('Copie le lien de la Game Zone :',shareUrl)});return;}
     window.prompt('Copie le lien de la Game Zone :',shareUrl);
   });
+})();
+
+// ===== Chantier 10 (26/12/2026) — simplification Game Zone =====
+// Une seule navigation visible : accueil 4 entrées, écrans Jeux et
+// Duel & soirée, barre compacte dans les panneaux. Les anciens onglets
+// restent en interne (masqués) pour les liens profonds et les fonctions
+// des chantiers 1 à 8 : aucun score, aucun réglage perdu.
+(() => {
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const nav = $('#gz-nav');
+  const NAV_OF = { blind: 'games', intox: 'games', quiz: 'games', daily: 'daily', duel: 'versus', party: 'versus', radio: 'radio', lots: '' };
+  let view = 'home';
+
+  function setView(next, scrollTarget) {
+    view = next;
+    document.body.dataset.gzView = next;
+    const home = $('#gz-home'); if (home) home.hidden = next !== 'home';
+    const games = $('#gz-games'); if (games) games.hidden = next !== 'games';
+    const versus = $('#gz-versus'); if (versus) versus.hidden = next !== 'versus';
+    if (nav) nav.hidden = next === 'home';
+    if (scrollTarget) {
+      const el = $(scrollTarget);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  function markNav(key) {
+    $$('#gz-nav [data-gz-entry]').forEach(btn => {
+      const active = btn.dataset.gzEntry === key;
+      btn.classList.toggle('active', active);
+      if (active) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
+    });
+  }
+  function openPanel(game) {
+    const tab = document.querySelector(`.game-tab[data-game="${game}"]`);
+    if (tab) tab.click(); // déclenche les fonctions existantes + setView ci-dessous
+    else setView('panel');
+  }
+
+  // Tout passage par un ancien onglet (cartes, liens profonds, duel reçu,
+  // mini-lecteur, Jouer maintenant) affiche le panneau correspondant.
+  $$('.game-tab').forEach(tab => tab.addEventListener('click', () => {
+    setView('panel');
+    markNav(NAV_OF[tab.dataset.game] || '');
+  }));
+
+  $$('[data-gz-entry]').forEach(btn => btn.addEventListener('click', () => {
+    const entry = btn.dataset.gzEntry;
+    if (entry === 'home') { setView('home', '#gz-home'); markNav('home'); }
+    else if (entry === 'games') { setView('games', '#gz-games'); markNav('games'); }
+    else if (entry === 'versus') { setView('versus', '#gz-versus'); markNav('versus'); }
+    else if (entry === 'daily') openPanel('daily');
+    else if (entry === 'radio') openPanel('radio');
+  }));
+
+  // Plus : profil et classements repliés, ouverts à la demande
+  $$('[data-gz-open]').forEach(btn => btn.addEventListener('click', () => {
+    const fold = document.getElementById(btn.dataset.gzOpen === 'profile' ? 'gz-profile-fold' : 'gz-ranking-fold');
+    if (!fold) return;
+    setView('more');
+    markNav('');
+    fold.open = true;
+    fold.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+
+  // Résumés d'options en une ligne
+  const activeText = sel => { const el = document.querySelector(sel); return el ? el.textContent.trim() : ''; };
+  function blindSummary() {
+    const parts = [activeText('[data-decade-game="blind"] .decade-btn.active'),
+                   activeText('[data-blind-diff].active')];
+    const qtype = document.querySelector('[data-blind-qtype].active');
+    if (qtype && qtype.dataset.blindQtype !== 'title') parts.push(qtype.textContent.trim());
+    const pack = document.querySelector('[data-blind-pack].active');
+    if (pack && pack.dataset.blindPack !== 'all') parts.push(pack.textContent.trim());
+    const node = $('#blind-options-summary');
+    if (node) node.textContent = parts.filter(Boolean).join(' · ');
+  }
+  function editorialSummary(game) {
+    const parts = [activeText(`[data-decade-game="${game}"] .decade-btn.active`),
+                   activeText(`[data-ed-game="${game}"].active`)];
+    const node = document.getElementById(game + '-options-summary');
+    if (node) node.textContent = parts.filter(Boolean).join(' · ');
+  }
+  const refreshSummaries = () => { blindSummary(); editorialSummary('intox'); editorialSummary('quiz'); };
+  ['blind-options', 'intox-options', 'quiz-options'].forEach(id => {
+    const box = document.getElementById(id);
+    if (box) box.addEventListener('click', () => setTimeout(refreshSummaries, 0));
+  });
+  refreshSummaries();
+
+  // Bulle Jaya flottante du site : fermable, au-dessus du mini-lecteur,
+  // elle ne recouvre plus les boutons des jeux.
+  function enhanceJayaFab() {
+    const fab = document.querySelector('.jaya-fab');
+    if (!fab || fab.dataset.gzEnhanced) return Boolean(fab);
+    fab.dataset.gzEnhanced = '1';
+    let hidden = false;
+    try { hidden = sessionStorage.getItem('technorizon-games-jaya-hidden') === '1'; } catch {}
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'gz-jaya-close';
+    close.textContent = '×';
+    close.setAttribute('aria-label', document.documentElement.lang.startsWith('fr') ? 'Fermer Jaya' : 'Close Jaya');
+    const apply = () => {
+      fab.style.display = hidden ? 'none' : '';
+      close.style.display = hidden ? 'none' : '';
+      const panel = document.querySelector('.jaya-panel');
+      if (panel && hidden) panel.style.display = 'none';
+    };
+    close.addEventListener('click', () => {
+      hidden = true;
+      try { sessionStorage.setItem('technorizon-games-jaya-hidden', '1'); } catch {}
+      apply();
+    });
+    document.body.appendChild(close);
+    apply();
+    return true;
+  }
+  if (!enhanceJayaFab() && window.MutationObserver) {
+    const observer = new MutationObserver(() => { if (enhanceJayaFab()) observer.disconnect(); });
+    observer.observe(document.body, { childList: true, subtree: true });
+    setTimeout(() => observer.disconnect(), 15000);
+  }
+
+  // Vue de départ : accueil simple, sauf lien profond ou duel reçu
+  const params = new URLSearchParams(window.location.search);
+  const wanted = (params.get('jeu') || params.get('game') || '').toLowerCase();
+  const DEEP = { blind: 'blind', intox: 'intox', quiz: 'quiz', daily: 'daily', defi: 'daily', duel: 'duel', party: 'party', soiree: 'party', radio: 'radio', lots: 'lots' };
+  if (DEEP[wanted]) openPanel(DEEP[wanted]);
+  else if (/duel=/.test(window.location.hash || '')) { setView('panel'); markNav('versus'); }
+  else { setView('home'); markNav('home'); }
 })();

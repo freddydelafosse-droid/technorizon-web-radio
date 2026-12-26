@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="/ImageLogoFinal.png">
   <link rel="apple-touch-icon" href="/ImageLogoFinal.png">
   <link rel="stylesheet" href="/style-v2.css?v=13">
-  <link rel="stylesheet" href="/jeux.css?v=23">
+  <link rel="stylesheet" href="/jeux.css?v=24">
 <title>Jeux musicaux avec Jaya | Technorizon.fr</title><meta name="description" content="Jouez gratuitement au Blind Test, à Hit ou Intox, au TechnoQuiz et à Techno-Brick World Tour dans la Game Zone de Technorizon.fr."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="author" content="Technorizon.fr"><link rel="canonical" href="https://www.technorizon.fr/jeux-musicaux.html"><meta property="og:locale" content="fr_FR"><meta property="og:type" content="website"><meta property="og:site_name" content="Technorizon.fr"><meta property="og:title" content="Jeux musicaux avec Jaya | Technorizon.fr"><meta property="og:description" content="Jouez gratuitement au Blind Test, à Hit ou Intox et au TechnoQuiz avec Jaya dans la Game Zone de Technorizon.fr."><meta property="og:url" content="https://www.technorizon.fr/jeux.html"><meta property="og:image" content="https://www.technorizon.fr/game-zone-share.jpg?v=2"><meta property="og:image:secure_url" content="https://www.technorizon.fr/game-zone-share.jpg?v=2"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Technorizon.fr — La musique sans frontières"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Jeux musicaux avec Jaya | Technorizon.fr"><meta name="twitter:description" content="Jouez gratuitement au Blind Test, à Hit ou Intox et au TechnoQuiz avec Jaya dans la Game Zone de Technorizon.fr."><meta name="twitter:image" content="https://www.technorizon.fr/game-zone-share.jpg?v=2"><link id="tz-era-shared-css" rel="stylesheet" href="/era-theme.css?v=6"></head>
 <body data-content-page="games">
   <div class="games-page">
@@ -39,75 +39,98 @@
         </div>
         <div class="game-share-actions">
           <button id="play-now" class="game-play-btn" type="button">▶ Jouer maintenant</button>
-          <a class="game-listen-btn" href="/" target="_blank" rel="noopener">🎧 Écouter Technorizon</a>
-          <button id="share-game-zone" class="game-share-btn" type="button">↗ Partager la Game Zone</button>
         </div>
-        <p id="share-game-status" class="share-game-status" aria-live="polite"></p>
       </header>
 
 
-      <section class="game-home" aria-labelledby="game-home-title">
+      <section class="game-home" id="gz-home" aria-labelledby="game-home-title">
         <div class="game-home-head">
-          <span class="eyebrow" data-gz="homeEyebrow">GAME ZONE TECHNORIZON</span>
           <h2 id="game-home-title" data-gz="homeTitle">Choisis ton défi</h2>
         </div>
-        <div class="game-home-grid">
-          <button class="game-home-card" type="button" data-home-game="blind">
-            <span class="game-home-icon" aria-hidden="true">🎧</span>
-            <strong>Blind Test</strong>
-            <small data-gz="blindCard">Écoute l’extrait, retrouve le titre. Express 5 ou soirée 25, de 1980 à aujourd’hui.</small>
-            <span class="game-home-cta" data-gz="play">Jouer →</span>
+        <div class="gz-entries">
+          <button class="gz-entry" type="button" data-gz-entry="games">
+            <span class="gz-entry-icon" aria-hidden="true">🎧</span>
+            <span class="gz-entry-text"><strong>Jeux</strong><small>Blind Test, Hit ou Intox, TechnoQuiz</small></span>
+            <span class="gz-entry-arrow" aria-hidden="true">→</span>
           </button>
-          <button class="game-home-card" type="button" data-home-game="intox">
-            <span class="game-home-icon" aria-hidden="true">⚡</span>
-            <strong>Hit ou Intox ?</strong>
-            <small data-gz="intoxCard">Vrai hit ou belle intox ? Cinq affirmations pour tester ta culture dance.</small>
-            <span class="game-home-cta" data-gz="play">Jouer →</span>
+          <button class="gz-entry" type="button" data-gz-entry="daily">
+            <span class="gz-entry-icon" aria-hidden="true">🏆</span>
+            <span class="gz-entry-text"><strong>Défi du jour</strong><small>5 questions, les mêmes pour tous</small></span>
+            <span class="gz-entry-arrow" aria-hidden="true">→</span>
           </button>
-          <button class="game-home-card" type="button" data-home-game="quiz">
-            <span class="game-home-icon" aria-hidden="true">🧠</span>
-            <strong>TechnoQuiz</strong>
-            <small data-gz="quizCard">Artistes, titres et classiques électro : cinq questions, 75 points par bonne réponse.</small>
-            <span class="game-home-cta" data-gz="play">Jouer →</span>
+          <button class="gz-entry" type="button" data-gz-entry="versus">
+            <span class="gz-entry-icon" aria-hidden="true">⚔️</span>
+            <span class="gz-entry-text"><strong>Duel &amp; soirée</strong><small>Entre amis, par lien ou même téléphone</small></span>
+            <span class="gz-entry-arrow" aria-hidden="true">→</span>
           </button>
-          <button class="game-home-card" type="button" data-home-game="duel">
-            <span class="game-home-icon" aria-hidden="true">⚔️</span>
-            <strong>Duel entre amis</strong>
-            <small data-gz="duelCard">Joue 5 questions, envoie ton lien, ton ami joue les mêmes.</small>
-            <span class="game-home-cta" data-gz="play">Jouer →</span>
-          </button>
-          <button class="game-home-card" type="button" data-home-game="party">
-            <span class="game-home-icon" aria-hidden="true">🎉</span>
-            <strong>Mode soirée</strong>
-            <small data-gz="partyCard">2 à 6 joueurs, même téléphone, équipes et manche finale.</small>
-            <span class="game-home-cta" data-gz="play">Jouer →</span>
-          </button>
-          <button class="game-home-card is-radio" type="button" data-home-game="radio">
-            <span class="game-home-badge">EN DIRECT</span>
-            <span class="game-home-icon" aria-hidden="true">📻</span>
-            <strong>Radio en direct</strong>
-            <small>Écoute Technorizon sans quitter les jeux, reconnais le titre qui passe et relève le défi de l’émission.</small>
-            <span class="game-home-cta">Écouter et jouer →</span>
-          </button>
-          <button class="game-home-card is-prizes" type="button" data-home-game="lots">
-            <span class="game-home-badge">EN PRÉPARATION</span>
-            <span class="game-home-icon" aria-hidden="true">🎁</span>
-            <strong>Lots partenaires</strong>
-            <small>En préparation : aucun concours en cours, aucun lot promis pour le moment. Protège ton pseudo dès maintenant.</small>
-            <span class="game-home-cta">Voir la préparation →</span>
-          </button>
-          <button class="game-home-card is-daily" type="button" data-home-game="defi" aria-describedby="defi-soon-note">
-            <span class="game-home-badge" data-gz="soon">AUJOURD’HUI</span>
-            <span class="game-home-icon" aria-hidden="true">🏆</span>
-            <strong data-gz="defiTitle">Défi du jour</strong>
-            <small id="defi-soon-note" data-gz="defiCard">5 questions, les mêmes pour tous aujourd’hui, podium annoncé par Jaya et ligue de la semaine.</small>
-            <span class="game-home-cta" data-gz="soonCta">Jouer le défi →</span>
+          <button class="gz-entry" type="button" data-gz-entry="radio">
+            <span class="gz-entry-icon" aria-hidden="true">📻</span>
+            <span class="gz-entry-text"><strong>Radio en direct</strong><small>Écoute et reconnais le titre qui passe</small></span>
+            <span class="gz-entry-arrow" aria-hidden="true">→</span>
           </button>
         </div>
+        <details class="gz-fold" id="gz-plus">
+          <summary><span>Plus</span><small>Profil, classements, lots, partage</small></summary>
+          <div class="gz-fold-body gz-plus-list">
+            <button class="gz-row" type="button" data-gz-open="profile"><span aria-hidden="true">👤</span><span class="gz-entry-text"><strong>Profil, niveau et badges</strong><small>Ton pseudo et ta progression</small></span><span class="gz-entry-arrow" aria-hidden="true">→</span></button>
+            <button class="gz-row" type="button" data-gz-open="ranking"><span aria-hidden="true">🏆</span><span class="gz-entry-text"><strong>Classements</strong><small>Top joueurs, défi, ligue, époques</small></span><span class="gz-entry-arrow" aria-hidden="true">→</span></button>
+            <button class="gz-row" type="button" data-home-game="lots"><span aria-hidden="true">🎁</span><span class="gz-entry-text"><strong>Lots partenaires</strong><small>En préparation, aucun concours en cours</small></span><span class="gz-entry-arrow" aria-hidden="true">→</span></button>
+            <a class="gz-row" href="/" target="_blank" rel="noopener"><span aria-hidden="true">🎧</span><span class="gz-entry-text"><strong>Écouter Technorizon</strong><small>La radio, en direct</small></span><span class="gz-entry-arrow" aria-hidden="true">→</span></a>
+            <button class="gz-row" type="button" id="share-game-zone"><span aria-hidden="true">↗</span><span class="gz-entry-text"><strong>Partager la Game Zone</strong><small>Invite tes amis à jouer</small></span><span class="gz-entry-arrow" aria-hidden="true">→</span></button>
+            <p id="share-game-status" class="share-game-status" aria-live="polite"></p>
+          </div>
+        </details>
         <p id="game-home-status" class="share-game-status" aria-live="polite"></p>
       </section>
 
-      <nav class="game-tabs" aria-label="Choisir un jeu" role="tablist">
+      <section class="gz-chooser" id="gz-games" aria-labelledby="gz-games-title" hidden>
+        <button class="gz-back" type="button" data-gz-entry="home">← Accueil</button>
+        <h2 id="gz-games-title">Jeux</h2>
+        <div class="gz-entries">
+          <button class="gz-entry" type="button" data-home-game="blind">
+            <span class="gz-entry-icon" aria-hidden="true">🎧</span>
+            <span class="gz-entry-text"><strong>Blind Test</strong><small data-gz="blindCard">Écoute l’extrait, retrouve le titre.</small></span>
+            <span class="gz-entry-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="gz-entry" type="button" data-home-game="intox">
+            <span class="gz-entry-icon" aria-hidden="true">⚡</span>
+            <span class="gz-entry-text"><strong>Hit ou Intox ?</strong><small data-gz="intoxCard">Vrai hit ou belle intox ?</small></span>
+            <span class="gz-entry-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="gz-entry" type="button" data-home-game="quiz">
+            <span class="gz-entry-icon" aria-hidden="true">🧠</span>
+            <span class="gz-entry-text"><strong>TechnoQuiz</strong><small data-gz="quizCard">Anecdotes et culture électro.</small></span>
+            <span class="gz-entry-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="gz-chooser" id="gz-versus" aria-labelledby="gz-versus-title" hidden>
+        <button class="gz-back" type="button" data-gz-entry="home">← Accueil</button>
+        <h2 id="gz-versus-title">Duel &amp; soirée</h2>
+        <div class="gz-entries">
+          <button class="gz-entry" type="button" data-home-game="duel">
+            <span class="gz-entry-icon" aria-hidden="true">⚔️</span>
+            <span class="gz-entry-text"><strong>Duel entre amis</strong><small data-gz="duelCard">5 questions, envoie ton lien.</small></span>
+            <span class="gz-entry-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="gz-entry" type="button" data-home-game="party">
+            <span class="gz-entry-icon" aria-hidden="true">🎉</span>
+            <span class="gz-entry-text"><strong>Mode soirée</strong><small data-gz="partyCard">2 à 6 joueurs, même téléphone.</small></span>
+            <span class="gz-entry-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <nav class="gz-nav" id="gz-nav" aria-label="Game Zone" hidden>
+        <button type="button" data-gz-entry="home">Accueil</button>
+        <button type="button" data-gz-entry="games">Jeux</button>
+        <button type="button" data-gz-entry="daily">Défi</button>
+        <button type="button" data-gz-entry="versus">Duel &amp; soirée</button>
+        <button type="button" data-gz-entry="radio">Radio</button>
+      </nav>
+
+      <nav class="game-tabs gz-internal-tabs" aria-hidden="true" hidden>
         <button class="game-tab active" data-game="blind" type="button"><span>🎧</span> Blind Test</button>
         <button class="game-tab" data-game="intox" type="button"><span>⚡</span> Hit ou Intox ?</button>
         <button class="game-tab" data-game="quiz" type="button"><span>🧠</span> TechnoQuiz</button>
@@ -124,8 +147,8 @@
           <div><h2 id="blind-title">Blind Test Technorizon</h2></div>
           <div class="round-score"><span id="blind-round">0 / 5</span><strong id="blind-score">0 pts</strong></div>
         </div>
-        <p class="game-lead">Écoute l’extrait, choisis ta difficulté, ton pack et retrouve le titre ou l’artiste.</p>
-        <div class="decade-picker" data-decade-game="blind" aria-label="Choisir une époque"><span>Choisis ton époque</span><div class="decade-buttons decade-tabs"><button type="button" class="decade-btn active" data-decade="all" aria-pressed="true">Toutes époques</button><button type="button" class="decade-btn" data-decade="80s" aria-pressed="false">80’s</button><button type="button" class="decade-btn" data-decade="90s" aria-pressed="false">90’s</button><button type="button" class="decade-btn" data-decade="2000s" aria-pressed="false">2000’s</button><button type="button" class="decade-btn" data-decade="2010s" aria-pressed="false">2010’s</button><button type="button" class="decade-btn" data-decade="2020s" aria-pressed="false">2020’s</button></div></div>
+        <p class="game-lead">Écoute l’extrait, retrouve le titre.</p>
+        <details class="gz-options" id="blind-options"><summary><span>Options</span><small id="blind-options-summary"></small></summary><div class="gz-options-body"><div class="decade-picker" data-decade-game="blind" aria-label="Choisir une époque"><span>Choisis ton époque</span><div class="decade-buttons decade-tabs"><button type="button" class="decade-btn active" data-decade="all" aria-pressed="true">Toutes époques</button><button type="button" class="decade-btn" data-decade="80s" aria-pressed="false">80’s</button><button type="button" class="decade-btn" data-decade="90s" aria-pressed="false">90’s</button><button type="button" class="decade-btn" data-decade="2000s" aria-pressed="false">2000’s</button><button type="button" class="decade-btn" data-decade="2010s" aria-pressed="false">2010’s</button><button type="button" class="decade-btn" data-decade="2020s" aria-pressed="false">2020’s</button></div></div>
         <div class="blind-setup" id="blind-setup">
           <div class="blind-setup-group"><span data-bt="difficulty">Difficulté</span><div class="blind-chips" role="group" aria-label="Difficulté">
             <button type="button" class="blind-chip" data-blind-diff="facile">Facile · 15 s</button>
@@ -150,10 +173,10 @@
             <button type="button" class="blind-chip" data-blind-pack="furax">Technorizon Furax</button>
           </div></div>
           <p class="blind-setup-note" id="blind-setup-note" aria-live="polite"></p>
-        </div>
+        </div></div></details>
         <div id="blind-stage" class="game-stage">
           <div class="game-intro-icon">♫</div>
-          <p>Choisis ta difficulté, ton pack, puis ton mode. Bonus de rapidité, combos et jokers à la clé !</p>
+          <p>Prêt ? Choisis ta partie.</p>
           <div class="mode-grid">
             <button id="blind-start" class="mode-card cyan" type="button"><span>⚡</span><strong>Partie express</strong><small>5 extraits · partie rapide</small></button>
             <button id="blind-party" class="mode-card pink" type="button"><span>🎉</span><strong>Soirée entre amis</strong><small>25 extraits · chacun son tour !</small></button>
@@ -167,13 +190,13 @@
           <div><span class="secondary-badge">VRAI OU FAUX</span><h2 id="intox-title">Hit ou Intox ?</h2></div>
           <div class="round-score"><span id="intox-round">0 / 5</span><strong id="intox-score">0 pts</strong></div>
         </div>
-        <p class="game-lead">Une affirmation musicale s’affiche. À toi de décider si c’est un hit… ou une intox.</p>
-        <div class="decade-picker" data-decade-game="intox" aria-label="Choisir une époque"><span>Choisis ton époque</span><div class="decade-buttons decade-tabs"><button type="button" class="decade-btn active" data-decade="all" aria-pressed="true">Toutes époques</button><button type="button" class="decade-btn" data-decade="80s" aria-pressed="false">80’s</button><button type="button" class="decade-btn" data-decade="90s" aria-pressed="false">90’s</button><button type="button" class="decade-btn" data-decade="2000s" aria-pressed="false">2000’s</button><button type="button" class="decade-btn" data-decade="2010s" aria-pressed="false">2010’s</button><button type="button" class="decade-btn" data-decade="2020s" aria-pressed="false">2020’s</button></div></div>
+        <p class="game-lead">Vrai hit ou belle intox ? À toi de trancher.</p>
+        <details class="gz-options" id="intox-options"><summary><span>Options</span><small id="intox-options-summary"></small></summary><div class="gz-options-body"><div class="decade-picker" data-decade-game="intox" aria-label="Choisir une époque"><span>Choisis ton époque</span><div class="decade-buttons decade-tabs"><button type="button" class="decade-btn active" data-decade="all" aria-pressed="true">Toutes époques</button><button type="button" class="decade-btn" data-decade="80s" aria-pressed="false">80’s</button><button type="button" class="decade-btn" data-decade="90s" aria-pressed="false">90’s</button><button type="button" class="decade-btn" data-decade="2000s" aria-pressed="false">2000’s</button><button type="button" class="decade-btn" data-decade="2010s" aria-pressed="false">2010’s</button><button type="button" class="decade-btn" data-decade="2020s" aria-pressed="false">2020’s</button></div></div>
         <div class="decade-picker ed-picker" data-ed-picker="intox" aria-label="Choisir le niveau"><span data-ed-level-label>Niveau</span><div class="decade-buttons decade-tabs"><button type="button" class="decade-btn active" data-ed-diff="facile" data-ed-game="intox" aria-pressed="true">Facile · 75 pts</button><button type="button" class="decade-btn" data-ed-diff="club" data-ed-game="intox" aria-pressed="false">Club · 90 pts</button><button type="button" class="decade-btn" data-ed-diff="expert" data-ed-game="intox" aria-pressed="false">Expert · 110 pts</button></div></div>
-        <p class="ed-note" data-ed-note>Questions éditoriales relues par Jaya : anecdotes, années, ordre chronologique, émissions Technorizon. Facile 75 pts · Club 90 pts · Expert 110 pts.</p>
+        <p class="ed-note" data-ed-note>Facile 75 pts · Club 90 pts · Expert 110 pts. Explication après chaque réponse.</p></div></details>
         <div id="intox-stage" class="game-stage">
           <div class="game-intro-icon">⚡</div>
-          <p>Cinq affirmations éditoriales et classiques, explication après chaque réponse.</p>
+          <p>5 affirmations. Prêt ?</p>
           <button id="intox-start" class="primary-action" type="button">Jouer à Hit ou Intox</button>
         </div>
       </section>
@@ -183,13 +206,13 @@
           <div><span class="secondary-badge">CULTURE ÉLECTRO</span><h2 id="quiz-title">TechnoQuiz</h2></div>
           <div class="round-score"><span id="quiz-round">0 / 5</span><strong id="quiz-score">0 pts</strong></div>
         </div>
-        <p class="game-lead">Artistes, titres et classiques : cinq questions pour montrer ce que tu sais.</p>
-        <div class="decade-picker" data-decade-game="quiz" aria-label="Choisir une époque"><span>Choisis ton époque</span><div class="decade-buttons decade-tabs"><button type="button" class="decade-btn active" data-decade="all" aria-pressed="true">Toutes époques</button><button type="button" class="decade-btn" data-decade="80s" aria-pressed="false">80’s</button><button type="button" class="decade-btn" data-decade="90s" aria-pressed="false">90’s</button><button type="button" class="decade-btn" data-decade="2000s" aria-pressed="false">2000’s</button><button type="button" class="decade-btn" data-decade="2010s" aria-pressed="false">2010’s</button><button type="button" class="decade-btn" data-decade="2020s" aria-pressed="false">2020’s</button></div></div>
+        <p class="game-lead">Cinq questions de culture électro.</p>
+        <details class="gz-options" id="quiz-options"><summary><span>Options</span><small id="quiz-options-summary"></small></summary><div class="gz-options-body"><div class="decade-picker" data-decade-game="quiz" aria-label="Choisir une époque"><span>Choisis ton époque</span><div class="decade-buttons decade-tabs"><button type="button" class="decade-btn active" data-decade="all" aria-pressed="true">Toutes époques</button><button type="button" class="decade-btn" data-decade="80s" aria-pressed="false">80’s</button><button type="button" class="decade-btn" data-decade="90s" aria-pressed="false">90’s</button><button type="button" class="decade-btn" data-decade="2000s" aria-pressed="false">2000’s</button><button type="button" class="decade-btn" data-decade="2010s" aria-pressed="false">2010’s</button><button type="button" class="decade-btn" data-decade="2020s" aria-pressed="false">2020’s</button></div></div>
         <div class="decade-picker ed-picker" data-ed-picker="quiz" aria-label="Choisir le niveau"><span data-ed-level-label>Niveau</span><div class="decade-buttons decade-tabs"><button type="button" class="decade-btn active" data-ed-diff="facile" data-ed-game="quiz" aria-pressed="true">Facile · 75 pts</button><button type="button" class="decade-btn" data-ed-diff="club" data-ed-game="quiz" aria-pressed="false">Club · 90 pts</button><button type="button" class="decade-btn" data-ed-diff="expert" data-ed-game="quiz" aria-pressed="false">Expert · 110 pts</button></div></div>
-        <p class="ed-note" data-ed-note>Questions éditoriales relues par Jaya : anecdotes, années, ordre chronologique, émissions Technorizon. Facile 75 pts · Club 90 pts · Expert 110 pts.</p>
+        <p class="ed-note" data-ed-note>Facile 75 pts · Club 90 pts · Expert 110 pts. Explication après chaque réponse.</p></div></details>
         <div id="quiz-stage" class="game-stage">
           <div class="game-intro-icon">🧠</div>
-          <p>Anecdotes, années, pochettes floutées et émissions Technorizon.</p>
+          <p>5 questions. Prêt ?</p>
           <button id="quiz-start" class="primary-action" type="button">Lancer le TechnoQuiz</button>
         </div>
       </section>
@@ -201,7 +224,7 @@
           <div><span class="secondary-badge">🏆 DÉFI DU JOUR</span><h2 id="daily-title">Défi du jour</h2></div>
           <div class="round-score"><span id="daily-round">0 / 5</span><strong id="daily-score">0 pts</strong></div>
         </div>
-        <p class="game-lead">5 questions, les mêmes pour tous aujourd’hui. Un seul essai compté par jour, podium du jour et ligue de la semaine annoncés par Jaya.</p>
+        <p class="game-lead">5 questions, les mêmes pour tous aujourd’hui.</p>
         <div id="daily-stage" class="game-stage"></div>
         <audio id="daily-audio" preload="none"></audio>
       </section>
@@ -211,7 +234,7 @@
           <div><span class="secondary-badge">⚔️ DUEL ASYNCHRONE</span><h2 id="duel-title">Duel entre amis</h2></div>
           <div class="round-score"><span id="duel-round">0 / 5</span><strong id="duel-score">0 pts</strong></div>
         </div>
-        <p class="game-lead">5 questions, les mêmes pour toi et ton ami. Tu joues, tu envoies ton lien, il joue quand il veut. Revanche incluse, aucun temps réel.</p>
+        <p class="game-lead">Joue, envoie ton lien, ton ami joue les mêmes questions.</p>
         <div id="duel-stage" class="game-stage"></div>
         <audio id="duel-audio" preload="none"></audio>
       </section>
@@ -221,7 +244,7 @@
           <div><span class="secondary-badge">🎉 MÊME TÉLÉPHONE</span><h2 id="party-title">Mode soirée</h2></div>
           <div class="round-score"><span id="party-round">0 / 0</span><strong id="party-score">0 pts</strong></div>
         </div>
-        <p class="game-lead">2 à 6 joueurs sur le même téléphone, chacun son tour, équipes possibles, manche finale et podium animé par Jaya.</p>
+        <p class="game-lead">2 à 6 joueurs, même téléphone.</p>
         <div id="party-stage" class="game-stage"></div>
         <audio id="party-audio" preload="none"></audio>
       </section>
@@ -231,10 +254,10 @@
           <div><span class="secondary-badge">📻 EN DIRECT · TECHNORIZON.FR</span><h2 id="radio-title">Radio en direct</h2></div>
           <div class="round-score"><span id="radio-round">Direct</span><strong id="radio-score">0 pts</strong></div>
         </div>
-        <p class="game-lead">Le mini-lecteur en bas de page diffuse le direct sans quitter ton jeu. Reconnais le titre qui passe maintenant, puis relève le défi de l’émission en cours ou de la prochaine émission, annoncé par Jaya.</p>
+        <p class="game-lead">Écoute le direct, reconnais le titre qui passe.</p>
         <div id="radio-show-info" class="radio-show-info" aria-live="polite"></div>
         <div id="radio-stage" class="game-stage"></div>
-        <div class="radio-qr-grid" aria-label="QR codes Technorizon">
+        <details class="gz-fold gz-qr-fold"><summary><span>QR codes</span><small>Jeux et radio à scanner</small></summary><div class="gz-fold-body"><div class="radio-qr-grid" aria-label="QR codes Technorizon">
           <figure class="radio-qr-card">
             <canvas id="qr-games" class="duel-qr" width="296" height="296" aria-label="QR code vers les jeux Technorizon"></canvas>
             <figcaption><strong>🎮 Les jeux</strong><span>Scanne pour ouvrir la Game Zone</span><a href="https://www.technorizon.fr/jeux-musicaux.html">technorizon.fr/jeux-musicaux.html</a></figcaption>
@@ -244,7 +267,7 @@
             <figcaption><strong>📻 La radio</strong><span>Scanne pour écouter Technorizon.fr</span><a href="https://www.technorizon.fr/">technorizon.fr</a></figcaption>
           </figure>
         </div>
-        <p class="ranking-note">QR codes générés sur ton appareil, aucun service externe. La musique sans frontières.</p>
+        <p class="ranking-note">QR codes générés sur ton appareil, aucun service externe. La musique sans frontières.</p></div></details>
       </section>
 
       <section id="game-lots" class="game-panel glass" aria-labelledby="lots-title" hidden>
@@ -252,11 +275,11 @@
           <div><span class="secondary-badge">🎁 EN PRÉPARATION · AUCUN CONCOURS EN COURS</span><h2 id="lots-title">Lots partenaires</h2></div>
           <div class="round-score"><span>Statut</span><strong>Préparation</strong></div>
         </div>
-        <p class="game-lead">Nous préparons le terrain pour de futurs lots partenaires : pseudo protégé, scores vérifiés et règlement clair. Pour le moment, aucun concours n’est lancé et aucun lot n’est promis.</p>
+        <p class="game-lead">En préparation : aucun concours en cours, aucun lot promis.</p>
         <div id="lots-stage" class="game-stage"></div>
       </section>
 
-      <section class="player-card glass" aria-labelledby="profile-title">
+      <details class="gz-fold" id="gz-profile-fold"><summary><span>Profil, niveau et badges</span><small>Ton pseudo et ta progression</small></summary><div class="gz-fold-body"><section class="player-card glass" aria-labelledby="profile-title">
         <div>
           <span class="eyebrow">PROFIL JOUEUR</span>
           <h2 id="profile-title">Ton pseudo</h2>
@@ -286,8 +309,8 @@
           <div id="daily-objectives" class="daily-objectives"></div>
           <p id="streak-freeze" class="streak-freeze" aria-live="polite"></p>
         </div>
-      </section>
-      <section class="ranking-card glass" aria-labelledby="ranking-title">
+      </section></div></details>
+      <details class="gz-fold" id="gz-ranking-fold"><summary><span>Classements</span><small>Top joueurs, défi, ligue, époques</small></summary><div class="gz-fold-body"><section class="ranking-card glass" aria-labelledby="ranking-title">
         <div><span class="eyebrow">TOP JOUEURS</span><h2 id="ranking-title">Classements en ligne</h2></div>
         <div class="online-rankings">
           <div class="online-ranking"><h3>⚡ Blind Test Express</h3><ol id="ranking-blind-express" class="ranking-list"></ol></div>
@@ -326,6 +349,7 @@
           <p id="full-ranking-status" class="ranking-note" aria-live="polite"></p>
         </div>
       </section>
+      </div></details>
     </main>
 
     <section id="radio-miniplayer" class="radio-miniplayer" aria-label="Mini-lecteur radio Technorizon">
@@ -348,5 +372,5 @@
   </div>
   <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').then(registration=>registration.update()).catch(()=>{})}</script>
   <script src="/jeux-data.js?v=1" defer></script>
-  <script src="/jeux.js?v=25" defer></script>
+  <script src="/jeux.js?v=26" defer></script>
 </html>
