@@ -1,0 +1,22 @@
+/* Technorizon.fr — centrage exact logos Infos / Météo / Technoroscope
+   À appliquer cartes accueil + en-têtes infos.html, meteo.html, technoroscope.html
+   Même boîte, même taille SVG, aucun décalage. Premium et Bose : mêmes dimensions. */
+.tz-logo,
+.tz-card-icon{
+  width:132px;height:132px;
+  margin:4px auto 16px;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+}
+.tz-logo svg,
+.tz-card-icon svg{
+  width:92px;height:92px;
+  display:block;margin:0 auto;
+  flex:0 0 auto;
+}
+.tz-card{text-align:center}
+.tz-card h2,.tz-card h3{text-align:center;margin-left:auto;margin-right:auto}
+@media (max-width:480px){
+  .tz-logo,.tz-card-icon{width:118px;height:118px}
+  .tz-logo svg,.tz-card-icon svg{width:84px;height:84px}
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Météo, nuage minimal ligne fine et soleil">
+  <path d="M68 12v6M82 18l-4 4M86 32h-6M54 18l4 4" stroke="#edf1f5" stroke-width="3"/>
+  <circle cx="68" cy="32" r="9" stroke="#a3d8df" stroke-width="3"/>
+  <circle cx="68" cy="32" r="2" fill="#a3d8df" stroke="none"/>
+  <path d="M30 78h42a12 12 0 0 0 1-24 20 20 0 0 0-38-6 16 16 0 0 0-18 12 11 11 0 0 0 13 18z" fill="#10151c" stroke="#d7e6eb" stroke-width="3"/>
+</svg>
