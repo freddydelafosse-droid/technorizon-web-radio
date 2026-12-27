@@ -29,8 +29,14 @@ final class Technoroscope {
             "21.06 – 22.07", "23.07 – 22.08", "23.08 – 22.09", "23.09 – 22.10",
             "23.10 – 21.11", "22.11 – 21.12", "22.12 – 19.01", "20.01 – 18.02",
             "19.02 – 20.03"};
-    static final String[] SYMBOLS = {"\u2648", "\u2649", "\u264A", "\u264B", "\u264C", "\u264D",
-            "\u264E", "\u264F", "\u2650", "\u2651", "\u2652", "\u2653"};
+    // U+FE0E force la présentation texte (jamais emoji) si un symbole est
+    // réutilisé en texte ; l'écran Horoscope dessine ses glyphes en
+    // vectoriel (DailyActivity.ZodiacView), donc aucun emoji violet
+    // Android possible, capture DJ du 27 décembre 2026.
+    static final String[] SYMBOLS = {"\u2648\uFE0E", "\u2649\uFE0E", "\u264A\uFE0E",
+            "\u264B\uFE0E", "\u264C\uFE0E", "\u264D\uFE0E", "\u264E\uFE0E",
+            "\u264F\uFE0E", "\u2650\uFE0E", "\u2651\uFE0E", "\u2652\uFE0E",
+            "\u2653\uFE0E"};
 
     static final class Category {
         final String key;
@@ -129,9 +135,9 @@ final class Technoroscope {
         String base = sign.size() > 1 ? str(sign.get(1)) : "";
         Map<String, Object> copy = obj(ui.get(lang));
         List<Category> categories = new ArrayList<>();
-        categories.add(category("work", "\uD83D\uDCBC", copy, date, signIndex, key));
-        categories.add(category("love", "\u2764\uFE0F", copy, date, signIndex, key));
-        categories.add(category("health", "\uD83C\uDF3F", copy, date, signIndex, key));
+        categories.add(category("work", "", copy, date, signIndex, key));
+        categories.add(category("love", "", copy, date, signIndex, key));
+        categories.add(category("health", "", copy, date, signIndex, key));
         return new Result(key, name, SYMBOLS[signIndex], str(copy.get("trend")),
                 summaryText(base, date, signIndex), str(copy.get("note")), categories);
     }

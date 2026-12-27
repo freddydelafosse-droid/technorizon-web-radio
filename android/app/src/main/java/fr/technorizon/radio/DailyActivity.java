@@ -47,7 +47,7 @@ public final class DailyActivity extends Activity {
     private LinearLayout horoscopeBox;
     private LinearLayout[] signCells;
     private TextView[] signNames;
-    private TextView[] signMedals;
+    private ZodiacView[] signMedals;
     private Technoroscope technoroscope;
     private String selectedSign = "";
     private String uiSignature;
@@ -126,7 +126,7 @@ public final class DailyActivity extends Activity {
         selectedSign = Prefs.horoscopeSign(this);
         signCells = new LinearLayout[Technoroscope.KEYS.length];
         signNames = new TextView[Technoroscope.KEYS.length];
-        signMedals = new TextView[Technoroscope.KEYS.length];
+        signMedals = new ZodiacView[Technoroscope.KEYS.length];
         for (int row = 0; row < 4; row++) {
             LinearLayout signRow = new LinearLayout(this);
             signRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -141,8 +141,10 @@ public final class DailyActivity extends Activity {
                 cell.setPadding(Ui.dp(this, 2), Ui.dp(this, 6), Ui.dp(this, 2), Ui.dp(this, 5));
                 cell.setClickable(true);
                 cell.setFocusable(true);
-                TextView medal = Ui.text(this, Technoroscope.SYMBOLS[index], 19, Ui.ACCENT_LIGHT, false);
-                medal.setGravity(android.view.Gravity.CENTER);
+                // Glyphe dessiné en vectoriel, jamais un caractère :
+                // Android rendait les symboles zodiacaux en emojis
+                // violets (capture DJ 27/12/2026), couleur ignorée.
+                ZodiacView medal = new ZodiacView(this, index, Ui.ACCENT_LIGHT);
                 medal.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
                 int medalSize = Ui.dp(this, 38);
                 cell.addView(medal, new LinearLayout.LayoutParams(medalSize, medalSize));
@@ -291,7 +293,7 @@ public final class DailyActivity extends Activity {
             signCells[i].setBackground(Ui.gradient(this, Ui.PANEL_HIGH, Ui.PANEL, 16,
                     active ? Ui.ACCENT : Ui.ACCENT_DEEP));
             signMedals[i].setBackground(medalBackground(active));
-            signMedals[i].setTextColor(active ? Ui.ACCENT_LIGHT : Ui.ACCENT);
+            signMedals[i].setGlyphColor(active ? Ui.ACCENT_LIGHT : Ui.ACCENT);
             signNames[i].setTextColor(active ? Ui.ACCENT_LIGHT : Ui.WHITE);
         }
         horoscopeBox.removeAllViews();
@@ -319,8 +321,8 @@ public final class DailyActivity extends Activity {
         LinearLayout headRow = new LinearLayout(this);
         headRow.setOrientation(LinearLayout.HORIZONTAL);
         headRow.setGravity(android.view.Gravity.CENTER);
-        TextView headMedal = Ui.text(this, result.symbol, 26, Ui.ACCENT_LIGHT, false);
-        headMedal.setGravity(android.view.Gravity.CENTER);
+        int resultIndex = java.util.Arrays.asList(Technoroscope.KEYS).indexOf(selectedSign);
+        ZodiacView headMedal = new ZodiacView(this, Math.max(0, resultIndex), Ui.ACCENT_LIGHT);
         headMedal.setBackground(medalBackground(true));
         headMedal.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         int headSize = Ui.dp(this, 52);
@@ -379,7 +381,7 @@ public final class DailyActivity extends Activity {
         card.setBackground(Ui.gradient(this, Ui.PANEL_HIGH, Ui.PANEL, 16, Ui.ACCENT_DEEP));
         LinearLayout top = new LinearLayout(this);
         top.setOrientation(LinearLayout.HORIZONTAL);
-        TextView label = Ui.text(this, category.icon + "  " + category.label,
+        TextView label = Ui.text(this, category.label,
                 15, Ui.WHITE, true);
         top.addView(label, new LinearLayout.LayoutParams(0, -2, 1f));
         top.addView(Ui.text(this, category.ratingLabel, 12, color, true));
@@ -769,5 +771,121 @@ public final class DailyActivity extends Activity {
             while ((line = reader.readLine()) != null) out.append(line);
         }
         return out.toString();
+    }
+
+    /**
+     * Glyphe zodiacal dessiné au trait (Canvas), jamais un caractère
+     * Unicode : Android affiche les signes en emojis couleur violets et ignore
+     * la couleur du texte (capture DJ du 27 décembre 2026, 0.16.1).
+     * Trait teinté par le skin : Premium platine / cyan pâle
+     * (Ui.ACCENT_LIGHT / Ui.ACCENT), Bose argent. Coordonnées 0–100.
+     */
+    static final class ZodiacView extends android.view.View {
+        private final int signIndex;
+        private final android.graphics.Paint paint = new android.graphics.Paint(
+                android.graphics.Paint.ANTI_ALIAS_FLAG);
+
+        ZodiacView(android.content.Context context, int signIndex, int color) {
+            super(context);
+            this.signIndex = signIndex;
+            paint.setStyle(android.graphics.Paint.Style.STROKE);
+            paint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+            paint.setStrokeJoin(android.graphics.Paint.Join.ROUND);
+            paint.setColor(color);
+        }
+
+        void setGlyphColor(int color) {
+            paint.setColor(color);
+            invalidate();
+        }
+
+        @Override protected void onDraw(android.graphics.Canvas canvas) {
+            super.onDraw(canvas);
+            float size = Math.min(getWidth(), getHeight());
+            float inset = size * 0.24f;
+            float scale = (size - inset * 2f) / 100f;
+            paint.setStrokeWidth(Math.max(1.6f, size * 0.045f));
+            canvas.save();
+            canvas.translate((getWidth() - size) / 2f + inset,
+                    (getHeight() - size) / 2f + inset);
+            canvas.scale(scale, scale);
+            android.graphics.Path p = new android.graphics.Path();
+            switch (signIndex) {
+                case 0: // Bélier : cornes + trait central
+                    p.moveTo(50, 84); p.lineTo(50, 46);
+                    p.moveTo(50, 46); p.cubicTo(38, 46, 25, 38, 25, 26);
+                    p.cubicTo(25, 15, 37, 11, 43, 18);
+                    p.moveTo(50, 46); p.cubicTo(62, 46, 75, 38, 75, 26);
+                    p.cubicTo(75, 15, 63, 11, 57, 18);
+                    break;
+                case 1: // Taureau : cercle + cornes
+                    p.addCircle(50, 63, 19, android.graphics.Path.Direction.CW);
+                    p.moveTo(27, 40); p.cubicTo(33, 20, 67, 20, 73, 40);
+                    break;
+                case 2: // Gémeaux : deux montants, arcs haut et bas
+                    p.moveTo(35, 28); p.lineTo(35, 72);
+                    p.moveTo(65, 28); p.lineTo(65, 72);
+                    p.moveTo(24, 28); p.quadTo(50, 16, 76, 28);
+                    p.moveTo(24, 72); p.quadTo(50, 84, 76, 72);
+                    break;
+                case 3: // Cancer : deux cercles et courbes
+                    p.addCircle(35, 35, 10, android.graphics.Path.Direction.CW);
+                    p.moveTo(45, 29); p.cubicTo(62, 18, 79, 29, 77, 45);
+                    p.addCircle(65, 65, 10, android.graphics.Path.Direction.CW);
+                    p.moveTo(55, 71); p.cubicTo(38, 82, 21, 71, 23, 55);
+                    break;
+                case 4: // Lion : cercle + boucle
+                    p.addCircle(37, 64, 17, android.graphics.Path.Direction.CW);
+                    p.moveTo(51, 56); p.cubicTo(65, 50, 60, 30, 72, 24);
+                    p.cubicTo(83, 19, 88, 32, 80, 40);
+                    p.cubicTo(74, 46, 66, 41, 69, 33);
+                    break;
+                case 5: // Vierge : M + boucle
+                    p.moveTo(20, 80); p.lineTo(20, 28);
+                    p.cubicTo(20, 44, 30, 52, 36, 40);
+                    p.cubicTo(41, 30, 48, 28, 48, 42);
+                    p.lineTo(48, 64);
+                    p.cubicTo(56, 80, 76, 78, 78, 62);
+                    p.cubicTo(79, 49, 63, 47, 62, 60);
+                    break;
+                case 6: // Balance : dôme + socle
+                    p.moveTo(30, 60); p.cubicTo(30, 42, 42, 34, 50, 34);
+                    p.cubicTo(58, 34, 70, 42, 70, 60);
+                    p.moveTo(20, 60); p.lineTo(80, 60);
+                    p.moveTo(20, 76); p.lineTo(80, 76);
+                    break;
+                case 7: // Scorpion : M + queue en flèche
+                    p.moveTo(20, 80); p.lineTo(20, 28);
+                    p.cubicTo(20, 44, 30, 52, 36, 40);
+                    p.cubicTo(41, 30, 48, 28, 48, 42);
+                    p.lineTo(48, 62);
+                    p.cubicTo(58, 78, 76, 74, 79, 56);
+                    p.moveTo(66, 53); p.lineTo(79, 56); p.lineTo(77, 69);
+                    break;
+                case 8: // Sagittaire : flèche diagonale barrée
+                    p.moveTo(26, 74); p.lineTo(74, 26);
+                    p.moveTo(48, 26); p.lineTo(74, 26); p.lineTo(74, 52);
+                    p.moveTo(36, 46); p.lineTo(54, 64);
+                    break;
+                case 9: // Capricorne : V + boucle
+                    p.moveTo(24, 24); p.lineTo(42, 64); p.lineTo(56, 26);
+                    p.cubicTo(72, 22, 82, 38, 74, 54);
+                    p.cubicTo(66, 69, 47, 65, 49, 50);
+                    break;
+                case 10: // Verseau : double vague
+                    p.moveTo(16, 40); p.lineTo(30, 29); p.lineTo(44, 40);
+                    p.lineTo(58, 29); p.lineTo(72, 40); p.lineTo(86, 29);
+                    p.moveTo(16, 66); p.lineTo(30, 55); p.lineTo(44, 66);
+                    p.lineTo(58, 55); p.lineTo(72, 66); p.lineTo(86, 55);
+                    break;
+                default: // Poissons : deux arcs + trait central
+                    p.moveTo(38, 20); p.cubicTo(22, 38, 22, 62, 38, 80);
+                    p.moveTo(62, 20); p.cubicTo(78, 38, 78, 62, 62, 80);
+                    p.moveTo(50, 22); p.lineTo(50, 78);
+                    break;
+            }
+            canvas.drawPath(p, paint);
+            canvas.restore();
+        }
     }
 }
