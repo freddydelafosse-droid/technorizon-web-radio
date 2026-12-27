@@ -1,6 +1,7 @@
 name: Transfert temporaire 0.16.1
 on:
-  workflow_dispatch:
+  push:
+    branches: [android-app-planning]
 permissions:
   contents: write
 jobs:
