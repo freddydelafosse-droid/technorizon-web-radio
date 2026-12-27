@@ -1,0 +1,154 @@
+/* Technoroscope — fonds de page par skin, 27 décembre 2026.
+   Bloc additif préparé, RIEN EN LIGNE, dépôt seulement après feu vert de Freddy.
+   Portée stricte : page Technoroscope uniquement
+   (body[data-content-page="technoroscope"]), skins Premium, Bose et Vinyle.
+   AUCUN sélecteur cassette90 : la cassette, parfaite, n'est pas touchée.
+   Les médaillons statiques et l'horoscope complet ne sont pas modifiés :
+   ce bloc ne règle que fond de page, panneau, titre, sponsor, résultat
+   et cartes Travail / Amour / Santé.
+   Dépôt proposé : coller ce bloc dans le <style id="tz-medaillons-inline">
+   de technoroscope.html, ou l'ajouter à la fin de era-theme.css avec
+   incrément anti-cache (?v=8) et CACHE sw.js incrémenté. */
+
+/* ---------- Premium : graphite / platine ---------- */
+html[data-tz-theme="premium"] body[data-content-page="technoroscope"]{
+  background:#080a0e!important;color:#edf1f5!important}
+html[data-tz-theme="premium"] body[data-content-page="technoroscope"] .bg{
+  background:radial-gradient(ellipse at 50% 0%,#232a35 0%,#11151c 46%,#080a0e 100%) fixed!important;
+  filter:none!important}
+html[data-tz-theme="premium"] body[data-content-page="technoroscope"] .shade{
+  background:linear-gradient(180deg,rgba(1,3,7,.30),rgba(1,3,7,.66))!important}
+html[data-tz-theme="premium"] body[data-content-page="technoroscope"] .page{
+  background:linear-gradient(155deg,#1b1f26,#101217 42%,#0a0c11 88%)!important;
+  border:1px solid rgba(166,176,189,.34)!important;border-radius:18px!important;
+  box-shadow:0 20px 48px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.07)!important;
+  color:#edf1f5!important}
+html[data-tz-theme="premium"] body[data-content-page="technoroscope"] :is(.title,h1){
+  color:#edf1f5!important;text-shadow:none!important}
+html[data-tz-theme="premium"] body[data-content-page="technoroscope"] .tz-title-line{
+  background:linear-gradient(90deg,transparent,#9aaab9,#b6dce1,#95899c,transparent)!important;
+  box-shadow:none!important}
+html[data-tz-theme="premium"] body[data-content-page="technoroscope"] :is(.sub,.intro,.astro-note){
+  color:#bdc6d1!important;text-shadow:none!important}
+html[data-tz-theme="premium"] body[data-content-page="technoroscope"] :is(.back,.lang-select){
+  color:#a3d8df!important;background-color:#11151c!important;
+  border-color:rgba(160,174,187,.42)!important}
+html[data-tz-theme="premium"] body[data-content-page="technoroscope"]
+  :is([class*="sponsor"],[class*="partner"],.astro-card,.astro-card-love,.astro-card-health){
+  background:linear-gradient(150deg,#1a2028,#10131a)!important;
+  border:1px solid rgba(165,179,192,.26)!important;color:#e4e9ef!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.05),0 6px 16px rgba(0,0,0,.28)!important}
+html[data-tz-theme="premium"] body[data-content-page="technoroscope"] .result{
+  border-top-color:rgba(165,179,192,.28)!important;color:#e4e9ef!important}
+html[data-tz-theme="premium"] body[data-content-page="technoroscope"]
+  :is(.result-sign,.astro-card h3){color:#edf1f5!important}
+html[data-tz-theme="premium"] body[data-content-page="technoroscope"] .result-date{color:#a3d8df!important}
+html[data-tz-theme="premium"] body[data-content-page="technoroscope"]
+  :is(.result-summary,.astro-card p){color:#cfd8e0!important}
+html[data-tz-theme="premium"] body[data-content-page="technoroscope"] .astro-score{color:#b3dce2!important}
+html[data-tz-theme="premium"] body[data-content-page="technoroscope"] .astro-meter span{
+  background:rgba(237,241,245,.14)!important}
+html[data-tz-theme="premium"] body[data-content-page="technoroscope"] .astro-meter span.on{
+  background:#a1c5ce!important;box-shadow:none!important}
+html[data-tz-theme="premium"] body[data-content-page="technoroscope"] .horoscope-share{
+  background:linear-gradient(180deg,#f3f5f7,#b6bec7)!important;color:#181d25!important;
+  border:1px solid #e6eaef!important;box-shadow:0 5px 15px rgba(0,0,0,.35)!important}
+html[data-tz-theme="premium"] body[data-content-page="technoroscope"] .share-icon{
+  background:rgba(163,216,223,.16)!important;color:#202b36!important}
+
+/* ---------- Bose : noir mat ---------- */
+html[data-tz-theme="bose"] body[data-content-page="technoroscope"]{
+  background:#020203!important;color:#e7e7e9!important}
+html[data-tz-theme="bose"] body[data-content-page="technoroscope"] .bg{
+  background:radial-gradient(ellipse at 50% 0%,#1a1a1b 0%,#0a0a0b 48%,#020203 100%) fixed!important;
+  filter:none!important}
+html[data-tz-theme="bose"] body[data-content-page="technoroscope"] .shade{
+  background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.78))!important}
+html[data-tz-theme="bose"] body[data-content-page="technoroscope"] .page{
+  background:linear-gradient(155deg,#151516,#080809 42%,#040405 95%)!important;
+  border:1px solid rgba(181,181,181,.30)!important;border-radius:18px!important;
+  box-shadow:0 20px 48px rgba(0,0,0,.70),inset 0 1px rgba(255,255,255,.04)!important;
+  color:#e7e7e9!important}
+html[data-tz-theme="bose"] body[data-content-page="technoroscope"] :is(.title,h1){
+  color:#eeeeef!important;text-shadow:none!important}
+html[data-tz-theme="bose"] body[data-content-page="technoroscope"] .tz-title-line{
+  background:linear-gradient(90deg,transparent,#9fa0a3,#dedfe0,#8c8d90,transparent)!important;
+  box-shadow:none!important}
+html[data-tz-theme="bose"] body[data-content-page="technoroscope"] :is(.sub,.intro,.astro-note){
+  color:#b9b9bc!important;text-shadow:none!important}
+html[data-tz-theme="bose"] body[data-content-page="technoroscope"] :is(.back,.lang-select){
+  color:#d0d0d3!important;background-color:#111112!important;
+  border-color:rgba(153,153,155,.42)!important}
+html[data-tz-theme="bose"] body[data-content-page="technoroscope"]
+  :is([class*="sponsor"],[class*="partner"],.astro-card,.astro-card-love,.astro-card-health){
+  background:linear-gradient(150deg,#141415,#09090a)!important;
+  border:1px solid rgba(179,179,179,.20)!important;color:#e7e7e9!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.03),0 6px 16px rgba(0,0,0,.40)!important}
+html[data-tz-theme="bose"] body[data-content-page="technoroscope"] .result{
+  border-top-color:rgba(179,179,179,.22)!important;color:#e7e7e9!important}
+html[data-tz-theme="bose"] body[data-content-page="technoroscope"]
+  :is(.result-sign,.astro-card h3){color:#eeeeef!important}
+html[data-tz-theme="bose"] body[data-content-page="technoroscope"] .result-date{color:#d0d0d3!important}
+html[data-tz-theme="bose"] body[data-content-page="technoroscope"]
+  :is(.result-summary,.astro-card p){color:#c9c9cc!important}
+html[data-tz-theme="bose"] body[data-content-page="technoroscope"] .astro-score{color:#d8d8da!important}
+html[data-tz-theme="bose"] body[data-content-page="technoroscope"] .astro-meter span{
+  background:rgba(231,231,233,.13)!important}
+html[data-tz-theme="bose"] body[data-content-page="technoroscope"] .astro-meter span.on{
+  background:#c9c9cc!important;box-shadow:none!important}
+html[data-tz-theme="bose"] body[data-content-page="technoroscope"] .horoscope-share{
+  background:linear-gradient(180deg,#2a2a2b,#141415)!important;color:#eeeeef!important;
+  border:1px solid rgba(209,209,212,.55)!important;box-shadow:0 5px 15px rgba(0,0,0,.55)!important}
+html[data-tz-theme="bose"] body[data-content-page="technoroscope"] .share-icon{
+  background:rgba(216,216,218,.13)!important;color:#eeeeef!important}
+
+/* ---------- Vinyle : pétrole et doré, couleurs existantes du skin ----------
+   Reprises telles quelles de vinyl-pages.css :
+   --vinyl-forest #0c2426, --vinyl-teal #355b5b, --vinyl-gold #dbb967,
+   --vinyl-cream #f5e7c8, fond #3e6766 → #173637 → #071719,
+   panneaux #315858 → #102d30, bordure #b7974d, titre #f3d487,
+   boutons #446d68 → #18383a, texte bouton #f7e5b9. */
+html[data-tz-theme="vinyl"] body[data-content-page="technoroscope"]{
+  background:#071719!important;color:#f5e7c8!important}
+html[data-tz-theme="vinyl"] body[data-content-page="technoroscope"] .bg{
+  background:radial-gradient(ellipse at 50% 0%,#3e6766 0%,#173637 43%,#071719 100%) fixed!important;
+  filter:none!important}
+html[data-tz-theme="vinyl"] body[data-content-page="technoroscope"] .shade{
+  background:radial-gradient(ellipse at top,rgba(82,117,116,.20),transparent 70%)!important}
+html[data-tz-theme="vinyl"] body[data-content-page="technoroscope"] .page{
+  background:linear-gradient(145deg,rgba(49,88,88,.92),rgba(16,45,48,.93))!important;
+  border:1px solid #b7974d!important;border-radius:18px!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.07),0 9px 24px rgba(0,0,0,.25)!important;
+  color:#f5e7c8!important}
+html[data-tz-theme="vinyl"] body[data-content-page="technoroscope"] :is(.title,h1){
+  color:#f3d487!important;text-shadow:0 1px 4px rgba(0,0,0,.33)!important}
+html[data-tz-theme="vinyl"] body[data-content-page="technoroscope"] .tz-title-line{
+  background:linear-gradient(90deg,transparent,#b7974d,#dbb967,#b7974d,transparent)!important;
+  box-shadow:none!important}
+html[data-tz-theme="vinyl"] body[data-content-page="technoroscope"] :is(.sub,.intro,.astro-note){
+  color:#d1c5a9!important;text-shadow:none!important}
+html[data-tz-theme="vinyl"] body[data-content-page="technoroscope"] :is(.back,.lang-select){
+  color:#f1cc75!important;background-color:#102b2e!important;
+  border-color:#b7974d!important}
+html[data-tz-theme="vinyl"] body[data-content-page="technoroscope"]
+  :is([class*="sponsor"],[class*="partner"],.astro-card,.astro-card-love,.astro-card-health){
+  background:linear-gradient(145deg,#315959,#112e31)!important;
+  border:1px solid #aa904f!important;color:#f3e5c6!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.07),0 9px 24px rgba(0,0,0,.25)!important}
+html[data-tz-theme="vinyl"] body[data-content-page="technoroscope"] .result{
+  border-top-color:#b7974d!important;color:#f5e7c8!important}
+html[data-tz-theme="vinyl"] body[data-content-page="technoroscope"]
+  :is(.result-sign,.astro-card h3){color:#f3d487!important}
+html[data-tz-theme="vinyl"] body[data-content-page="technoroscope"] .result-date{color:#efcb78!important}
+html[data-tz-theme="vinyl"] body[data-content-page="technoroscope"]
+  :is(.result-summary,.astro-card p){color:#f3e5c6!important}
+html[data-tz-theme="vinyl"] body[data-content-page="technoroscope"] .astro-score{color:#efcb78!important}
+html[data-tz-theme="vinyl"] body[data-content-page="technoroscope"] .astro-meter span{
+  background:rgba(245,231,200,.16)!important}
+html[data-tz-theme="vinyl"] body[data-content-page="technoroscope"] .astro-meter span.on{
+  background:#dbb967!important;box-shadow:none!important}
+html[data-tz-theme="vinyl"] body[data-content-page="technoroscope"] .horoscope-share{
+  background:linear-gradient(145deg,#446d68,#18383a)!important;color:#f7e5b9!important;
+  border:1px solid #b7974d!important;box-shadow:inset 0 1px rgba(255,255,255,.13)!important}
+html[data-tz-theme="vinyl"] body[data-content-page="technoroscope"] .share-icon{
+  background:rgba(219,185,103,.18)!important;color:#f7e5b9!important}
