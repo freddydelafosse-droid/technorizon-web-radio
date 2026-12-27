@@ -1,0 +1,36 @@
+Technorizon Android 0.16.2 COMPLET — transfert prêt, RIEN déposé par ce sous-agent.
+Correction capture DJ 27 décembre 2026 : médaillons et dates présents en 0.16.1, mais glyphes zodiacaux affichés en emojis violets Android.
+Cause : Android rend les symboles Unicode des signes en emojis couleur et ignore la couleur du texte.
+Correction 0.16.2 : glyphes dessinés en vectoriel natif (DailyActivity.ZodiacView, Canvas, trait arrondi), aucun caractère, aucun emoji possible. Teinte du skin : Premium platine / cyan pâle (Ui.ACCENT_LIGHT actif, Ui.ACCENT inactif), Bose argent (mêmes constantes Ui basculées par le skin). Médaillon double anneau, noms, dates, horoscope complet (résumé, Travail/Amour/Santé, indices) inchangés. Grand médaillon du résultat aussi vectoriel. Icônes emoji des catégories retirées (libellé seul). SYMBOLS Technoroscope en U+FE0E présentation texte par sécurité.
+Base branche : 0.16.1 versionCode 20 déposée. Nouvelle : 0.16.2 versionCode 21 (vérifié build.gradle).
+24 fichiers complets, noms encodés __ = / . Placer tels quels aux chemins indiqués, branche android-app-planning uniquement. Site main, flux, AzuraCast, DNS : intouchés.
+Différences vs transfert 0.16.1 : android__app__build.gradle (0.16.2/21), DailyActivity.java (ZodiacView), Technoroscope.java (U+FE0E, icônes catégories vides). 21 autres fichiers identiques.
+
+android__app__build.gradle -> android/app/build.gradle (0.16.2, versionCode 21)
+android__app__src__main__AndroidManifest.xml -> android/app/src/main/AndroidManifest.xml
+android__app__src__main__java__fr__technorizon__radio__CarActivity.java -> android/app/src/main/java/fr/technorizon/radio/CarActivity.java
+android__app__src__main__java__fr__technorizon__radio__ComfortActivity.java -> .../ComfortActivity.java
+android__app__src__main__java__fr__technorizon__radio__DailyActivity.java -> .../DailyActivity.java (glyphes vectoriels 0.16.2)
+android__app__src__main__java__fr__technorizon__radio__HistoryActivity.java -> .../HistoryActivity.java
+android__app__src__main__java__fr__technorizon__radio__MainActivity.java -> .../MainActivity.java
+android__app__src__main__java__fr__technorizon__radio__Prefs.java -> .../Prefs.java
+android__app__src__main__java__fr__technorizon__radio__RadioService.java -> .../RadioService.java
+android__app__src__main__java__fr__technorizon__radio__ReminderReceiver.java -> .../ReminderReceiver.java
+android__app__src__main__java__fr__technorizon__radio__Reminders.java -> .../Reminders.java
+android__app__src__main__java__fr__technorizon__radio__SectionActivity.java -> .../SectionActivity.java
+android__app__src__main__java__fr__technorizon__radio__SettingsActivity.java -> .../SettingsActivity.java
+android__app__src__main__java__fr__technorizon__radio__Technoroscope.java -> .../Technoroscope.java
+android__app__src__main__res__values__strings.xml -> android/app/src/main/res/values/strings.xml
+android__app__src__main__res__values-de__strings.xml -> android/app/src/main/res/values-de/strings.xml
+android__app__src__main__res__values-es__strings.xml -> android/app/src/main/res/values-es/strings.xml
+android__app__src__main__res__values-fr__strings.xml -> android/app/src/main/res/values-fr/strings.xml
+android__app__src__main__res__values-it__strings.xml -> android/app/src/main/res/values-it/strings.xml
+android__app__src__main__res__values-ja__strings.xml -> android/app/src/main/res/values-ja/strings.xml
+android__app__src__main__res__values-nl__strings.xml -> android/app/src/main/res/values-nl/strings.xml
+android__app__src__main__res__values-pl__strings.xml -> android/app/src/main/res/values-pl/strings.xml
+android__app__src__main__res__values-pt__strings.xml -> android/app/src/main/res/values-pt/strings.xml
+android__app__src__main__res__values-ru__strings.xml -> android/app/src/main/res/values-ru/strings.xml
+
+Vérifications 27/12/2026 : aapt2 compile+link OK ; javac JDK 17 API 36 de toute l'application OK (23 sources, stubs locaux temporaires pour GameZoneActivity et androidx OptIn absents de la base locale 0.14, non livrés) ; DailyActivity$ZodiacView.class produit ; aucun caractère emoji/zodiacal dans DailyActivity/Technoroscope ; rendu des 12 glyphes contrôlé visuellement (aperçu /tmp, formes reconnaissables). Pas de test Android réel : DJ validera page 2 Horoscope Premium et Bose, aucun violet, horoscope complet.
+Commit proposé : Application Android 0.16.2 : glyphes Technoroscope vectoriels, aucun emoji
+Après dépôt : GitHub Actions Technorizon Android debug sur android-app-planning, artefact APK, lien direct Muse pour DJ comme hier.
