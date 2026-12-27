@@ -20,14 +20,16 @@ jobs:
           rm -rf /tmp/transfert && mkdir -p /tmp/transfert
           unzip -q transfert-v0.16.2-complet.zip -d /tmp/transfert
           find /tmp/transfert -type f | sort
-          count=$(find /tmp/transfert -type f | wc -l)
-          echo "Fichiers dans le zip: $count"
+          count=$(find /tmp/transfert -type f ! -name CORRESPONDANCE.txt | wc -l)
+          echo "Fichiers application dans le zip: $count"
           test "$count" -eq 24
-          app_src=$(find /tmp/transfert -type d -path '*/app/src' | head -n 1)
-          test -n "$app_src"
-          src=$(dirname "$(dirname "$app_src")")
-          echo "Source: $src"
-          cp -a "$src/." android/
+          for f in /tmp/transfert/android__*; do
+            base=$(basename "$f")
+            dest=$(printf '%s' "$base" | sed 's/__/\//g')
+            echo "$base -> $dest"
+            mkdir -p "$(dirname "$dest")"
+            cp "$f" "$dest"
+          done
           git status --porcelain -- android
           changed=$(git status --porcelain -- android | awk '{print $2}')
           echo "Fichiers differents:"
