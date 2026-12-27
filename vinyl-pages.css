@@ -133,3 +133,44 @@ html[data-tz-theme="vinyl"] body .page .tz-title-line{background:linear-gradient
 html[data-tz-theme="vinyl"] body .page :is(.mail,.feature,.lang-select){background:linear-gradient(145deg,#315b56,#10292b)!important;border:1px solid #bca05e!important;color:#f1d38c!important}
 html[data-tz-theme="vinyl"] body .page .signature{border-top-color:#bca05e66!important}
 @media(max-width:700px){html[data-tz-theme="vinyl"] body .page{width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding:24px 18px!important}html[data-tz-theme="vinyl"] body .page .features{grid-template-columns:1fr!important}html[data-tz-theme="vinyl"] body .page :is(.intro,.mail){overflow-wrap:anywhere}}
+
+/* Technorizon — Skin Cassette 90 : harmonisation des intérieurs Infos / Météo / Horoscope, 27 décembre 2026 */
+html[data-tz-theme="cassette90"] body .page .bg,html[data-tz-theme="cassette90"] body .detail-page .v2-background{background:radial-gradient(ellipse at 50% 0%,#51412b,#151819 75%,#080a0b)!important}
+html[data-tz-theme="cassette90"] body .page .shade,html[data-tz-theme="cassette90"] body .detail-page .shade{background:linear-gradient(180deg,rgba(20,14,4,.20),rgba(5,4,2,.55))!important}
+html[data-tz-theme="cassette90"] body :is(.title,.detail-title,.tz-spa-title,.tz-weather-title){color:#eec76e!important;text-shadow:0 1px #000,0 0 10px rgba(217,170,73,.25)!important}
+html[data-tz-theme="cassette90"] body :is(.sub,.intro,.detail-sub,.detail-status,.tz-spa-sub,.tz-weather-sub,.status,.tz-spa-status,.tz-weather-status){color:#d9c49b!important}
+html[data-tz-theme="cassette90"] body .tz-title-line{background:linear-gradient(90deg,transparent,#a97820 18%,#f3d580 50%,#a97820 82%,transparent)!important;box-shadow:0 0 12px rgba(228,173,66,.40)!important}
+html[data-tz-theme="cassette90"] body :is(.back,.detail-back,.tz-spa-back,.tz-weather-back){color:#e6b957!important}
+html[data-tz-theme="cassette90"] body :is(.lang-select,.tz-spa-lang,.tz-weather-lang){background-color:#171107!important;border-color:rgba(228,173,66,.58)!important;color:#efd083!important}
+html[data-tz-theme="cassette90"] body .detail-page .news-title{color:#f2e5c9!important}
+html[data-tz-theme="cassette90"] body .detail-page :is(.news-meta,.news-source){color:#cbb27e!important}
+html[data-tz-theme="cassette90"] body #tz-spa-infos .tz-spa-summary{color:#e8dcc0!important}
+html[data-tz-theme="cassette90"] body .page :is(.now,.day){background:linear-gradient(145deg,#30302b,#0d1011)!important;border:1px solid #ba9650!important;color:#f2e5c9!important;box-shadow:inset 0 1px #ffffff16,0 9px 24px #0007!important}
+html[data-tz-theme="cassette90"] body .page :is(.location,.dayname){color:#eac36b!important}
+html[data-tz-theme="cassette90"] body .page :is(.temp,.daytemp){color:#f7ecd2!important}
+html[data-tz-theme="cassette90"] body .page :is(.condition,.extra){color:#e0d0ab!important}
+html[data-tz-theme="cassette90"] body .page .search input{background:#0b0e0f!important;border:1px solid #ba9650!important;color:#f2e5c9!important}
+html[data-tz-theme="cassette90"] body .page .search button{background:linear-gradient(#3a3325,#171307)!important;border:1px solid #ba9650!important;color:#f0d392!important}
+html[data-tz-theme="cassette90"] body #tz-spa-weather{background:#100f0c!important;color:#f2e5c9!important}
+html[data-tz-theme="cassette90"] body #tz-spa-weather .tz-weather-bg{background:radial-gradient(ellipse at top,#4c3919,#0c0b09 80%)!important}
+html[data-tz-theme="cassette90"] body #tz-spa-weather :is(.tz-weather-panel,.tz-weather-now,.tz-weather-day){background:linear-gradient(150deg,#30302b,#0d1011)!important;border:1px solid #ba9650!important;color:#f2e5c9!important;box-shadow:inset 0 1px #ffffff16,0 9px 24px #0007!important}
+html[data-tz-theme="cassette90"] body #tz-spa-weather :is(.tz-weather-location,.tz-weather-day b){color:#eac36b!important}
+html[data-tz-theme="cassette90"] body #tz-spa-weather .tz-weather-temp{color:#f7ecd2!important}
+html[data-tz-theme="cassette90"] body #tz-spa-weather :is(.tz-weather-condition,.tz-weather-day small){color:#e0d0ab!important}
+html[data-tz-theme="cassette90"] body #tz-spa-weather .tz-weather-search input{background:#0b0e0f!important;border:1px solid #ba9650!important;color:#f2e5c9!important}
+html[data-tz-theme="cassette90"] body #tz-spa-weather .tz-weather-search button{background:linear-gradient(#3a3325,#171307)!important;border:1px solid #ba9650!important;color:#f0d392!important}
+html[data-tz-theme="cassette90"] body .page .signs button{background:linear-gradient(145deg,#30302b,#0d1011)!important;border:1px solid rgba(186,150,80,.65)!important;color:#f2e5bf!important;box-shadow:inset 0 1px #ffffff14,0 5px 14px #0005!important}
+html[data-tz-theme="cassette90"] body .page .signs button:hover,html[data-tz-theme="cassette90"] body .page .signs button.active{border-color:#e4ad42!important;background:linear-gradient(145deg,#4a3a18,#171307)!important;color:#ffd978!important;box-shadow:0 0 13px rgba(228,173,66,.28)!important}
+html[data-tz-theme="cassette90"] body .page .result{border-top-color:rgba(228,173,66,.36)!important;color:#e8dcc0!important}
+html[data-tz-theme="cassette90"] body .page :is(.result-sign,.astro-card h3){color:#efc96e!important}
+html[data-tz-theme="cassette90"] body .page .result-date{color:#dca941!important}
+html[data-tz-theme="cassette90"] body .page .result-summary{color:#e8dcc0!important}
+html[data-tz-theme="cassette90"] body .page .astro-card,html[data-tz-theme="cassette90"] body .page .astro-card-love,html[data-tz-theme="cassette90"] body .page .astro-card-health{background:linear-gradient(145deg,#30302b,#0d1011)!important;border:1px solid rgba(186,150,80,.65)!important;color:#e8dcc0!important;box-shadow:inset 0 1px #ffffff14,0 5px 14px #0005!important}
+html[data-tz-theme="cassette90"] body .page .astro-card p{color:#dcc9a2!important}
+html[data-tz-theme="cassette90"] body .page :is(.astro-score,.astro-card-love .astro-score,.astro-card-health .astro-score){color:#e4ad42!important}
+html[data-tz-theme="cassette90"] body .page .astro-meter span{background:rgba(242,229,201,.14)!important}
+html[data-tz-theme="cassette90"] body .page :is(.astro-meter span.on,.astro-card-love .astro-meter span.on,.astro-card-health .astro-meter span.on){background:#e4ad42!important;box-shadow:0 0 7px rgba(228,173,66,.55)!important}
+html[data-tz-theme="cassette90"] body .page .astro-note{color:#b7a37c!important}
+html[data-tz-theme="cassette90"] body .page .horoscope-share{background:linear-gradient(180deg,rgba(83,59,20,.68),rgba(20,15,8,.88))!important;border-color:rgba(228,173,66,.72)!important;color:#f4d98c!important;box-shadow:0 0 18px rgba(228,173,66,.18)!important}
+html[data-tz-theme="cassette90"] body .page .share-icon{background:rgba(228,173,66,.13)!important;color:#e4ad42!important}
+html[data-tz-theme="cassette90"] body .page :is([class*="sponsor"],[class*="partner"]){color:#e0d0ab!important;border-color:rgba(186,150,80,.55)!important}
