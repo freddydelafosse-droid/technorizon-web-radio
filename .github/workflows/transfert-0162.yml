@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   transfert:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,7 +23,7 @@ jobs:
           count=$(find /tmp/transfert -type f ! -name CORRESPONDANCE.txt | wc -l)
           echo "Fichiers application dans le zip: $count"
           test "$count" -eq 24
-          for f in /tmp/transfert/android__*; do
+          for f in /tmp/transfert/*/android__*; do
             base=$(basename "$f")
             dest=$(printf '%s' "$base" | sed 's/__/\//g')
             echo "$base -> $dest"
