@@ -1,0 +1,41 @@
+name: Publication temporaire APK 0.16.2
+on:
+  push:
+    branches: [android-app-planning]
+    paths: ['.github/workflows/publication-0162.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publier:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: android-app-planning
+      - uses: actions/download-artifact@v4
+        with:
+          name: technorizon-android-debug-apk
+          run-id: 52105301100
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: apk
+      - name: Publier la pre-release APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          find apk -type f | sort
+          test -f apk/app-debug.apk
+          cp apk/app-debug.apk Technorizon-0.16.2-debug.apk
+          sha256sum Technorizon-0.16.2-debug.apk
+          ls -lh Technorizon-0.16.2-debug.apk
+          gh release create android-v0.16.2-debug Technorizon-0.16.2-debug.apk --repo "$GITHUB_REPOSITORY" --target android-app-planning --prerelease --title "Technorizon Android 0.16.2 (debug)" --notes "APK debug Technorizon 0.16.2 (versionCode 21) pour test sur telephone. Glyphes Technoroscope vectoriels, aucun emoji. Compilation GitHub Actions run 52105301100 reussie."
+      - name: Nettoyage du workflow temporaire
+        run: |
+          set -euo pipefail
+          rm -f .github/workflows/publication-0162.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A .github/workflows/publication-0162.yml
+          git commit -m "Publication temporaire APK 0.16.2 : nettoyage"
+          git push origin HEAD:android-app-planning
