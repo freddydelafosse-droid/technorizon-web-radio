@@ -1,5 +1,6 @@
 name: Technorizon Android debug
 on:
+  workflow_dispatch:
   push:
     branches: [android-app-planning]
     paths:
