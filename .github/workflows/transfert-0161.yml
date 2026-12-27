@@ -17,7 +17,7 @@ jobs:
           rm -rf /tmp/transfert0161
           mkdir -p /tmp/transfert0161
           unzip -o transfert-v0.16.1-complet.zip -d /tmp/transfert0161
-          rm -f /tmp/transfert0161/CORRESPONDANCE.txt
+          find /tmp/transfert0161 -name CORRESPONDANCE.txt -delete
           find /tmp/transfert0161 -type f | sort
           count=$(find /tmp/transfert0161 -type f | wc -l)
           echo "Fichiers Android dans le zip: $count"
