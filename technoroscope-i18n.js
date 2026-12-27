@@ -271,7 +271,7 @@ const astroUi={
   ja:{trend:'今日の運勢',work:'仕事',love:'恋愛',health:'健康',rating:'指数',note:'提供：Technorizon',locale:'ja-JP',outOf:'/' }
 };
 
-const symbols={belier:'♈',taureau:'♉',gemeaux:'♊',cancer:'♋',lion:'♌',vierge:'♍',balance:'♎',scorpion:'♏',sagittaire:'♐',capricorne:'♑',verseau:'♒',poissons:'♓'};
+const symbols={belier:'\u2648\uFE0E',taureau:'\u2649\uFE0E',gemeaux:'\u264A\uFE0E',cancer:'\u264B\uFE0E',lion:'\u264C\uFE0E',vierge:'\u264D\uFE0E',balance:'\u264E\uFE0E',scorpion:'\u264F\uFE0E',sagittaire:'\u2650\uFE0E',capricorne:'\u2651\uFE0E',verseau:'\u2652\uFE0E',poissons:'\u2653\uFE0E'};
 const regionLanguages={fr:{lang:'fr',locale:'fr-FR'},be:{lang:'fr',locale:'fr-BE'},ch:{lang:'fr',locale:'fr-CH'},gb:{lang:'en',locale:'en-GB'},us:{lang:'en',locale:'en-US'},ca:{lang:'fr',locale:'fr-CA'},de:{lang:'de',locale:'de-DE'},es:{lang:'es',locale:'es-ES'},it:{lang:'it',locale:'it-IT'},pt:{lang:'pt',locale:'pt-PT'},nl:{lang:'nl',locale:'nl-NL'},pl:{lang:'pl',locale:'pl-PL'},jp:{lang:'ja',locale:'ja-JP'}};
 const supportedRegions=Object.keys(regionLanguages);
 const result=document.getElementById('result');
