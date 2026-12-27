@@ -1,6 +1,7 @@
 package fr.technorizon.radio;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -98,8 +99,18 @@ public final class HistoryActivity extends Activity {
             Ui.add(recentBox, Ui.text(this, getString(R.string.history_loading),
                     13, Ui.SOFT, false), 4);
         } else if (history == null || history.length() == 0) {
-            Ui.add(recentBox, Ui.text(this, getString(R.string.history_error),
-                    13, Ui.SOFT, false), 4);
+            // Repli simple et honnête : l'historique gardé sur cet appareil.
+            java.util.List<String> local = Prefs.localHistory(this);
+            if (local.isEmpty()) {
+                Ui.add(recentBox, Ui.text(this, getString(R.string.history_error),
+                        13, Ui.SOFT, false), 4);
+            } else {
+                Ui.add(recentBox, Ui.text(this, getString(R.string.history_local_note),
+                        12, Ui.SOFT, false), 4);
+                for (String track : local) {
+                    Ui.add(recentBox, trackCard(track, Prefs.isFavourite(this, track)), 6);
+                }
+            }
         } else {
             for (int i = 0; i < history.length(); i++) {
                 JSONObject song = history.optJSONObject(i);
@@ -126,6 +137,18 @@ public final class HistoryActivity extends Activity {
         label.setMaxLines(2);
         label.setEllipsize(android.text.TextUtils.TruncateAt.END);
         row.addView(label, new LinearLayout.LayoutParams(0, -2, 1f));
+        // Demander ce titre en un toucher, prérempli, sans envoi automatique.
+        Button request = Ui.button(this, R.string.request_this, false);
+        request.setText("♪");
+        request.setContentDescription(getString(R.string.request_this));
+        request.setMinHeight(Ui.dp(this, 48));
+        request.setOnClickListener(v -> Ui.go(this, new Intent(this, SectionActivity.class)
+                .putExtra(SectionActivity.KEY_SECTION, Station.Section.DEDICATIONS.name())
+                .putExtra(SectionActivity.KEY_REQUEST_TRACK, track)));
+        LinearLayout.LayoutParams requestLp =
+                new LinearLayout.LayoutParams(Ui.dp(this, 52), Ui.dp(this, 48));
+        requestLp.setMarginStart(Ui.dp(this, 8));
+        row.addView(request, requestLp);
         Button heart = Ui.button(this, favourite ? R.string.favourite_remove : R.string.favourite_add, false);
         heart.setText(favourite ? "♥" : "♡");
         heart.setContentDescription(getString(
@@ -138,8 +161,7 @@ public final class HistoryActivity extends Activity {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.dp(this, 52), Ui.dp(this, 48));
         lp.setMarginStart(Ui.dp(this, 8));
         row.addView(heart, lp);
-        // Le cœur est la seule action de la ligne : les titres à la demande
-        // vivent uniquement sur le Direct, pas de doublon ici.
+        // Deux actions par ligne : demander ce titre (♪) et favori (♥).
         return row;
     }
 

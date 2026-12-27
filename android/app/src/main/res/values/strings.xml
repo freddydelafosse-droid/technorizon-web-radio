@@ -200,4 +200,25 @@
     <string name="games_offline_note">The Game Zone could not load. Check your connection, or try the version kept on this device.</string>
     <string name="games_offline_cached">Version kept on this device</string>
     <string name="games_share_hint">Share from your browser if the image does not download here.</string>
+    <string name="comfort_title">Comfort &amp; notifications</string>
+    <string name="comfort_detail">Wake-up radio, sleep timer and notifications — all off by default, all on this device.</string>
+    <string name="wake_days">Wake-up days</string>
+    <string name="wake_fade">Progressive volume</string>
+    <string name="sleep_fade">Fade out before pausing</string>
+    <string name="notif_title">Notifications</string>
+    <string name="notif_detail">Only what you turn on here. Everything is off by default and stops in one tap.</string>
+    <string name="notif_shows">Live shows</string>
+    <string name="notif_daily">Daily challenge</string>
+    <string name="notif_back">Back In Time (Mon–Fri 6 p.m.)</string>
+    <string name="notif_back_title">Back In Time starts 🎶</string>
+    <string name="notif_back_text">The era hits are back on Technorizon.fr. Tap to listen live.</string>
+    <string name="car_mode">Car mode</string>
+    <string name="car_exit">Exit</string>
+    <string name="car_volume_up">Volume up</string>
+    <string name="car_volume_down">Volume down</string>
+    <string name="car_note">Big buttons only. Drive safe.</string>
+    <string name="request_this">Request this track</string>
+    <string name="request_prefill">I would like to hear this track on air: %1$s</string>
+    <string name="live_show_now">On air now: %1$s · until %2$s</string>
+    <string name="history_local_note">Heard on this device (recent tracks unavailable):</string>
 </resources>

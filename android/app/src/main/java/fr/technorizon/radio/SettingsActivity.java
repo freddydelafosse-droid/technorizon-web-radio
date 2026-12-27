@@ -1,24 +1,18 @@
 package fr.technorizon.radio;
 
-import android.Manifest;
 import android.app.Activity;
-import android.app.TimePickerDialog;
 import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
-import android.provider.Settings;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
-import java.util.Locale;
 
-/** Réglages (0.9.0, un seul écran) : sections compactes pondérées, aucun défilement de page. */
+/**
+ * Réglages (0.16.0, un seul écran) : accès unique au Confort (réveil,
+ * minuteur, notifications), accessibilité, habillage, flux.
+ * Aucun défilement de page, aucun doublon de fonction.
+ */
 public final class SettingsActivity extends Activity {
-    private TextView sleepLine;
-    private TextView wakeLine;
     private String uiSignature;
 
     @Override public void onCreate(Bundle state) {
@@ -50,87 +44,22 @@ public final class SettingsActivity extends Activity {
         head.addView(headTexts, headLp);
         Ui.add(body, head, 0);
 
-        // --- Minuteur de sommeil ---
-        LinearLayout sleepCard = sectionCard(getString(R.string.sleep_timer));
-        sleepLine = Ui.text(this, "", 12, Ui.SOFT, false);
-        sleepLine.setMaxLines(1);
-        Ui.add(sleepCard, sleepLine, 2);
-        LinearLayout sleepRow = new LinearLayout(this);
-        sleepRow.setOrientation(LinearLayout.HORIZONTAL);
-        int[] minutes = {0, 15, 30, 60, 90};
-        for (int m : minutes) {
-            Button b = Ui.button(this, m == 0 ? R.string.sleep_off : R.string.sleep_minutes, false);
-            if (m > 0) b.setText(getString(R.string.sleep_minutes, m));
-            b.setTextSize(12 * Prefs.textScale(this) * Ui.scale());
-            b.setMinHeight(Ui.dp(this, 48));
-            b.setPadding(Ui.dp(this, 2), Ui.dp(this, 4), Ui.dp(this, 2), Ui.dp(this, 4));
-            b.setOnClickListener(v -> {
-                Prefs.setSleepUntil(this, m == 0 ? 0L
-                        : System.currentTimeMillis() + m * 60_000L);
-                refreshSleep();
-            });
-            addToRow(sleepRow, b);
-        }
-        Ui.add(sleepCard, sleepRow, 6);
-        Ui.addWeighted(body, sleepCard, 9, 1f);
-
-        // --- Réveil radio + rappels, côte à côte ---
-        LinearLayout wakeRemindRow = new LinearLayout(this);
-        wakeRemindRow.setOrientation(LinearLayout.HORIZONTAL);
-        LinearLayout wakeCard = sectionCard(getString(R.string.wake_radio));
-        wakeLine = Ui.text(this, "", 12, Ui.SOFT, false);
-        wakeLine.setMaxLines(2);
-        Ui.add(wakeCard, wakeLine, 2);
-        Button setWake = Ui.button(this, R.string.wake_set, false);
-        setWake.setTextSize(12 * Prefs.textScale(this) * Ui.scale());
-        setWake.setMinHeight(Ui.dp(this, 48));
-        setWake.setOnClickListener(v -> pickWake());
-        Ui.add(wakeCard, setWake, 6);
-        Button clearWake = Ui.button(this, R.string.wake_disable, false);
-        clearWake.setTextSize(12 * Prefs.textScale(this) * Ui.scale());
-        clearWake.setMinHeight(Ui.dp(this, 48));
-        clearWake.setOnClickListener(v -> {
-            Prefs.clearWake(this);
-            Reminders.rescheduleWake(this);
-            refreshWake();
-        });
-        Ui.add(wakeCard, clearWake, 6);
-        wakeRemindRow.addView(wakeCard, new LinearLayout.LayoutParams(0, -1, 1f));
-
-        LinearLayout remindCard = sectionCard(getString(R.string.show_notifications));
-        TextView remindDetail = Ui.text(this, getString(R.string.show_notifications_detail),
-                11, Ui.SOFT, false);
-        remindDetail.setMaxLines(3);
-        remindDetail.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        Ui.add(remindCard, remindDetail, 2);
-        Button toggleReminders = Ui.button(this, R.string.show_notifications, false);
-        toggleReminders.setTextSize(12 * Prefs.textScale(this) * Ui.scale());
-        toggleReminders.setMinHeight(Ui.dp(this, 48));
-        toggleReminders.setOnClickListener(v -> {
-            boolean on = !Prefs.showReminders(this);
-            Prefs.setShowReminders(this, on);
-            if (on) ensureNotificationPermission();
-            Reminders.rescheduleShows(this);
-            refreshReminderButton(toggleReminders);
-        });
-        refreshReminderButton(toggleReminders);
-        Ui.add(remindCard, toggleReminders, 6);
-        if (!Reminders.canExact(this)) {
-            Button exact = Ui.button(this, R.string.exact_alarm_needed, false);
-            exact.setTextSize(11 * Prefs.textScale(this) * Ui.scale());
-            exact.setMinHeight(Ui.dp(this, 48));
-            exact.setOnClickListener(v -> {
-                if (Build.VERSION.SDK_INT >= 31) {
-                    startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
-                            Uri.parse("package:" + getPackageName())));
-                }
-            });
-            Ui.add(remindCard, exact, 6);
-        }
-        LinearLayout.LayoutParams remindLp = new LinearLayout.LayoutParams(0, -1, 1f);
-        remindLp.setMarginStart(Ui.dp(this, 7));
-        wakeRemindRow.addView(remindCard, remindLp);
-        Ui.addWeighted(body, wakeRemindRow, 7, 1.55f);
+        // --- Confort : réveil, minuteur, notifications (écran dédié) ---
+        LinearLayout comfortCard = sectionCard(getString(R.string.comfort_title));
+        TextView comfortDetail = Ui.text(this, getString(R.string.comfort_detail),
+                12, Ui.SOFT, false);
+        comfortDetail.setMaxLines(2);
+        comfortDetail.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        Ui.add(comfortCard, comfortDetail, 2);
+        Button openComfort = Ui.button(this, R.string.comfort_title, false);
+        openComfort.setText(getString(R.string.comfort_title) + "  ›");
+        openComfort.setTextSize(14 * Prefs.textScale(this) * Ui.scale());
+        openComfort.setMinHeight(Ui.dp(this, 52));
+        Ui.fitLabel(openComfort, 14, 11, 1);
+        openComfort.setOnClickListener(v ->
+                Ui.go(this, new Intent(this, ComfortActivity.class)));
+        Ui.add(comfortCard, openComfort, 8);
+        Ui.addWeighted(body, comfortCard, 9, 1.1f);
 
         // --- Accessibilité : taille du texte + contraste ---
         LinearLayout accessCard = sectionCard(getString(R.string.large_text));
@@ -206,15 +135,11 @@ public final class SettingsActivity extends Activity {
 
         root.addView(Ui.bottomNav(this, Ui.TAB_MORE));
         setContentView(root);
-        refreshSleep();
-        refreshWake();
     }
 
     @Override protected void onResume() {
         super.onResume();
         if (uiSignature != null && !uiSignature.equals(Prefs.uiSignature(this))) recreate();
-        refreshSleep();
-        refreshWake();
     }
 
     /** Section compacte des Réglages, skin premium/Bose du site. */
@@ -230,50 +155,6 @@ public final class SettingsActivity extends Activity {
         titleView.setEllipsize(android.text.TextUtils.TruncateAt.END);
         Ui.add(card, titleView, 0);
         return card;
-    }
-
-    private void refreshReminderButton(Button b) {
-        boolean on = Prefs.showReminders(this);
-        b.setText(getString(R.string.show_notifications) + " : " + (on ? "✓" : "—"));
-        if (on) Ui.decorate(b, Ui.ACTIVE, Ui.ACCENT, Ui.ACCENT);
-        else Ui.decorate(b, Ui.PANEL, Ui.WHITE, Ui.STROKE);
-    }
-
-    private void refreshSleep() {
-        if (sleepLine == null) return;
-        long until = Prefs.sleepUntil(this);
-        long remaining = until - System.currentTimeMillis();
-        sleepLine.setText(remaining > 0
-                ? getString(R.string.sleep_active, (int) Math.ceil(remaining / 60_000.0))
-                : getString(R.string.sleep_off));
-    }
-
-    private void refreshWake() {
-        if (wakeLine == null) return;
-        int hour = Prefs.wakeHour(this);
-        wakeLine.setText(hour < 0 ? getString(R.string.wake_none)
-                : getString(R.string.wake_active,
-                        String.format(Locale.ROOT, "%02d:%02d", hour, Prefs.wakeMinute(this))));
-    }
-
-    private void pickWake() {
-        int hour = Prefs.wakeHour(this);
-        new TimePickerDialog(this, (view, h, m) -> {
-            Prefs.setWake(this, h, m);
-            ensureNotificationPermission();
-            Reminders.rescheduleWake(this);
-            refreshWake();
-            Toast.makeText(this, getString(R.string.wake_active,
-                    String.format(Locale.ROOT, "%02d:%02d", h, m)), Toast.LENGTH_SHORT).show();
-        }, hour < 0 ? 7 : hour, Prefs.wakeMinute(this), true).show();
-    }
-
-    private void ensureNotificationPermission() {
-        if (Build.VERSION.SDK_INT >= 33
-                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-                        != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 7);
-        }
     }
 
     private void addToRow(LinearLayout row, android.view.View v) {

@@ -199,4 +199,25 @@
     <string name="games_offline_note">Nie udało się wczytać Game Zone. Sprawdź połączenie lub użyj zapisanej wersji.</string>
     <string name="games_offline_cached">Wersja zapisana na urządzeniu</string>
     <string name="games_share_hint">Udostępnij z przeglądarki, jeśli obraz się tu nie pobiera.</string>
+    <string name="comfort_title">Wygoda i powiadomienia</string>
+    <string name="comfort_detail">Budzik radiowy, wyłącznik czasowy i powiadomienia — wszystko domyślnie wyłączone, wszystko na tym urządzeniu.</string>
+    <string name="wake_days">Dni budzika</string>
+    <string name="wake_fade">Stopniowa głośność</string>
+    <string name="sleep_fade">Wyciszanie przed pauzą</string>
+    <string name="notif_title">Powiadomienia</string>
+    <string name="notif_detail">Tylko to, co włączysz tutaj. Wszystko jest domyślnie wyłączone i wyłącza się jednym dotknięciem.</string>
+    <string name="notif_shows">Audycje na żywo</string>
+    <string name="notif_daily">Wyzwanie dnia</string>
+    <string name="notif_back">Back In Time (pon–pt 18:00)</string>
+    <string name="notif_back_title">Back In Time się zaczyna 🎶</string>
+    <string name="notif_back_text">Przeboje epoki wracają na Technorizon.fr. Dotknij, aby słuchać na żywo.</string>
+    <string name="car_mode">Tryb samochodowy</string>
+    <string name="car_exit">Zamknij</string>
+    <string name="car_volume_up">Głośniej</string>
+    <string name="car_volume_down">Ciszej</string>
+    <string name="car_note">Tylko duże przyciski. Szerokiej drogi.</string>
+    <string name="request_this">Poproś o ten utwór</string>
+    <string name="request_prefill">Chcę usłyszeć ten utwór na antenie: %1$s</string>
+    <string name="live_show_now">Teraz: %1$s · do %2$s</string>
+    <string name="history_local_note">Słuchane na tym urządzeniu (ostatnie utwory niedostępne):</string>
 </resources>

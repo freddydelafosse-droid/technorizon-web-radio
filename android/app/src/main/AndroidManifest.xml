@@ -13,34 +13,36 @@
         android:usesCleartextTraffic="false">
         <activity android:name=".ProgrammesActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".GamesActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".GameZoneActivity" android:exported="true"
+            android:launchMode="singleTop" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="www.technorizon.fr"
+                    android:path="/jeux-musicaux.html" />
+                <data android:scheme="https" android:host="technorizon.fr"
+                    android:path="/jeux-musicaux.html" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="technorizon" android:host="jeux" />
+            </intent-filter>
+        </activity>
         <activity android:name=".MoreActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".DailyActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".SectionActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".SettingsActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ComfortActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".CarActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".HistoryActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <receiver android:name=".ReminderReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
-       <activity android:name=".GameZoneActivity" android:exported="true"
-           android:launchMode="singleTop" android:windowSoftInputMode="adjustResize">
-           <intent-filter>
-               <action android:name="android.intent.action.VIEW" />
-               <category android:name="android.intent.category.DEFAULT" />
-               <category android:name="android.intent.category.BROWSABLE" />
-               <data android:scheme="https" android:host="www.technorizon.fr"
-                   android:path="/jeux-musicaux.html" />
-               <data android:scheme="https" android:host="technorizon.fr"
-                   android:path="/jeux-musicaux.html" />
-           </intent-filter>
-           <intent-filter>
-               <action android:name="android.intent.action.VIEW" />
-               <category android:name="android.intent.category.DEFAULT" />
-               <category android:name="android.intent.category.BROWSABLE" />
-               <data android:scheme="technorizon" android:host="jeux" />
-           </intent-filter>
-       </activity>
         <activity android:name=".MainActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".SplashActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
             <intent-filter>

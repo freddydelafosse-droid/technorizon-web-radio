@@ -181,7 +181,7 @@
     <string name="games_profile_line">%1$s · codice %2$s</string>
     <string name="games_profile_no_name">Giocatore</string>
     <string name="games_profile_none">Gioca una partita e scegli il tuo nome: il tuo codice personale apparirà qui.</string>
-    <string name="games_profile_detail">Il tuo codice prova il tuo nome nelle classifiche e nei futuri premi, senza account. Tienilo privato. Incolla il codice dell\'altro dispositivo per usare lo stesso nome; punti e badge restano quelli di questo dispositivo.</string>
+    <string name="games_profile_detail">Il tuo codice prova il tuo nome nelle classifiche e nei futuri premi, senza account. Tienilo privato. Incolla il codice dell’altro dispositivo per usare lo stesso nome; punti e badge restano quelli di questo dispositivo.</string>
     <string name="games_profile_name_hint">Il tuo nome</string>
     <string name="games_profile_code_hint">Codice TZ-XXXX-XXXX-XXXX</string>
     <string name="games_profile_import">Usa questo codice</string>
@@ -198,5 +198,26 @@
     <string name="games_reminder_denied">Notifiche rifiutate: il promemoria resta disattivato.</string>
     <string name="games_offline_note">Impossibile caricare la Game Zone. Controlla la connessione o usa la versione salvata.</string>
     <string name="games_offline_cached">Versione salvata sul dispositivo</string>
-    <string name="games_share_hint">Condividi dal browser se l\'immagine non si scarica qui.</string>
+    <string name="games_share_hint">Condividi dal browser se l’immagine non si scarica qui.</string>
+    <string name="comfort_title">Comfort e notifiche</string>
+    <string name="comfort_detail">Sveglia radio, timer del sonno e notifiche: tutto disattivato per impostazione predefinita, tutto su questo dispositivo.</string>
+    <string name="wake_days">Giorni della sveglia</string>
+    <string name="wake_fade">Volume progressivo</string>
+    <string name="sleep_fade">Dissolvenza prima della pausa</string>
+    <string name="notif_title">Notifiche</string>
+    <string name="notif_detail">Solo ciò che attivi qui. Tutto è disattivato per impostazione predefinita e si ferma con un tocco.</string>
+    <string name="notif_shows">Programmi in diretta</string>
+    <string name="notif_daily">Sfida del giorno</string>
+    <string name="notif_back">Back In Time (lun–ven 18:00)</string>
+    <string name="notif_back_title">Back In Time inizia 🎶</string>
+    <string name="notif_back_text">I successi dell’epoca tornano su Technorizon.fr. Tocca per ascoltare la diretta.</string>
+    <string name="car_mode">Modalità auto</string>
+    <string name="car_exit">Esci</string>
+    <string name="car_volume_up">Volume +</string>
+    <string name="car_volume_down">Volume −</string>
+    <string name="car_note">Solo pulsanti grandi. Buon viaggio.</string>
+    <string name="request_this">Richiedi questo brano</string>
+    <string name="request_prefill">Vorrei ascoltare questo brano in onda: %1$s</string>
+    <string name="live_show_now">Ora in onda: %1$s · fino alle %2$s</string>
+    <string name="history_local_note">Ascoltati su questo dispositivo (recenti non disponibili):</string>
 </resources>

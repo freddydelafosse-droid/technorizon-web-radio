@@ -1,6 +1,14 @@
 plugins {
     id 'com.android.application'
 }
+
+def uploadStoreFile = System.getenv('TECHNORIZON_UPLOAD_STORE_FILE')
+def uploadStorePassword = System.getenv('TECHNORIZON_UPLOAD_STORE_PASSWORD')
+def uploadKeyAlias = System.getenv('TECHNORIZON_UPLOAD_KEY_ALIAS')
+def uploadKeyPassword = System.getenv('TECHNORIZON_UPLOAD_KEY_PASSWORD')
+def hasUploadSigning = [uploadStoreFile, uploadStorePassword, uploadKeyAlias, uploadKeyPassword]
+        .every { it != null && !it.trim().isEmpty() }
+
 android {
     namespace 'fr.technorizon.radio'
     compileSdk 36
@@ -10,9 +18,32 @@ android {
         applicationId 'fr.technorizon.radio'
         minSdk 26
         targetSdk 36
-        versionCode 18
-        versionName '0.15.0'
+        versionCode 20
+        versionName '0.16.1'
     }
+
+    signingConfigs {
+        if (hasUploadSigning) {
+            upload {
+                storeFile file(uploadStoreFile)
+                storePassword uploadStorePassword
+                keyAlias uploadKeyAlias
+                keyPassword uploadKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasUploadSigning) {
+                signingConfig signingConfigs.upload
+            }
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17

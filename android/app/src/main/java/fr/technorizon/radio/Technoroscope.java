@@ -25,6 +25,10 @@ final class Technoroscope {
     static final String SOURCE = "https://www.technorizon.fr/technoroscope-i18n.js";
     static final String[] KEYS = {"belier", "taureau", "gemeaux", "cancer", "lion",
             "vierge", "balance", "scorpion", "sagittaire", "capricorne", "verseau", "poissons"};
+    static final String[] DATES = {"21.03 – 19.04", "20.04 – 20.05", "21.05 – 20.06",
+            "21.06 – 22.07", "23.07 – 22.08", "23.08 – 22.09", "23.09 – 22.10",
+            "23.10 – 21.11", "22.11 – 21.12", "22.12 – 19.01", "20.01 – 18.02",
+            "19.02 – 20.03"};
     static final String[] SYMBOLS = {"\u2648", "\u2649", "\u264A", "\u264B", "\u264C", "\u264D",
             "\u264E", "\u264F", "\u2650", "\u2651", "\u2652", "\u2653"};
 
@@ -72,14 +76,17 @@ final class Technoroscope {
     private final Map<String, Object> layers;
     private final Map<String, Object> ui;
     private final String lang;
+    private final List<Object> frenchSummary;
 
     private Technoroscope(Map<String, Object> data, Map<String, Object> pools,
-                          Map<String, Object> layers, Map<String, Object> ui, String lang) {
+                          Map<String, Object> layers, Map<String, Object> ui, String lang,
+                          List<Object> frenchSummary) {
         this.data = data;
         this.pools = pools;
         this.layers = layers;
         this.ui = ui;
         this.lang = lang;
+        this.frenchSummary = frenchSummary;
     }
 
     /** Analyse le fichier du site et choisit la langue de l'appareil si elle y est. */
@@ -92,7 +99,16 @@ final class Technoroscope {
         if (!pools.containsKey(lang) || !layers.containsKey(lang) || !ui.containsKey(lang)) {
             lang = "en";
         }
-        return new Technoroscope(data, pools, layers, ui, lang);
+        // Résumé français spécial du site (3 réservoirs de 16 phrases) :
+        // lu dans le même fichier, absent = repli sur l'ancien calcul.
+        List<Object> frenchSummary = null;
+        try {
+            List<Object> poolsFr = arrayField(js, "frenchDailySummary");
+            if (poolsFr.size() == 3) frenchSummary = poolsFr;
+        } catch (Exception ignored) {
+            frenchSummary = null;
+        }
+        return new Technoroscope(data, pools, layers, ui, lang, frenchSummary);
     }
 
     String intro() { return str(obj(data.get(lang)).get("intro")); }
@@ -167,6 +183,27 @@ final class Technoroscope {
     }
 
     private String summaryText(String base, LocalDate date, int signIndex) {
+        // Alignement site (27 décembre 2026) : en français, le site ignore
+        // la phrase fixe du signe et compose le résumé depuis
+        // frenchDailySummary, 3 réservoirs de 16 phrases, indices
+        // jour x 1/3/5 + signe x 5/7/11 + rang x 3, modulo 16.
+        // Même formule ici : application et site affichent le même résumé
+        // le même jour pour le même signe.
+        if ("fr".equals(lang) && frenchSummary != null) {
+            long day = dayNumber(date);
+            int[] dayFactors = {1, 3, 5};
+            int[] signFactors = {5, 7, 11};
+            StringBuilder out = new StringBuilder();
+            for (int i = 0; i < 3; i++) {
+                List<Object> pool = list(frenchSummary.get(i));
+                if (pool.isEmpty()) break;
+                long raw = day * dayFactors[i] + (long) signIndex * signFactors[i] + i * 3L;
+                int index = (int) ((raw % pool.size() + pool.size()) % pool.size());
+                if (out.length() > 0) out.append(' ');
+                out.append(str(pool.get(index)));
+            }
+            if (out.length() > 0) return out.toString();
+        }
         Map<String, Object> layer = obj(layers.get(lang));
         List<Object> pulse = list(layer.get("pulse"));
         List<Object> focus = list(layer.get("focus"));
@@ -205,6 +242,17 @@ final class Technoroscope {
         if (brace < 0) throw new IllegalArgumentException("missing " + name);
         Object value = new LiteralParser(js, brace).parseValue();
         Map<String, Object> out = obj(value);
+        if (out.isEmpty()) throw new IllegalArgumentException("empty " + name);
+        return out;
+    }
+
+    private static List<Object> arrayField(String js, String name) {
+        int at = js.indexOf("const " + name + "=");
+        if (at < 0) at = js.indexOf("const " + name + " =");
+        if (at < 0) throw new IllegalArgumentException("missing " + name);
+        int bracket = js.indexOf('[', at);
+        if (bracket < 0) throw new IllegalArgumentException("missing " + name);
+        List<Object> out = list(new LiteralParser(js, bracket).parseValue());
         if (out.isEmpty()) throw new IllegalArgumentException("empty " + name);
         return out;
     }
@@ -356,5 +404,6 @@ final class Technoroscope {
         this.layers = null;
         this.ui = null;
         this.lang = "fr";
+        this.frenchSummary = null;
     }
 }

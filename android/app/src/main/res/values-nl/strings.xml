@@ -199,4 +199,25 @@
     <string name="games_offline_note">De Game Zone kon niet laden. Controleer je verbinding of gebruik de bewaarde versie.</string>
     <string name="games_offline_cached">Bewaarde versie op dit apparaat</string>
     <string name="games_share_hint">Deel via de browser als de afbeelding hier niet downloadt.</string>
+    <string name="comfort_title">Comfort &amp; meldingen</string>
+    <string name="comfort_detail">Radiowekker, slaaptimer en meldingen — alles standaard uit, alles op dit toestel.</string>
+    <string name="wake_days">Wekdagen</string>
+    <string name="wake_fade">Geleidelijk volume</string>
+    <string name="sleep_fade">Uitfaden vóór de pauze</string>
+    <string name="notif_title">Meldingen</string>
+    <string name="notif_detail">Alleen wat je hier aanzet. Alles staat standaard uit en stopt met één tik.</string>
+    <string name="notif_shows">Live programma’s</string>
+    <string name="notif_daily">Dagelijkse uitdaging</string>
+    <string name="notif_back">Back In Time (ma–vr 18 uur)</string>
+    <string name="notif_back_title">Back In Time begint 🎶</string>
+    <string name="notif_back_text">De hits van toen zijn terug op Technorizon.fr. Tik om live te luisteren.</string>
+    <string name="car_mode">Automodus</string>
+    <string name="car_exit">Sluiten</string>
+    <string name="car_volume_up">Volume omhoog</string>
+    <string name="car_volume_down">Volume omlaag</string>
+    <string name="car_note">Alleen grote knoppen. Goede reis.</string>
+    <string name="request_this">Dit nummer aanvragen</string>
+    <string name="request_prefill">Ik wil dit nummer graag op de radio horen: %1$s</string>
+    <string name="live_show_now">Nu bezig: %1$s · tot %2$s</string>
+    <string name="history_local_note">Op dit toestel gehoord (recente nummers niet beschikbaar):</string>
 </resources>

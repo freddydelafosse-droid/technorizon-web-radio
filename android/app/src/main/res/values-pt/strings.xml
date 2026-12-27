@@ -199,4 +199,25 @@
     <string name="games_offline_note">Não foi possível carregar a Game Zone. Verifica a ligação ou usa a versão guardada.</string>
     <string name="games_offline_cached">Versão guardada no aparelho</string>
     <string name="games_share_hint">Partilha a partir do navegador se a imagem não descarregar aqui.</string>
+    <string name="comfort_title">Conforto e notificações</string>
+    <string name="comfort_detail">Despertador rádio, temporizador de sono e notificações — tudo desativado por predefinição, tudo neste dispositivo.</string>
+    <string name="wake_days">Dias do despertador</string>
+    <string name="wake_fade">Volume progressivo</string>
+    <string name="sleep_fade">Fade antes da pausa</string>
+    <string name="notif_title">Notificações</string>
+    <string name="notif_detail">Só o que ativares aqui. Tudo está desativado por predefinição e para com um toque.</string>
+    <string name="notif_shows">Programas em direto</string>
+    <string name="notif_daily">Desafio do dia</string>
+    <string name="notif_back">Back In Time (seg–sex 18 h)</string>
+    <string name="notif_back_title">Back In Time começa 🎶</string>
+    <string name="notif_back_text">Os êxitos da época voltam à Technorizon.fr. Toca para ouvir o direto.</string>
+    <string name="car_mode">Modo carro</string>
+    <string name="car_exit">Sair</string>
+    <string name="car_volume_up">Volume +</string>
+    <string name="car_volume_down">Volume −</string>
+    <string name="car_note">Só botões grandes. Boa viagem.</string>
+    <string name="request_this">Pedir esta música</string>
+    <string name="request_prefill">Quero ouvir esta música no ar: %1$s</string>
+    <string name="live_show_now">Agora: %1$s · até às %2$s</string>
+    <string name="history_local_note">Ouvidas neste dispositivo (recentes indisponíveis):</string>
 </resources>

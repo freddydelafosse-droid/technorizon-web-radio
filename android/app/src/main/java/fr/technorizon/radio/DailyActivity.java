@@ -45,7 +45,9 @@ public final class DailyActivity extends Activity {
     private LinearLayout weatherBox;
     private TextView horoscopeIntro;
     private LinearLayout horoscopeBox;
-    private Button[] signButtons;
+    private LinearLayout[] signCells;
+    private TextView[] signNames;
+    private TextView[] signMedals;
     private Technoroscope technoroscope;
     private String selectedSign = "";
     private String uiSignature;
@@ -122,24 +124,46 @@ public final class DailyActivity extends Activity {
         horoscopeIntro.setEllipsize(android.text.TextUtils.TruncateAt.END);
         Ui.add(horoscopeCard, horoscopeIntro, 0);
         selectedSign = Prefs.horoscopeSign(this);
-        signButtons = new Button[Technoroscope.KEYS.length];
+        signCells = new LinearLayout[Technoroscope.KEYS.length];
+        signNames = new TextView[Technoroscope.KEYS.length];
+        signMedals = new TextView[Technoroscope.KEYS.length];
         for (int row = 0; row < 4; row++) {
             LinearLayout signRow = new LinearLayout(this);
             signRow.setOrientation(LinearLayout.HORIZONTAL);
             for (int col = 0; col < 3; col++) {
                 int index = row * 3 + col;
-                Button sign = Ui.button(this, R.string.horoscope, false);
-                sign.setText(Technoroscope.SYMBOLS[index]);
-                Ui.fitLabel(sign, 14, 10, 2);
-                sign.setMinHeight(Ui.dp(this, 50));
-                sign.setPadding(Ui.dp(this, 2), Ui.dp(this, 4), Ui.dp(this, 2), Ui.dp(this, 4));
+                // Médaillon professionnel (27 décembre 2026) : glyphe centré
+                // dans un double anneau fin, nom et dates dessous, comme
+                // l'aperçu site. Premium platine / Bose noir mat selon skin.
+                LinearLayout cell = new LinearLayout(this);
+                cell.setOrientation(LinearLayout.VERTICAL);
+                cell.setGravity(android.view.Gravity.CENTER);
+                cell.setPadding(Ui.dp(this, 2), Ui.dp(this, 6), Ui.dp(this, 2), Ui.dp(this, 5));
+                cell.setClickable(true);
+                cell.setFocusable(true);
+                TextView medal = Ui.text(this, Technoroscope.SYMBOLS[index], 19, Ui.ACCENT_LIGHT, false);
+                medal.setGravity(android.view.Gravity.CENTER);
+                medal.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+                int medalSize = Ui.dp(this, 38);
+                cell.addView(medal, new LinearLayout.LayoutParams(medalSize, medalSize));
+                TextView name = Ui.text(this, "", 12, Ui.WHITE, true);
+                name.setGravity(android.view.Gravity.CENTER);
+                name.setMaxLines(1);
+                name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                Ui.add(cell, name, 4);
+                TextView dates = Ui.text(this, Technoroscope.DATES[index], 9, Ui.SOFT, false);
+                dates.setGravity(android.view.Gravity.CENTER);
+                dates.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+                Ui.add(cell, dates, 1);
                 final String key = Technoroscope.KEYS[index];
-                sign.setOnClickListener(v -> selectSign(key));
-                signButtons[index] = sign;
+                cell.setOnClickListener(v -> selectSign(key));
+                signCells[index] = cell;
+                signNames[index] = name;
+                signMedals[index] = medal;
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                        0, Ui.dp(this, 50), 1f);
+                        0, Ui.dp(this, 84), 1f);
                 if (col > 0) lp.setMarginStart(Ui.dp(this, 6));
-                signRow.addView(sign, lp);
+                signRow.addView(cell, lp);
             }
             Ui.add(horoscopeCard, signRow, row == 0 ? 8 : 6);
         }
@@ -255,16 +279,20 @@ public final class DailyActivity extends Activity {
 
     /** Affiche signes et horoscope du jour directement dans l'onglet. */
     private void showHoroscope() {
-        for (int i = 0; i < signButtons.length; i++) {
+        for (int i = 0; i < signCells.length; i++) {
             String key = Technoroscope.KEYS[i];
             if (technoroscope != null) {
-                signButtons[i].setText(Technoroscope.SYMBOLS[i] + "\n"
-                        + technoroscope.signName(key));
+                signNames[i].setText(technoroscope.signName(key));
+                signCells[i].setContentDescription(
+                        technoroscope.signName(key) + ", " + Technoroscope.DATES[i]);
             }
             boolean active = key.equals(selectedSign);
-            signButtons[i].setSelected(active);
-            if (active) Ui.decorateAccent(signButtons[i]);
-            else Ui.decorate(signButtons[i], Ui.ACTIVE, Ui.WHITE, Ui.ACCENT_DEEP);
+            signCells[i].setSelected(active);
+            signCells[i].setBackground(Ui.gradient(this, Ui.PANEL_HIGH, Ui.PANEL, 16,
+                    active ? Ui.ACCENT : Ui.ACCENT_DEEP));
+            signMedals[i].setBackground(medalBackground(active));
+            signMedals[i].setTextColor(active ? Ui.ACCENT_LIGHT : Ui.ACCENT);
+            signNames[i].setTextColor(active ? Ui.ACCENT_LIGHT : Ui.WHITE);
         }
         horoscopeBox.removeAllViews();
         if (technoroscope == null) {
@@ -288,10 +316,20 @@ public final class DailyActivity extends Activity {
             return;
         }
         Technoroscope.Result result = technoroscope.result(selectedSign, LocalDate.now());
-        TextView head = Ui.text(this, result.symbol + "  " + result.signName,
-                22, Ui.WHITE, true);
-        head.setGravity(android.view.Gravity.CENTER);
-        Ui.add(horoscopeBox, head, 2);
+        LinearLayout headRow = new LinearLayout(this);
+        headRow.setOrientation(LinearLayout.HORIZONTAL);
+        headRow.setGravity(android.view.Gravity.CENTER);
+        TextView headMedal = Ui.text(this, result.symbol, 26, Ui.ACCENT_LIGHT, false);
+        headMedal.setGravity(android.view.Gravity.CENTER);
+        headMedal.setBackground(medalBackground(true));
+        headMedal.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        int headSize = Ui.dp(this, 52);
+        headRow.addView(headMedal, new LinearLayout.LayoutParams(headSize, headSize));
+        TextView head = Ui.text(this, result.signName, 22, Ui.WHITE, true);
+        LinearLayout.LayoutParams headLp = new LinearLayout.LayoutParams(-2, -2);
+        headLp.setMarginStart(Ui.dp(this, 12));
+        headRow.addView(head, headLp);
+        Ui.add(horoscopeBox, headRow, 2);
         String date = LocalDate.now().format(DateTimeFormatter.ofPattern(
                 "EEEE d MMMM", Locale.getDefault()));
         TextView trend = Ui.text(this, result.trend + " · " + date, 12, Ui.ACCENT, true);
@@ -306,6 +344,27 @@ public final class DailyActivity extends Activity {
         TextView note = Ui.text(this, result.note, 11, Ui.SOFT, false);
         note.setGravity(android.view.Gravity.CENTER);
         Ui.add(horoscopeBox, note, 10);
+    }
+
+    /** Médaillon double anneau fin : ovale dégradé du skin + anneau intérieur. */
+    private android.graphics.drawable.Drawable medalBackground(boolean active) {
+        android.graphics.drawable.GradientDrawable outer =
+                new android.graphics.drawable.GradientDrawable(
+                        android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
+                        new int[]{Ui.PANEL_HIGH, Ui.PANEL});
+        outer.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        outer.setStroke(Ui.dp(this, 1), active ? Ui.ACCENT_LIGHT : Ui.ACCENT_DEEP);
+        android.graphics.drawable.GradientDrawable inner =
+                new android.graphics.drawable.GradientDrawable();
+        inner.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        inner.setColor(android.graphics.Color.TRANSPARENT);
+        inner.setStroke(Ui.dp(this, 1), Ui.ACCENT_DEEP);
+        android.graphics.drawable.LayerDrawable layers =
+                new android.graphics.drawable.LayerDrawable(
+                        new android.graphics.drawable.Drawable[]{outer, inner});
+        int inset = Ui.dp(this, 4);
+        layers.setLayerInset(1, inset, inset, inset, inset);
+        return layers;
     }
 
     /** Carte Travail / Amour / Santé du site : indice sur 5 et texte du jour. */

@@ -199,4 +199,25 @@
     <string name="games_offline_note">Не удалось загрузить Game Zone. Проверь соединение или используй сохранённую версию.</string>
     <string name="games_offline_cached">Версия, сохранённая на устройстве</string>
     <string name="games_share_hint">Поделись из браузера, если изображение здесь не скачивается.</string>
+    <string name="comfort_title">Комфорт и уведомления</string>
+    <string name="comfort_detail">Радиобудильник, таймер сна и уведомления — всё выключено по умолчанию, всё на этом устройстве.</string>
+    <string name="wake_days">Дни будильника</string>
+    <string name="wake_fade">Постепенная громкость</string>
+    <string name="sleep_fade">Затухание перед паузой</string>
+    <string name="notif_title">Уведомления</string>
+    <string name="notif_detail">Только то, что вы включите здесь. Всё выключено по умолчанию и отключается одним касанием.</string>
+    <string name="notif_shows">Прямые передачи</string>
+    <string name="notif_daily">Задание дня</string>
+    <string name="notif_back">Back In Time (пн–пт 18:00)</string>
+    <string name="notif_back_title">Back In Time начинается 🎶</string>
+    <string name="notif_back_text">Хиты эпохи возвращаются на Technorizon.fr. Коснитесь, чтобы слушать прямой эфир.</string>
+    <string name="car_mode">Режим автомобиля</string>
+    <string name="car_exit">Выйти</string>
+    <string name="car_volume_up">Громче</string>
+    <string name="car_volume_down">Тише</string>
+    <string name="car_note">Только большие кнопки. Хорошей дороги.</string>
+    <string name="request_this">Запросить этот трек</string>
+    <string name="request_prefill">Хочу услышать этот трек в эфире: %1$s</string>
+    <string name="live_show_now">Сейчас: %1$s · до %2$s</string>
+    <string name="history_local_note">Слушали на этом устройстве (последние треки недоступны):</string>
 </resources>

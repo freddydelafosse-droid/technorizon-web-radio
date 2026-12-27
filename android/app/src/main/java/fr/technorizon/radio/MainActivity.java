@@ -67,6 +67,8 @@ public final class MainActivity extends Activity {
     private int tickCount;
     private String lastArtUrl = "";
     private Button favourite;
+    private Button requestTrack;
+    private TextView showLine;
     private String currentTrack = "";
     private String uiSignature;
     private ListenableFuture<MediaController> pending;
@@ -114,13 +116,19 @@ public final class MainActivity extends Activity {
         badge.setPadding(Ui.dp(this, 10), Ui.dp(this, 3), Ui.dp(this, 10), Ui.dp(this, 3));
         badge.setBackground(Ui.bg(this, Ui.ACTIVE, 999, Ui.ACCENT_DEEP));
         Ui.add(body, badge, 4);
+        // Accueil vivant : l'émission en ce moment, en une ligne, ou le direct 24h/7.
+        showLine = Ui.text(this, getString(R.string.programme_none), 12, Ui.SOFT, false);
+        showLine.setMaxLines(1);
+        showLine.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        Ui.add(body, showLine, 3);
+        refreshShowLine();
 
         // --- Lecteur condensé dans la carte titre en cours (lecture/pause à droite) ---
         // Parts pondérées : la somme remplit exactement la hauteur restante.
         Ui.addWeighted(body, nowPlayingCard(), 5, 2.4f);
         Ui.addWeighted(body, requestsCard(), 5, 0.75f);
         Ui.addWeighted(body, dailyCard(), 5, 1.4f);
-        Ui.addWeighted(body, shareButton(), 5, 0.55f);
+        Ui.addWeighted(body, shareCarRow(), 5, 0.55f);
         // Bandeau dynamique du site, à la place de l'ancien bandeau texte
         // défilant (sans doublon : les programmes restent sur leur page).
         promo = new PromoCarousel(this);
@@ -210,6 +218,23 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(Ui.dp(this, 54), Ui.dp(this, 42));
         fp.topMargin = Ui.dp(this, 4);
         controls.addView(favourite, fp);
+        // Demander ce titre en un toucher, prérempli, sans envoi automatique.
+        requestTrack = Ui.button(this, R.string.request_this, false);
+        requestTrack.setText("♪");
+        requestTrack.setTextSize(17 * Prefs.textScale(this) * Ui.scale());
+        requestTrack.setMinHeight(0);
+        requestTrack.setPadding(0, Ui.dp(this, 2), 0, Ui.dp(this, 2));
+        requestTrack.setContentDescription(getString(R.string.request_this));
+        requestTrack.setOnClickListener(v -> {
+            if (currentTrack.isEmpty()) return;
+            Ui.go(this, new Intent(this, SectionActivity.class)
+                    .putExtra(SectionActivity.KEY_SECTION,
+                            Station.Section.DEDICATIONS.name())
+                    .putExtra(SectionActivity.KEY_REQUEST_TRACK, currentTrack));
+        });
+        LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(Ui.dp(this, 54), Ui.dp(this, 42));
+        rp.topMargin = Ui.dp(this, 4);
+        controls.addView(requestTrack, rp);
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-2, -2);
         cp.setMarginStart(Ui.dp(this, 10));
         row.addView(controls, cp);
@@ -234,12 +259,43 @@ public final class MainActivity extends Activity {
     }
 
 
-    /** Partager la station : seule action de ce type, grande zone tactile. */
-    private Button shareButton() {
+    /** Partager + Mode voiture côte à côte : deux actions, aucun doublon. */
+    private LinearLayout shareCarRow() {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
         Button share = Ui.button(this, R.string.share, false);
-        share.setTextSize(16 * Prefs.textScale(this) * Ui.scale());
+        share.setTextSize(15 * Prefs.textScale(this) * Ui.scale());
+        Ui.fitLabel(share, 15, 11, 1);
         share.setOnClickListener(v -> shareStation());
-        return share;
+        row.addView(share, new LinearLayout.LayoutParams(0, -1, 1f));
+        Button car = Ui.button(this, R.string.car_mode, false);
+        car.setTextSize(15 * Prefs.textScale(this) * Ui.scale());
+        Ui.fitLabel(car, 15, 11, 1);
+        car.setOnClickListener(v -> Ui.go(this, new Intent(this, CarActivity.class)));
+        LinearLayout.LayoutParams carLp = new LinearLayout.LayoutParams(0, -1, 1f);
+        carLp.setMarginStart(Ui.dp(this, 8));
+        row.addView(car, carLp);
+        return row;
+    }
+
+    /** Émission en ce moment depuis la grille locale, sans réseau. */
+    private void refreshShowLine() {
+        if (showLine == null) return;
+        try (Reader source = new InputStreamReader(
+                getAssets().open("programmes.txt"), StandardCharsets.UTF_8)) {
+            java.time.ZonedDateTime now =
+                    java.time.ZonedDateTime.now(ProgrammeSchedule.PARIS);
+            for (ProgrammeSchedule.Entry e : ProgrammeSchedule.from(source)
+                    .between(now.toLocalDate().minusDays(1), 3)) {
+                if (!now.isBefore(e.startsAt) && now.isBefore(e.endsAt)) {
+                    showLine.setText(getString(R.string.live_show_now, e.title,
+                            e.endsAt.format(java.time.format.DateTimeFormatter
+                                    .ofPattern("HH:mm"))));
+                    return;
+                }
+            }
+        } catch (Exception ignored) {}
+        showLine.setText(getString(R.string.programme_none));
     }
 
     /** Titres à la demande, promus dans la place libérée par la condensation. */
@@ -414,6 +470,8 @@ public final class MainActivity extends Activity {
                     if (!visible) return;
                     if (!title.isEmpty()) trackTitle.setText(title);
                     currentTrack = artist.isEmpty() ? title : artist + " — " + title;
+                    Prefs.recordHistory(MainActivity.this, currentTrack);
+                    refreshShowLine();
                     refreshFavourite();
                     trackArtist.setText(artist);
                     nextTrack.setText(nextLabel.isEmpty() ? ""

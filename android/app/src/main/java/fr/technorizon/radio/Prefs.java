@@ -132,48 +132,107 @@ final class Prefs {
         return now;
     }
 
-   // --- Game Zone (chantier 9) : code joueur du chantier 8 ---
-   // Le code reste sur l'appareil, jamais envoyé ailleurs que joint
-   // aux scores comme sur le site. Aucun compte obligatoire.
-   static String playerName(Context c) {
-       return get(c).getString("game_player_name", "");
-   }
 
-   static String playerCode(Context c) {
-       return get(c).getString("game_player_code", "");
-   }
+    // --- Game Zone (chantier 9) : code joueur du chantier 8 ---
+    static String playerName(Context c) {
+        return get(c).getString("game_player_name", "");
+    }
 
-   static void setPlayerProfile(Context c, String name, String code) {
-       get(c).edit().putString("game_player_name", name == null ? "" : name)
-               .putString("game_player_code", code == null ? "" : code).apply();
-   }
+    static String playerCode(Context c) {
+        return get(c).getString("game_player_code", "");
+    }
 
-   /** Code collé dans l'écran Jeux, à fusionner à la prochaine ouverture. */
-   static String pendingPlayerName(Context c) {
-       return get(c).getString("game_pending_name", "");
-   }
+    static void setPlayerProfile(Context c, String name, String code) {
+        get(c).edit().putString("game_player_name", name == null ? "" : name)
+                .putString("game_player_code", code == null ? "" : code).apply();
+    }
 
-   static String pendingPlayerCode(Context c) {
-       return get(c).getString("game_pending_code", "");
-   }
+    static String pendingPlayerName(Context c) {
+        return get(c).getString("game_pending_name", "");
+    }
 
-   static void setPendingPlayer(Context c, String name, String code) {
-       get(c).edit().putString("game_pending_name", name == null ? "" : name)
-               .putString("game_pending_code", code == null ? "" : code).apply();
-   }
+    static String pendingPlayerCode(Context c) {
+        return get(c).getString("game_pending_code", "");
+    }
 
-   static void clearPendingPlayer(Context c) {
-       get(c).edit().remove("game_pending_name").remove("game_pending_code").apply();
-   }
+    static void setPendingPlayer(Context c, String name, String code) {
+        get(c).edit().putString("game_pending_name", name == null ? "" : name)
+                .putString("game_pending_code", code == null ? "" : code).apply();
+    }
 
-   // --- Rappel du défi du jour : désactivé par défaut, opt-in explicite ---
-   static boolean gameDailyReminder(Context c) {
-       return get(c).getBoolean("game_daily_reminder", false);
-   }
+    static void clearPendingPlayer(Context c) {
+        get(c).edit().remove("game_pending_name").remove("game_pending_code").apply();
+    }
 
-   static void setGameDailyReminder(Context c, boolean on) {
-       get(c).edit().putBoolean("game_daily_reminder", on).apply();
-   }
+    // --- Rappel du défi du jour : désactivé par défaut, opt-in explicite ---
+    static boolean gameDailyReminder(Context c) {
+        return get(c).getBoolean("game_daily_reminder", false);
+    }
+
+    static void setGameDailyReminder(Context c, boolean on) {
+        get(c).edit().putBoolean("game_daily_reminder", on).apply();
+    }
+
+
+    // --- Confort 0.16.0 : jours du réveil (bit 0 = lundi), fondus ---
+    /** Masque des jours du réveil ; défaut 127 = tous les jours (ancien comportement). */
+    static int wakeDays(Context c) {
+        int mask = get(c).getInt("wake_days", 127);
+        return mask == 0 ? 127 : mask & 127;
+    }
+
+    static void setWakeDays(Context c, int mask) {
+        get(c).edit().putInt("wake_days", mask & 127).apply();
+    }
+
+    static boolean wakeFade(Context c) {
+        return get(c).getBoolean("wake_fade", true);
+    }
+
+    static void setWakeFade(Context c, boolean on) {
+        get(c).edit().putBoolean("wake_fade", on).apply();
+    }
+
+    static boolean sleepFade(Context c) {
+        return get(c).getBoolean("sleep_fade", true);
+    }
+
+    static void setSleepFade(Context c, boolean on) {
+        get(c).edit().putBoolean("sleep_fade", on).apply();
+    }
+
+    // --- Notification Back In Time : désactivée par défaut, opt-in ---
+    static boolean backInTimeNotif(Context c) {
+        return get(c).getBoolean("notif_back_in_time", false);
+    }
+
+    static void setBackInTimeNotif(Context c, boolean on) {
+        get(c).edit().putBoolean("notif_back_in_time", on).apply();
+    }
+
+    // --- Historique local simple (titres entendus sur cet appareil) ---
+    static List<String> localHistory(Context c) {
+        List<String> out = new ArrayList<>();
+        try {
+            JSONArray arr = new JSONArray(get(c).getString("local_history", "[]"));
+            for (int i = 0; i < arr.length(); i++) out.add(arr.optString(i));
+        } catch (Exception ignored) {}
+        return out;
+    }
+
+    /** Note le titre en cours, sans doublon consécutif, 30 titres maximum. */
+    static void recordHistory(Context c, String track) {
+        String value = track == null ? "" : track.trim();
+        if (value.isEmpty()) return;
+        List<String> list = localHistory(c);
+        if (!list.isEmpty() && list.get(0).equals(value)) return;
+        list.remove(value);
+        list.add(0, value);
+        while (list.size() > 30) list.remove(list.size() - 1);
+        JSONArray arr = new JSONArray();
+        for (String item : list) arr.put(item);
+        get(c).edit().putString("local_history", arr.toString()).apply();
+    }
 
     private Prefs() {}
 }

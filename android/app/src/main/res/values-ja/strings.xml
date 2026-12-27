@@ -199,4 +199,25 @@
     <string name="games_offline_note">Game Zoneを読み込めませんでした。接続を確認するか、端末に保存された版をお試しください。</string>
     <string name="games_offline_cached">端末に保存された版</string>
     <string name="games_share_hint">画像がここでダウンロードできない場合はブラウザから共有してください。</string>
+    <string name="comfort_title">快適機能と通知</string>
+    <string name="comfort_detail">ラジオ目覚まし、スリープタイマー、通知 — すべて初期状態ではオフ、すべてこの端末内だけです。</string>
+    <string name="wake_days">目覚ましの曜日</string>
+    <string name="wake_fade">音量を少しずつ上げる</string>
+    <string name="sleep_fade">一時停止前にフェードアウト</string>
+    <string name="notif_title">通知</string>
+    <string name="notif_detail">ここでオンにしたものだけ。すべて初期状態ではオフで、ワンタップで止められます。</string>
+    <string name="notif_shows">生放送の番組</string>
+    <string name="notif_daily">今日のチャレンジ</string>
+    <string name="notif_back">Back In Time（月〜金 18時）</string>
+    <string name="notif_back_title">Back In Time が始まります 🎶</string>
+    <string name="notif_back_text">あの時代のヒット曲が Technorizon.fr に戻ってきました。タップしてライブを聴こう。</string>
+    <string name="car_mode">車モード</string>
+    <string name="car_exit">終了</string>
+    <string name="car_volume_up">音量を上げる</string>
+    <string name="car_volume_down">音量を下げる</string>
+    <string name="car_note">大きなボタンだけ。安全運転を。</string>
+    <string name="request_this">この曲をリクエスト</string>
+    <string name="request_prefill">この曲をオンエアで聴きたいです：%1$s</string>
+    <string name="live_show_now">放送中：%1$s · %2$s まで</string>
+    <string name="history_local_note">この端末で聴いた曲（最近の曲は取得できません）：</string>
 </resources>

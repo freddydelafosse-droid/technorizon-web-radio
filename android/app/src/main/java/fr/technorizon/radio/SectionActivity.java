@@ -19,6 +19,8 @@ import android.widget.Toast;
 
 public final class SectionActivity extends Activity {
     static final String KEY_SECTION = "section";
+    static final String KEY_REQUEST_TRACK = "request_track";
+    private String requestTrack = "";
     private WebView web;
     private View problem;
     private ProgressBar progress;
@@ -29,6 +31,8 @@ public final class SectionActivity extends Activity {
         Station.Section section = Station.Section.fromName(getIntent().getStringExtra(KEY_SECTION));
         if (section == null) { finish(); return; }
         address = Station.SITE + section.path;
+        String extra = getIntent().getStringExtra(KEY_REQUEST_TRACK);
+        requestTrack = extra == null ? "" : extra.trim();
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setBackgroundColor(Ui.BACK);
@@ -98,6 +102,17 @@ public final class SectionActivity extends Activity {
             }
             @Override public void onPageFinished(WebView w, String url) {
                 progress.setVisibility(View.GONE);
+                // Demande en un toucher : le message est prérempli, jamais
+                // envoyé tout seul — l'auditeur relit et envoie lui-même.
+                if (!requestTrack.isEmpty()) {
+                    String prefill = getString(R.string.request_prefill, requestTrack);
+                    w.evaluateJavascript(
+                            "(function(){var m=document.getElementById('message');"
+                            + "if(m&&!m.value){m.value="
+                            + org.json.JSONObject.quote(prefill)
+                            + ";m.dispatchEvent(new Event('input',{bubbles:true}));}})();",
+                            null);
+                }
                 // 0.11.1 : quand un champ (recherche des titres à la
                 // demande) reçoit le focus, le faire défiler au centre de
                 // la zone visible, au-dessus du clavier, pour pouvoir écrire.

@@ -199,4 +199,25 @@
     <string name="games_offline_note">Die Game Zone konnte nicht laden. Prüfe deine Verbindung oder nutze die gespeicherte Version.</string>
     <string name="games_offline_cached">Gespeicherte Version</string>
     <string name="games_share_hint">Teile über den Browser, falls das Bild hier nicht lädt.</string>
+    <string name="comfort_title">Komfort &amp; Mitteilungen</string>
+    <string name="comfort_detail">Radiowecker, Schlaf-Timer und Mitteilungen — alles standardmäßig aus, alles auf diesem Gerät.</string>
+    <string name="wake_days">Wecktage</string>
+    <string name="wake_fade">Ansteigender Ton</string>
+    <string name="sleep_fade">Ausblenden vor der Pause</string>
+    <string name="notif_title">Mitteilungen</string>
+    <string name="notif_detail">Nur, was du hier einschaltest. Alles ist standardmäßig aus und mit einem Tipp gestoppt.</string>
+    <string name="notif_shows">Live-Sendungen</string>
+    <string name="notif_daily">Tages-Challenge</string>
+    <string name="notif_back">Back In Time (Mo–Fr 18 Uhr)</string>
+    <string name="notif_back_title">Back In Time beginnt 🎶</string>
+    <string name="notif_back_text">Die Hits der Epoche sind zurück auf Technorizon.fr. Tippe, um live zu hören.</string>
+    <string name="car_mode">Auto-Modus</string>
+    <string name="car_exit">Beenden</string>
+    <string name="car_volume_up">Lauter</string>
+    <string name="car_volume_down">Leiser</string>
+    <string name="car_note">Nur große Tasten. Gute Fahrt.</string>
+    <string name="request_this">Diesen Titel wünschen</string>
+    <string name="request_prefill">Ich wünsche mir diesen Titel im Programm: %1$s</string>
+    <string name="live_show_now">Jetzt läuft: %1$s · bis %2$s</string>
+    <string name="history_local_note">Auf diesem Gerät gehört (aktuelle Titel nicht verfügbar):</string>
 </resources>

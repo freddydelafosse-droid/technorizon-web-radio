@@ -23,9 +23,11 @@ import java.util.List;
 final class Reminders {
     static final String ACTION_SHOW = "fr.technorizon.radio.SHOW_REMINDER";
     static final String ACTION_WAKE = "fr.technorizon.radio.WAKE_RADIO";
-   static final String ACTION_GAME_DAILY = "fr.technorizon.radio.GAME_DAILY_REMINDER";
-   static final String CHANNEL_GAMES = "technorizon_games";
-   private static final int GAME_DAILY_ID = 900002;
+    static final String ACTION_GAME_DAILY = "fr.technorizon.radio.GAME_DAILY_REMINDER";
+    static final String ACTION_BACK_IN_TIME = "fr.technorizon.radio.BACK_IN_TIME";
+    private static final int BACK_IN_TIME_ID = 900003;
+    static final String CHANNEL_GAMES = "technorizon_games";
+    private static final int GAME_DAILY_ID = 900002;
     static final String EXTRA_TITLE = "title";
     static final String CHANNEL = "technorizon_shows";
     private static final int WAKE_ID = 900001;
@@ -35,6 +37,15 @@ final class Reminders {
         if (nm != null && nm.getNotificationChannel(CHANNEL) == null) {
             nm.createNotificationChannel(new NotificationChannel(
                     CHANNEL, c.getString(R.string.show_notifications),
+                    NotificationManager.IMPORTANCE_DEFAULT));
+        }
+    }
+
+    static void ensureGamesChannel(Context c) {
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        if (nm != null && nm.getNotificationChannel(CHANNEL_GAMES) == null) {
+            nm.createNotificationChannel(new NotificationChannel(
+                    CHANNEL_GAMES, c.getString(R.string.games_reminder_channel),
                     NotificationManager.IMPORTANCE_DEFAULT));
         }
     }
@@ -54,15 +65,6 @@ final class Reminders {
             am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, atMs, pi);
         }
     }
-
-   static void ensureGamesChannel(Context c) {
-       NotificationManager nm = c.getSystemService(NotificationManager.class);
-       if (nm != null && nm.getNotificationChannel(CHANNEL_GAMES) == null) {
-           nm.createNotificationChannel(new NotificationChannel(
-                   CHANNEL_GAMES, c.getString(R.string.games_reminder_channel),
-                   NotificationManager.IMPORTANCE_DEFAULT));
-       }
-   }
 
     private static PendingIntent showIntent(Context c, ProgrammeSchedule.Entry e) {
         Intent intent = new Intent(c, ReminderReceiver.class)
@@ -116,40 +118,73 @@ final class Reminders {
             return;
         }
         ZonedDateTime now = ZonedDateTime.now(ProgrammeSchedule.PARIS);
-        ZonedDateTime at = now.toLocalDate()
-                .atTime(LocalTime.of(hour, Prefs.wakeMinute(c)))
-                .atZone(ProgrammeSchedule.PARIS);
-        if (!at.isAfter(now)) at = at.plusDays(1);
-        schedule(c, at.toInstant().toEpochMilli(), pi);
+        int mask = Prefs.wakeDays(c);
+        ZonedDateTime at = null;
+        for (int add = 0; add < 8; add++) {
+            ZonedDateTime candidate = now.toLocalDate().plusDays(add)
+                    .atTime(LocalTime.of(hour, Prefs.wakeMinute(c)))
+                    .atZone(ProgrammeSchedule.PARIS);
+            int bit = 1 << (candidate.getDayOfWeek().getValue() - 1);
+            if ((mask & bit) != 0 && candidate.isAfter(now)) {
+                at = candidate;
+                break;
+            }
+        }
+        if (at != null) schedule(c, at.toInstant().toEpochMilli(), pi);
     }
 
-   /**
-    * Rappel du défi du jour, seulement si l'utilisateur l'a activé
-    * dans l'écran Jeux : prochain 10 h, heure de Paris, 100 % local.
-    */
-   static void rescheduleGameDaily(Context c) {
-       AlarmManager am = c.getSystemService(AlarmManager.class);
-       if (am == null) return;
-       Intent intent = new Intent(c, ReminderReceiver.class).setAction(ACTION_GAME_DAILY);
-       PendingIntent pi = PendingIntent.getBroadcast(c, GAME_DAILY_ID, intent,
-               PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-       if (!Prefs.gameDailyReminder(c)) {
-           am.cancel(pi);
-           return;
-       }
-       ensureGamesChannel(c);
-       ZonedDateTime now = ZonedDateTime.now(ProgrammeSchedule.PARIS);
-       ZonedDateTime at = now.toLocalDate().atTime(LocalTime.of(10, 0))
-               .atZone(ProgrammeSchedule.PARIS);
-       if (!at.isAfter(now)) at = at.plusDays(1);
-       am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,
-               at.toInstant().toEpochMilli(), pi);
-   }
+    /** Rappel du défi du jour, seulement si activé : prochain 10 h Paris, 100 % local. */
+    static void rescheduleGameDaily(Context c) {
+        AlarmManager am = c.getSystemService(AlarmManager.class);
+        if (am == null) return;
+        Intent intent = new Intent(c, ReminderReceiver.class).setAction(ACTION_GAME_DAILY);
+        PendingIntent pi = PendingIntent.getBroadcast(c, GAME_DAILY_ID, intent,
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        if (!Prefs.gameDailyReminder(c)) {
+            am.cancel(pi);
+            return;
+        }
+        ensureGamesChannel(c);
+        ZonedDateTime now = ZonedDateTime.now(ProgrammeSchedule.PARIS);
+        ZonedDateTime at = now.toLocalDate().atTime(LocalTime.of(10, 0))
+                .atZone(ProgrammeSchedule.PARIS);
+        if (!at.isAfter(now)) at = at.plusDays(1);
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,
+                at.toInstant().toEpochMilli(), pi);
+    }
+
+    /**
+     * Back In Time (opt-in uniquement) : notification locale au début de
+     * l'émission, lundi-vendredi 18 h, heure de Paris. Aucune détection
+     * titre par titre côté serveur : c'est un rappel d'émission, honnête.
+     */
+    static void rescheduleBackInTime(Context c) {
+        AlarmManager am = c.getSystemService(AlarmManager.class);
+        if (am == null) return;
+        Intent intent = new Intent(c, ReminderReceiver.class).setAction(ACTION_BACK_IN_TIME);
+        PendingIntent pi = PendingIntent.getBroadcast(c, BACK_IN_TIME_ID, intent,
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        if (!Prefs.backInTimeNotif(c)) {
+            am.cancel(pi);
+            return;
+        }
+        ensureChannel(c);
+        ZonedDateTime now = ZonedDateTime.now(ProgrammeSchedule.PARIS);
+        for (int add = 0; add < 8; add++) {
+            ZonedDateTime at = now.toLocalDate().plusDays(add)
+                    .atTime(LocalTime.of(18, 0)).atZone(ProgrammeSchedule.PARIS);
+            if (at.getDayOfWeek().getValue() <= 5 && at.isAfter(now)) {
+                schedule(c, at.toInstant().toEpochMilli(), pi);
+                return;
+            }
+        }
+    }
 
     static void rescheduleAll(Context c) {
         rescheduleShows(c);
         rescheduleWake(c);
-       rescheduleGameDaily(c);
+        rescheduleGameDaily(c);
+        rescheduleBackInTime(c);
     }
 
     private Reminders() {}
