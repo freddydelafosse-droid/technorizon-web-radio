@@ -1,0 +1,40 @@
+name: Transfert temporaire 0.16.1
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  transfert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: android-app-planning
+      - name: Deposer les 24 fichiers decodes
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/transfert0161
+          mkdir -p /tmp/transfert0161
+          unzip -o transfert-v0.16.1-complet.zip -d /tmp/transfert0161
+          find /tmp/transfert0161 -type f | sort
+          count=$(find /tmp/transfert0161 -type f | wc -l)
+          echo "Fichiers dans le zip: $count"
+          test "$count" -eq 24
+          find /tmp/transfert0161 -type f -print0 | while IFS= read -r -d '' f; do
+            base=$(basename "$f")
+            dest=$(printf '%s' "$base" | sed 's/__/\//g')
+            case "$dest" in
+              android/*) ;;
+              *) echo "Chemin refuse: $dest"; exit 1 ;;
+            esac
+            mkdir -p "$(dirname "$dest")"
+            cp "$f" "$dest"
+            echo "$base -> $dest"
+          done
+          rm -f transfert-v0.16.1-complet.zip CORRESPONDANCE.txt .github/workflows/transfert-0161.yml
+          git config user.name "freddydelafosse-droid"
+          git config user.email "freddydelafosse-droid@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Application Android 0.16.1 : confort, mode voiture, Technoroscope médaillons aligné site"
+          git push origin HEAD:android-app-planning
