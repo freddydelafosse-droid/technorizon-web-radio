@@ -1,0 +1,118 @@
+<!-- Technoroscope médaillons — correction forte 27 décembre 2026.
+     À coller ENTIÈREMENT dans technoroscope.html juste avant </body>,
+     APRÈS <script src="technoroscope-i18n.js?..."></script>.
+     Remplacer l'ancien <script src="/technoroscope-medaillons.js?v=1">
+     par ce bloc (le lien CSS externe peut rester, ce bloc suffit seul).
+     Inline = aucun fichier externe à charger, aucun cache CSS/JS séparé. -->
+<style id="tz-medaillons-inline">
+.signs{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:12px}
+.signs button.tz-sign{display:flex!important;flex-direction:column;align-items:center;gap:6px;
+  padding:14px 6px 11px;min-height:112px;border-radius:16px;cursor:pointer;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.signs button.tz-sign:active{transform:scale(.98)}
+.signs button.tz-sign:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.tz-medal{order:1;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none}
+.tz-medal::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid currentColor;opacity:.45}
+.tz-glyph{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols",serif;font-size:25px;line-height:1}
+.tz-sign-name{order:2;font-weight:700;font-size:15px;letter-spacing:.3px}
+.tz-sign-dates{order:3;font-size:11px;letter-spacing:.8px;opacity:.72}
+.result-sign .tz-medal{display:inline-grid;width:64px;height:64px;vertical-align:middle;margin-right:12px}
+.result-sign .tz-glyph{font-size:31px}
+@media(max-width:760px){.signs{grid-template-columns:repeat(3,1fr)!important}
+  .signs button.tz-sign{min-height:104px;padding:12px 4px 10px}
+  .tz-medal{width:46px;height:46px}.tz-glyph{font-size:22px}}
+/* Premium platine (défaut) */
+.signs button.tz-sign{background:linear-gradient(160deg,#1b1f26,#101217 60%,#0a0c11)!important;border:1px solid #39424e!important;color:#edf1f5!important}
+.tz-medal{background:radial-gradient(circle at 35% 30%,#2a313b,#11151b 72%);border:1px solid #9fb4bd;color:#b6dce1;box-shadow:inset 0 1px rgba(255,255,255,.14),0 4px 14px rgba(0,0,0,.45)}
+.signs button.tz-sign.active{border-color:#a3d8df!important;box-shadow:0 0 0 1px #a3d8df,0 8px 22px rgba(0,0,0,.5)!important}
+/* Bose noir mat */
+html[data-tz-theme="bose"] .signs button.tz-sign{background:linear-gradient(160deg,#151516,#080809 60%,#040405)!important;border:1px solid #2c2c2e!important;color:#e7e7e9!important}
+html[data-tz-theme="bose"] .tz-medal{background:radial-gradient(circle at 35% 30%,#232324,#0a0a0b 72%);border:1px solid #8a8a8e;color:#d8d8da}
+html[data-tz-theme="bose"] .signs button.tz-sign.active{border-color:#c9c9cc!important;box-shadow:0 0 0 1px #c9c9cc,0 8px 22px rgba(0,0,0,.6)!important}
+/* Cassette graphite doré */
+html[data-tz-theme="cassette90"] .signs button.tz-sign{background:linear-gradient(160deg,#30302b,#0d1011)!important;border:1px solid rgba(186,150,80,.65)!important;color:#f2e5c9!important}
+html[data-tz-theme="cassette90"] .tz-medal{background:radial-gradient(circle at 35% 30%,#4a3a18,#171307 74%);border:1px solid #ba9650;color:#eac36b}
+html[data-tz-theme="cassette90"] .signs button.tz-sign.active{border-color:#e4ad42!important;box-shadow:0 0 0 1px #e4ad42,0 0 16px rgba(228,173,66,.25)!important}
+/* Vinyle brun chaud */
+html[data-tz-theme="vinyl"] .signs button.tz-sign{background:linear-gradient(160deg,#2a1d16,#120d0a 65%)!important;border:1px solid rgba(201,162,39,.45)!important;color:#f3e9d2!important}
+html[data-tz-theme="vinyl"] .tz-medal{background:radial-gradient(circle at 35% 30%,#3d2a1c,#160f0a 74%);border:1px solid #c9a227;color:#e8c766}
+html[data-tz-theme="vinyl"] .signs button.tz-sign.active{border-color:#e8c766!important;box-shadow:0 0 0 1px #e8c766,0 8px 22px rgba(0,0,0,.55)!important}
+</style>
+<script>
+(function(){
+  /* Glyphes texte explicites + U+FE0E (présentation texte) :
+     sans lui, iOS affiche ♈ en emoji violet sur fond violet. */
+  var GLYPH={belier:'\u2648\uFE0E',taureau:'\u2649\uFE0E',gemeaux:'\u264A\uFE0E',
+    cancer:'\u264B\uFE0E',lion:'\u264C\uFE0E',vierge:'\u264D\uFE0E',
+    balance:'\u264E\uFE0E',scorpion:'\u264F\uFE0E',sagittaire:'\u2650\uFE0E',
+    capricorne:'\u2651\uFE0E',verseau:'\u2652\uFE0E',poissons:'\u2653\uFE0E'};
+  var DATES={belier:'21.03 – 19.04',taureau:'20.04 – 20.05',gemeaux:'21.05 – 20.06',
+    cancer:'21.06 – 22.07',lion:'23.07 – 22.08',vierge:'23.08 – 22.09',
+    balance:'23.09 – 22.10',scorpion:'23.10 – 21.11',sagittaire:'22.11 – 21.12',
+    capricorne:'22.12 – 19.01',verseau:'20.01 – 18.02',poissons:'19.02 – 20.03'};
+  function medal(sign){
+    var m=document.createElement('span');
+    m.className='tz-medal';m.setAttribute('aria-hidden','true');
+    var g=document.createElement('span');
+    g.className='tz-glyph';g.textContent=GLYPH[sign]||'';
+    m.appendChild(g);return m;
+  }
+  function dressButtons(){
+    document.querySelectorAll('.signs button[data-sign]').forEach(function(b){
+      var sign=b.dataset.sign;
+      /* i18n écrit le nom traduit dans le PREMIER span du bouton :
+         après restructuration ce premier span est .tz-sign-name. */
+      var first=b.querySelector('span');
+      var name=first?first.textContent.trim():'';
+      if(b.classList.contains('tz-sign')&&b.querySelector('.tz-medal')){
+        if(name)b.setAttribute('aria-label',name+', '+(DATES[sign]||''));
+        return;
+      }
+      b.classList.add('tz-sign');
+      b.textContent='';
+      var n=document.createElement('span');
+      n.className='tz-sign-name';n.textContent=name;
+      b.appendChild(n);
+      b.appendChild(medal(sign));
+      var d=document.createElement('span');
+      d.className='tz-sign-dates';d.setAttribute('aria-hidden','true');
+      d.textContent=DATES[sign]||'';
+      b.appendChild(d);
+      if(name)b.setAttribute('aria-label',name+', '+(DATES[sign]||''));
+    });
+  }
+  function dressResult(){
+    var head=document.querySelector('.result-sign');
+    if(!head||head.querySelector('.tz-medal'))return;
+    var active=document.querySelector('.signs button.active');
+    var sign=active?active.dataset.sign:'';
+    var text=(head.textContent||'').trim();
+    if(!text)return;
+    /* Retire le glyphe/emoji initial, garde le nom traduit. */
+    var name=text.replace(/^[\u2648-\u2653\uFE0E\uFE0F\s]+/,'');
+    head.textContent='';
+    if(sign)head.appendChild(medal(sign));
+    head.appendChild(document.createTextNode(name));
+  }
+  var observer=null,busy=false;
+  function dress(){
+    if(busy)return;busy=true;
+    if(observer)observer.disconnect();
+    try{dressButtons();dressResult();}finally{
+      busy=false;
+      if(observer)observer.observe(document.body,
+        {childList:true,subtree:true,characterData:true});
+    }
+  }
+  dress();
+  /* i18n réécrit noms et résultat à chaque signe/langue (render) :
+     on ré-habille après, observateur déconnecté pendant nos écritures
+     pour ne jamais boucler sur nos propres mutations. */
+  observer=new MutationObserver(function(){
+    requestAnimationFrame(dress);
+  });
+  observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+  /* Filet de sécurité si un rendu tardif écrase les boutons. */
+  setTimeout(dress,300);setTimeout(dress,1200);
+})();
+</script>
