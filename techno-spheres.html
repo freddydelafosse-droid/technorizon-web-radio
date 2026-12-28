@@ -187,3 +187,13 @@ document.addEventListener("contextmenu",function(e){if(closest(e.target,GAME))e.
 })();
 </script>
 </body></html>
+<style>
+/* iPhone : la barre Technorizon injectee ne doit pas pousser le jeu
+   hors ecran. Elle passe au-dessus, le jeu reste centre et entier. */
+html,body{max-width:100%;overflow-x:hidden!important}
+body{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important}
+.tz-bar{width:100%!important;max-width:100%!important;box-sizing:border-box!important;flex:0 0 auto!important}
+.tz-jaya{max-width:100%!important;box-sizing:border-box!important}
+.app{width:min(540px,100%)!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;margin-left:auto!important;margin-right:auto!important}
+canvas,img{max-width:100%!important}
+</style>
