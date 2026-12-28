@@ -1241,7 +1241,7 @@ function init(){
     {key:'infos',ico:'📰',fr:'Infos',en:'News',href:'infos.html'},
     {key:'meteo',ico:'🌦️',fr:'Météo',en:'Weather',href:'meteo.html'},
     {key:'sport',ico:'🏆',fr:'Sport',en:'Sport',href:'sports.html'},
-    {key:'horoscope',ico:'🔮',fr:'Horoscope',en:'Horoscope',href:'horoscope.html'}
+    {key:'horoscop',ico:'🔮',fr:'Horoscope',en:'Horoscope',href:'horoscope.html'}
   ];
   var cards=defs.map(function(d){
     return Array.prototype.slice.call(grid.querySelectorAll(':scope > article')).filter(function(c){return c.querySelector('a[href="'+d.href+'"]');})[0]||null;
@@ -1287,5 +1287,69 @@ function init(){
   select(start>=0?start:0,false);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script id="tz-cadre-onglets-v2">
+(function(){
+var tries=0;
+function init(){
+  document.querySelectorAll('.v2-topbar a[href="sports.html"]').forEach(function(a){a.remove();});
+  if(document.querySelector('.tz-onglets'))return;
+  var grid=document.querySelector('.v2-grid');
+  if(!grid){retry();return;}
+  var defs=[
+    {key:'infos',ico:'📰',fr:'Infos',en:'News',href:'infos.html'},
+    {key:'meteo',ico:'🌦️',fr:'Météo',en:'Weather',href:'meteo.html'},
+    {key:'sport',ico:'🏆',fr:'Sport',en:'Sport',href:'sports.html'},
+    {key:'horoscope',ico:'🔮',fr:'Horoscope',en:'Horoscope',href:'technoroscope.html'}
+  ];
+  var kids=Array.prototype.slice.call(grid.children);
+  var cards=defs.map(function(d){
+    return kids.filter(function(c){return c.getAttribute('href')===d.href||c.querySelector('a[href="'+d.href+'"]');})[0]||null;
+  });
+  if(cards.indexOf(null)!==-1){retry();return;}
+  var frame=document.createElement('section');
+  frame.className='tz-onglets';
+  frame.setAttribute('aria-label','Infos, Météo, Sport et Horoscope');
+  var bar=document.createElement('div');
+  bar.className='tz-onglets-bar';
+  bar.setAttribute('role','tablist');
+  grid.parentNode.insertBefore(frame,grid);
+  frame.appendChild(bar);
+  frame.appendChild(grid);
+  var buttons=[];
+  function select(i,focus){
+    buttons.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1;});
+    cards.forEach(function(c,j){c.hidden=j!==i;});
+    if(focus)buttons[i].focus();
+  }
+  defs.forEach(function(d,i){
+    var card=cards[i];
+    grid.appendChild(card);
+    card.setAttribute('role','tabpanel');
+    if(!card.id)card.id='tz-panel-'+d.key;
+    card.setAttribute('aria-labelledby','tz-onglet-'+d.key);
+    var b=document.createElement('button');
+    b.type='button';b.className='tz-onglet';b.id='tz-onglet-'+d.key;
+    b.setAttribute('role','tab');b.setAttribute('aria-controls',card.id);
+    b.innerHTML='<span class="tz-onglet-ico" aria-hidden="true">'+d.ico+'</span><span data-fr="'+d.fr+'" data-en="'+d.en+'">'+d.fr+'</span>';
+    b.addEventListener('click',function(){select(i,false);});
+    b.addEventListener('keydown',function(e){
+      var n=null;
+      if(e.key==='ArrowRight')n=(i+1)%defs.length;
+      if(e.key==='ArrowLeft')n=(i+defs.length-1)%defs.length;
+      if(e.key==='Home')n=0;
+      if(e.key==='End')n=defs.length-1;
+      if(n!==null){e.preventDefault();select(n,true);}
+    });
+    bar.appendChild(b);buttons.push(b);
+  });
+  var start=defs.map(function(d){return d.key;}).indexOf((location.hash||'').replace('#',''));
+  select(start>=0?start:0,false);
+}
+function retry(){if(++tries<15)setTimeout(init,400);}
+init();
+document.addEventListener('DOMContentLoaded',init);
+window.addEventListener('load',init);
 })();
 </script>
