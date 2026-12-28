@@ -1,4 +1,55 @@
-const feeds={fr:{name:'France',url:'https://www.franceinfo.fr/titres.rss'},be:{name:'Belgique',url:'https://news.google.com/rss?hl=fr&gl=BE&ceid=BE:fr'},ch:{name:'Suisse',url:'https://news.google.com/rss?hl=fr&gl=CH&ceid=CH:fr'},gb:{name:'Royaume-Uni',url:'https://news.google.com/rss?hl=en-GB&gl=GB&ceid=GB:en'},us:{name:'États-Unis',url:'https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en'},ca:{name:'Canada',url:'https://news.google.com/rss?hl=fr&gl=CA&ceid=CA:fr'},de:{name:'Allemagne',url:'https://news.google.com/rss?hl=de&gl=DE&ceid=DE:de'},es:{name:'Espagne',url:'https://news.google.com/rss?hl=es&gl=ES&ceid=ES:es'},it:{name:'Italie',url:'https://news.google.com/rss?hl=it&gl=IT&ceid=IT:it'},pt:{name:'Portugal',url:'https://news.google.com/rss?hl=pt-PT&gl=PT&ceid=PT:pt'},nl:{name:'Pays-Bas',url:'https://news.google.com/rss?hl=nl&gl=NL&ceid=NL:nl'},pl:{name:'Polska',url:'https://news.google.com/rss?hl=pl&gl=PL&ceid=PL:pl'},jp:{name:'日本',url:'https://news.google.com/rss?hl=ja&gl=JP&ceid=JP:ja'}};
-function decode(s=''){return s.replace(/<!\[CDATA\[|\]\]>/g,'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&#x27;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#x([0-9a-fA-F]+);/g,(_,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(parseInt(n,10))).trim()}
-function tag(item,name){return decode(item.match(new RegExp(`<${name}>([\\s\\S]*?)<\\/${name}>`,'i'))?.[1]||'')}
-export default async function handler(req,res){try{const code=String(req.query?.country||'fr').toLowerCase();const feed=feeds[code]||feeds.fr;const response=await fetch(feed.url,{headers:{'User-Agent':'Technorizon/2.0'}});if(!response.ok)throw new Error(`RSS ${code}: ${response.status}`);const xml=await response.text();const items=[...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,10).map(m=>{const item=m[1];return{title:tag(item,'title'),link:tag(item,'link'),publishedAt:tag(item,'pubDate'),source:tag(item,'source')}}).filter(x=>x.title);res.setHeader('Cache-Control','s-maxage=180, stale-while-revalidate=300');res.status(200).json({country:code,countryName:feed.name,items})}catch(error){console.error('API NEWS :',error);res.status(500).json({error:'Impossible de récupérer les informations'})}}
+// Infos Technorizon : Normandie d'abord, anciennes exclues, dates vérifiées.
+const MAX_AGE_MS = 72 * 3600 * 1000;
+const NORMANDIE = /normand|calvados|manche|orne|seine-maritime|caen|rouen|le havre|cherbourg|dieppe|evreux|évreux|alencon|alençon|lisieux|deauville|trouville|honfleur|granville|avranches|flers|vernon|louviers|bolbec|fecamp|fécamp|yvetot|bayeux|argentan|coutances|saint-lo|saint-lô|gisors|pont-audemer|bernay|elbeuf|quevilly|sotteville|mont-saint-michel|etretat|étretat|cabourg|ouistreham|courseulles|arromanches/i;
+const FEEDS = [
+  { name: 'ICI Normandie', region: 'Normandie', url: 'https://www.ici.fr/rss/normandie-caen' },
+  { name: 'ICI Normandie', region: 'Normandie', url: 'https://www.ici.fr/rss/normandie-rouen' },
+  { name: 'France 3 Normandie', region: 'Normandie', url: 'https://france3-regions.franceinfo.fr/normandie/rss' },
+  { name: 'France 3 Régions', region: '', url: 'https://france3-regions.franceinfo.fr/actu/rss' },
+  { name: 'franceinfo', region: '', url: 'https://www.franceinfo.fr/titres.rss' },
+];
+function decode(s = '') {
+  return s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/\s+/g, ' ').trim();
+}
+function tag(item, name) {
+  const m = item.match(new RegExp('<' + name + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + name + '>', 'i'));
+  return m ? decode(m[1]) : '';
+}
+function imageOf(item) {
+  const m = item.match(/<media:(?:content|thumbnail)[^>]+url=["']([^"']+)["']/i)
+    || item.match(/<enclosure[^>]+url=["']([^"']+\.(?:jpe?g|png|webp)[^"']*)["']/i);
+  return m ? m[1] : '';
+}
+async function loadFeed(feed) {
+  const r = await fetch(feed.url, { headers: { 'User-Agent': 'Technorizon.fr infos' }, signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error(feed.url + ' ' + r.status);
+  const xml = await r.text();
+  const now = Date.now();
+  return [...xml.matchAll(/<item[\s>][\s\S]*?<\/item>/gi)].map((m) => {
+    const item = m[0];
+    const title = tag(item, 'title');
+    const link = tag(item, 'link');
+    const description = tag(item, 'description');
+    const ts = Date.parse(tag(item, 'pubDate') || tag(item, 'dc:date'));
+    const normandie = feed.region === 'Normandie' || NORMANDIE.test(title + ' ' + description + ' ' + link);
+    return { title, link, description, source: feed.name, region: normandie ? 'Normandie' : '', normandie, ts, image: imageOf(item) };
+  }).filter((a) => a.title && a.link && Number.isFinite(a.ts) && a.ts <= now + 3600000 && now - a.ts <= MAX_AGE_MS);
+}
+export default async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=120');
+  const settled = await Promise.allSettled(FEEDS.map(loadFeed));
+  const seen = new Set();
+  const all = settled.flatMap((s) => (s.status === 'fulfilled' ? s.value : []))
+    .filter((a) => { const k = a.title.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+  all.sort((a, b) => (b.normandie - a.normandie) || (b.ts - a.ts));
+  const items = all.slice(0, 30).map((a) => ({
+    title: a.title, link: a.link, description: a.description, source: a.source,
+    region: a.region, image: a.image, date: new Date(a.ts).toISOString(),
+    time: new Date(a.ts).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }),
+  }));
+  res.status(200).json({ items, updatedAt: new Date().toISOString(), normandieFirst: true, maxAgeHours: 72 });
+}
