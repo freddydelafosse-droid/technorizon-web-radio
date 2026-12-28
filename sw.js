@@ -45,3 +45,4 @@ self.addEventListener('fetch',event=>{
       .catch(()=>caches.match(event.request))
   );
 });
+// 2026-12-28 Sport logo Ballon horizon + carte accueil : forcer la mise à jour du cache
