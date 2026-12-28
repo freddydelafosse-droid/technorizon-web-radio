@@ -189,3 +189,11 @@ document.addEventListener("contextmenu",function(e){if(closest(e.target,GAME))e.
   document.body.appendChild(games);
 })();
 </script>
+<script>
+(function () {
+  var audio = document.getElementById('v2-audio');
+  if (audio && !audio.getAttribute('src')) {
+    audio.src = 'https://radio.technorizon.fr/listen/technorizon/radio.mp3';
+  }
+})();
+</script>
