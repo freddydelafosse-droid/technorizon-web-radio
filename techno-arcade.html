@@ -162,3 +162,30 @@ document.addEventListener("contextmenu",function(e){if(closest(e.target,GAME))e.
 })();
 </script>
 </body></html>
+<script>
+/* Arcade en acces direct : lecteur radio + jeux ouverts sans quitter
+   cette page, pour que la musique continue pendant les jeux.
+   Dans l accueil, le lecteur existe deja : on ne cree rien en double. */
+(function () {
+  if (!document.getElementById('v2-audio')) {
+    var audio = document.createElement('audio');
+    audio.id = 'v2-audio';
+    audio.preload = 'none';
+    audio.setAttribute('playsinline', '');
+    document.body.appendChild(audio);
+    var btn = document.createElement('button');
+    btn.id = 'v2-play';
+    btn.type = 'button';
+    btn.textContent = '▶ Radio';
+    btn.setAttribute('aria-label', 'Lire ou arreter la radio Technorizon');
+    btn.style.cssText = 'position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:999998;border:0;border-radius:999px;background:linear-gradient(135deg,#ff2d95,#7b2dff);color:#fff;font:800 15px system-ui,sans-serif;padding:13px 18px;box-shadow:0 10px 28px rgba(0,0,0,.45)';
+    document.body.appendChild(btn);
+    var radio = document.createElement('script');
+    radio.src = 'radio-player.js?v=20261228';
+    document.body.appendChild(radio);
+  }
+  var games = document.createElement('script');
+  games.src = 'games-native.js?v=20261228';
+  document.body.appendChild(games);
+})();
+</script>
