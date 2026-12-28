@@ -15,7 +15,7 @@ function clean(row,index){
   };
 }
 async function az(base,key,path){
-  return fetch(base+"/api/station/1"+path,{headers:{"X-API-Key":key,Accept:"application/json"}});
+  return fetch(base+"/api/station/1"+path,{cache:"no-store",headers:{"X-API-Key":key,Accept:"application/json"}});
 }
 export default async function handler(req,res){
   const station=req.query.station||"technorizon";
@@ -28,7 +28,7 @@ export default async function handler(req,res){
       const [q,h,np]=await Promise.all([
         az(base,key,"/queue"),
         az(base,key,"/history?start="+encodeURIComponent(start.toISOString())+"&end="+encodeURIComponent(now.toISOString())+"&rowCount=250"),
-        fetch(base+"/api/nowplaying/technorizon")
+        fetch(base+"/api/nowplaying/technorizon",{cache:"no-store"})
       ]);
       if(!q.ok)throw new Error("AzuraCast queue HTTP "+q.status);
       const qr=rows(await q.json()),hr=h.ok?rows(await h.json()):[];
@@ -43,10 +43,12 @@ export default async function handler(req,res){
         now_playing:nowData?.now_playing||null
       });
     }
-    const response=await fetch("https://radio.technorizon.fr/api/nowplaying/"+encodeURIComponent(station));
+    const response=await fetch("https://radio.technorizon.fr/api/nowplaying/"+encodeURIComponent(station),{cache:"no-store"});
     if(!response.ok)throw new Error("AzuraCast HTTP "+response.status);
     const data=await response.json();
-    res.setHeader("Cache-Control","public, s-maxage=10, stale-while-revalidate=30");
+    // Titres en direct : aucun cache CDN/navigateur, sinon l'ancien titre
+    // restait affiche apres le changement de chanson.
+    res.setHeader("Cache-Control","no-store, max-age=0");
     return res.status(200).json(data);
   }catch(error){
     res.setHeader("Cache-Control","no-store");
