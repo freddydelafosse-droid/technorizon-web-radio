@@ -1353,3 +1353,67 @@ document.addEventListener('DOMContentLoaded',init);
 window.addEventListener('load',init);
 })();
 </script>
+<style>.v2-topbar a[href="sports.html"]{display:none!important}</style>
+<script id="tz-cadre-onglets-v3">
+(function(){
+var sel=0,busy=false;
+function init(){
+  if(busy)return;busy=true;
+  try{
+  document.querySelectorAll('.v2-topbar a[href="sports.html"]').forEach(function(a){a.remove();});
+  var grid=document.querySelector('.v2-grid');
+  if(!grid)return;
+  if(document.querySelector('.tz-onglets')){
+    Array.prototype.slice.call(grid.children).forEach(function(c,j){c.hidden=j!==sel;});
+    return;
+  }
+  var defs=[
+    {key:'infos',ico:'📰',fr:'Infos',en:'News',href:'infos.html'},
+    {key:'meteo',ico:'🌦️',fr:'Météo',en:'Weather',href:'meteo.html'},
+    {key:'sport',ico:'🏆',fr:'Sport',en:'Sport',href:'sports.html'},
+    {key:'horoscope',ico:'🔮',fr:'Horoscope',en:'Horoscope',href:'technoroscope.html'}
+  ];
+  var kids=Array.prototype.slice.call(grid.children);
+  var cards=defs.map(function(d){
+    return kids.filter(function(c){return c.getAttribute('href')===d.href||c.querySelector('a[href="'+d.href+'"]');})[0]||null;
+  });
+  if(cards.indexOf(null)!==-1){
+    if(kids.length<4)return;
+    cards=kids.slice(0,4);
+  }
+  var frame=document.createElement('section');
+  frame.className='tz-onglets';
+  frame.setAttribute('aria-label','Infos, Météo, Sport et Horoscope');
+  var bar=document.createElement('div');
+  bar.className='tz-onglets-bar';bar.setAttribute('role','tablist');
+  grid.parentNode.insertBefore(frame,grid);
+  frame.appendChild(bar);frame.appendChild(grid);
+  var buttons=[];
+  function select(i,focus){
+    sel=i;
+    buttons.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1;});
+    cards.forEach(function(c,j){c.hidden=j!==i;});
+    if(focus)buttons[i].focus();
+  }
+  defs.forEach(function(d,i){
+    var card=cards[i];grid.appendChild(card);
+    card.setAttribute('role','tabpanel');
+    if(!card.id)card.id='tz-panel-'+d.key;
+    card.setAttribute('aria-labelledby','tz-onglet-'+d.key);
+    var b=document.createElement('button');
+    b.type='button';b.className='tz-onglet';b.id='tz-onglet-'+d.key;
+    b.setAttribute('role','tab');b.setAttribute('aria-controls',card.id);
+    b.innerHTML='<span class="tz-onglet-ico" aria-hidden="true">'+d.ico+'</span><span data-fr="'+d.fr+'" data-en="'+d.en+'">'+d.fr+'</span>';
+    b.addEventListener('click',function(){select(i,false);});
+    bar.appendChild(b);buttons.push(b);
+  });
+  var start=defs.map(function(d){return d.key;}).indexOf((location.hash||'').replace('#',''));
+  select(start>=0?start:0,false);
+  }finally{busy=false;}
+}
+init();
+document.addEventListener('DOMContentLoaded',init);
+window.addEventListener('load',init);
+var n=0,timer=setInterval(function(){init();if(++n>120)clearInterval(timer);},500);
+})();
+</script>
