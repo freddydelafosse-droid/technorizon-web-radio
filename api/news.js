@@ -1,6 +1,7 @@
 // Infos Technorizon : Normandie d'abord, anciennes exclues, dates vérifiées.
 const MAX_AGE_MS = 72 * 3600 * 1000;
-const NORMANDIE = /normand|calvados|manche|orne|seine-maritime|caen|rouen|le havre|cherbourg|dieppe|evreux|évreux|alencon|alençon|lisieux|deauville|trouville|honfleur|granville|avranches|flers|vernon|louviers|bolbec|fecamp|fécamp|yvetot|bayeux|argentan|coutances|saint-lo|saint-lô|gisors|pont-audemer|bernay|elbeuf|quevilly|sotteville|mont-saint-michel|etretat|étretat|cabourg|ouistreham|courseulles|arromanches/i;
+// Limites de mots indispensables : « dimanche » ne doit pas valoir « Manche ».
+const NORMANDIE = /\b(normandie|normand|normande|calvados|manche|orne|seine-maritime|caen|rouen|le havre|cherbourg|dieppe|evreux|évreux|alencon|alençon|lisieux|deauville|trouville|honfleur|granville|avranches|flers|vernon|louviers|bolbec|fecamp|fécamp|yvetot|bayeux|argentan|coutances|saint-lo|saint-lô|gisors|pont-audemer|bernay|elbeuf|quevilly|sotteville|mont-saint-michel|etretat|étretat|cabourg|ouistreham|courseulles|arromanches)\b/i;
 const FEEDS = [
   { name: 'ICI Normandie', region: 'Normandie', url: 'https://www.ici.fr/rss/normandie-caen' },
   { name: 'ICI Normandie', region: 'Normandie', url: 'https://www.ici.fr/rss/normandie-rouen' },
@@ -10,9 +11,10 @@ const FEEDS = [
 ];
 function decode(s = '') {
   return s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ')
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
     .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/\s+/g, ' ').trim();
+    .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/\s+/g, ' ').trim();
 }
 function tag(item, name) {
   const m = item.match(new RegExp('<' + name + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + name + '>', 'i'));
@@ -34,7 +36,7 @@ async function loadFeed(feed) {
     const link = tag(item, 'link');
     const description = tag(item, 'description');
     const ts = Date.parse(tag(item, 'pubDate') || tag(item, 'dc:date'));
-    const normandie = feed.region === 'Normandie' || NORMANDIE.test(title + ' ' + description + ' ' + link);
+    const normandie = feed.region === 'Normandie' || NORMANDIE.test(title + ' ' + description);
     return { title, link, description, source: feed.name, region: normandie ? 'Normandie' : '', normandie, ts, image: imageOf(item) };
   }).filter((a) => a.title && a.link && Number.isFinite(a.ts) && a.ts <= now + 3600000 && now - a.ts <= MAX_AGE_MS);
 }
