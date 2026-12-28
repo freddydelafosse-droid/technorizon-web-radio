@@ -1219,3 +1219,73 @@ document.addEventListener("visibilitychange",restart);window.addEventListener("t
 localize();show(0);restart();
 })();</script></body></html>
 <script>(function(){function init(){var g=document.querySelector('.v2-grid');if(!g||document.getElementById('sport-card'))return;var h=Array.from(g.children).find(function(c){return /TECHNOROSCOPE/i.test(c.textContent||'');});var a=document.createElement('a');a.className='v2-card-link';a.href='sports.html';a.id='sport-card';a.innerHTML='<article class="v2-card"><div class="v2-card-icon tz-static-logo" aria-hidden="true"><img src="logo-sport.svg?v=20261228" alt="" style="width:61px;height:61px;animation:none!important"></div><h2>Sport</h2><div class="v2-card-content" id="home-sport">Résultats et prochaines rencontres, Normandie en premier…</div><div class="v2-more">Voir tous les résultats →</div></article>';if(h)g.insertBefore(a,h);else g.appendChild(a);fetch('/api/sports?country=fr&sport=football').then(function(r){return r.json();}).then(function(d){var e=(d.events||[])[0];var el=document.getElementById('home-sport');if(e&&el)el.textContent=e.home+' '+e.score+' '+e.away+' · '+e.competition+' · '+e.time;}).catch(function(){});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();</script>
+<style id="tz-cadre-onglets-style">
+.tz-onglets{width:min(1120px,calc(100% - 24px));margin:18px auto;padding:10px;background:rgba(3,14,28,.18);border:1px solid rgba(0,234,255,.45);border-radius:22px;box-shadow:0 0 24px rgba(0,234,255,.12),inset 0 0 24px rgba(0,234,255,.05);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-sizing:border-box}
+.tz-onglets-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 8px}
+.tz-onglet{appearance:none;border:1px solid rgba(255,255,255,.14);background:transparent;color:#cfefff;border-radius:16px;min-height:56px;padding:7px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 13px/1.1 system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tz-onglet .tz-onglet-ico{font-size:20px;line-height:1}
+.tz-onglet[aria-selected="true"]{background:rgba(0,234,255,.16);border-color:rgba(0,234,255,.75);color:#fff;box-shadow:0 0 14px rgba(0,234,255,.35)}
+.tz-onglet:focus-visible{outline:2px solid #00eaff;outline-offset:2px}
+.tz-onglets .v2-grid{display:block!important;margin:0!important}
+.tz-onglets .v2-card{width:100%;max-width:780px;margin:0 auto!important;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.tz-onglets [hidden]{display:none!important}
+@media(max-width:480px){.tz-onglets{width:calc(100% - 16px);padding:8px;border-radius:18px}.tz-onglet{font-size:12px;min-height:52px;border-radius:13px}.tz-onglet .tz-onglet-ico{font-size:18px}}
+</style>
+<script id="tz-cadre-onglets-script">
+(function(){
+function init(){
+  document.querySelectorAll('.v2-topbar .v2-nav a[href="sports.html"]').forEach(function(a){a.remove();});
+  var grid=document.querySelector('.v2-grid');
+  if(!grid||document.querySelector('.tz-onglets'))return;
+  var defs=[
+    {key:'infos',ico:'📰',fr:'Infos',en:'News',href:'infos.html'},
+    {key:'meteo',ico:'🌦️',fr:'Météo',en:'Weather',href:'meteo.html'},
+    {key:'sport',ico:'🏆',fr:'Sport',en:'Sport',href:'sports.html'},
+    {key:'horoscope',ico:'🔮',fr:'Horoscope',en:'Horoscope',href:'horoscope.html'}
+  ];
+  var cards=defs.map(function(d){
+    return Array.prototype.slice.call(grid.querySelectorAll(':scope > article')).filter(function(c){return c.querySelector('a[href="'+d.href+'"]');})[0]||null;
+  });
+  if(cards.indexOf(null)!==-1)return;
+  var frame=document.createElement('section');
+  frame.className='tz-onglets';
+  frame.setAttribute('aria-label','Infos, Météo, Sport et Horoscope');
+  var bar=document.createElement('div');
+  bar.className='tz-onglets-bar';
+  bar.setAttribute('role','tablist');
+  grid.parentNode.insertBefore(frame,grid);
+  frame.appendChild(bar);
+  frame.appendChild(grid);
+  var buttons=[];
+  function select(i,focus){
+    buttons.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1;});
+    cards.forEach(function(c,j){c.hidden=j!==i;});
+    if(focus)buttons[i].focus();
+  }
+  defs.forEach(function(d,i){
+    var card=cards[i];
+    grid.appendChild(card);
+    card.setAttribute('role','tabpanel');
+    card.id='tz-panel-'+d.key;
+    card.setAttribute('aria-labelledby','tz-onglet-'+d.key);
+    var b=document.createElement('button');
+    b.type='button';b.className='tz-onglet';b.id='tz-onglet-'+d.key;
+    b.setAttribute('role','tab');b.setAttribute('aria-controls','tz-panel-'+d.key);
+    b.innerHTML='<span class="tz-onglet-ico" aria-hidden="true">'+d.ico+'</span><span data-fr="'+d.fr+'" data-en="'+d.en+'">'+d.fr+'</span>';
+    b.addEventListener('click',function(){select(i,false);});
+    b.addEventListener('keydown',function(e){
+      var n=null;
+      if(e.key==='ArrowRight')n=(i+1)%defs.length;
+      if(e.key==='ArrowLeft')n=(i+defs.length-1)%defs.length;
+      if(e.key==='Home')n=0;
+      if(e.key==='End')n=defs.length-1;
+      if(n!==null){e.preventDefault();select(n,true);}
+    });
+    bar.appendChild(b);buttons.push(b);
+  });
+  var start=defs.map(function(d){return d.key;}).indexOf((location.hash||'').replace('#',''));
+  select(start>=0?start:0,false);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
