@@ -1,32 +1,37 @@
 // Sport Technorizon : sources vérifiées, anciennes exclues, Normandie premier,
-// classement à jour ou masqué (jamais de classement figé).
-// Pays -> ses propres ligues (Allemagne = Bundesliga, jamais Ligue 1).
-// Ordre : Normandie premier, puis chronologique strict dans chaque bloc.
+// classement à jour ou masqué. Chaque pays -> ses propres ligues (jamais Ligue 1
+// pour l'Allemagne). Ordre : Normandie premier, puis chronologique strict.
 const DAY = 86400000;
 const NORMANDIE = /le havre|havre ac|caen|rouen|quevilly|cherbourg|dieppe|evreux|évreux|alencon|alençon|granville|avranches|lisieux|normand/i;
 const COUNTRIES = {
   fr: { name: 'France', leagues: ['ligue1', 'ligue2', 'national'] },
-  de: { name: 'Germany', leagues: ['bundesliga'] },
   gb: { name: 'England', leagues: ['premierleague'] },
   es: { name: 'Spain', leagues: ['laliga'] },
+  de: { name: 'Germany', leagues: ['bundesliga'] },
   it: { name: 'Italy', leagues: ['seriea'] },
   pt: { name: 'Portugal', leagues: ['primeiraliga'] },
-  nl: { name: 'Netherlands', leagues: ['eredivisie'] },
+  us: { name: 'United States', leagues: ['mls'] },
   be: { name: 'Belgium', leagues: ['proleague'] },
+  ch: { name: 'Switzerland', leagues: ['swissleague'] },
+  nl: { name: 'Netherlands', leagues: ['eredivisie'] },
+  pl: { name: 'Poland', leagues: ['ekstraklasa'] },
+  jp: { name: 'Japan', leagues: ['jleague'] },
+  ca: { name: 'Canada', leagues: ['canadianleague'] },
   br: { name: 'Brazil', leagues: ['brasileirao'] },
   ar: { name: 'Argentina', leagues: ['argentina'] },
-  us: { name: 'United States', leagues: ['mls'] },
+  au: { name: 'Australia', leagues: ['aleague'] },
 };
-const COUNTRY_ALIASES = { france: 'fr', allemagne: 'de', germany: 'de', deutschland: 'de', angleterre: 'gb', england: 'gb', espagne: 'es', spain: 'es', italie: 'it', italy: 'it', portugal: 'pt', paysbas: 'nl', netherlands: 'nl', belgique: 'be', belgium: 'be', bresil: 'br', brazil: 'br', argentine: 'ar', argentina: 'ar', usa: 'us', etatsunis: 'us' };
-function countryOf(raw) {
+const COUNTRY_ALIASES = { france: 'fr', allemagne: 'de', germany: 'de', deutschland: 'de', angleterre: 'gb', england: 'gb', espagne: 'es', spain: 'es', italie: 'it', italy: 'it', portugal: 'pt', paysbas: 'nl', netherlands: 'nl', belgique: 'be', belgium: 'be', suisse: 'ch', switzerland: 'ch', pologne: 'pl', poland: 'pl', japon: 'jp', japan: 'jp', canada: 'ca', bresil: 'br', brazil: 'br', argentine: 'ar', argentina: 'ar', australie: 'au', australia: 'au', usa: 'us', etatsunis: 'us' };
+function countryKey(raw) {
   const k = String(raw || 'fr').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
-  return COUNTRIES[k] || COUNTRIES[COUNTRY_ALIASES[k]] || COUNTRIES.fr;
+  return COUNTRIES[k] ? k : (COUNTRY_ALIASES[k] || 'fr');
 }
 const LEAGUES = {
   ligue1: { name: 'Ligue 1', espn: 'soccer/fra.1', tsdb: '4334' },
   ligue2: { name: 'Ligue 2', espn: 'soccer/fra.2', tsdb: '4401' },
   national: { name: 'National', espn: 'soccer/fra.3' },
   coupe: { name: 'Coupe de France', espn: 'soccer/fra.coupe_de_france' },
+  franceteam: { name: 'Équipe de France', espn: 'soccer/fra' },
   champions: { name: 'Ligue des Champions', espn: 'soccer/uefa.champions', tsdb: '4480' },
   europa: { name: 'Ligue Europa', espn: 'soccer/uefa.europa', tsdb: '4481' },
   conference: { name: 'Ligue Conférence', espn: 'soccer/uefa.europa.conf' },
@@ -37,6 +42,11 @@ const LEAGUES = {
   primeiraliga: { name: 'Primeira Liga', espn: 'soccer/por.1' },
   eredivisie: { name: 'Eredivisie', espn: 'soccer/ned.1' },
   proleague: { name: 'Pro League', espn: 'soccer/bel.1' },
+  swissleague: { name: 'Super League', espn: 'soccer/sui.1' },
+  ekstraklasa: { name: 'Ekstraklasa', espn: 'soccer/pol.1' },
+  jleague: { name: 'J1 League', espn: 'soccer/jpn.1' },
+  canadianleague: { name: 'Canadian Premier League', espn: 'soccer/can.1' },
+  aleague: { name: 'A-League', espn: 'soccer/aus.1' },
   brasileirao: { name: 'Brasileirão', espn: 'soccer/bra.1' },
   argentina: { name: 'Liga Profesional', espn: 'soccer/arg.1' },
   mls: { name: 'Major League Soccer', espn: 'soccer/usa.1' },
@@ -51,6 +61,17 @@ const LEAGUES = {
   f1: { name: 'Formule 1', tsdb: '4370' },
   motogp: { name: 'MotoGP', tsdb: '4407' },
 };
+// Compétitions par pays et par sport (catalogue de l'onglet Sport).
+function catalogFor(country, sport) {
+  if (sport === 'football') {
+    const ids = [...COUNTRIES[country].leagues];
+    if (country === 'fr') ids.push('coupe', 'champions', 'europa', 'conference', 'franceteam');
+    return ids;
+  }
+  if (sport === 'rugby') return country === 'fr' ? ['top14', 'prod2', 'championscup', 'sixnations'] : [];
+  if (sport === 'basketball') return country === 'fr' ? ['betclicelite', 'euroleague', 'liguefeminine'] : country === 'us' ? ['nba'] : [];
+  return [];
+}
 const norm = (s = '') => NORMANDIE.test(s);
 async function fetchJSON(url, ms = 8000) {
   const r = await fetch(url, { headers: { 'User-Agent': 'Technorizon.fr sport' }, signal: AbortSignal.timeout(ms) });
@@ -61,10 +82,8 @@ function fmtTime(ts) {
   return new Date(ts).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' });
 }
 function out(e) {
-  return { home: e.home, away: e.away, score: e.score, competition: e.competition, time: fmtTime(e.ts), date: new Date(e.ts).toISOString(), live: !!e.live, normandie: norm(e.home + ' ' + e.away) };
+  return { home: e.home, away: e.away, score: e.score === null || e.score === undefined ? 'VS' : e.score, competition: e.competition, time: fmtTime(e.ts), date: new Date(e.ts).toISOString(), live: !!e.live, normandie: norm(e.home + ' ' + e.away) };
 }
-// Normandie premier ; dates monotones dans chaque bloc (résultats: récents d'abord,
-// à venir: proches d'abord, vue pays mixte: chronologique croissant passé -> futur).
 function sortEvents(list, view) {
   const dir = view === 'results' ? -1 : 1;
   return list.sort((a, b) => (norm(b.home + b.away) - norm(a.home + a.away)) || dir * (a.ts - b.ts));
@@ -121,22 +140,38 @@ function standingsPlausible(rows) {
   const seasonStart = new Date(now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1, 7, 1);
   const months = (now - seasonStart) / (30.44 * DAY);
   if (months > 1 && months < 11 && maxPlayed < months * 3.2 - 8) return false;
-  return rows.every((r, i) => i === 0 || (rows[i - 1].pts ?? 0) >= (r.pts ?? 0));
+  return rows.every((r, i) => i === 0 || (rows[i - 1].points ?? 0) >= (r.points ?? 0));
 }
 async function espnStandings(league) {
   const data = await fetchJSON('https://site.api.espn.com/apis/v2/sports/' + league.espn + '/standings');
   const entries = (((data.children || [])[0] || {}).standings || {}).entries || [];
   const stat = (e, n) => { const s = (e.stats || []).find((x) => x.name === n); return s ? Number(s.value) : 0; };
-  return entries.map((e, i) => ({ rank: stat(e, 'rank') || i + 1, team: e.team.displayName, played: stat(e, 'gamesPlayed'), won: stat(e, 'wins'), draw: stat(e, 'ties'), lost: stat(e, 'losses'), gf: stat(e, 'pointsFor'), ga: stat(e, 'pointsAgainst'), gd: stat(e, 'pointDifferential'), pts: stat(e, 'points') })).sort((a, b) => a.rank - b.rank);
+  return entries.map((e, i) => ({ rank: stat(e, 'rank') || i + 1, team: e.team.displayName, played: stat(e, 'gamesPlayed'), win: stat(e, 'wins'), draw: stat(e, 'ties'), loss: stat(e, 'losses'), gf: stat(e, 'pointsFor'), ga: stat(e, 'pointsAgainst'), gd: stat(e, 'pointDifferential'), points: stat(e, 'points'), badge: (e.team.logos && e.team.logos[0] && e.team.logos[0].href) || '' })).sort((a, b) => a.rank - b.rank);
 }
 async function tsdbStandings(league) {
   const data = await fetchJSON('https://www.thesportsdb.com/api/v1/json/123/lookuptable.php?l=' + league.tsdb);
-  return (data.table || []).map((t) => ({ rank: Number(t.intRank), team: t.strTeam, played: Number(t.intPlayed), won: Number(t.intWin), draw: Number(t.intDraw), lost: Number(t.intLoss), gf: Number(t.intGoalsFor), ga: Number(t.intGoalsAgainst), gd: Number(t.intGoalDifference), pts: Number(t.intPoints) })).sort((a, b) => a.rank - b.rank);
+  return (data.table || []).map((t) => ({ rank: Number(t.intRank), team: t.strTeam, played: Number(t.intPlayed), win: Number(t.intWin), draw: Number(t.intDraw), loss: Number(t.intLoss), gf: Number(t.intGoalsFor), ga: Number(t.intGoalsAgainst), gd: Number(t.intGoalDifference), points: Number(t.intPoints), badge: t.strBadge || '' })).sort((a, b) => a.rank - b.rank);
 }
 async function getStandings(league) {
   if (league.espn) { try { const r = await espnStandings(league); if (standingsPlausible(r)) return { rows: r, source: 'ESPN' }; } catch (_) {} }
   if (league.tsdb) { try { const r = await tsdbStandings(league); if (standingsPlausible(r)) return { rows: r, source: 'TheSportsDB' }; } catch (_) {} }
   return { rows: [], source: '' };
+}
+async function f1Items(view) {
+  const base = 'https://api.jolpi.ca/ergast/f1/current';
+  if (view === 'drivers' || view === 'constructors') {
+    const data = await fetchJSON(base + '/' + (view === 'drivers' ? 'driverstandings' : 'constructorstandings') + '.json');
+    const list = (((data.MRData || {}).StandingsTable || {}).StandingsLists || [])[0] || {};
+    const rows = view === 'drivers' ? list.DriverStandings || [] : list.ConstructorStandings || [];
+    return rows.map((r) => ({ name: view === 'drivers' ? r.Driver.givenName + ' ' + r.Driver.familyName : r.Constructor.name, team: view === 'drivers' ? (r.Constructors[0] || {}).name || '' : '', points: Number(r.points), wins: Number(r.wins) }));
+  }
+  const data = await fetchJSON(base + '.json?limit=100');
+  const races = ((data.MRData || {}).RaceTable || {}).Races || [];
+  const now = Date.now();
+  return races.map((r) => ({ name: r.raceName, circuit: r.Circuit.circuitName, country: r.Circuit.Location.country, start: r.date, ts: Date.parse(r.date) }))
+    .filter((r) => (view === 'results' ? r.ts <= now && now - r.ts <= 90 * DAY : r.ts >= now - DAY))
+    .sort((a, b) => (view === 'results' ? b.ts - a.ts : a.ts - b.ts))
+    .map(({ ts, ...r }) => r);
 }
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -144,31 +179,38 @@ export default async function handler(req, res) {
   const q = req.query || {};
   const updatedAt = new Date().toISOString();
   try {
-    if (!q.view && !q.league && !q.motorsport) {
-      const country = countryOf(q.country);
-      const parts = await Promise.all(country.leagues.map(async (id) => {
+    if (q.motorsport) {
+      const view = q.view || 'calendar';
+      const items = q.motorsport === 'f1' ? await f1Items(view).catch(() => []) : [];
+      return res.status(200).json({ motorsport: q.motorsport, view, items, updatedAt });
+    }
+    const country = countryKey(q.country);
+    const sport = String(q.sport || 'football').toLowerCase();
+    if (q.catalog) {
+      const competitions = catalogFor(country, sport).map((id) => ({ id, label: LEAGUES[id].name }));
+      return res.status(200).json({ country: COUNTRIES[country].name, sport, competitions, updatedAt });
+    }
+    if (!q.view && !q.league) {
+      const ids = catalogFor(country, sport);
+      const parts = await Promise.all(ids.slice(0, 3).map(async (id) => {
         const [r, u] = await Promise.all([getEvents(LEAGUES[id], 'results'), getEvents(LEAGUES[id], 'upcoming')]);
         return [...r.events.slice(0, 12), ...u.events.slice(0, 12)];
       }));
-      // Normandie premier, puis chronologique croissant : aucune date cassée.
       const events = sortEvents(parts.flat(), 'country').slice(0, 36).map(out);
-      return res.status(200).json({ country: country.name, leagues: country.leagues, events, updatedAt });
+      return res.status(200).json({ country: COUNTRIES[country].name, sport, leagues: ids, events, updatedAt });
     }
-    const key = String(q.motorsport || q.league || 'ligue1').toLowerCase().replace(/[^a-z0-9]/g, '');
+    let key = String(q.league || 'ligue1').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (key === 'coupefrance') key = 'coupe';
     const league = LEAGUES[key] || (key.startsWith('provider') ? { name: 'Compétition', tsdb: key.replace('provider', '') } : null);
-    if (!league) return res.status(200).json({ league: key, view: q.view || 'results', events: [], message: 'Aucune donnée récente vérifiée pour cette compétition.', updatedAt });
-    if (!q.view && !q.sport && !q.motorsport) {
-      const { rows, source } = await getStandings(league);
-      return res.status(200).json({ league: league.name, table: rows.map((r) => ({ team: r.team, played: r.played, points: r.pts })), source, updatedAt });
-    }
+    if (!league) return res.status(200).json({ league: key, view: q.view || 'results', events: [], table: [], message: 'Aucune donnée récente vérifiée pour cette compétition.', updatedAt });
     const view = ['results', 'upcoming', 'standings'].includes(q.view) ? q.view : 'results';
-    if (view === 'standings') {
+    if (view === 'standings' || !q.view) {
       const { rows, source } = await getStandings(league);
-      return res.status(200).json({ league: league.name, view, events: rows, source, updatedAt, message: rows.length ? '' : 'Classement masqué : aucune source à jour vérifiée pour le moment.' });
+      return res.status(200).json({ league: league.name, view: 'standings', table: rows, events: rows, source, updatedAt, message: rows.length ? '' : 'Classement masqué : aucune source à jour vérifiée pour le moment.' });
     }
     const { events, source } = await getEvents(league, view);
     return res.status(200).json({ league: league.name, view, events: events.slice(0, 40).map(out), source, updatedAt, message: events.length ? '' : (view === 'results' ? 'Aucun résultat récent vérifié (21 derniers jours).' : 'Aucune rencontre à venir vérifiée (45 prochains jours).') });
   } catch (e) {
-    return res.status(200).json({ events: [], message: 'Données sport momentanément indisponibles.', updatedAt });
+    return res.status(200).json({ events: [], table: [], competitions: [], items: [], message: 'Données sport momentanément indisponibles.', updatedAt });
   }
 }
