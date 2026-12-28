@@ -1379,3 +1379,51 @@ if (v2PlayButton && v2RadioPlayer) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+/* 28/12/2026 - Onglet Jeux elargi, bandeau visible + logos officiels valides dans les petits onglets */
+(function () {
+  function init() {
+    if (!document.getElementById('tz-jeux-logos')) {
+      var s = document.createElement('style');
+      s.id = 'tz-jeux-logos';
+      s.textContent = [
+        'a.tz-jeux-wide{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-width:84px;width:auto!important;padding:7px 12px!important;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#db2777)!important;color:#fff!important;font-weight:800;font-size:13px;letter-spacing:.06em;box-shadow:0 0 14px rgba(219,39,119,.55);text-decoration:none!important;white-space:nowrap;opacity:1!important;visibility:visible!important}',
+        'button.tz-tab-logo{display:inline-flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:6px 4px!important}',
+        'button.tz-tab-logo img.tz-official-logo{width:28px;height:28px;object-fit:cover;border-radius:8px;display:block}',
+        '@media(max-width:480px){a.tz-jeux-wide{min-width:76px;padding:6px 9px!important;font-size:12px}button.tz-tab-logo{font-size:12px!important}}'
+      ].join('\n');
+      document.head.appendChild(s);
+    }
+    document.querySelectorAll('a[href$="jeux.html"]').forEach(function (a) {
+      if (!a.closest('header,nav') && a.textContent.indexOf('\uD83C\uDFAE') === -1) return;
+      a.classList.add('tz-jeux-wide');
+      a.setAttribute('aria-label', 'Jeux');
+      if (a.textContent.indexOf('JEUX') === -1) {
+        var t = document.createElement('span');
+        t.textContent = 'JEUX';
+        a.appendChild(t);
+      }
+    });
+    var logos = {
+      'Infos': 'assets/promos/official-v1/infos.jpg',
+      'M\u00e9t\u00e9o': 'assets/promos/official-v1/meteo.jpg',
+      'Sport': 'logo-sport.svg',
+      'Horoscope': 'assets/promos/official-v1/technoroscope.jpg',
+      'Technoroscope': 'assets/promos/official-v1/technoroscope.jpg'
+    };
+    document.querySelectorAll('[role="tab"]').forEach(function (b) {
+      var label = (b.textContent || '').trim();
+      if (!logos[label] || b.querySelector('img.tz-official-logo')) return;
+      var img = document.createElement('img');
+      img.className = 'tz-official-logo';
+      img.src = logos[label];
+      img.alt = 'Logo officiel ' + label;
+      img.loading = 'lazy';
+      b.classList.add('tz-tab-logo');
+      b.insertBefore(img, b.firstChild);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  setTimeout(init, 600);
+  setTimeout(init, 1800);
+})();
