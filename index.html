@@ -1426,3 +1426,4 @@ var n=0,timer=setInterval(function(){init();if(++n>120)clearInterval(timer);},50
 <style id="tz-jeux-final-css">button.tz-tab-logo>span{display:inline!important}button.tz-tab-logo>span.tz-onglet-ic{display:none!important}a.tz-jeux-wide{min-width:72px!important}</style>
 <script id="tz-jeux-final-js">(function(){function fix(){document.querySelectorAll('a.tz-jeux-wide').forEach(function(a){var seen=false;a.querySelectorAll('span').forEach(function(s){if(s.textContent.trim()==='JEUX'){if(seen)s.remove();seen=true;}});});}fix();window.addEventListener('load',fix);setTimeout(fix,700);setTimeout(fix,2000);setTimeout(fix,3500);})();</script>
 <style id="tz-onglet-ico-css">button.tz-tab-logo>span.tz-onglet-ico{display:none!important}</style>
+<style id="tz-jeux-unique-css">a.tz-jeux-wide span+span{display:none!important}</style>
