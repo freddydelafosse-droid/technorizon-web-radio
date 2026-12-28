@@ -101,3 +101,34 @@
   render();
   resume();
 })();
+
+/* Reprise apres interruption (jeu arcade, son du jeu, iOS) : si l auditeur
+   n a pas demande l arret, la radio repart toute seule ou au premier toucher. */
+(function () {
+  if (window.__tzRadioResume) return;
+  window.__tzRadioResume = true;
+  var audio = document.getElementById('v2-audio');
+  if (!audio) return;
+  var tries = 0;
+  function wanted() {
+    try {
+      var saved = JSON.parse(sessionStorage.getItem('technorizon-listening-return') || 'null');
+      return !!(saved && saved.playing);
+    } catch (e) { return false; }
+  }
+  function resume() {
+    if (!audio.paused || !wanted()) return;
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  audio.addEventListener('playing', function () { tries = 0; });
+  audio.addEventListener('pause', function () {
+    if (!wanted() || document.hidden || tries >= 5) return;
+    tries += 1;
+    setTimeout(resume, 700);
+  });
+  document.addEventListener('pointerdown', function (event) {
+    if (event.target && event.target.closest && event.target.closest('#v2-play')) return;
+    resume();
+  }, true);
+})();
