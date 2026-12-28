@@ -1320,3 +1320,43 @@ if (v2PlayButton && v2RadioPlayer) {
     v2PlayButton.textContent = "▶";
   });
 }
+
+/* Sport : onglet entre Météo et Horoscope, logo 1 Ballon horizon (validé Freddy, statique, tous skins) */
+(function () {
+  var LOGO = 'logo-sport.svg?v=20261228';
+  function moveNav() {
+    document.querySelectorAll('nav, .v2-nav, header').forEach(function (nav) {
+      var links = Array.from(nav.querySelectorAll('a'));
+      var sport = links.find(function (a) { return /sports\.html/.test(a.getAttribute('href') || ''); });
+      var horo = links.find(function (a) { return /horoscope|technoroscope/i.test(a.textContent || ''); });
+      if (sport && horo && sport.parentElement === horo.parentElement) {
+        horo.parentElement.insertBefore(sport, horo);
+        if (!sport.querySelector('img.tz-sport-logo')) {
+          var img = document.createElement('img');
+          img.src = LOGO; img.alt = ''; img.className = 'tz-sport-logo tz-static-logo';
+          img.style.cssText = 'width:20px;height:20px;vertical-align:-4px;margin-right:5px;animation:none!important';
+          sport.prepend(img);
+        }
+      }
+    });
+  }
+  function addCard() {
+    var cards = document.querySelector('.v2-cards');
+    if (!cards || document.getElementById('sport-card')) return;
+    var horo = Array.from(cards.children).find(function (c) { return /TECHNOROSCOPE/i.test(c.textContent || ''); });
+    var card = document.createElement('article');
+    card.className = 'v2-card v2-glass'; card.id = 'sport-card';
+    card.innerHTML = '<h2>SPORT</h2>' +
+      '<img class="tz-static-logo" src="' + LOGO + '" alt="Technorizon Sport — Ballon horizon" style="width:92px;height:92px;display:block;margin:6px auto;animation:none!important">' +
+      '<p id="home-sport">Résultats et prochaines rencontres, Normandie en premier…</p>' +
+      '<a href="sports.html">Voir tous les résultats →</a>';
+    if (horo) cards.insertBefore(card, horo); else cards.appendChild(card);
+    fetch('/api/sports?country=fr&sport=football').then(function (r) { return r.json(); }).then(function (d) {
+      var e = (d.events || [])[0];
+      var el = document.getElementById('home-sport');
+      if (e && el) el.textContent = e.home + ' ' + e.score + ' ' + e.away + ' · ' + e.competition + ' · ' + e.time;
+    }).catch(function () {});
+  }
+  function init() { moveNav(); addCard(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
