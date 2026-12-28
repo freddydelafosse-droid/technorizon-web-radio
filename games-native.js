@@ -182,3 +182,83 @@
     openPage(path);
   }, true);
 })();
+
+/* Jeux arcade : ouverture en couche plein ecran, sans quitter la page
+   qui contient le lecteur radio. La musique continue donc pendant le jeu,
+   et le CSS du jeu reste isole (plus de decalage sur iPhone). */
+(function () {
+  if (window.__tzArcadeLayer) return;
+  window.__tzArcadeLayer = true;
+  var games = ['rythme-de-jaya.html', 'pluie-de-notes.html', 'memo-jaya.html', 'techno-blast-next.html', 'techno-spheres.html', 'techno-dodge-preview.html', 'techno-runner-preview.html', 'neon-breaker-preview.html'];
+  var layer = null;
+  function radioWanted() {
+    try { return sessionStorage.getItem('technorizon-listening-return') === '1'; } catch (e) { return false; }
+  }
+  function resumeRadio() {
+    var audio = document.getElementById('v2-audio');
+    if (audio && audio.paused && radioWanted()) {
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+  }
+  function close() {
+    if (layer) layer.remove();
+    layer = null;
+    document.documentElement.style.overflow = '';
+    resumeRadio();
+  }
+  function open(path) {
+    close();
+    resumeRadio();
+    layer = document.createElement('div');
+    layer.id = 'tz-arcade-layer';
+    layer.style.cssText = 'position:fixed;inset:0;z-index:2147483001;background:#050510;width:100%;height:100dvh;overflow:hidden';
+    var frame = document.createElement('iframe');
+    frame.src = path;
+    frame.title = 'Jeu Technorizon';
+    frame.style.cssText = 'display:block;width:100%;height:100%;border:0;background:#050510';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = '✕ Fermer';
+    btn.setAttribute('aria-label', 'Fermer le jeu et revenir a l arcade');
+    btn.style.cssText = 'position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:8px;z-index:2;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(5,5,20,.82);color:#fff;font:700 13px system-ui,sans-serif;padding:8px 12px';
+    btn.addEventListener('click', close);
+    frame.addEventListener('load', function () {
+      resumeRadio();
+      try {
+        var doc = frame.contentDocument;
+        if (!doc) return;
+        doc.addEventListener('pointerdown', resumeRadio, true);
+        doc.addEventListener('click', function (ev) {
+          var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+          if (!a) return;
+          var target = (a.getAttribute('href') || '').split('/').pop().split('?')[0].split('#')[0];
+          if (target === 'techno-arcade.html' || target === 'index.html' || target === 'jeux.html' || target === '') {
+            ev.preventDefault();
+            close();
+          } else if (games.indexOf(target) !== -1) {
+            ev.preventDefault();
+            open(target);
+          }
+        }, true);
+      } catch (e) {}
+    });
+    layer.appendChild(frame);
+    layer.appendChild(btn);
+    document.body.appendChild(layer);
+    document.documentElement.style.overflow = 'hidden';
+  }
+  document.addEventListener('click', function (event) {
+    var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    var url;
+    try { url = new URL(link.href, location.href); } catch (e) { return; }
+    if (url.origin !== location.origin) return;
+    var path = url.pathname.split('/').pop();
+    if (games.indexOf(path) === -1) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    open(path);
+  }, true);
+})();
