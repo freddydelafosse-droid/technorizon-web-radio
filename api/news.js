@@ -54,8 +54,9 @@ const COUNTRIES = {
     { name: 'NU.nl', place: 'Pays-Bas', url: 'https://www.nu.nl/rss/Algemeen' }
   ]},
   pl: { name: 'Pologne', feeds: [
-    { name: 'PAP', place: 'Pologne', url: 'https://www.pap.pl/rss.xml' },
-    { name: 'Polskie Radio', place: 'Pologne', url: 'https://www.polskieradio.pl/rss/wiadomosci.xml' }
+    { name: 'RMF24', place: 'Pologne', url: 'https://www.rmf24.pl/feed' },
+    { name: 'Onet Wiadomości', place: 'Pologne', url: 'https://wiadomosci.onet.pl/.feed' },
+    { name: 'TVP Info', place: 'Pologne', url: 'https://www.tvp.info/rss/wiadomosci' }
   ]},
   jp: { name: 'Japon', feeds: [
     { name: 'NHK', place: 'Japon', url: 'https://www.nhk.or.jp/rss/news/cat0.xml' },
@@ -63,11 +64,12 @@ const COUNTRIES = {
   ]}
 };
 function decode(s = '') {
-  return s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ')
+  return s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
-    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&nbsp;/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&nbsp;/g, ' ')
     .replace(/\s+/g, ' ').trim();
 }
 function tag(item, name) {
