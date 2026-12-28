@@ -301,3 +301,48 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Jeux arcade : la musique ne doit pas s arreter. On neutralise la
+   suspension demandee a l ouverture d un jeu, et on relance le lecteur
+   apres une interruption du systeme ou au premier toucher. */
+(function () {
+  if (window.__tzRadioGames) return;
+  window.__tzRadioGames = true;
+  if (window.technorizonRadio) {
+    window.technorizonRadio.suspend = function () {};
+  }
+  var audio = document.getElementById('v2-audio');
+  if (!audio) return;
+  var tries = 0;
+  function wanted() {
+    try { return sessionStorage.getItem('technorizon-radio-playing') === '1'; } catch (e) { return false; }
+  }
+  function resume() {
+    if (!audio.paused || !wanted()) return;
+    if (window.technorizonRadio && window.technorizonRadio.resume) {
+      window.technorizonRadio.resume();
+    } else {
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+  }
+  audio.addEventListener('playing', function () { tries = 0; });
+  audio.addEventListener('pause', function () {
+    if (!wanted() || document.hidden || tries >= 5) return;
+    tries += 1;
+    setTimeout(resume, 700);
+  });
+  document.addEventListener('pointerdown', function (event) {
+    if (event.target && event.target.closest && event.target.closest('#v2-play')) return;
+    resume();
+  }, true);
+})();
+(function () {
+  var timer = setInterval(function () {
+    if (window.technorizonRadio) {
+      window.technorizonRadio.suspend = function () {};
+      clearInterval(timer);
+    }
+  }, 200);
+  setTimeout(function () { clearInterval(timer); }, 10000);
+})();
