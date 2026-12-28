@@ -280,7 +280,8 @@ if (v2Artist) {
     }
 
     await updateNowPlaying();
-    setInterval(updateNowPlaying, 30000);
+    setInterval(updateNowPlaying, 10000);
+  document.addEventListener('visibilitychange',updateNowPlaying);
 })();
 
 /* ===== DÉDICACES - ENVOI SANS COUPER LA RADIO ===== */
