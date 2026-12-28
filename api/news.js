@@ -10,8 +10,8 @@ const COUNTRIES = {
     { name: 'franceinfo', place: 'France', url: 'https://www.franceinfo.fr/titres.rss' }
   ]},
   be: { name: 'Belgique', feeds: [
-    { name: 'RTBF', place: 'Belgique', url: 'https://www.rtbf.be/article/rss/flux-en-continu-103' },
-    { name: 'Le Soir', place: 'Belgique', url: 'https://www.lesoir.be/rss/81862/cible_principale' }
+    { name: 'RTBF Info', place: 'Belgique', url: 'https://rss.rtbf.be/article/rss/rtbfinfo_homepage.xml' },
+    { name: 'VRT NWS', place: 'Belgique', url: 'https://www.vrt.be/vrtnws/nl.rss.articles.xml' }
   ]},
   ch: { name: 'Suisse', feeds: [
     { name: 'RTS', place: 'Suisse', url: 'https://www.rts.ch/info/toute-info/rss/' },
@@ -45,10 +45,12 @@ const COUNTRIES = {
     { name: 'NOS', place: 'Pays-Bas', url: 'https://feeds.nos.nl/nosnieuwsalgemeen' }
   ]},
   pl: { name: 'Pologne', feeds: [
-    { name: 'Polskie Radio', place: 'Pologne', url: 'https://polskieradio24.pl/rss/' }
+    { name: 'Polsat News', place: 'Pologne', url: 'https://www.polsatnews.pl/rss' },
+    { name: 'Interia', place: 'Pologne', url: 'https://wydarzenia.interia.pl/feed' }
   ]},
   jp: { name: 'Japon', feeds: [
-    { name: 'NHK', place: 'Japon', url: 'https://www3.nhk.or.jp/rss/news/cat0.xml' }
+    { name: 'The Japan Times', place: 'Japon', url: 'https://www.japantimes.co.jp/feed/' },
+    { name: 'Asahi Shimbun', place: 'Japon', url: 'https://www.asahi.com/rss/asahi/newsheadlines.rdf' }
   ]},
   ma: { name: 'Maroc', feeds: [
     { name: 'Hespress', place: 'Maroc', url: 'https://fr.hespress.com/feed' }
