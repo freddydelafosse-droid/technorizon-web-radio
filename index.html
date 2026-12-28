@@ -1428,3 +1428,4 @@ var n=0,timer=setInterval(function(){init();if(++n>120)clearInterval(timer);},50
 <style id="tz-onglet-ico-css">button.tz-tab-logo>span.tz-onglet-ico{display:none!important}</style>
 <style id="tz-jeux-unique-css">a.tz-jeux-wide span+span{display:none!important}</style>
 <script id="tz-jeux-dedupe-js">(function(){var n=0;var iv=setInterval(function(){n++;document.querySelectorAll('a[href*="jeux.html"]').forEach(function(a){var seen=false;a.querySelectorAll('span').forEach(function(s){if(s.textContent.trim()==='JEUX'){if(seen)s.remove();seen=true;}});});if(n>20)clearInterval(iv);},500);})();</script>
+<script id="tz-jeux-dedupe2-js">(function(){var n=0;var iv=setInterval(function(){n++;document.querySelectorAll('a[href*="jeux.html"]').forEach(function(a){var spans=a.querySelectorAll('span');if(spans.length>1){spans.forEach(function(s){if(s.textContent.trim()==='JEUX')s.remove();});}});if(n>20)clearInterval(iv);},500);})();</script>
