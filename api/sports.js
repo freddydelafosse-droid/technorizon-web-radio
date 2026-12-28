@@ -1,8 +1,27 @@
 // Sport Technorizon : sources vérifiées, anciennes exclues, Normandie premier,
 // classement à jour ou masqué (jamais de classement figé).
+// Pays -> ses propres ligues (Allemagne = Bundesliga, jamais Ligue 1).
+// Ordre : Normandie premier, puis chronologique strict dans chaque bloc.
 const DAY = 86400000;
 const NORMANDIE = /le havre|havre ac|caen|rouen|quevilly|cherbourg|dieppe|evreux|évreux|alencon|alençon|granville|avranches|lisieux|normand/i;
-const countryNames = { fr: 'France', gb: 'England', es: 'Spain', de: 'Germany', it: 'Italy', pt: 'Portugal', us: 'United States' };
+const COUNTRIES = {
+  fr: { name: 'France', leagues: ['ligue1', 'ligue2', 'national'] },
+  de: { name: 'Germany', leagues: ['bundesliga'] },
+  gb: { name: 'England', leagues: ['premierleague'] },
+  es: { name: 'Spain', leagues: ['laliga'] },
+  it: { name: 'Italy', leagues: ['seriea'] },
+  pt: { name: 'Portugal', leagues: ['primeiraliga'] },
+  nl: { name: 'Netherlands', leagues: ['eredivisie'] },
+  be: { name: 'Belgium', leagues: ['proleague'] },
+  br: { name: 'Brazil', leagues: ['brasileirao'] },
+  ar: { name: 'Argentina', leagues: ['argentina'] },
+  us: { name: 'United States', leagues: ['mls'] },
+};
+const COUNTRY_ALIASES = { france: 'fr', allemagne: 'de', germany: 'de', deutschland: 'de', angleterre: 'gb', england: 'gb', espagne: 'es', spain: 'es', italie: 'it', italy: 'it', portugal: 'pt', paysbas: 'nl', netherlands: 'nl', belgique: 'be', belgium: 'be', bresil: 'br', brazil: 'br', argentine: 'ar', argentina: 'ar', usa: 'us', etatsunis: 'us' };
+function countryOf(raw) {
+  const k = String(raw || 'fr').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
+  return COUNTRIES[k] || COUNTRIES[COUNTRY_ALIASES[k]] || COUNTRIES.fr;
+}
 const LEAGUES = {
   ligue1: { name: 'Ligue 1', espn: 'soccer/fra.1', tsdb: '4334' },
   ligue2: { name: 'Ligue 2', espn: 'soccer/fra.2', tsdb: '4401' },
@@ -44,8 +63,11 @@ function fmtTime(ts) {
 function out(e) {
   return { home: e.home, away: e.away, score: e.score, competition: e.competition, time: fmtTime(e.ts), date: new Date(e.ts).toISOString(), live: !!e.live, normandie: norm(e.home + ' ' + e.away) };
 }
+// Normandie premier ; dates monotones dans chaque bloc (résultats: récents d'abord,
+// à venir: proches d'abord, vue pays mixte: chronologique croissant passé -> futur).
 function sortEvents(list, view) {
-  return list.sort((a, b) => (norm(b.home + b.away) - norm(a.home + a.away)) || (view === 'results' ? b.ts - a.ts : a.ts - b.ts));
+  const dir = view === 'results' ? -1 : 1;
+  return list.sort((a, b) => (norm(b.home + b.away) - norm(a.home + a.away)) || dir * (a.ts - b.ts));
 }
 function fresh(list, view) {
   const now = Date.now();
@@ -55,7 +77,7 @@ function fresh(list, view) {
 }
 const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
 async function espnEvents(league, view) {
-  const days = view === 'results' ? [...Array(22).keys()].map((i) => -i) : [...Array(22).keys()].map((i) => i);
+  const days = [...Array(22).keys()].map((i) => (view === 'results' ? -i : i));
   const urls = days.map((i) => 'https://site.api.espn.com/apis/site/v2/sports/' + league.espn + '/scoreboard?dates=' + ymd(new Date(Date.now() + i * DAY)) + '&limit=100');
   const settled = await Promise.allSettled(urls.map((u) => fetchJSON(u)));
   const seen = new Set(); const events = [];
@@ -123,13 +145,14 @@ export default async function handler(req, res) {
   const updatedAt = new Date().toISOString();
   try {
     if (!q.view && !q.league && !q.motorsport) {
-      const country = countryNames[q.country] || 'France';
-      const ids = country === 'France' ? ['ligue1', 'ligue2', 'national'] : ['ligue1'];
-      const parts = await Promise.all(ids.map(async (id) => {
+      const country = countryOf(q.country);
+      const parts = await Promise.all(country.leagues.map(async (id) => {
         const [r, u] = await Promise.all([getEvents(LEAGUES[id], 'results'), getEvents(LEAGUES[id], 'upcoming')]);
-        return [...r.events.slice(0, 9), ...u.events.slice(0, 9)];
+        return [...r.events.slice(0, 12), ...u.events.slice(0, 12)];
       }));
-      return res.status(200).json({ country, events: sortEvents(parts.flat(), 'results').slice(0, 27).map(out), updatedAt });
+      // Normandie premier, puis chronologique croissant : aucune date cassée.
+      const events = sortEvents(parts.flat(), 'country').slice(0, 36).map(out);
+      return res.status(200).json({ country: country.name, leagues: country.leagues, events, updatedAt });
     }
     const key = String(q.motorsport || q.league || 'ligue1').toLowerCase().replace(/[^a-z0-9]/g, '');
     const league = LEAGUES[key] || (key.startsWith('provider') ? { name: 'Compétition', tsdb: key.replace('provider', '') } : null);
