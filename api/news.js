@@ -49,7 +49,7 @@ const COUNTRIES = {
     { name: 'Interia', place: 'Pologne', url: 'https://wydarzenia.interia.pl/feed' }
   ]},
   jp: { name: 'Japon', feeds: [
-    { name: 'The Japan Times', place: 'Japon', url: 'https://www.japantimes.co.jp/feed/' },
+    { name: 'NHK', place: 'Japon', url: 'https://www.nhk.or.jp/rss/news/cat0.xml' },
     { name: 'Asahi Shimbun', place: 'Japon', url: 'https://www.asahi.com/rss/asahi/newsheadlines.rdf' }
   ]},
   ma: { name: 'Maroc', feeds: [
