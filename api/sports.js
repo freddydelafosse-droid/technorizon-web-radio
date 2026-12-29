@@ -146,15 +146,15 @@ async function espnStandings(league) {
   const data = await fetchJSON('https://site.api.espn.com/apis/v2/sports/' + league.espn + '/standings');
   const entries = (((data.children || [])[0] || {}).standings || {}).entries || [];
   const stat = (e, n) => { const s = (e.stats || []).find((x) => x.name === n); return s ? Number(s.value) : 0; };
-  return entries.map((e, i) => ({ rank: stat(e, 'rank') || i + 1, team: e.team.displayName, played: stat(e, 'gamesPlayed'), win: stat(e, 'wins'), draw: stat(e, 'ties'), loss: stat(e, 'losses'), gf: stat(e, 'pointsFor'), ga: stat(e, 'pointsAgainst'), gd: stat(e, 'pointDifferential'), points: stat(e, 'points'), badge: (e.team.logos && e.team.logos[0] && e.team.logos[0].href) || '' })).sort((a, b) => a.rank - b.rank);
+  return entries.map((e, i) => ({ rank: stat(e, 'rank') || i + 1, team: e.team.displayName, played: stat(e, 'gamesPlayed'), win: stat(e, 'wins'), draw: stat(e, 'ties'), loss: stat(e, 'losses'), gf: stat(e, 'pointsFor'), ga: stat(e, 'pointsAgainst'), gd: stat(e, 'pointDifferential'), points: stat(e, 'points'), deduction: stat(e, 'deductions'), badge: (e.team.logos && e.team.logos[0] && e.team.logos[0].href) || '' })).sort((a, b) => a.rank - b.rank);
 }
 async function tsdbStandings(league) {
   const data = await fetchJSON('https://www.thesportsdb.com/api/v1/json/123/lookuptable.php?l=' + league.tsdb);
   return (data.table || []).map((t) => ({ rank: Number(t.intRank), team: t.strTeam, played: Number(t.intPlayed), win: Number(t.intWin), draw: Number(t.intDraw), loss: Number(t.intLoss), gf: Number(t.intGoalsFor), ga: Number(t.intGoalsAgainst), gd: Number(t.intGoalDifference), points: Number(t.intPoints), badge: t.strBadge || '' })).sort((a, b) => a.rank - b.rank);
 }
-async function getStandings(league) {
-  if (league.espn) { try { const r = await espnStandings(league); if (standingsPlausible(r)) return { rows: r, source: 'ESPN' }; } catch (_) {} }
-  if (league.tsdb) { try { const r = await tsdbStandings(league); if (standingsPlausible(r)) return { rows: r, source: 'TheSportsDB' }; } catch (_) {} }
+/* Retraits de points officiels 2026-2027 que les sources n'appliquent pas toujours : Marseille -1 pt Ligue 1 (DNCG/LFP 17/12/2026, officiel ligue1.com = 26 pts), Lyon La Duchère -5 pts National (DNCG 09/12/2026). Ne jamais recalculer 3*V+N sans pénalité. */ const POINTS_DEDUCTIONS={ligue1:[{team:/marseille/i,points:1,label:"Retrait d'1 point (DNCG/LFP, 17/12/2026)"}],national:[{team:/lyon.*duch/i,points:5,label:'Retrait de 5 points (DNCG, 09/12/2026)'}]}; function applyDeductions(key,rows){const now=new Date();const season=now.getMonth()>=6?now.getFullYear():now.getFullYear()-1;const rules=season===2026?(POINTS_DEDUCTIONS[key]||[]):[];let changed=false;for(const r of rows){r.deduction=Number(r.deduction)||0;const rule=rules.find((x)=>x.team.test(r.team||''));if(rule){const earned=3*(r.win||0)+(r.draw||0);if(r.points>earned-rule.points)r.points=earned-rule.points;r.deduction=Math.max(r.deduction,rule.points);r.deductionLabel=rule.label;changed=true;}else if(r.deduction>0){r.deductionLabel='Retrait de '+r.deduction+' point'+(r.deduction>1?'s':'');}}if(!changed)return rows;rows.sort((a,b)=>(b.points||0)-(a.points||0));rows.forEach((r,i)=>{r.rank=i+1;});return rows;} async function getStandings(league, key) {
+  if (league.espn) { try { const r = await espnStandings(league); if (standingsPlausible(r)) return { rows: applyDeductions(key, r), source: 'ESPN' }; } catch (_) {} }
+  if (league.tsdb) { try { const r = await tsdbStandings(league); if (standingsPlausible(r)) return { rows: applyDeductions(key, r), source: 'TheSportsDB' }; } catch (_) {} }
   return { rows: [], source: '' };
 }
 async function f1Items(view) {
@@ -205,7 +205,7 @@ export default async function handler(req, res) {
     if (!league) return res.status(200).json({ league: key, view: q.view || 'results', events: [], table: [], message: 'Aucune donnée récente vérifiée pour cette compétition.', updatedAt });
     const view = ['results', 'upcoming', 'standings'].includes(q.view) ? q.view : 'results';
     if (view === 'standings' || !q.view) {
-      const { rows, source } = await getStandings(league);
+      const { rows, source } = await getStandings(league, key);
       return res.status(200).json({ league: league.name, view: 'standings', table: rows, events: rows, source, updatedAt, message: rows.length ? '' : 'Classement masqué : aucune source à jour vérifiée pour le moment.' });
     }
     const { events, source } = await getEvents(league, view);
