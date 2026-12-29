@@ -1349,13 +1349,13 @@ if (v2PlayButton && v2RadioPlayer) {
     card.className = 'v2-card v2-glass'; card.id = 'sport-card';
     card.innerHTML = '<h2>SPORT</h2>' +
       '<img class="tz-static-logo" src="' + LOGO + '" alt="Technorizon Sport — Ballon horizon" style="width:92px;height:92px;display:block;margin:6px auto;animation:none!important">' +
-      '<p id="home-sport">Résultats et prochaines rencontres, Normandie en premier…</p>' +
+      '<p id="home-sport">Vos résultats sportifs</p>' +
       '<a href="sports.html">Voir tous les résultats →</a>';
     if (horo) cards.insertBefore(card, horo); else cards.appendChild(card);
     fetch('/api/sports?country=fr&sport=football').then(function (r) { return r.json(); }).then(function (d) {
       var e = (d.events || [])[0];
       var el = document.getElementById('home-sport');
-      if (e && el) el.textContent = e.home + ' ' + e.score + ' ' + e.away + ' · ' + e.competition + ' · ' + e.time;
+      if (el) el.textContent = 'Vos résultats sportifs';
     }).catch(function () {});
   }
   function init() { moveNav(); addCard(); }
@@ -1370,12 +1370,12 @@ if (v2PlayButton && v2RadioPlayer) {
     var horo = Array.from(grid.children).find(function (c) { return /TECHNOROSCOPE/i.test(c.textContent || ''); });
     var a = document.createElement('a');
     a.className = 'v2-card-link'; a.href = 'sports.html'; a.id = 'sport-card';
-    a.innerHTML = '<article class="v2-card"><div class="v2-card-icon tz-static-logo" aria-hidden="true"><img src="logo-sport.svg?v=20261228" alt="" style="width:61px;height:61px;animation:none!important"></div><h2>Sport</h2><div class="v2-card-content" id="home-sport">Résultats et prochaines rencontres, Normandie en premier…</div><div class="v2-more">Voir tous les résultats →</div></article>';
+    a.innerHTML = '<article class="v2-card"><div class="v2-card-icon tz-static-logo" aria-hidden="true"><img src="logo-sport.svg?v=20261228" alt="" style="width:61px;height:61px;animation:none!important"></div><h2>Sport</h2><div class="v2-card-content" id="home-sport">Vos résultats sportifs</div><div class="v2-more">Voir tous les résultats →</div></article>';
     if (horo) grid.insertBefore(a, horo); else grid.appendChild(a);
     fetch('/api/sports?country=fr&sport=football').then(function (r) { return r.json(); }).then(function (d) {
       var e = (d.events || [])[0];
       var el = document.getElementById('home-sport');
-      if (e && el) el.textContent = e.home + ' ' + e.score + ' ' + e.away + ' · ' + e.competition + ' · ' + e.time;
+      if (el) el.textContent = 'Vos résultats sportifs';
     }).catch(function () {});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
