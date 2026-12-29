@@ -1211,7 +1211,7 @@ function localize(){const l=document.documentElement.lang.split("-")[0],t=locale
 root.querySelector(".tz-promo-heading").textContent=t[0];prev.setAttribute("aria-label",t[1]);next.setAttribute("aria-label",t[2]);dots.setAttribute("aria-label",t[3]);root.querySelector(".tz-promo-clock").textContent=t[5];
 slides.forEach((s,i)=>{s.querySelector(".tz-promo-day").textContent=t[6][Number(s.dataset.day)];buttons[i].setAttribute("aria-label",t[4]+" "+s.querySelector("img").alt)})}
 function show(nextPos,user=false){pos=(nextPos+sequence.length)%sequence.length;index=sequence[pos];slides.forEach((s,i)=>{s.classList.toggle("is-active",i===index);s.setAttribute("aria-hidden",i===index?"false":"true")});buttons.forEach((b,i)=>{b.classList.toggle("is-active",i===index);b.setAttribute("aria-pressed",i===index?"true":"false")});var nx=slides[sequence[(pos+1)%sequence.length]],ni=nx&&nx.querySelector("img");if(ni)ni.loading="eager";restart()}
-function restart(){clearInterval(timer);if(!document.hidden)timer=setInterval(()=>show(pos+1),7000)}
+function restart(){clearInterval(timer);timer=setInterval(()=>show(pos+1),7000)}
 prev.addEventListener("click",()=>show(pos-1,true));next.addEventListener("click",()=>show(pos+1,true));
 root.addEventListener("mouseenter",()=>{hover=true;restart()});root.addEventListener("mouseleave",()=>{hover=false;restart()});
 root.addEventListener("focusin",()=>{focus=true;restart()});root.addEventListener("focusout",e=>{focus=root.contains(e.relatedTarget);restart()});
