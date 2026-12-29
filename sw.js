@@ -1,5 +1,5 @@
-const CACHE='technorizon-v2-shell-21';
-const SHELL=['/style-v2.css?v=13','/ImageLogoFinal.png','/Fond-Technorizon-V2.png.png','/jeux.css?v=3','/jeux.js?v=8','/jeux-data.js?v=1'];
+const CACHE='technorizon-v2-shell-22';
+const SHELL=['/style-v2.css?v=20','/ImageLogoFinal.png','/Fond-Technorizon-V2.png.png','/jeux.css?v=3','/jeux.js?v=8','/jeux-data.js?v=1'];
 
 self.addEventListener('install',event=>{
   self.skipWaiting();
@@ -45,4 +45,4 @@ self.addEventListener('fetch',event=>{
       .catch(()=>caches.match(event.request))
   );
 });
-// 2026-12-28 Sport logo Ballon horizon + carte accueil : forcer la mise à jour du cache
+// 2026-12-29 Bandeau dynamique anti-cache : forcer la mise à jour du cache (shell-22)
