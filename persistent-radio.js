@@ -252,9 +252,9 @@
 // Écran verrouillé : titre en cours, nom de la radio et slogan conservés.
 (() => { if (!('mediaSession' in navigator)) return; let current = ''; const update = async () => { try { const response = await fetch('/api/nowplaying/technorizon', { cache: 'no-store' }); if (!response.ok) return; const data = await response.json(); const song = data && data.now_playing && data.now_playing.song; const title = song ? ((song.artist && song.title) ? song.artist + ' - ' + song.title : (song.text || song.title || '')).trim() : ''; if (!title || title === current) return; current = title; navigator.mediaSession.metadata = new MediaMetadata({ title, artist: 'Technorizon.fr \u2022 La musique sans fronti\u00e8res', album: '', artwork: [{ src: '/ImageLogoFinal.png', sizes: '512x512', type: 'image/png' }] }); } catch (_) {} }; update(); setInterval(update, 10000);document.addEventListener('visibilitychange',update); })();
 
-/* Sport : logo officiel Technorizon statique, onglet entre Météo et Horoscope, tous skins */
+/* Sport : Technorizon Sport — Ballon horizon statique, onglet entre Météo et Horoscope, tous skins */
 (function () {
-  var LOGO = 'Logo-Officiel-Technorizon.jpg?v=20261230';
+  var LOGO = 'logo-sport.svg?v=20261228';
   function init() {
     document.querySelectorAll('nav, header, .v2-nav').forEach(function (nav) {
       var links = Array.from(nav.querySelectorAll('a'));
@@ -264,7 +264,7 @@
       if (sport && !sport.querySelector('img.tz-sport-logo')) {
         var img = document.createElement('img');
         img.src = LOGO; img.alt = ''; img.className = 'tz-sport-logo tz-static-logo';
-        img.style.cssText = 'width:38px;height:20px;object-fit:contain;border-radius:4px;vertical-align:-4px;margin-right:5px;animation:none!important';
+        img.style.cssText = 'width:20px;height:20px;vertical-align:-4px;margin-right:5px;animation:none!important';
         sport.prepend(img);
       }
     });
@@ -273,9 +273,9 @@
       if (h) {
         var logo = document.createElement('img');
         logo.id = 'tz-sport-page-logo'; logo.src = LOGO;
-        logo.alt = 'Logo officiel Technorizon';
+        logo.alt = 'Technorizon Sport — Ballon horizon';
         logo.className = 'tz-static-logo';
-        logo.style.cssText = 'width:160px;height:84px;object-fit:contain;border-radius:12px;display:block;margin:0 auto 8px;animation:none!important';
+        logo.style.cssText = 'width:84px;height:84px;display:block;margin:0 auto 8px;animation:none!important';
         h.parentElement.insertBefore(logo, h);
       }
     }
@@ -283,7 +283,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
-/* Sport accueil : carte entre Météo et Technoroscope, logo officiel Technorizon statique */
+/* Sport accueil : carte entre Météo et Technoroscope, Technorizon Sport — Ballon horizon statique */
 (function () {
   function init() {
     var grid = document.querySelector('.v2-grid');
@@ -291,7 +291,7 @@
     var horo = Array.from(grid.children).find(function (c) { return /TECHNOROSCOPE/i.test(c.textContent || ''); });
     var a = document.createElement('a');
     a.className = 'v2-card-link'; a.href = 'sports.html'; a.id = 'sport-card';
-    a.innerHTML = '<article class="v2-card"><div class="v2-card-icon tz-static-logo" aria-hidden="true"><img src="Logo-Officiel-Technorizon.jpg?v=20261230" alt="" style="width:61px;height:61px;object-fit:contain;border-radius:10px;animation:none!important"></div><h2>Sport</h2><div class="v2-card-content" id="home-sport">Vos résultats sportifs</div><div class="v2-more">Voir tous les résultats →</div></article>';
+    a.innerHTML = '<article class="v2-card"><div class="v2-card-icon tz-static-logo" aria-hidden="true"><img src="logo-sport.svg?v=20261228" alt="" style="width:61px;height:61px;animation:none!important"></div><h2>Sport</h2><div class="v2-card-content" id="home-sport">Vos résultats sportifs</div><div class="v2-more">Voir tous les résultats →</div></article>';
     if (horo) grid.insertBefore(a, horo); else grid.appendChild(a);
     fetch('/api/sports?country=fr&sport=football').then(function (r) { return r.json(); }).then(function (d) {
       var e = (d.events || [])[0];
@@ -373,7 +373,7 @@
     var logos = {
       'Infos': 'assets/promos/official-v1/infos.jpg',
       'M\u00e9t\u00e9o': 'assets/promos/official-v1/meteo.jpg',
-      'Sport': 'Logo-Officiel-Technorizon.jpg?v=20261230',
+      'Sport': 'logo-sport.svg',
       'Horoscope': 'assets/promos/official-v1/technoroscope.jpg',
       'Technoroscope': 'assets/promos/official-v1/technoroscope.jpg'
     };
