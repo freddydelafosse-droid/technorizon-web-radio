@@ -264,7 +264,7 @@
       if (sport && !sport.querySelector('img.tz-sport-logo')) {
         var img = document.createElement('img');
         img.src = LOGO; img.alt = ''; img.className = 'tz-sport-logo tz-static-logo';
-        img.style.cssText = 'width:20px;height:20px;vertical-align:-4px;margin-right:5px;animation:none!important';
+        img.style.cssText = 'width:38px;height:20px;object-fit:contain;border-radius:4px;vertical-align:-4px;margin-right:5px;animation:none!important';
         sport.prepend(img);
       }
     });
@@ -273,9 +273,9 @@
       if (h) {
         var logo = document.createElement('img');
         logo.id = 'tz-sport-page-logo'; logo.src = LOGO;
-        logo.alt = 'Technorizon Sport — Ballon horizon';
+        logo.alt = 'Logo officiel Technorizon';
         logo.className = 'tz-static-logo';
-        logo.style.cssText = 'width:84px;height:84px;display:block;margin:0 auto 8px;animation:none!important';
+        logo.style.cssText = 'width:160px;height:84px;object-fit:contain;border-radius:12px;display:block;margin:0 auto 8px;animation:none!important';
         h.parentElement.insertBefore(logo, h);
       }
     }
@@ -283,7 +283,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
-/* Sport accueil : carte entre Météo et Technoroscope, logo Ballon horizon statique */
+/* Sport accueil : carte entre Météo et Technoroscope, logo officiel Technorizon statique */
 (function () {
   function init() {
     var grid = document.querySelector('.v2-grid');
