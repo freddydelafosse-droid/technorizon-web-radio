@@ -1322,9 +1322,9 @@ if (v2PlayButton && v2RadioPlayer) {
   });
 }
 
-/* Sport : onglet entre Météo et Horoscope, logo officiel Technorizon (statique, tous skins) */
+/* Sport : onglet entre Météo et Horoscope, logo 1 Ballon horizon (validé Freddy, statique, tous skins) */
 (function () {
-  var LOGO = 'Logo-Officiel-Technorizon.jpg?v=20261230';
+  var LOGO = 'logo-sport.svg?v=20261228';
   function moveNav() {
     document.querySelectorAll('nav, .v2-nav, header').forEach(function (nav) {
       var links = Array.from(nav.querySelectorAll('a'));
@@ -1335,7 +1335,7 @@ if (v2PlayButton && v2RadioPlayer) {
         if (!sport.querySelector('img.tz-sport-logo')) {
           var img = document.createElement('img');
           img.src = LOGO; img.alt = ''; img.className = 'tz-sport-logo tz-static-logo';
-          img.style.cssText = 'width:38px;height:20px;object-fit:contain;border-radius:4px;vertical-align:-4px;margin-right:5px;animation:none!important';
+          img.style.cssText = 'width:20px;height:20px;vertical-align:-4px;margin-right:5px;animation:none!important';
           sport.prepend(img);
         }
       }
@@ -1348,7 +1348,7 @@ if (v2PlayButton && v2RadioPlayer) {
     var card = document.createElement('article');
     card.className = 'v2-card v2-glass'; card.id = 'sport-card';
     card.innerHTML = '<h2>SPORT</h2>' +
-      '<img class="tz-static-logo" src="' + LOGO + '" alt="Logo officiel Technorizon" style="width:175px;height:92px;object-fit:contain;border-radius:12px;display:block;margin:6px auto;animation:none!important">' +
+      '<img class="tz-static-logo" src="' + LOGO + '" alt="Technorizon Sport — Ballon horizon" style="width:92px;height:92px;display:block;margin:6px auto;animation:none!important">' +
       '<p id="home-sport">Vos résultats sportifs</p>' +
       '<a href="sports.html">Voir tous les résultats →</a>';
     if (horo) cards.insertBefore(card, horo); else cards.appendChild(card);
@@ -1370,7 +1370,7 @@ if (v2PlayButton && v2RadioPlayer) {
     var horo = Array.from(grid.children).find(function (c) { return /TECHNOROSCOPE/i.test(c.textContent || ''); });
     var a = document.createElement('a');
     a.className = 'v2-card-link'; a.href = 'sports.html'; a.id = 'sport-card';
-    a.innerHTML = '<article class="v2-card"><div class="v2-card-icon tz-static-logo" aria-hidden="true"><img src="Logo-Officiel-Technorizon.jpg?v=20261230" alt="" style="width:61px;height:61px;object-fit:contain;border-radius:10px;animation:none!important"></div><h2>Sport</h2><div class="v2-card-content" id="home-sport">Vos résultats sportifs</div><div class="v2-more">Voir tous les résultats →</div></article>';
+    a.innerHTML = '<article class="v2-card"><div class="v2-card-icon tz-static-logo" aria-hidden="true"><img src="logo-sport.svg?v=20261228" alt="" style="width:61px;height:61px;animation:none!important"></div><h2>Sport</h2><div class="v2-card-content" id="home-sport">Vos résultats sportifs</div><div class="v2-more">Voir tous les résultats →</div></article>';
     if (horo) grid.insertBefore(a, horo); else grid.appendChild(a);
     fetch('/api/sports?country=fr&sport=football').then(function (r) { return r.json(); }).then(function (d) {
       var e = (d.events || [])[0];
@@ -1407,7 +1407,7 @@ if (v2PlayButton && v2RadioPlayer) {
     var logos = {
       'Infos': 'assets/promos/official-v1/infos.jpg',
       'M\u00e9t\u00e9o': 'assets/promos/official-v1/meteo.jpg',
-      'Sport': 'Logo-Officiel-Technorizon.jpg?v=20261230',
+      'Sport': 'logo-sport.svg',
       'Horoscope': 'assets/promos/official-v1/technoroscope.jpg',
       'Technoroscope': 'assets/promos/official-v1/technoroscope.jpg'
     };
