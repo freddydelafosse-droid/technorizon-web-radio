@@ -1335,7 +1335,7 @@ if (v2PlayButton && v2RadioPlayer) {
         if (!sport.querySelector('img.tz-sport-logo')) {
           var img = document.createElement('img');
           img.src = LOGO; img.alt = ''; img.className = 'tz-sport-logo tz-static-logo';
-          img.style.cssText = 'width:20px;height:20px;vertical-align:-4px;margin-right:5px;animation:none!important';
+          img.style.cssText = 'width:38px;height:20px;object-fit:contain;border-radius:4px;vertical-align:-4px;margin-right:5px;animation:none!important';
           sport.prepend(img);
         }
       }
@@ -1348,7 +1348,7 @@ if (v2PlayButton && v2RadioPlayer) {
     var card = document.createElement('article');
     card.className = 'v2-card v2-glass'; card.id = 'sport-card';
     card.innerHTML = '<h2>SPORT</h2>' +
-      '<img class="tz-static-logo" src="' + LOGO + '" alt="Technorizon Sport — Ballon horizon" style="width:92px;height:92px;display:block;margin:6px auto;animation:none!important">' +
+      '<img class="tz-static-logo" src="' + LOGO + '" alt="Logo officiel Technorizon" style="width:175px;height:92px;object-fit:contain;border-radius:12px;display:block;margin:6px auto;animation:none!important">' +
       '<p id="home-sport">Vos résultats sportifs</p>' +
       '<a href="sports.html">Voir tous les résultats →</a>';
     if (horo) cards.insertBefore(card, horo); else cards.appendChild(card);
