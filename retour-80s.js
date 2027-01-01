@@ -253,7 +253,7 @@
   s.id = 'tz80-correctif-capture';
   s.textContent = [
     '.tz80-head{position:relative!important}',
-    '.tz80-head::after{content:"\00A9"!important;position:absolute!important;left:66%!important;right:auto!important;bottom:29%!important;top:auto!important;font-size:13px!important;line-height:1!important;color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.8)!important}',
+    '.tz80-head::after{content:"©"!important;position:absolute!important;left:66%!important;right:auto!important;bottom:29%!important;top:auto!important;font-size:13px!important;line-height:1!important;color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.8)!important}',
     '.tz80-cassette img{content:url("retour-80s-cassette.jpg")!important;object-fit:contain!important;object-position:center!important;transform:none!important}',
     '.tz80-h{white-space:nowrap!important}',
     ".tz80-le{display:inline!important;white-space:nowrap!important;font-size:clamp(38px,12.5vw,64px)!important}",
