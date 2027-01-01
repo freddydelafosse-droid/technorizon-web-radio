@@ -450,3 +450,72 @@
   new MutationObserver(ajuster).observe(document.documentElement, { childList: true, subtree: true });
   setInterval(ajuster, 800);
 })();
+/* Barre de suivi du titre, robuste.
+   Diagnostic : les éléments réels sont #tz80-elapsed, #tz80-remain et
+   #tz80-fill (pas des classes) ; l'ancien suivi ne bougeait qu'au relevé
+   API, d'où sauts et impression de reset.
+   Ici : horloge locale monotone (jamais en arrière pour un même titre),
+   avance toutes les 250 ms, resync API elapsed/duration toutes les 5 s
+   corrigée en douceur (vitesse 0,7 à 1,5, aucun saut), reset seulement
+   quand le titre change vraiment (played_at + id du morceau). */
+(function () {
+  'use strict';
+  var NOW = 'https://radio.technorizon.fr/api/nowplaying/retour_vers_le_80s';
+  var cle = null, duree = 0, affiche = 0, vitesse = 1;
+  var dernierTick = Date.now(), dernierReleve = 0, enCours = false, sequence = 0;
+  function fmt(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function rendre() {
+    if (!duree) return;
+    var e = document.getElementById('tz80-elapsed');
+    var r = document.getElementById('tz80-remain');
+    var f = document.getElementById('tz80-fill');
+    if (e) e.textContent = fmt(affiche);
+    if (r) r.textContent = '-' + fmt(Math.max(0, duree - affiche));
+    if (f) { f.style.transition = 'none'; f.style.width = Math.min(100, (affiche / duree) * 100) + '%'; }
+  }
+  function relever() {
+    if (enCours) return;
+    enCours = true;
+    var monNumero = ++sequence;
+    dernierReleve = Date.now();
+    fetch(NOW + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (rep) { return rep.json(); })
+      .then(function (d) {
+        if (monNumero !== sequence) return;
+        var np = (d && d.now_playing) || {};
+        if (typeof np.elapsed !== 'number' || typeof np.duration !== 'number' || np.duration <= 0) return;
+        var nouvelleCle = (np.played_at || '') + '|' + ((np.song && np.song.id) || '');
+        if (nouvelleCle !== cle) {
+          cle = nouvelleCle;
+          duree = np.duration;
+          affiche = Math.min(np.elapsed, duree);
+          vitesse = 1;
+        } else {
+          duree = np.duration;
+          var ecart = np.elapsed - affiche;
+          vitesse = Math.max(0.7, Math.min(1.5, 1 + ecart / 10));
+          if (affiche > duree) affiche = duree;
+        }
+        rendre();
+      })
+      .catch(function () {})
+      .finally(function () { enCours = false; });
+  }
+  function tick() {
+    var maintenant = Date.now();
+    var dt = (maintenant - dernierTick) / 1000;
+    dernierTick = maintenant;
+    if (duree && affiche < duree) {
+      affiche = Math.min(duree, affiche + dt * vitesse);
+      rendre();
+    }
+    var restant = duree - affiche;
+    if (maintenant - dernierReleve >= (restant <= 3 && duree ? 1000 : 5000)) relever();
+  }
+  relever();
+  setInterval(tick, 250);
+})();
