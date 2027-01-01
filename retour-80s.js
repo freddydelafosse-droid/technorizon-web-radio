@@ -354,3 +354,25 @@
 })();
 /* © collé à droite de « By Technorizon.fr », même ligne. */
 (function(){var s=document.createElement('style');s.textContent='.tz80-head::after{left:68.5%!important;bottom:18.5%!important}';(document.head||document.documentElement).appendChild(s);})();
+/* © juste après « By Technorizon.fr », même ligne ; onglet ancré sous
+   Demander un titre / Demandes (même quand elles sont suspendues). */
+(function () {
+  'use strict';
+  var s = document.createElement('style');
+  s.textContent = '.tz80-head::after{left:71%!important;bottom:18.5%!important}';
+  (document.head || document.documentElement).appendChild(s);
+  function deplacer() {
+    var wrap = document.getElementById('tz80-tabwrap');
+    if (!wrap) return;
+    var cible = null;
+    document.querySelectorAll('button,a').forEach(function (el) {
+      if (!cible && /Demander un titre|Demandes momentan/.test(el.textContent || '')) cible = el;
+    });
+    if (cible && cible.parentNode && wrap.previousElementSibling !== cible) {
+      cible.parentNode.insertBefore(wrap, cible.nextSibling);
+    }
+  }
+  deplacer();
+  new MutationObserver(deplacer).observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(deplacer, 600);
+})();
