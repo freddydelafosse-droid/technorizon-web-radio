@@ -134,7 +134,7 @@
     '<div class="tz80-controls"><button aria-label="Aléatoire">⇄</button><button aria-label="Précédent">⏮</button>' +
     '<button class="tz80-play" id="tz80-play" aria-label="Lecture">▶</button>' +
     '<button aria-label="Suivant">⏭</button><button aria-label="Répéter">↻</button></div></div>' +
-    '<div class="tz80-visual"><img class="tz80-cassette" src="retour-80s-cassette.jpg" alt="Cassette orange avec casque">' +
+    '<div class="tz80-visual"><img class="tz80-cassette" src="2E7EF0CC-762F-47E3-8F98-C71B72A159B5-photo-0E3DCC0F-F7BD-4FBD-8161-1FFC9C920048.jpg" alt="Cassette orange avec casque">' +
     '<div class="tz80-volume"><span>🔊</span><input id="tz80-vol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volume"><span>♡</span></div></div></div>' +
     '<div class="tz80-bottom"><div><strong>TECHNORIZON.FR</strong><small>Qualité 96 kbps</small></div>' +
     '<div><strong>FLUX AUDIO</strong><small>Stéréo • 44,1 kHz</small></div>' +
@@ -173,7 +173,7 @@
           navigator.mediaSession.metadata = new MediaMetadata({
             title: now.textContent || 'Retour vers LE 80’s',
             artist: 'Retour vers LE 80’s • Technorizon.fr',
-            artwork: [{ src: 'retour-80s-cassette.jpg', sizes: '512x512', type: 'image/jpeg' }]
+            artwork: [{ src: '2E7EF0CC-762F-47E3-8F98-C71B72A159B5-photo-0E3DCC0F-F7BD-4FBD-8161-1FFC9C920048.jpg', sizes: '512x512', type: 'image/jpeg' }]
           });
         }
       }).catch(function () { now.textContent = 'Flux bientôt disponible'; });
