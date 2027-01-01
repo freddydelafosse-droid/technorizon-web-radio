@@ -1,0 +1,167 @@
+/* Retour vers LE 80's — onglet discret + lecteur, Technorizon.fr
+   Déposer ce fichier à la racine du site, ainsi que retour-80s-cassette.jpg,
+   puis ajouter avant </body> dans index.html :
+   <script src="retour-80s.js?v=20270101" defer></script>
+   Ne touche pas au lecteur principal : il le met seulement en pause
+   quand le flux 80's démarre, pour éviter deux sons simultanés. */
+(function () {
+  'use strict';
+  var STREAM = 'https://radio.technorizon.fr/listen/retour_vers_le_80s/radio.mp3';
+  var NOW = 'https://radio.technorizon.fr/api/nowplaying/retour_vers_le_80s';
+  var REQ = 'https://radio.technorizon.fr/api/station/2/requests';
+
+  var css = [
+    '#tz80-tab{position:fixed;right:14px;bottom:86px;z-index:9998;display:flex;align-items:center;gap:8px;',
+    'padding:10px 14px;border-radius:999px;border:1px solid rgba(255,122,0,.8);background:rgba(5,5,5,.92);',
+    'color:#fff;font:700 13px Inter,-apple-system,Arial,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.6);touch-action:manipulation}',
+    '#tz80-tab b{color:#ff7600;font-style:italic}',
+    '#tz80-overlay{position:fixed;inset:0;z-index:9999;display:none;overflow:auto;background:radial-gradient(55% 45% at 8% 72%,rgba(255,92,0,.20),transparent 65%),radial-gradient(45% 40% at 96% 55%,rgba(255,92,0,.16),transparent 65%),linear-gradient(180deg,#050505,#000);color:#fff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}',
+    '#tz80-overlay.open{display:block}',
+    '.tz80-wrap{max-width:1280px;margin:auto;padding:18px 42px 30px}',
+    '.tz80-head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 0 18px}',
+    '.tz80-head img{width:min(430px,62vw);display:block}',
+    '.tz80-close{width:44px;height:44px;border-radius:50%;border:1px solid #444;background:rgba(0,0,0,.4);color:#fff;font-size:20px;cursor:pointer;touch-action:manipulation}',
+    '.tz80-card{position:relative;border:1px solid rgba(255,255,255,.16);border-radius:24px;background:radial-gradient(60% 90% at 78% 42%,rgba(255,106,0,.13),transparent 58%),linear-gradient(105deg,rgba(24,24,24,.96),rgba(5,5,5,.98) 62%);box-shadow:0 28px 80px rgba(0,0,0,.75);overflow:hidden;padding:42px 48px 34px}',
+    '.tz80-grid{display:grid;grid-template-columns:minmax(430px,1.05fr) minmax(360px,.95fr);gap:34px;align-items:center}',
+    '.tz80-badge{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,122,0,.75);border-radius:999px;padding:8px 16px;color:#ffb066;letter-spacing:.22em;font-size:12px;font-weight:700}',
+    '.tz80-badge i{width:7px;height:7px;border-radius:50%;background:#ff7a00;box-shadow:0 0 12px #ff7a00}',
+    '.tz80-h{margin:24px 0 0;font-weight:500;line-height:.98}.tz80-retour{display:block;font-size:clamp(44px,4.4vw,64px);font-style:italic;letter-spacing:-.035em}',
+    '.tz80-le{display:block;color:#ff7600;font-size:clamp(76px,7.4vw,112px);font-style:italic;font-weight:900;letter-spacing:-.055em;line-height:.98}',
+    '.tz80-sub{margin-top:14px;color:#e8e8e8;font-size:19px}.tz80-sub span{color:#aaa}',
+    '.tz80-now{margin-top:16px;color:#ffb066;font-size:15px;min-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.tz80-progress{margin-top:30px}.tz80-track{height:4px;border-radius:99px;background:#3a3a3a}.tz80-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff5c00,#ff8a00)}',
+    '.tz80-times{display:flex;justify-content:space-between;color:#ddd;font-size:14px;margin-top:10px}',
+    '.tz80-controls{display:flex;align-items:center;gap:34px;margin-top:24px}.tz80-controls button{font-size:27px;color:#fff;background:none;border:0;cursor:pointer}',
+    '.tz80-play{width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffa13d,#ff6a00 65%);display:grid;place-items:center;font-size:36px!important;box-shadow:0 16px 42px rgba(255,106,0,.35);touch-action:manipulation}',
+    '.tz80-cassette{width:100%;max-height:405px;object-fit:cover;border-radius:18px;mask-image:radial-gradient(ellipse 88% 88% at center,#000 62%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 88% 88% at center,#000 62%,transparent 100%)}',
+    '.tz80-volume{display:flex;align-items:center;gap:16px;margin-top:18px;padding:0 8px}.tz80-volume input{flex:1;accent-color:#ff7600}',
+    '.tz80-bottom{display:grid;grid-template-columns:1.1fr 1fr 1fr;margin-top:38px;max-width:720px}',
+    '.tz80-bottom div{padding:2px 26px;border-left:1px solid #333}.tz80-bottom div:first-child{padding-left:0;border-left:0}',
+    '.tz80-bottom strong{display:block;font-size:13px}.tz80-bottom small{display:block;color:#bbb;margin-top:4px;font-size:13px}',
+    '.tz80-req{max-width:720px;margin-top:24px;display:flex;gap:10px}.tz80-req input{flex:1;min-width:0;font-size:16px;padding:13px 16px;border-radius:999px;border:1px solid #333;background:rgba(0,0,0,.45);color:#fff}',
+    '.tz80-req button{padding:13px 20px;border-radius:999px;background:#ff7600;font-weight:800;color:#fff;border:0;cursor:pointer}',
+    '#tz80-results{max-width:720px;color:#ddd}#tz80-results div{padding:10px 4px;border-bottom:1px solid #262626}',
+    '#tz80-results button{margin-left:10px;padding:6px 12px;border-radius:999px;background:#ff7600;color:#fff;border:0;font-weight:700;cursor:pointer}',
+    '.tz80-foot{text-align:center;color:#ccc;padding:24px 16px 6px;font-size:14px}',
+    '@media(max-width:820px){.tz80-wrap{padding:14px}.tz80-card{padding:28px 22px 26px}.tz80-grid{grid-template-columns:1fr;gap:8px}',
+    '.tz80-controls{gap:24px;justify-content:space-between}.tz80-play{width:76px;height:76px}',
+    '.tz80-bottom div{padding:2px 10px}.tz80-bottom strong{font-size:10px}.tz80-bottom small{font-size:10px}',
+    '.tz80-req{flex-direction:column}.tz80-req button{width:100%}#tz80-tab{bottom:76px}}'
+  ].join('');
+
+  var style = document.createElement('style');
+  style.textContent = css;
+  document.head.appendChild(style);
+
+  var tab = document.createElement('button');
+  tab.id = 'tz80-tab';
+  tab.type = 'button';
+  tab.innerHTML = '▶ Retour vers <b>LE 80’s</b>';
+  tab.setAttribute('aria-label', 'Ouvrir le lecteur Retour vers LE 80’s');
+  document.body.appendChild(tab);
+
+  var ov = document.createElement('div');
+  ov.id = 'tz80-overlay';
+  ov.innerHTML =
+    '<div class="tz80-wrap"><div class="tz80-head">' +
+    '<img src="Logo-Officiel-Technorizon.jpg" alt="Technorizon.fr — La musique sans frontières">' +
+    '<button class="tz80-close" id="tz80-close" aria-label="Fermer">✕</button></div>' +
+    '<section class="tz80-card"><div class="tz80-grid"><div>' +
+    '<span class="tz80-badge"><i></i>EN DIRECT</span>' +
+    '<h2 class="tz80-h"><span class="tz80-retour">Retour vers</span><span class="tz80-le">LE 80’s</span></h2>' +
+    '<div class="tz80-sub">Le meilleur des années 80 <span>| Non-stop</span></div>' +
+    '<div class="tz80-now" id="tz80-now">Bientôt en direct</div>' +
+    '<div class="tz80-progress"><div class="tz80-track"><div class="tz80-fill" id="tz80-fill"></div></div>' +
+    '<div class="tz80-times"><span id="tz80-elapsed">00:00</span><span id="tz80-remain">- 00:00</span></div></div>' +
+    '<div class="tz80-controls"><button aria-label="Aléatoire">⇄</button><button aria-label="Précédent">⏮</button>' +
+    '<button class="tz80-play" id="tz80-play" aria-label="Lecture">▶</button>' +
+    '<button aria-label="Suivant">⏭</button><button aria-label="Répéter">↻</button></div></div>' +
+    '<div><img class="tz80-cassette" src="retour-80s-cassette.jpg" alt="Cassette orange avec casque">' +
+    '<div class="tz80-volume"><span>🔊</span><input id="tz80-vol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volume"><span>♡</span></div></div></div>' +
+    '<div class="tz80-bottom"><div><strong>TECHNORIZON.FR</strong><small>Qualité 96 kbps</small></div>' +
+    '<div><strong>FLUX AUDIO</strong><small>Stéréo • 44,1 kHz</small></div>' +
+    '<div><strong>PARTAGER</strong><small>Écouter partout</small></div></div>' +
+    '<div class="tz80-req"><input id="tz80-q" placeholder="Demander un titre 80’s…" autocomplete="off">' +
+    '<button id="tz80-search" type="button">Rechercher</button></div><div id="tz80-results"></div>' +
+    '</section><p class="tz80-foot">© TECHNORIZON.FR • La musique sans frontières</p></div>';
+  document.body.appendChild(ov);
+
+  var audio = new Audio();
+  audio.preload = 'none';
+  var play = ov.querySelector('#tz80-play');
+  var now = ov.querySelector('#tz80-now');
+
+  function pauseOthers() {
+    document.querySelectorAll('audio').forEach(function (a) {
+      if (a !== audio && !a.paused) a.pause();
+    });
+  }
+  tab.onclick = function () { ov.classList.add('open'); refresh(); };
+  ov.querySelector('#tz80-close').onclick = function () { ov.classList.remove('open'); };
+  play.onclick = function () {
+    if (audio.paused) {
+      pauseOthers();
+      audio.src = STREAM + '?t=' + Date.now();
+      audio.play().then(function () {
+        play.textContent = '❚❚';
+        if ('mediaSession' in navigator) {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: now.textContent || 'Retour vers LE 80’s',
+            artist: 'Retour vers LE 80’s • Technorizon.fr',
+            artwork: [{ src: 'retour-80s-cassette.jpg', sizes: '512x512', type: 'image/jpeg' }]
+          });
+        }
+      }).catch(function () { now.textContent = 'Flux bientôt disponible'; });
+    } else {
+      audio.pause();
+      play.textContent = '▶';
+    }
+  };
+  ov.querySelector('#tz80-vol').oninput = function (e) { audio.volume = e.target.value; };
+
+  function fmt(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+  function refresh() {
+    fetch(NOW, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      var np = d.now_playing || {};
+      now.textContent = (np.song && np.song.text) || 'Bientôt en direct';
+      if (np.duration) {
+        ov.querySelector('#tz80-elapsed').textContent = fmt(np.elapsed);
+        ov.querySelector('#tz80-remain').textContent = '- ' + fmt(np.duration - np.elapsed);
+        ov.querySelector('#tz80-fill').style.width = Math.min(100, np.elapsed / np.duration * 100) + '%';
+      }
+    }).catch(function () { now.textContent = 'Bientôt en direct'; });
+  }
+  refresh();
+  setInterval(refresh, 10000);
+
+  ov.querySelector('#tz80-search').onclick = function () {
+    var q = ov.querySelector('#tz80-q').value.trim().toLowerCase();
+    var box = ov.querySelector('#tz80-results');
+    box.innerHTML = '<div>Recherche…</div>';
+    fetch(REQ).then(function (r) { return r.json(); }).then(function (list) {
+      var hits = (Array.isArray(list) ? list : []).filter(function (x) {
+        return JSON.stringify(x).toLowerCase().indexOf(q) !== -1;
+      }).slice(0, 20);
+      box.innerHTML = hits.length ? '' : '<div>Aucun titre trouvé pour le moment.</div>';
+      hits.forEach(function (x) {
+        var row = document.createElement('div');
+        row.textContent = (x.song && x.song.text) || 'Titre 80’s';
+        if (x.request_id) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = 'Demander';
+          b.onclick = function () {
+            fetch(REQ + '/' + encodeURIComponent(x.request_id), { method: 'POST' })
+              .then(function () { b.textContent = 'Demandé ✓'; b.disabled = true; })
+              .catch(function () { b.textContent = 'Réessayer'; });
+          };
+          row.appendChild(b);
+        }
+        box.appendChild(row);
+      });
+    }).catch(function () { box.innerHTML = '<div>Titres à la demande bientôt disponibles.</div>'; });
+  };
+})();
