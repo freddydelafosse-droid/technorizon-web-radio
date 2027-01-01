@@ -519,3 +519,76 @@
   relever();
   setInterval(tick, 250);
 })();
+/* Onglet Retour vers LE 80's en mini-lecteur noir/orange :
+   cassette, titre en cours, play, EN DIRECT, barre de progression.
+   Le clic (toute la carte) ouvre toujours le grand lecteur. */
+(function () {
+  'use strict';
+  var NOW = 'https://radio.technorizon.fr/api/nowplaying/retour_vers_le_80s';
+  var s = document.createElement('style');
+  s.textContent = [
+    '#tz80-tab{display:flex!important;align-items:center;gap:12px;text-align:left;background:radial-gradient(120% 160% at 0% 0%,#3a1c00 0%,#0a0a0a 55%)!important;border:1px solid rgba(255,122,0,.65)!important;border-radius:18px!important;padding:12px 14px!important;box-shadow:0 10px 28px rgba(255,106,0,.22)!important;color:#fff!important}',
+    '.tz80-mini-img{width:62px;height:62px;flex:0 0 62px;border-radius:12px;object-fit:cover;border:1px solid rgba(255,140,0,.6)}',
+    '.tz80-mini-main{flex:1 1 auto;min-width:0}',
+    '.tz80-mini-top{display:flex;align-items:center;gap:8px;justify-content:space-between}',
+    '.tz80-mini-name{font:800 15px Inter,system-ui,sans-serif;color:#ffb347;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.tz80-mini-live{flex:0 0 auto;background:#ff6a00;color:#fff;font:800 10px Inter,system-ui,sans-serif;letter-spacing:.08em;padding:3px 8px;border-radius:999px}',
+    '.tz80-mini-title{font:600 13px Inter,system-ui,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:3px 0 8px}',
+    '.tz80-mini-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}',
+    '.tz80-mini-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#ff6a00,#ffb347)}',
+    '.tz80-mini-times{display:flex;justify-content:space-between;font:600 11px Inter,system-ui,sans-serif;color:#ffcf9e;margin-top:4px}',
+    '.tz80-mini-play{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:#ff6a00;color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 6px 18px rgba(255,106,0,.45)}'
+  ].join('\n');
+  (document.head || document.documentElement).appendChild(s);
+  function construire() {
+    var tab = document.getElementById('tz80-tab');
+    if (!tab || tab.querySelector('.tz80-mini-main')) return;
+    tab.setAttribute('aria-label', "Ouvrir le lecteur Retour vers LE 80's");
+    tab.innerHTML =
+      '<img class="tz80-mini-img" src="retour-80s-cassette.jpg" alt="Cassette casque 80s">' +
+      '<span class="tz80-mini-main">' +
+        '<span class="tz80-mini-top"><span class="tz80-mini-name">Retour vers LE 80\'s</span><span class="tz80-mini-live">● EN DIRECT</span></span>' +
+        '<span class="tz80-mini-title" style="display:block">Chargement du titre…</span>' +
+        '<span class="tz80-mini-bar" style="display:block"><span class="tz80-mini-fill" style="display:block"></span></span>' +
+        '<span class="tz80-mini-times"><span class="tz80-mini-elapsed">00:00</span><span class="tz80-mini-remain">-00:00</span></span>' +
+      '</span>' +
+      '<span class="tz80-mini-play" aria-hidden="true">▶</span>';
+  }
+  var cle = null, duree = 0, affiche = 0, vitesse = 1, titre = '';
+  var dernierTick = Date.now(), dernierReleve = 0, enCours = false;
+  function fmt(sec) { sec = Math.max(0, Math.floor(sec)); var m = Math.floor(sec / 60), x = sec % 60; return (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+  function rendre() {
+    construire();
+    var t = document.querySelector('.tz80-mini-title');
+    var f = document.querySelector('.tz80-mini-fill');
+    var e = document.querySelector('.tz80-mini-elapsed');
+    var r = document.querySelector('.tz80-mini-remain');
+    if (t && titre) t.textContent = titre;
+    if (f && duree) f.style.width = Math.min(100, (affiche / duree) * 100) + '%';
+    if (e) e.textContent = fmt(affiche);
+    if (r) r.textContent = '-' + fmt(Math.max(0, duree - affiche));
+  }
+  function relever() {
+    if (enCours) return; enCours = true; dernierReleve = Date.now();
+    fetch(NOW + '?t=' + Date.now(), { cache: 'no-store' }).then(function (rep) { return rep.json(); }).then(function (d) {
+      var np = (d && d.now_playing) || {};
+      var song = np.song || {};
+      titre = song.text || ((song.artist || '') + (song.title ? ' - ' + song.title : ''));
+      if (typeof np.elapsed === 'number' && typeof np.duration === 'number' && np.duration > 0) {
+        var nouvelleCle = (np.played_at || '') + '|' + (song.id || '');
+        if (nouvelleCle !== cle) { cle = nouvelleCle; duree = np.duration; affiche = Math.min(np.elapsed, duree); vitesse = 1; }
+        else { duree = np.duration; vitesse = Math.max(0.7, Math.min(1.5, 1 + (np.elapsed - affiche) / 10)); }
+      }
+      rendre();
+    }).catch(function () {}).finally(function () { enCours = false; });
+  }
+  function tick() {
+    var maintenant = Date.now();
+    var dt = (maintenant - dernierTick) / 1000; dernierTick = maintenant;
+    if (duree && affiche < duree) affiche = Math.min(duree, affiche + dt * vitesse);
+    rendre();
+    if (maintenant - dernierReleve >= 5000) relever();
+  }
+  construire(); relever();
+  setInterval(tick, 250);
+})();
