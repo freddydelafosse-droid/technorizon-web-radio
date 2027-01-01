@@ -594,3 +594,24 @@
 })();
 /* Mini-lecteur en ligne horizontale : cassette | infos | play. */
 (function(){var s=document.createElement('style');s.textContent='#tz80-tab{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;width:100%!important;box-sizing:border-box!important}.tz80-mini-img{margin:0!important}.tz80-mini-main{text-align:left!important}.tz80-mini-top{display:flex!important}.tz80-mini-times{display:flex!important}';(document.head||document.documentElement).appendChild(s);})();
+/* Mini-lecteur synchronisé sur le grand lecteur (titre, temps, barre)
+   et forcé en une ligne : cassette | infos | play. */
+(function () {
+  'use strict';
+  var s = document.createElement('style');
+  s.textContent = '#tz80-tab{flex-wrap:nowrap!important}.tz80-mini-main{flex:1 1 0!important;min-width:0!important}.tz80-mini-play{margin:0!important}';
+  (document.head || document.documentElement).appendChild(s);
+  function sync() {
+    var now = document.getElementById('tz80-now');
+    var titre = document.querySelector('.tz80-mini-title');
+    if (now && titre && now.textContent.trim()) titre.textContent = now.textContent.trim();
+    var e = document.getElementById('tz80-elapsed'), me = document.querySelector('.tz80-mini-elapsed');
+    var r = document.getElementById('tz80-remain'), mr = document.querySelector('.tz80-mini-remain');
+    var f = document.getElementById('tz80-fill'), mf = document.querySelector('.tz80-mini-fill');
+    if (e && me) me.textContent = e.textContent;
+    if (r && mr) mr.textContent = r.textContent;
+    if (f && mf) mf.style.width = f.style.width;
+  }
+  sync();
+  setInterval(sync, 250);
+})();
