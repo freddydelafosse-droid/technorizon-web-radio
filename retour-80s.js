@@ -643,3 +643,5 @@
   setInterval(relever, 5000);
   setInterval(appliquer, 250);
 })();
+/* Mini-lecteur : nom en entier, cassette et play légèrement réduits. */
+(function(){var s=document.createElement('style');s.textContent='#tz80-tab{gap:9px!important;padding:11px 12px!important}.tz80-mini-img{width:54px!important;height:54px!important;flex-basis:54px!important}.tz80-mini-play{width:40px!important;height:40px!important;flex-basis:40px!important;font-size:16px!important}.tz80-mini-name{font-size:12.5px!important}';(document.head||document.documentElement).appendChild(s);})();
