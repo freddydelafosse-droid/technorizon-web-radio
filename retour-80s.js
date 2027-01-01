@@ -419,3 +419,34 @@
   setInterval(afficher, 1000);
   setInterval(relever, 10000);
 })();
+/* « (sur technorizon.fr) » en petit sous Demander un titre ;
+   Demander plus collé au lecteur Technorizon, espaces équilibrés
+   entre Demander, l'onglet 80's et les émissions. */
+(function () {
+  'use strict';
+  var s = document.createElement('style');
+  s.textContent = [
+    '.tz-demande-btn{margin-top:14px!important;margin-bottom:0!important}',
+    '.tz-demande-site{display:block;font-size:12px;font-weight:500;opacity:.75;margin-top:3px;letter-spacing:.02em}',
+    '#tz80-tabwrap{margin:14px auto!important}',
+    '#tz80-tabwrap + *{margin-top:0!important}'
+  ].join('\n');
+  (document.head || document.documentElement).appendChild(s);
+  function ajuster() {
+    var btn = null;
+    document.querySelectorAll('button,a').forEach(function (el) {
+      if (!btn && /Demander un titre|Demandes momentan/.test(el.textContent || '')) btn = el;
+    });
+    if (!btn) return;
+    btn.classList.add('tz-demande-btn');
+    if (!btn.querySelector('.tz-demande-site')) {
+      var petit = document.createElement('span');
+      petit.className = 'tz-demande-site';
+      petit.textContent = '(sur technorizon.fr)';
+      btn.appendChild(petit);
+    }
+  }
+  ajuster();
+  new MutationObserver(ajuster).observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(ajuster, 800);
+})();
