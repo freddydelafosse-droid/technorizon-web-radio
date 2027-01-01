@@ -376,3 +376,5 @@
   new MutationObserver(deplacer).observe(document.documentElement, { childList: true, subtree: true });
   setInterval(deplacer, 600);
 })();
+/* Petit © en haut du logo retiré ; seul le pied © 2026 reste. */
+(function(){var s=document.createElement('style');s.textContent='.tz80-head::after{content:none!important;display:none!important}';(document.head||document.documentElement).appendChild(s);})();
