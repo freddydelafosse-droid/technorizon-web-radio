@@ -615,3 +615,31 @@
   sync();
   setInterval(sync, 250);
 })();
+/* Fin de titre : si l'API reste à elapsed = duration en attendant le
+   titre suivant, garder barre pleine et temps final, sans reset 00:00.
+   Nom du mini-lecteur en entier à côté du badge EN DIRECT. */
+(function () {
+  'use strict';
+  var s = document.createElement('style');
+  s.textContent = '.tz80-mini-name{font-size:13px!important}.tz80-mini-live{font-size:9px!important;padding:2px 6px!important}';
+  (document.head || document.documentElement).appendChild(s);
+  var NOW = 'https://radio.technorizon.fr/api/nowplaying/retour_vers_le_80s';
+  var finDuree = 0;
+  function fmt(sec) { sec = Math.max(0, Math.floor(sec)); var m = Math.floor(sec / 60), x = sec % 60; return (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+  function relever() {
+    fetch(NOW + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      var np = (d && d.now_playing) || {};
+      finDuree = (typeof np.elapsed === 'number' && typeof np.duration === 'number' && np.duration > 0 && np.elapsed >= np.duration) ? np.duration : 0;
+    }).catch(function () {});
+  }
+  function appliquer() {
+    if (!finDuree) return;
+    var e = document.getElementById('tz80-elapsed'), r = document.getElementById('tz80-remain'), f = document.getElementById('tz80-fill');
+    if (e) e.textContent = fmt(finDuree);
+    if (r) r.textContent = '-00:00';
+    if (f) { f.style.transition = 'none'; f.style.width = '100%'; }
+  }
+  relever();
+  setInterval(relever, 5000);
+  setInterval(appliquer, 250);
+})();
