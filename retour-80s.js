@@ -121,7 +121,7 @@
   ov.id = 'tz80-overlay';
   ov.innerHTML =
     '<div class="tz80-wrap"><div class="tz80-head">' +
-    '<img src="Logo-Officiel-Technorizon.jpg" alt="Technorizon.fr — La musique sans frontières">' +
+    '<img src="E54296E1-9B34-41AA-8519-4A75A921D70A-photo-43599D38-B2DB-4041-BE09-51EE37289E3C.jpg" alt="Technorizon.fr — La musique sans frontières">' +
     '<button class="tz80-close" id="tz80-close" aria-label="Fermer">✕</button></div>' +
     '<section class="tz80-card"><div class="tz80-grid"><div>' +
     '<span class="tz80-badge"><i></i>EN DIRECT</span>' +
