@@ -29,7 +29,7 @@
     '#tz80-overlay{position:fixed;inset:0;height:100dvh;z-index:9999;display:none;overflow:hidden;background:radial-gradient(55% 45% at 8% 72%,rgba(255,92,0,.20),transparent 65%),radial-gradient(45% 40% at 96% 55%,rgba(255,92,0,.16),transparent 65%),linear-gradient(180deg,#050505,#000);color:#fff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}',
     '#tz80-overlay.open{display:block}',
     '.tz80-wrap{height:100dvh;max-width:1280px;margin:auto;padding:14px 42px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column}',
-    '#tz80-overlay{width:100%;max-width:100vw;overflow:hidden}.tz80-wrap{width:100%;max-width:100vw;overflow:hidden;padding-left:16px;padding-right:16px}.tz80-wrap *{max-width:100%;box-sizing:border-box;min-width:0}.tz80-controls{flex-wrap:nowrap;gap:clamp(8px,3vw,20px);justify-content:space-between;width:100%}#tz80-now{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25}.tz80-vol{flex:1;width:auto}.tz80-vol input{flex:1;min-width:0;width:auto}.tz80-head::after{content:"©";position:absolute;left:86%;bottom:30%;z-index:4;color:#fff;font:700 15px Arial,sans-serif;text-shadow:0 1px 4px #000}.tz80-wrap::after{content:"© 2026 | TECHNORIZON.FR • La musique sans frontières";flex:none;display:block;width:100%;text-align:center;color:#d8d8e6;font:600 clamp(11px,3.2vw,14px) Arial,sans-serif;letter-spacing:.04em;padding:8px 4px 2px}',
+    '#tz80-overlay{width:100%;max-width:100vw;overflow:hidden}.tz80-wrap{width:100%;max-width:100vw;overflow:hidden;padding-left:16px;padding-right:16px}.tz80-wrap *{max-width:100%;box-sizing:border-box;min-width:0}.tz80-controls{flex-wrap:nowrap;gap:clamp(8px,3vw,20px);justify-content:space-between;width:100%}#tz80-now{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25}.tz80-vol{flex:1;width:auto}.tz80-vol input{flex:1;min-width:0;width:auto}.tz80-head::after{content:"©";position:absolute;left:86%;bottom:30%;z-index:4;color:#fff;font:700 15px Arial,sans-serif;text-shadow:0 1px 4px #000}.tz80-wrap::after{content:none;flex:none;display:block;width:100%;text-align:center;color:#d8d8e6;font:600 clamp(11px,3.2vw,14px) Arial,sans-serif;letter-spacing:.04em;padding:8px 4px 2px}',
     '.tz80-head{flex:none;position:relative;display:flex;justify-content:center;align-items:center;height:14dvh;overflow:hidden;padding:0 52px}',
     '.tz80-head img{width:min(540px,88vw);height:14dvh;max-height:14dvh;object-fit:contain;object-position:center;margin:0 auto;transform:scale(2.15);display:block}',
     '.tz80-close{position:absolute;right:0;top:2px;z-index:3;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #444;background:rgba(0,0,0,.4);color:#fff;font-size:20px;cursor:pointer;touch-action:manipulation}',
@@ -95,7 +95,14 @@
   /* Emplacement demandé par Freddy : entre le bloc Infos/Météo/Horoscope
      et la section « Écoutez Technorizon partout », dans la page. */
   function placeTab() {
-    var platforms = document.querySelector('.v2-platforms');
+    var btns = document.querySelectorAll('button,a');
+    for (var i = 0; i < btns.length; i++) {
+      if (/Demandes/.test(btns[i].textContent || '') && !/Retour/.test(btns[i].textContent || '')) {
+        var row = btns[i].parentElement;
+        if (row && row.parentNode) { row.parentNode.insertBefore(wrap, row.nextSibling); return; }
+      }
+    }
+    var platforms = document.querySelector('.tz-platforms');
     if (platforms && platforms.parentNode) {
       platforms.parentNode.insertBefore(wrap, platforms);
       return true;
@@ -141,11 +148,12 @@
     '<div><strong>PARTAGER</strong><small>Écouter partout</small></div></div>' +
     '<div class="tz80-req"><input id="tz80-q" placeholder="Demander un titre 80’s…" autocomplete="off">' +
     '<button id="tz80-search" type="button">Rechercher</button></div><div id="tz80-results"></div>' +
-    '</section><p class="tz80-foot">© TECHNORIZON.FR • La musique sans frontières</p></div>';
+    '</section><p class="tz80-foot">© 2026 | TECHNORIZON.FR • La musique sans frontières</p></div>';
   document.body.appendChild(ov);
 
   var audio = new Audio();
   audio.preload = 'none';
+  document.addEventListener('play', function (e) { if (e.target !== audio && !audio.paused) audio.pause(); }, true);
   var play = ov.querySelector('#tz80-play');
   var now = ov.querySelector('#tz80-now');
 
