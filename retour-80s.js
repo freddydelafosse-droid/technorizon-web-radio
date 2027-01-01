@@ -592,3 +592,5 @@
   construire(); relever();
   setInterval(tick, 250);
 })();
+/* Mini-lecteur en ligne horizontale : cassette | infos | play. */
+(function(){var s=document.createElement('style');s.textContent='#tz80-tab{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;width:100%!important;box-sizing:border-box!important}.tz80-mini-img{margin:0!important}.tz80-mini-main{text-align:left!important}.tz80-mini-top{display:flex!important}.tz80-mini-times{display:flex!important}';(document.head||document.documentElement).appendChild(s);})();
