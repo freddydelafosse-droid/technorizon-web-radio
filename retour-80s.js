@@ -279,3 +279,27 @@
   recadrer();
   new MutationObserver(recadrer).observe(document.documentElement, { childList: true, subtree: true });
 })();
+/* Ajustement vérifié en ligne : la cassette est img.tz80-cassette
+   (dans .tz80-visual) et le © descend contre « By Technorizon.fr ». */
+(function () {
+  'use strict';
+  var s = document.createElement('style');
+  s.textContent = [
+    '.tz80-head::after{left:66%!important;bottom:13%!important}',
+    'img.tz80-cassette{content:url("retour-80s-cassette.jpg")!important;object-fit:contain!important;object-position:center!important;transform:none!important}',
+    '@media (max-width:640px){',
+    '  .tz80-visual{flex:1 1 auto!important;min-height:0!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important}',
+    '  img.tz80-cassette{width:auto!important;max-width:100%!important;height:100%!important;max-height:34dvh!important;margin:0 auto!important;display:block!important}',
+    '}'
+  ].join('\n');
+  (document.head || document.documentElement).appendChild(s);
+  function recadrer() {
+    document.querySelectorAll('img.tz80-cassette').forEach(function (im) {
+      if (!/retour-80s-cassette\.jpg/.test(im.getAttribute('src') || '')) {
+        im.setAttribute('src', 'retour-80s-cassette.jpg');
+      }
+    });
+  }
+  recadrer();
+  new MutationObserver(recadrer).observe(document.documentElement, { childList: true, subtree: true });
+})();
