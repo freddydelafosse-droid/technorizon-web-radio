@@ -352,3 +352,5 @@
   ].join('\n');
   (document.head || document.documentElement).appendChild(s);
 })();
+/* © collé à droite de « By Technorizon.fr », même ligne. */
+(function(){var s=document.createElement('style');s.textContent='.tz80-head::after{left:68.5%!important;bottom:18.5%!important}';(document.head||document.documentElement).appendChild(s);})();
