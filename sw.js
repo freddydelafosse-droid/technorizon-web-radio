@@ -1,4 +1,4 @@
-const CACHE='technorizon-v2-shell-30';
+const CACHE='technorizon-v2-shell-31';
 const SHELL=['/style-v2.css?v=20','/ImageLogoFinal.png','/Fond-Technorizon-V2.png.png','/jeux.css?v=3','/jeux.js?v=8','/jeux-data.js?v=1'];
 
 self.addEventListener('install',event=>{
