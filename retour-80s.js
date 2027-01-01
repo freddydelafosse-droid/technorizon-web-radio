@@ -1,64 +1,121 @@
-/* Retour vers LE 80's — onglet discret + lecteur, Technorizon.fr
+/* Retour vers LE 80's — onglet intégré + lecteur plein écran, Technorizon.fr
    Déposer ce fichier à la racine du site, ainsi que retour-80s-cassette.jpg,
    puis ajouter avant </body> dans index.html :
-   <script src="retour-80s.js?v=20270101" defer></script>
+   <script src="retour-80s.js?v=20270101b" defer></script>
+   Onglet NON flottant : inséré dans la page, entre le bloc
+   Infos/Météo/Horoscope (.v2-grid) et la section
+   « Écoutez Technorizon partout » (.v2-platforms).
+   Lecteur : tient entier sur l'écran du téléphone (100dvh, aucun
+   défilement), comme une application.
    Ne touche pas au lecteur principal : il le met seulement en pause
    quand le flux 80's démarre, pour éviter deux sons simultanés. */
 (function () {
   'use strict';
+  if (document.getElementById('tz80-tab')) return;
   var STREAM = 'https://radio.technorizon.fr/listen/retour_vers_le_80s/radio.mp3';
   var NOW = 'https://radio.technorizon.fr/api/nowplaying/retour_vers_le_80s';
   var REQ = 'https://radio.technorizon.fr/api/station/2/requests';
 
   var css = [
-    '#tz80-tab{position:fixed;right:14px;bottom:86px;z-index:9998;display:flex;align-items:center;gap:8px;',
-    'padding:10px 14px;border-radius:999px;border:1px solid rgba(255,122,0,.8);background:rgba(5,5,5,.92);',
-    'color:#fff;font:700 13px Inter,-apple-system,Arial,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.6);touch-action:manipulation}',
-    '#tz80-tab b{color:#ff7600;font-style:italic}',
-    '#tz80-overlay{position:fixed;inset:0;z-index:9999;display:none;overflow:auto;background:radial-gradient(55% 45% at 8% 72%,rgba(255,92,0,.20),transparent 65%),radial-gradient(45% 40% at 96% 55%,rgba(255,92,0,.16),transparent 65%),linear-gradient(180deg,#050505,#000);color:#fff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}',
+    /* Onglet intégré dans le flux de la page (pas flottant) */
+    '#tz80-tabwrap{margin-top:22px}',
+    '#tz80-tab{width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;',
+    'padding:16px 18px;border-radius:16px;border:1px solid rgba(255,122,0,.85);',
+    'background:radial-gradient(60% 120% at 85% 50%,rgba(255,106,0,.22),transparent 60%),linear-gradient(105deg,rgba(24,24,24,.97),rgba(5,5,5,.98) 65%);',
+    'color:#fff;font:700 16px Inter,-apple-system,Arial,sans-serif;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.5);touch-action:manipulation;text-align:center}',
+    '#tz80-tab b{color:#ff7600;font-style:italic;font-weight:900}',
+    '#tz80-tab small{color:#bbb;font-weight:500;font-size:13px}',
+    /* Lecteur plein écran, tient sans défilement */
+    '#tz80-overlay{position:fixed;inset:0;height:100dvh;z-index:9999;display:none;overflow:hidden;background:radial-gradient(55% 45% at 8% 72%,rgba(255,92,0,.20),transparent 65%),radial-gradient(45% 40% at 96% 55%,rgba(255,92,0,.16),transparent 65%),linear-gradient(180deg,#050505,#000);color:#fff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}',
     '#tz80-overlay.open{display:block}',
-    '.tz80-wrap{max-width:1280px;margin:auto;padding:18px 42px 30px}',
-    '.tz80-head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 0 18px}',
-    '.tz80-head img{width:min(430px,62vw);display:block}',
-    '.tz80-close{width:44px;height:44px;border-radius:50%;border:1px solid #444;background:rgba(0,0,0,.4);color:#fff;font-size:20px;cursor:pointer;touch-action:manipulation}',
-    '.tz80-card{position:relative;border:1px solid rgba(255,255,255,.16);border-radius:24px;background:radial-gradient(60% 90% at 78% 42%,rgba(255,106,0,.13),transparent 58%),linear-gradient(105deg,rgba(24,24,24,.96),rgba(5,5,5,.98) 62%);box-shadow:0 28px 80px rgba(0,0,0,.75);overflow:hidden;padding:42px 48px 34px}',
-    '.tz80-grid{display:grid;grid-template-columns:minmax(430px,1.05fr) minmax(360px,.95fr);gap:34px;align-items:center}',
-    '.tz80-badge{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,122,0,.75);border-radius:999px;padding:8px 16px;color:#ffb066;letter-spacing:.22em;font-size:12px;font-weight:700}',
+    '.tz80-wrap{height:100dvh;max-width:1280px;margin:auto;padding:14px 42px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column}',
+    '.tz80-head{flex:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:2px 0 12px}',
+    '.tz80-head img{width:min(400px,60vw);max-height:9dvh;object-fit:contain;object-position:left;display:block}',
+    '.tz80-close{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #444;background:rgba(0,0,0,.4);color:#fff;font-size:20px;cursor:pointer;touch-action:manipulation}',
+    '.tz80-card{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;border:1px solid rgba(255,255,255,.16);border-radius:24px;background:radial-gradient(60% 90% at 78% 42%,rgba(255,106,0,.13),transparent 58%),linear-gradient(105deg,rgba(24,24,24,.96),rgba(5,5,5,.98) 62%);box-shadow:0 28px 80px rgba(0,0,0,.75);overflow:hidden;padding:clamp(16px,3.4dvh,42px) 48px clamp(12px,2.4dvh,34px);box-sizing:border-box}',
+    '.tz80-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(430px,1.05fr) minmax(360px,.95fr);gap:34px;align-items:center}',
+    '.tz80-badge{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,122,0,.75);border-radius:999px;padding:7px 15px;color:#ffb066;letter-spacing:.22em;font-size:12px;font-weight:700}',
     '.tz80-badge i{width:7px;height:7px;border-radius:50%;background:#ff7a00;box-shadow:0 0 12px #ff7a00}',
-    '.tz80-h{margin:24px 0 0;font-weight:500;line-height:.98}.tz80-retour{display:block;font-size:clamp(44px,4.4vw,64px);font-style:italic;letter-spacing:-.035em}',
-    '.tz80-le{display:block;color:#ff7600;font-size:clamp(76px,7.4vw,112px);font-style:italic;font-weight:900;letter-spacing:-.055em;line-height:.98}',
-    '.tz80-sub{margin-top:14px;color:#e8e8e8;font-size:19px}.tz80-sub span{color:#aaa}',
-    '.tz80-now{margin-top:16px;color:#ffb066;font-size:15px;min-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-    '.tz80-progress{margin-top:30px}.tz80-track{height:4px;border-radius:99px;background:#3a3a3a}.tz80-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff5c00,#ff8a00)}',
-    '.tz80-times{display:flex;justify-content:space-between;color:#ddd;font-size:14px;margin-top:10px}',
-    '.tz80-controls{display:flex;align-items:center;gap:34px;margin-top:24px}.tz80-controls button{font-size:27px;color:#fff;background:none;border:0;cursor:pointer}',
-    '.tz80-play{width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffa13d,#ff6a00 65%);display:grid;place-items:center;font-size:36px!important;box-shadow:0 16px 42px rgba(255,106,0,.35);touch-action:manipulation}',
-    '.tz80-cassette{width:100%;max-height:405px;object-fit:cover;border-radius:18px;mask-image:radial-gradient(ellipse 88% 88% at center,#000 62%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 88% 88% at center,#000 62%,transparent 100%)}',
-    '.tz80-volume{display:flex;align-items:center;gap:16px;margin-top:18px;padding:0 8px}.tz80-volume input{flex:1;accent-color:#ff7600}',
-    '.tz80-bottom{display:grid;grid-template-columns:1.1fr 1fr 1fr;margin-top:38px;max-width:720px}',
+    '.tz80-h{margin:clamp(10px,2.2dvh,24px) 0 0;font-weight:500;line-height:.98}.tz80-retour{display:block;font-size:clamp(36px,6dvh,64px);font-style:italic;letter-spacing:-.035em}',
+    '.tz80-le{display:block;color:#ff7600;font-size:clamp(58px,10.5dvh,112px);font-style:italic;font-weight:900;letter-spacing:-.055em;line-height:.98}',
+    '.tz80-sub{margin-top:clamp(6px,1.4dvh,14px);color:#e8e8e8;font-size:19px}.tz80-sub span{color:#aaa}',
+    '.tz80-now{margin-top:clamp(6px,1.4dvh,16px);color:#ffb066;font-size:15px;min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.tz80-progress{margin-top:clamp(12px,2.6dvh,30px)}.tz80-track{height:4px;border-radius:99px;background:#3a3a3a}.tz80-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff5c00,#ff8a00)}',
+    '.tz80-times{display:flex;justify-content:space-between;color:#ddd;font-size:14px;margin-top:8px}',
+    '.tz80-controls{display:flex;align-items:center;gap:34px;margin-top:clamp(10px,2.2dvh,24px)}.tz80-controls button{font-size:27px;color:#fff;background:none;border:0;cursor:pointer}',
+    '.tz80-play{width:clamp(64px,10dvh,88px);height:clamp(64px,10dvh,88px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffa13d,#ff6a00 65%);display:grid;place-items:center;font-size:34px!important;box-shadow:0 16px 42px rgba(255,106,0,.35);touch-action:manipulation}',
+    '.tz80-visual{min-width:0}.tz80-cassette{width:100%;height:min(38dvh,405px);object-fit:cover;border-radius:18px;mask-image:radial-gradient(ellipse 88% 88% at center,#000 62%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 88% 88% at center,#000 62%,transparent 100%)}',
+    '.tz80-volume{display:flex;align-items:center;gap:14px;margin-top:clamp(8px,1.8dvh,18px);padding:0 8px}.tz80-volume input{flex:1;min-width:0;accent-color:#ff7600}',
+    '.tz80-bottom{flex:none;display:grid;grid-template-columns:1.1fr 1fr 1fr;margin-top:clamp(12px,2.8dvh,38px);max-width:720px}',
     '.tz80-bottom div{padding:2px 26px;border-left:1px solid #333}.tz80-bottom div:first-child{padding-left:0;border-left:0}',
     '.tz80-bottom strong{display:block;font-size:13px}.tz80-bottom small{display:block;color:#bbb;margin-top:4px;font-size:13px}',
-    '.tz80-req{max-width:720px;margin-top:24px;display:flex;gap:10px}.tz80-req input{flex:1;min-width:0;font-size:16px;padding:13px 16px;border-radius:999px;border:1px solid #333;background:rgba(0,0,0,.45);color:#fff}',
-    '.tz80-req button{padding:13px 20px;border-radius:999px;background:#ff7600;font-weight:800;color:#fff;border:0;cursor:pointer}',
-    '#tz80-results{max-width:720px;color:#ddd}#tz80-results div{padding:10px 4px;border-bottom:1px solid #262626}',
+    '.tz80-req{flex:none;max-width:720px;margin-top:clamp(10px,2dvh,24px);display:flex;gap:10px}.tz80-req input{flex:1;min-width:0;font-size:16px;padding:12px 16px;border-radius:999px;border:1px solid #333;background:rgba(0,0,0,.45);color:#fff;box-sizing:border-box}',
+    '.tz80-req button{flex:none;padding:12px 20px;border-radius:999px;background:#ff7600;font-weight:800;color:#fff;border:0;cursor:pointer}',
+    '#tz80-results{max-width:720px;color:#ddd;max-height:16dvh;overflow:auto}#tz80-results div{padding:8px 4px;border-bottom:1px solid #262626}',
     '#tz80-results button{margin-left:10px;padding:6px 12px;border-radius:999px;background:#ff7600;color:#fff;border:0;font-weight:700;cursor:pointer}',
-    '.tz80-foot{text-align:center;color:#ccc;padding:24px 16px 6px;font-size:14px}',
-    '@media(max-width:820px){.tz80-wrap{padding:14px}.tz80-card{padding:28px 22px 26px}.tz80-grid{grid-template-columns:1fr;gap:8px}',
-    '.tz80-controls{gap:24px;justify-content:space-between}.tz80-play{width:76px;height:76px}',
-    '.tz80-bottom div{padding:2px 10px}.tz80-bottom strong{font-size:10px}.tz80-bottom small{font-size:10px}',
-    '.tz80-req{flex-direction:column}.tz80-req button{width:100%}#tz80-tab{bottom:76px}}'
+    '.tz80-foot{flex:none;text-align:center;color:#ccc;padding:10px 16px 0;font-size:13px;margin:0}',
+    /* Téléphone : tout tient sur un écran, comme une application */
+    '@media(max-width:820px){',
+    '.tz80-wrap{padding:10px 12px calc(8px + env(safe-area-inset-bottom))}',
+    '.tz80-head{padding:0 0 8px}.tz80-head img{width:min(210px,58vw);max-height:7dvh}.tz80-close{width:38px;height:38px;font-size:17px}',
+    '.tz80-card{padding:14px 16px 12px;border-radius:20px}',
+    '.tz80-grid{grid-template-columns:1.18fr .82fr;gap:12px}',
+    '.tz80-badge{padding:5px 10px;font-size:10px;letter-spacing:.18em}',
+    '.tz80-h{margin-top:10px}.tz80-retour{font-size:clamp(27px,4.4dvh,38px)}.tz80-le{font-size:clamp(44px,7.4dvh,64px)}',
+    '.tz80-sub{margin-top:7px;font-size:13px}.tz80-now{margin-top:7px;font-size:12.5px;min-height:16px}',
+    '.tz80-progress{margin-top:14px}.tz80-times{font-size:11px;margin-top:6px}',
+    '.tz80-controls{gap:15px;margin-top:12px;justify-content:space-between}.tz80-controls button{font-size:20px;padding:2px}',
+    '.tz80-play{width:clamp(56px,8.4dvh,72px);height:clamp(56px,8.4dvh,72px);font-size:27px!important}',
+    '.tz80-cassette{height:min(30dvh,260px);border-radius:14px}',
+    '.tz80-volume{gap:8px;margin-top:10px;padding:0 2px;font-size:14px}',
+    '.tz80-bottom{margin-top:14px}.tz80-bottom div{padding:2px 7px}.tz80-bottom strong{font-size:9.5px}.tz80-bottom small{font-size:9.5px;margin-top:2px}',
+    '.tz80-req{margin-top:12px;gap:8px}.tz80-req input{padding:10px 13px}.tz80-req button{padding:10px 14px;font-size:13.5px}',
+    '.tz80-foot{padding-top:8px;font-size:11px}',
+    '#tz80-tab{font-size:15px;padding:15px 14px}}',
+    /* Petits écrans / hauteur réduite : on resserre encore */
+    '@media(max-width:820px) and (max-height:700px){',
+    '.tz80-cassette{height:min(24dvh,190px)}.tz80-le{font-size:clamp(40px,6.8dvh,52px)}.tz80-retour{font-size:clamp(24px,4dvh,32px)}',
+    '.tz80-play{width:54px;height:54px}.tz80-bottom{display:none}.tz80-foot{display:none}}'
   ].join('');
 
   var style = document.createElement('style');
   style.textContent = css;
   document.head.appendChild(style);
 
+  var wrap = document.createElement('div');
+  wrap.id = 'tz80-tabwrap';
   var tab = document.createElement('button');
   tab.id = 'tz80-tab';
   tab.type = 'button';
-  tab.innerHTML = '▶ Retour vers <b>LE 80’s</b>';
+  tab.innerHTML = '▶ Retour vers <b>LE 80’s</b> <small>Le meilleur des années 80 | Non-stop</small>';
   tab.setAttribute('aria-label', 'Ouvrir le lecteur Retour vers LE 80’s');
-  document.body.appendChild(tab);
+  wrap.appendChild(tab);
+
+  /* Emplacement demandé par Freddy : entre le bloc Infos/Météo/Horoscope
+     et la section « Écoutez Technorizon partout », dans la page. */
+  function placeTab() {
+    var platforms = document.querySelector('.v2-platforms');
+    if (platforms && platforms.parentNode) {
+      platforms.parentNode.insertBefore(wrap, platforms);
+      return true;
+    }
+    var grid = document.querySelector('.v2-grid');
+    if (grid && grid.parentNode) {
+      grid.parentNode.insertBefore(wrap, grid.nextSibling);
+      return true;
+    }
+    return false;
+  }
+  if (!placeTab()) {
+    var tries = 0;
+    var iv = setInterval(function () {
+      if (placeTab() || ++tries > 40) {
+        clearInterval(iv);
+        if (!wrap.parentNode) document.body.appendChild(wrap);
+      }
+    }, 250);
+    document.addEventListener('DOMContentLoaded', placeTab);
+  }
 
   var ov = document.createElement('div');
   ov.id = 'tz80-overlay';
@@ -76,7 +133,7 @@
     '<div class="tz80-controls"><button aria-label="Aléatoire">⇄</button><button aria-label="Précédent">⏮</button>' +
     '<button class="tz80-play" id="tz80-play" aria-label="Lecture">▶</button>' +
     '<button aria-label="Suivant">⏭</button><button aria-label="Répéter">↻</button></div></div>' +
-    '<div><img class="tz80-cassette" src="retour-80s-cassette.jpg" alt="Cassette orange avec casque">' +
+    '<div class="tz80-visual"><img class="tz80-cassette" src="retour-80s-cassette.jpg" alt="Cassette orange avec casque">' +
     '<div class="tz80-volume"><span>🔊</span><input id="tz80-vol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volume"><span>♡</span></div></div></div>' +
     '<div class="tz80-bottom"><div><strong>TECHNORIZON.FR</strong><small>Qualité 96 kbps</small></div>' +
     '<div><strong>FLUX AUDIO</strong><small>Stéréo • 44,1 kHz</small></div>' +
@@ -96,8 +153,15 @@
       if (a !== audio && !a.paused) a.pause();
     });
   }
-  tab.onclick = function () { ov.classList.add('open'); refresh(); };
-  ov.querySelector('#tz80-close').onclick = function () { ov.classList.remove('open'); };
+  tab.onclick = function () {
+    ov.classList.add('open');
+    document.documentElement.style.overflow = 'hidden';
+    refresh();
+  };
+  ov.querySelector('#tz80-close').onclick = function () {
+    ov.classList.remove('open');
+    document.documentElement.style.overflow = '';
+  };
   play.onclick = function () {
     if (audio.paused) {
       pauseOthers();
