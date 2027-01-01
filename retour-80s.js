@@ -338,3 +338,17 @@
   new MutationObserver(deplacerOnglet).observe(document.documentElement, { childList: true, subtree: true });
   setInterval(deplacerOnglet, 600);
 })();
+/* Cassette casque bien visible sur mobile : une seule colonne,
+   grande image centrée sous le titre, lecteur toujours complet. */
+(function () {
+  'use strict';
+  var s = document.createElement('style');
+  s.textContent = [
+    '@media (max-width:640px){',
+    '  .tz80-grid{grid-template-columns:1fr!important;gap:10px!important;align-items:start!important}',
+    '  .tz80-visual{width:100%!important;display:flex!important;justify-content:center!important}',
+    '  img.tz80-cassette{width:min(86vw,380px)!important;height:min(32dvh,300px)!important;max-height:300px!important;object-fit:contain!important}',
+    '}'
+  ].join('\n');
+  (document.head || document.documentElement).appendChild(s);
+})();
