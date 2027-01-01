@@ -238,3 +238,44 @@
     }).catch(function () { box.innerHTML = '<div>Titres à la demande bientôt disponibles.</div>'; });
   };
 })();
+
+/* Correctif d'après la capture de Freddy :
+   - © collé à « By Technorizon.fr » (et non isolé à droite) ;
+   - cassette + casque recadrés, sans le menu Accueil / Programmes / Écouter
+     de la capture d'écran utilisée jusqu'ici : on affiche le visuel déjà
+     recadré retour-80s-cassette.jpg, en entier (object-fit:contain) ;
+   - « LE 80's » sur une seule ligne (taille liée à la largeur, nowrap) ;
+   - lecteur complet sur mobile : hauteur 100dvh, zones compressibles,
+     aucun élément coupé ni défilement. */
+(function () {
+  'use strict';
+  var s = document.createElement('style');
+  s.id = 'tz80-correctif-capture';
+  s.textContent = [
+    '.tz80-head{position:relative!important}',
+    '.tz80-head::after{content:"\00A9"!important;position:absolute!important;left:66%!important;right:auto!important;bottom:29%!important;top:auto!important;font-size:13px!important;line-height:1!important;color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.8)!important}',
+    '.tz80-cassette img{content:url("retour-80s-cassette.jpg")!important;object-fit:contain!important;object-position:center!important;transform:none!important}',
+    '.tz80-h{white-space:nowrap!important}',
+    ".tz80-le{display:inline!important;white-space:nowrap!important;font-size:clamp(38px,12.5vw,64px)!important}",
+    '@media (max-width:640px){',
+    '  .tz80-wrap{height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;box-sizing:border-box!important;padding:8px 14px calc(8px + env(safe-area-inset-bottom))!important;gap:6px!important}',
+    '  .tz80-wrap>*{min-height:0!important}',
+    '  .tz80-head{flex:0 1 auto!important}',
+    '  .tz80-head img{height:min(12dvh,110px)!important}',
+    '  .tz80-cassette{flex:1 1 auto!important;min-height:0!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important}',
+    '  .tz80-cassette img{width:auto!important;max-width:100%!important;height:100%!important;max-height:34dvh!important;margin:0 auto!important;display:block!important}',
+    '  .tz80-retour{font-size:clamp(19px,5.8vw,28px)!important;white-space:nowrap!important}',
+    '  .tz80-controls,.tz80-vol{flex:0 0 auto!important}',
+    '}'
+  ].join('\n');
+  (document.head || document.documentElement).appendChild(s);
+  function recadrer() {
+    document.querySelectorAll('.tz80-cassette img').forEach(function (im) {
+      if (!/retour-80s-cassette\.jpg/.test(im.getAttribute('src') || '')) {
+        im.setAttribute('src', 'retour-80s-cassette.jpg');
+      }
+    });
+  }
+  recadrer();
+  new MutationObserver(recadrer).observe(document.documentElement, { childList: true, subtree: true });
+})();
