@@ -303,3 +303,38 @@
   recadrer();
   new MutationObserver(recadrer).observe(document.documentElement, { childList: true, subtree: true });
 })();
+/* Captures Freddy (suite) : cassette casque bien visible (grande, à droite),
+   onglet 80's juste sous « Demander un titre » (titres à la demande /
+   Demandes) et non plus entre Infos et Écoutez partout,
+   © collé à droite de « By Technorizon.fr », sur la même ligne. */
+(function () {
+  'use strict';
+  var s = document.createElement('style');
+  s.textContent = [
+    '.tz80-head::after{left:64.8%!important;bottom:18.5%!important}',
+    '.tz80-grid{grid-template-columns:1fr 1fr!important}',
+    '.tz80-visual{display:flex!important;align-items:center!important;justify-content:center!important;min-height:0!important}',
+    'img.tz80-cassette{width:100%!important;height:min(40dvh,340px)!important;max-height:none!important;object-fit:contain!important}',
+    '#tz80-tabwrap{margin:14px auto 4px!important;width:100%!important;max-width:560px!important}',
+    '@media (max-width:640px){',
+    '  .tz80-grid{grid-template-columns:.92fr 1.08fr!important}',
+    '  img.tz80-cassette{height:min(38dvh,320px)!important}',
+    '}'
+  ].join('\n');
+  (document.head || document.documentElement).appendChild(s);
+  function deplacerOnglet() {
+    var wrap = document.getElementById('tz80-tabwrap');
+    if (!wrap) return;
+    var cible = null;
+    document.querySelectorAll('button,a').forEach(function (el) {
+      if (!cible && /Demander un titre/.test(el.textContent || '')) cible = el;
+    });
+    if (!cible || !cible.parentNode) return;
+    if (wrap.previousElementSibling !== cible) {
+      cible.parentNode.insertBefore(wrap, cible.nextSibling);
+    }
+  }
+  deplacerOnglet();
+  new MutationObserver(deplacerOnglet).observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(deplacerOnglet, 600);
+})();
