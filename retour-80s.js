@@ -378,3 +378,44 @@
 })();
 /* Petit © en haut du logo retiré ; seul le pied © 2026 reste. */
 (function(){var s=document.createElement('style');s.textContent='.tz80-head::after{content:none!important;display:none!important}';(document.head||document.documentElement).appendChild(s);})();
+/* Indicateur temps du titre : progression écoulé/restant via l'API
+   nowplaying (elapsed/duration), avancée chaque seconde entre deux
+   relevés, resynchronisée toutes les 10 s et à la fin du titre. */
+(function () {
+  'use strict';
+  var NOW = 'https://radio.technorizon.fr/api/nowplaying/retour_vers_le_80s';
+  var baseElapsed = null, baseAt = 0, duration = 0, fetching = false;
+  function fmt(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function afficher() {
+    if (baseElapsed === null || !duration) return;
+    var elapsed = baseElapsed + (Date.now() - baseAt) / 1000;
+    if (elapsed > duration) elapsed = duration;
+    var restant = Math.max(0, duration - elapsed);
+    document.querySelectorAll('.tz80-elapsed').forEach(function (el) { el.textContent = fmt(elapsed); });
+    document.querySelectorAll('.tz80-remaining').forEach(function (el) { el.textContent = '-' + fmt(restant); });
+    document.querySelectorAll('.tz80-progress-bar').forEach(function (el) {
+      el.style.width = (duration ? (elapsed / duration) * 100 : 0) + '%';
+    });
+    if (restant <= 0.5) relever();
+  }
+  function relever() {
+    if (fetching) return;
+    fetching = true;
+    fetch(NOW, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      var np = (d && d.now_playing) || {};
+      if (typeof np.elapsed === 'number' && typeof np.duration === 'number' && np.duration > 0) {
+        baseElapsed = np.elapsed;
+        duration = np.duration;
+        baseAt = Date.now();
+        afficher();
+      }
+    }).catch(function () {}).finally(function () { fetching = false; });
+  }
+  relever();
+  setInterval(afficher, 1000);
+  setInterval(relever, 10000);
+})();
