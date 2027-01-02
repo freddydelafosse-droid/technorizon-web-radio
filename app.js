@@ -1428,3 +1428,72 @@ if (v2PlayButton && v2RadioPlayer) {
   setTimeout(init, 600);
   setTimeout(init, 1800);
 })();
+
+/* Lecteur principal Technorizon : titre et progression en direct en permanence, comme le lecteur Retour 80's. Cet affichage tourne des l'arrivee sur la page, avant tout appui sur lecture, et continue apres une pause : la lecture ne declenche que le son, la pause n'arrete que le son. Ce code ne touche jamais a l'element audio, donc l'arret mutuel avec le lecteur 80's reste intact. */
+(function lecteurPrincipalEnDirect() {
+  var artiste = document.getElementById('v2-artist');
+  var titre = document.getElementById('v2-track');
+  if (!artiste || !titre || document.getElementById('v2-live-progress')) return;
+  var bloc = document.createElement('div');
+  bloc.id = 'v2-live-progress';
+  bloc.setAttribute('aria-label', 'Progression du titre en cours sur Technorizon');
+  bloc.style.cssText = 'width:min(92%,520px);margin:10px auto 2px;font-family:inherit;';
+  bloc.innerHTML =
+    '<div style="height:6px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden">' +
+      '<div id="v2-live-bar" style="height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#00d4ff,#ff2e88);transition:width 1s linear"></div>' +
+    '</div>' +
+    '<div style="display:flex;justify-content:space-between;margin-top:4px;font-size:12px;letter-spacing:.08em;color:#9be7ff;font-variant-numeric:tabular-nums">' +
+      '<span id="v2-live-elapsed">--:--</span>' +
+      '<span id="v2-live-remaining">--:--</span>' +
+    '</div>';
+  artiste.insertAdjacentElement('afterend', bloc);
+  var barre = document.getElementById('v2-live-bar');
+  var ecoule = document.getElementById('v2-live-elapsed');
+  var restant = document.getElementById('v2-live-remaining');
+  var debut = 0;
+  var duree = 0;
+  function formater(secondes) {
+    secondes = Math.max(0, Math.floor(secondes));
+    var minutes = Math.floor(secondes / 60);
+    var reste = secondes % 60;
+    return minutes + ':' + (reste < 10 ? '0' : '') + reste;
+  }
+  function afficher() {
+    if (!duree || !debut) {
+      barre.style.width = '0%';
+      ecoule.textContent = '--:--';
+      restant.textContent = '--:--';
+      return;
+    }
+    var position = Math.min(duree, Math.max(0, Date.now() / 1000 - debut));
+    barre.style.width = (position / duree * 100) + '%';
+    ecoule.textContent = formater(position);
+    restant.textContent = '-' + formater(duree - position);
+  }
+  function rafraichir() {
+    fetch('https://radio.technorizon.fr/api/nowplaying/technorizon', { cache: 'no-store' })
+      .then(function (reponse) { return reponse.json(); })
+      .then(function (donnees) {
+        var enCours = donnees && donnees.now_playing;
+        if (!enCours) return;
+        var chanson = enCours.song || {};
+        if (chanson.title) titre.textContent = chanson.title;
+        if (chanson.artist) artiste.textContent = chanson.artist;
+        duree = Number(enCours.duration) || 0;
+        var position = Number(enCours.elapsed);
+        if (isFinite(position) && position >= 0) {
+          debut = Date.now() / 1000 - position;
+        } else if (enCours.played_at) {
+          debut = Number(enCours.played_at);
+        }
+        afficher();
+      })
+      .catch(function () {});
+  }
+  rafraichir();
+  setInterval(afficher, 1000);
+  setInterval(rafraichir, 10000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) rafraichir();
+  });
+})();
