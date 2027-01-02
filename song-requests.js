@@ -29,3 +29,5 @@ function localizeDialog(){dialog.querySelector("form button").setAttribute("aria
 window.addEventListener("technorizon-region-change",()=>{localizeDialog();applySchedule()});
 localizeDialog();applySchedule();checkSchedule();setInterval(()=>{checkSchedule().then(()=>{if(dialog.open&&!busy)render()})},30000);
 })();
+/* Indicateur emission en cours/demandes : juste sous Demandes, au-dessus du mini-lecteur 80s (ordre visuel, lecteurs inchanges) */
+(function(){function placer(){var b=document.getElementById('songRequestTrigger')||document.querySelector('.tz80-request-btn');if(!b||!b.parentNode)return;b.style.order='-2';var enfants=b.parentNode.children;for(var i=0;i<enfants.length;i++){if(enfants[i].getAttribute&&enfants[i].getAttribute('role')==='status')enfants[i].style.order='-1';}}placer();setInterval(placer,500);})();
