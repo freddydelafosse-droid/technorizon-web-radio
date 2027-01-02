@@ -131,7 +131,7 @@
     '<div class="tz80-wrap"><div class="tz80-head">' +
     '<img src="media-generation-logo-horizontal-fond-noir-pur-0-1e7b0b09-1047-4363-9799-11c0712b3390.webp" alt="Technorizon.fr — La musique sans frontières">' +
     '<button class="tz80-close" id="tz80-close" aria-label="Fermer">✕</button></div>' +
-   '<p   style="color:#ff1a1a;text-align:center;font-weight:800;letter-spacing:.08em;margin:4p   x8p x   10px;font-size:15px;line-height:1.25;margin-top:-18px;margin-bottom:0">EN&nbsp;COURS&nbsp;DE&nbsp;DEVELOPPEMENT</p><section class="tz80-card"><div class="tz80-grid"><div>' +
+   '<p   style="color:#ff1a1a;text-align:center;font-weight:800;letter-spacing:.08em;margin:4p   x8p x   10px;font-size:15px;line-height:1.25;position:relative;z-index:2;margin-top:-10px;margin-bottom:4px">EN&nbsp;COURS&nbsp;DE&nbsp;DEVELOPPEMENT</p><section class="tz80-card"><div class="tz80-grid"><div>' +
     '<span class="tz80-badge"><i></i>EN DIRECT</span>' +
     '<h2 class="tz80-h"><span class="tz80-retour">Retour vers</span><span class="tz80-le">LE 80’s</span></h2>' +
     '<div class="tz80-sub">Le meilleur des années 80 <span>| Non-stop</span></div>' +
