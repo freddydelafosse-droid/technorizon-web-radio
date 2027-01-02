@@ -1,7 +1,6 @@
 import french from "../lib/jaya-french.cjs";
 import worldKnowledge from "../lib/jaya-world-knowledge.cjs";
 const { publicTopic, lookupWorldKnowledge, exactWorldAnswer, evidenceContext, evidenceReferences } = worldKnowledge;
-import worldIngest from "../lib/jaya-world-ingest.cjs";
 export default async function handler(req, res) {
   if (req.method !== "POST" && req.method !== "GET") {
   return res.status(405).json({
@@ -9,30 +8,6 @@ export default async function handler(req, res) {
   });
 }
 
-  if(req.method==="GET" && req.query?.world_full_test==="1" &&
-     process.env.VERCEL_ENV==="preview" && process.env.JAYA_WORLD_PREVIEW_PROBE==="1") {
-     req.method="POST";
-     req.body={question:"Qu’est-ce que la photosynthèse ?",language:"fr",history:[]};
-  }
-  // Read-only, branch-scoped preview probe. No user messages or model calls.
-  if (req.method === "GET" && req.query?.world_probe !== undefined &&
-      process.env.VERCEL_ENV === "preview" && process.env.JAYA_WORLD_PREVIEW_PROBE === "1") {
-    const n=Number(req.query.world_probe);
-    if (!Number.isInteger(n) || n < 0 || n >= worldIngest.TOPICS.length) return res.status(400).json({error:"Invalid probe"});
-    try {
-      const language="fr";
-      const question="Qu’est-ce que la photosynthèse ?";
-      const [rows,seed]=await Promise.all([
-        n===0 ? lookupWorldKnowledge(question,language,{
-          enabled:process.env.JAYA_WORLD_KNOWLEDGE==="1", remoteEnabled:process.env.JAYA_WORLD_KNOWLEDGE_REMOTE==="1",
-          supabaseUrl:process.env.SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL,
-          serviceKey:process.env.SUPABASE_SERVICE_ROLE_KEY
-        }) : [],
-        worldIngest.collectCorpus(n)
-      ]);
-      return res.status(200).json({success:true,lookup:evidenceReferences(rows),seed});
-    } catch { return res.status(502).json({success:false,error:"Wikimedia unavailable"}); }
-  }
   const question =
   req.method === "POST" && typeof req.body?.question === "string"
     ? req.body.question.trim()
@@ -873,11 +848,23 @@ JE_NE_SAIS_PAS
   console.error("Jaya learning_queue:", learningError);
 }
 
+const sourceFallback = {
+  fr:"Je n’ai pas assez de certitude pour te donner une réponse précise. Voici les sources que j’ai consultées.",
+  en:"I’m not certain enough to give a precise answer. Here are the sources I consulted.",
+  es:"No tengo suficiente certeza para responder con precisión. Estas son las fuentes consultadas.",
+  de:"Ich bin mir nicht sicher genug für eine genaue Antwort. Hier sind die konsultierten Quellen.",
+  it:"Non ho sufficiente certezza per una risposta precisa. Ecco le fonti consultate.",
+  nl:"Ik ben niet zeker genoeg voor een precies antwoord. Dit zijn de geraadpleegde bronnen.",
+  pt:"Não tenho certeza suficiente para responder com precisão. Estas são as fontes consultadas.",
+  pl:"Nie mam wystarczającej pewności, aby odpowiedzieć dokładnie. Oto sprawdzone źródła.",
+  ja:"正確な回答に十分な確信がありません。参照した情報源をご覧ください。"
+};
 return res.status(200).json({
   success: true,
   assistant: "Jaya",
   found: false,
-  answer: null
+  answer: worldEvidence.length ? (sourceFallback[requestedLanguage]||sourceFallback.fr) : null,
+  ...(worldEvidence.length ? { external_sources_consulted:evidenceReferences(worldEvidence) } : {})
 });
 }
     

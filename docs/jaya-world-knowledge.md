@@ -57,4 +57,7 @@ Le plan Supabase actuel est Free (500 Mo). Le nouveau corpus possède un RPC d'i
 
 Un apprentissage périodique séparé, authentifié par le secret d'enrichissement déjà utilisé, parcourt 48 thèmes diversifiés toutes les heures, au maximum 40 entrées Wikidata par passage (neuf langues si présentes). Les doublons sont ignorés, les fiches sont sourcées par QID, et aucun appel audio ou LLM n'est fait par ce job. Il reste désactivable via JAYA_WORLD_INGEST. Les résultats externes apparaissent comme sources consultées dans le chat, avec une notice multilingue et sans modification des lecteurs. Les règles H24 restent intactes.
 
-Tests : ajouter `node --test tests/jaya-world-ingest.test.cjs`. Le probe de préversion, à sujets fixes, est désactivé en production.
+Tests : ajouter `node --test tests/jaya-world-ingest.test.cjs`. Les probes temporaires de préversion ont été retirés avant la production.
+
+
+Validation initiale réelle : 48 thèmes, 9 741 fiches CC0, 1 753 QID différents, 1 508 fiches françaises, neuf langues, corpus ~5 Mo. Exemple d'appel réel en préversion : la question « Qu’est-ce que la photosynthèse ? » a donné une définition issue du QID Q11982 et le lien Wikipédia associé. L'extension permet maintenant des réponses de définition exactes, non ambiguës, sans requête LLM; en cas d'incertitude, Jaya affiche les sources consultées mais ne prétend pas disposer d'une réponse fiable. Les tests de performance et l'exécution effective du premier travail planifié restent à surveiller après activation.
