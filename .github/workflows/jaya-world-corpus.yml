@@ -2,7 +2,7 @@ name: Jaya World Corpus
 on:
   workflow_dispatch:
   schedule:
-    - cron: "31 0,4,8,12,16,20 * * *"
+    - cron: "31 * * * *"
 permissions:
   contents: read
 concurrency:

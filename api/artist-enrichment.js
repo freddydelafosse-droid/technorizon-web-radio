@@ -259,8 +259,8 @@ export default async function handler(req, res) {
   if (String(req.query?.mode || "") === "world") {
     if(process.env.JAYA_WORLD_INGEST!=="1")return res.status(503).json({error:"World corpus disabled"});
     const supabaseKey=process.env.SUPABASE_SERVICE_ROLE_KEY;
-    // Six daily slots; arbitrary offsets are not accepted from requests.
-    const slot=Math.floor(Date.now()/14400000);
+    // One fixed slot per hour. Initial topic pages already seeded; continue from the next page.
+    const slot=worldIngest.TOPICS.length+Math.max(0,Math.floor((Date.now()-Date.UTC(2027,0,2))/3600000));
     try {
       const result=await worldIngest.ingestCorpus({slot,supabaseUrl,serviceKey:supabaseKey});
       return res.status(200).json({mode:"WORLD_CORPUS",...result});

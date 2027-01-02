@@ -1,6 +1,6 @@
 import french from "../lib/jaya-french.cjs";
 import worldKnowledge from "../lib/jaya-world-knowledge.cjs";
-const { lookupWorldKnowledge, evidenceContext, evidenceReferences } = worldKnowledge;
+const { publicTopic, lookupWorldKnowledge, evidenceContext, evidenceReferences } = worldKnowledge;
 import worldIngest from "../lib/jaya-world-ingest.cjs";
 export default async function handler(req, res) {
   if (req.method !== "POST" && req.method !== "GET") {
@@ -9,6 +9,11 @@ export default async function handler(req, res) {
   });
 }
 
+  if(req.method==="GET" && req.query?.world_full_test==="1" &&
+     process.env.VERCEL_ENV==="preview" && process.env.JAYA_WORLD_PREVIEW_PROBE==="1") {
+     req.method="POST";
+     req.body={question:"Qu’est-ce que la photosynthèse ?",language:"fr",history:[]};
+  }
   // Read-only, branch-scoped preview probe. No user messages or model calls.
   if (req.method === "GET" && req.query?.world_probe !== undefined &&
       process.env.VERCEL_ENV === "preview" && process.env.JAYA_WORLD_PREVIEW_PROBE === "1") {
@@ -174,6 +179,9 @@ const conversationHistory =
 
   const isTechnorizonIntent =
     /technorizon|jaya|antenne|webradio|web radio|direct|diffus|rotation|programmation/i.test(cleanQuestion);
+  const worldTopic=process.env.JAYA_WORLD_KNOWLEDGE==="1" && !isTechnorizonIntent && !asksFrench && !asksContextualTechnorizon
+    ? publicTopic(question,requestedLanguage) : null;
+
 
 const faqMatch = faq.find((item) => {
   const mainQuestion = String(item.question || "")
@@ -514,7 +522,9 @@ if (
     .replace(/[\u0300-\u036f]/g, "")
     .includes(words[0]);
 
-if (requestedLanguage === "fr" && !asksFrench && !asksContextualTechnorizon && bestMatch && (exactTopicMatch || (isTechnorizonIntent && bestScore >= 2))) {
+const titleNorm = value=>String(value||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().trim();
+const directLocalKnowledge = exactTopicMatch && (!worldTopic || titleNorm(bestMatch?.title) === titleNorm(worldTopic));
+if (requestedLanguage === "fr" && !asksFrench && !asksContextualTechnorizon && bestMatch && (directLocalKnowledge || (isTechnorizonIntent && bestScore >= 2))) {
     return res.status(200).json({
       success: true,
       assistant: "Jaya",
@@ -634,7 +644,7 @@ if (
   }
 }
 
-if (requestedLanguage === "fr" && wantsArtist && externalMusicQuery.length >= 2) {
+if (requestedLanguage === "fr" && wantsArtist && (!worldTopic || musicIntent) && externalMusicQuery.length >= 2) {
   try {
     const wikipediaUrl =
       "https://fr.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=" +
@@ -718,7 +728,7 @@ if (artistMatch) {
 if (entityMatch?.description) {
   knowledgeContext.push(`Entité Technorizon : ${entityMatch.name} — ${entityMatch.description}`);
 }
-if (bestMatch && bestScore > 0 && (asksFrench || isTechnorizonIntent || exactTopicMatch)) {
+if (bestMatch && bestScore > 0 && (asksFrench || isTechnorizonIntent || directLocalKnowledge)) {
   knowledgeContext.push(`Connaissance Technorizon : ${bestMatch.content}`);
 }
 
@@ -728,7 +738,7 @@ if (openaiApiKey && jayaBehaviorContext) {
   try {
     // External material is optional, bounded and never evidence about the station.
     // The existing antenna pipeline, language rules and OpenAI call count are unchanged.
-    const worldEvidence = !isTechnorizonIntent && !asksFrench && !asksContextualTechnorizon
+    const worldEvidence = worldTopic
       ? await lookupWorldKnowledge(question, requestedLanguage, {
           enabled: process.env.JAYA_WORLD_KNOWLEDGE === "1",
           remoteEnabled: process.env.JAYA_WORLD_KNOWLEDGE_REMOTE === "1",
@@ -882,6 +892,8 @@ french_review_ready: true,
 entities_count: entities.length,
   artists_count: artists.length,
   tracks_count: tracks.length,
+  world_knowledge_enabled: process.env.JAYA_WORLD_KNOWLEDGE === "1",
+  world_remote_enabled: process.env.JAYA_WORLD_KNOWLEDGE_REMOTE === "1",
 status: "Jaya Brain connecté au cerveau Technorizon"
 });
   
