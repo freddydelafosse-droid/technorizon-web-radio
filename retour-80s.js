@@ -648,3 +648,4 @@
 ;(function(){var s=document.createElement('style');s.textContent='.tz-demande-btn{margin-top:-22px!important}#tz80-tabwrap{margin-top:32px!important}';document.head.appendChild(s);})();
 /* Grand lecteur 80s : carre cassette/casque remonte, texte bas Retour vers LE 80s */
 (function(){var s=document.createElement('style');s.textContent='#tz80-overlay img.tz80-cassette{transform:translateY(-28px)!important}';document.head.appendChild(s);function t(){var e=document.querySelector('#tz80-overlay .tz80-bottom strong');if(e&&e.textContent!=="Retour vers LE 80's")e.textContent="Retour vers LE 80's";}t();setInterval(t,500);})();
+(function(){var s=document.createElement('style');s.textContent='#tz80-overlay .tz80-cassette img{transform:translateY(-36px)!important}';document.head.appendChild(s);})();
