@@ -1,0 +1,26 @@
+name: Jaya World Corpus
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "31 0,4,8,12,16,20 * * *"
+permissions:
+  contents: read
+concurrency:
+  group: jaya-world-corpus
+  cancel-in-progress: false
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Import a bounded CC0 metadata batch
+        env:
+          ENRICHMENT_SECRET: ${{ secrets.ARTIST_ENRICHMENT_SECRET }}
+        run: |
+          if [ -z "$ENRICHMENT_SECRET" ]; then
+            echo "::error::ARTIST_ENRICHMENT_SECRET manquant"
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error --connect-timeout 10 --max-time 50 \
+            -H "x-enrichment-secret: $ENRICHMENT_SECRET" \
+            "https://www.technorizon.fr/api/artist-enrichment?mode=world"

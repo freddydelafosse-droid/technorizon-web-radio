@@ -15,7 +15,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-LANGS = ("fr", "en", "es", "de", "it", "nl", "pt")
+LANGS = ("fr", "en", "es", "de", "it", "nl", "pt", "pl", "ja")
 
 def clean(value, size):
     return " ".join(str(value or "").split())[:size].strip()
@@ -50,13 +50,15 @@ def serialize(rows):
 
 def write_batch(url, key, payload):
     req = urllib.request.Request(
-        url.rstrip("/") + "/rest/v1/jaya_world_corpus?on_conflict=qid,language",
-        data=payload, method="POST",
+        url.rstrip("/") + "/rest/v1/rpc/jaya_corpus_ingest_v1",
+        data=b'{"entries":'+payload+b'}', method="POST",
         headers={"apikey":key, "Authorization":"Bearer "+key, "Content-Type":"application/json",
-                 "Prefer":"resolution=merge-duplicates,return=minimal"})
+                 "Accept":"application/json"})
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             if not 200 <= resp.status < 300: raise RuntimeError(f"Database HTTP {resp.status}")
+            result=json.load(resp)
+            if result.get("state")!="ok": raise RuntimeError("Corpus stopped: "+str(result.get("state","unknown")))
     except urllib.error.HTTPError as exc:
         # Never print tokens, response data or infrastructure details.
         raise RuntimeError(f"Database HTTP {exc.code}; stopped, retry from last committed line") from None
@@ -76,7 +78,7 @@ def main():
     languages = tuple(dict.fromkeys(a.languages.split(",")))
     if not languages or any(x not in LANGS for x in languages):
         parser.error("Unsupported language")
-    if not (1 <= a.limit <= 1000000 and 1 <= a.max_payload_mb <= 512 and 1 <= a.batch_size <= 1000 and a.start_after_line >= 0 and a.max_lines > 0):
+    if not (1 <= a.limit <= 1000000 and 1 <= a.max_payload_mb <= 512 and len(languages) <= a.batch_size <= 400 and a.start_after_line >= 0 and a.max_lines > 0):
         parser.error("Limits out of range")
     url = os.environ.get("SUPABASE_URL", "")
     key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")

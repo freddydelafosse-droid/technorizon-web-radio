@@ -48,3 +48,13 @@ python3 tests/test-jaya-wikidata-import.py
 ```
 
 Tests de flux avec fournisseurs simulés, sans requêtes TTS, ni écritures dans Supabase. Vérification réelle des API et du SQL, performances sous charge et capacité du projet à effectuer avant activation; pas de promesse de volume importé tant que l'import n'a pas été effectué.
+
+
+
+## Évolution validée le 2 janvier 2027
+
+Le plan Supabase actuel est Free (500 Mo). Le nouveau corpus possède un RPC d'insertion borné, service role uniquement, limite de 400 lignes par lot et arrêt automatique au premier plafond : 100 000 fiches multilingues, corpus de 100 Mio, base entière de 200 Mio. Ces plafonds prudents ne sont pas un quota facturable ni une garantie contre les autres écritures historiques. Aucune augmentation de plan. La source distante donne accès à un fonds beaucoup plus vaste sans stockage intégral.
+
+Un apprentissage périodique séparé, authentifié par le secret d'enrichissement déjà utilisé, parcourt 48 thèmes diversifiés toutes les quatre heures, au maximum 40 entrées Wikidata par passage (neuf langues si présentes). Les doublons sont ignorés, les fiches sont sourcées par QID, et aucun appel audio ou LLM n'est fait par ce job. Il reste désactivable via JAYA_WORLD_INGEST. Les résultats externes apparaissent comme sources consultées dans le chat, avec une notice multilingue et sans modification des lecteurs. Les règles H24 restent intactes.
+
+Tests : ajouter `node --test tests/jaya-world-ingest.test.cjs`. Le probe de préversion, à sujets fixes, est désactivé en production.
