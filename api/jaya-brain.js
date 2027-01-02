@@ -1,6 +1,6 @@
 import french from "../lib/jaya-french.cjs";
 import worldKnowledge from "../lib/jaya-world-knowledge.cjs";
-const { publicTopic, lookupWorldKnowledge, evidenceContext, evidenceReferences } = worldKnowledge;
+const { publicTopic, lookupWorldKnowledge, exactWorldAnswer, evidenceContext, evidenceReferences } = worldKnowledge;
 import worldIngest from "../lib/jaya-world-ingest.cjs";
 export default async function handler(req, res) {
   if (req.method !== "POST" && req.method !== "GET") {
@@ -732,20 +732,21 @@ if (bestMatch && bestScore > 0 && (asksFrench || isTechnorizonIntent || directLo
   knowledgeContext.push(`Connaissance Technorizon : ${bestMatch.content}`);
 }
 
+// General definitions can be answered from exact, sourced CC0 metadata alone.
+// Network failures degrade to the existing model; local and station answers stay first.
+const worldEvidence = worldTopic ? await lookupWorldKnowledge(question,requestedLanguage,{
+  enabled:process.env.JAYA_WORLD_KNOWLEDGE==="1",remoteEnabled:process.env.JAYA_WORLD_KNOWLEDGE_REMOTE==="1",
+  supabaseUrl,serviceKey:process.env.SUPABASE_SERVICE_ROLE_KEY
+}) : [];
+const exactWorld=exactWorldAnswer(question,requestedLanguage,worldEvidence);
+if(exactWorld) return res.status(200).json({
+  success:true,assistant:"Jaya",found:true,source:"wikidata",answer:exactWorld.answer,
+  external_sources_consulted:evidenceReferences(exactWorld.refs)
+});
 const openaiApiKey = process.env.OPENAI_API_KEY;
 
 if (openaiApiKey && jayaBehaviorContext) {
   try {
-    // External material is optional, bounded and never evidence about the station.
-    // The existing antenna pipeline, language rules and OpenAI call count are unchanged.
-    const worldEvidence = worldTopic
-      ? await lookupWorldKnowledge(question, requestedLanguage, {
-          enabled: process.env.JAYA_WORLD_KNOWLEDGE === "1",
-          remoteEnabled: process.env.JAYA_WORLD_KNOWLEDGE_REMOTE === "1",
-          supabaseUrl,
-          serviceKey: process.env.SUPABASE_SERVICE_ROLE_KEY
-        })
-      : [];
     const openaiResponse = await fetch(
       "https://api.openai.com/v1/responses",
       {

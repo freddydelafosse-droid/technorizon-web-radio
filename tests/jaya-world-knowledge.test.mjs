@@ -67,3 +67,15 @@ test("local-only mode never contacts open data services",async ()=>{
    fetcher:async(url)=>{assert.match(url,/example\.supabase\.co/);return ok([{qid:"Q7259",label:"Ada Lovelace",description:"Mathématicienne",language:"fr"}])}});
  assert.equal(rows.length,1);
 });
+
+test("direct CC0 answer requires a unique exact definition; Wikipedia QID resolves ambiguity",()=>{
+  const {exactWorldAnswer}=worldKnowledge;
+  const main={id:"Q1",title:"Photosynthèse",detail:"Processus biologique",license:"CC0",language:"fr",source:"Wikidata",url:"https://www.wikidata.org/wiki/Q1"};
+  const other={...main,id:"Q2",detail:"Nom d’un projet"};
+  const wiki={id:"wiki:fr:123",title:"Photosynthèse",source:"Wikipedia",wikidataId:"Q1",url:"https://fr.wikipedia.org/?curid=123"};
+  assert.equal(exactWorldAnswer("Qu’est-ce que la photosynthèse ?","fr",[main,other]),null);
+  const r=exactWorldAnswer("Qu’est-ce que la photosynthèse ?","fr",[wiki,main,other]);
+  assert.match(r.answer,/Processus biologique/);assert.equal(r.refs.length,2);
+  assert.equal(exactWorldAnswer("Pourquoi la photosynthèse ?","fr",[main]),null);
+  assert.equal(exactWorldAnswer("Qu’est-ce que la gravité ?","fr",[main]),null);
+});
