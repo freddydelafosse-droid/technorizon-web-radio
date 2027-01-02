@@ -1,5 +1,6 @@
 import french from "../lib/jaya-french.cjs";
-import { lookupWorldKnowledge, evidenceContext, evidenceReferences } from "../lib/jaya-world-knowledge.mjs";
+import worldKnowledge from "../lib/jaya-world-knowledge.cjs";
+const { lookupWorldKnowledge, evidenceContext, evidenceReferences } = worldKnowledge;
 export default async function handler(req, res) {
   if (req.method !== "POST" && req.method !== "GET") {
   return res.status(405).json({

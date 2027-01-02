@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { publicTopic, lookupWorldKnowledge, evidenceContext, evidenceReferences } from "../lib/jaya-world-knowledge.mjs";
+import worldKnowledge from "../lib/jaya-world-knowledge.cjs";
+const { publicTopic, lookupWorldKnowledge, evidenceContext, evidenceReferences } = worldKnowledge;
 
 test("topics in the supported languages", () => {
   for (const [q,l,expect] of [
