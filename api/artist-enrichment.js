@@ -51,6 +51,7 @@ async function generalWikiSearch(topic, limit=8) {
 
 
 import french from "../lib/jaya-french.cjs";
+import worldIngest from "../lib/jaya-world-ingest.cjs";
 const BATCH_SIZE = 10;
 const SEED_BATCH_SIZE = 100;
 
@@ -253,6 +254,18 @@ export default async function handler(req, res) {
   const supabaseUrl =
     process.env.SUPABASE_URL ||
     process.env.NEXT_PUBLIC_SUPABASE_URL;
+
+  // Reuse the existing authenticated enrichment endpoint. Writes only the isolated corpus.
+  if (String(req.query?.mode || "") === "world") {
+    if(process.env.JAYA_WORLD_INGEST!=="1")return res.status(503).json({error:"World corpus disabled"});
+    const supabaseKey=process.env.SUPABASE_SERVICE_ROLE_KEY;
+    // One fixed slot per hour. Initial topic pages already seeded; continue from the next page.
+    const slot=worldIngest.TOPICS.length+Math.max(0,Math.floor((Date.now()-Date.UTC(2027,0,2))/3600000));
+    try {
+      const result=await worldIngest.ingestCorpus({slot,supabaseUrl,serviceKey:supabaseKey});
+      return res.status(200).json({mode:"WORLD_CORPUS",...result});
+    } catch(e) { console.error("WORLD_CORPUS_ERROR",e?.message||"unknown");return res.status(502).json({error:"Corpus learning unavailable"}); }
+  }
 
   if (String(req.query?.mode || "") === "general") {
     const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -650,3 +663,4 @@ const confidence =
     });
   }
 }
+
